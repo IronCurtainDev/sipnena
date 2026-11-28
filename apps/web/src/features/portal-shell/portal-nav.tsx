@@ -95,6 +95,8 @@ export function PortalDesktopNav({
                     <Link
                       key={item.to}
                       to={item.to}
+                      target={item.newTab ? "_blank" : undefined}
+                      rel={item.newTab ? "noreferrer" : undefined}
                       onClick={onNavClick}
                       aria-current={active ? "page" : undefined}
                       className={`flex min-h-[42px] items-center gap-3 rounded-xl px-3 text-sm font-bold transition ${
@@ -175,6 +177,8 @@ export function PortalDesktopNav({
                   <Link
                     key={item.to}
                     to={item.to}
+                    target={item.newTab ? "_blank" : undefined}
+                    rel={item.newTab ? "noreferrer" : undefined}
                     onClick={onNavClick}
                     className={`flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-xs font-bold ${
                       active ? theme.activeNavCls : theme.inactiveNavCls

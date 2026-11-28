@@ -11,6 +11,7 @@ import {
   MessageCircleQuestion,
   Radio,
   ShieldCheck,
+  Presentation,
   UserRound,
   Users,
   type LucideIcon,
@@ -26,6 +27,7 @@ export interface PortalNavLink {
   icon: LucideIcon;
   label: Record<AppLanguage, string>;
   matchPrefix?: string;
+  newTab?: boolean;
 }
 
 export interface PortalNavGroup {
@@ -164,12 +166,12 @@ export const PORTAL_NAV_GROUPS: Record<DemoRole, PortalNavGroup[]> = {
           },
         },
         {
-          to: "/teacher/quizzes",
+          to: "/teacher/exam-prep",
           icon: ClipboardList,
           label: {
-            en: "Quizzes & Bank",
-            si: "ප්‍රශ්නාවලි",
-            ta: "வினாடிகள்",
+            en: "Exam Prep",
+            si: "විභාග සූදානම",
+            ta: "பரீட்சை ஆயத்தம்",
           },
         },
         {
@@ -206,6 +208,25 @@ export const PORTAL_NAV_GROUPS: Record<DemoRole, PortalNavGroup[]> = {
             en: "My profile",
             si: "මගේ පැතිකඩ",
             ta: "என் சுயவிவரம்",
+          },
+        },
+      ],
+    },
+    {
+      title: {
+        en: "AiyoQuiz",
+        si: "AiyoQuiz",
+        ta: "AiyoQuiz",
+      },
+      items: [
+        {
+          to: "/aiyoquiz/studio",
+          newTab: true,
+          icon: Presentation,
+          label: {
+            en: "Live quiz",
+            si: "සජීවී ප්‍රශ්නාවලිය",
+            ta: "நேரடி வினாடி வினா",
           },
         },
       ],

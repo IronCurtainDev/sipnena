@@ -151,6 +151,9 @@ export const CREATE_ASSIGNMENT_COPY: Record<
     submitBtn: string;
     cancelBtn: string;
     noCourses: string;
+    pdfLabel: string;
+    pdfHint: string;
+    removePdf: string;
   }
 > = {
   en: {
@@ -172,6 +175,9 @@ export const CREATE_ASSIGNMENT_COPY: Record<
     submitBtn: "Publish assignment",
     cancelBtn: "Cancel",
     noCourses: "Create a paid course with at least one unit for this grade first.",
+    pdfLabel: "Attach PDF worksheet (optional)",
+    pdfHint: "Choose PDF file",
+    removePdf: "Remove",
   },
   si: {
     heading: "නව පැවරුමක් සාදන්න",
@@ -192,6 +198,9 @@ export const CREATE_ASSIGNMENT_COPY: Record<
     submitBtn: "පැවරුම පළ කරන්න",
     cancelBtn: "අවලංගු කරන්න",
     noCourses: "පළමුව මෙම ශ්‍රේණියට ඒකකයක් සහිත ගෙවන පාඨමාලාවක් සාදන්න.",
+    pdfLabel: "PDF අභ්‍යාස පත්‍රිකාවක් එක් කරන්න (විකල්ප)",
+    pdfHint: "PDF ගොනුව තෝරන්න",
+    removePdf: "ඉවත් කරන්න",
   },
   ta: {
     heading: "புதிய ஒப்படைப்பு உருவாக்கு",
@@ -212,5 +221,8 @@ export const CREATE_ASSIGNMENT_COPY: Record<
     submitBtn: "ஒப்படைப்பை வெளியிடு",
     cancelBtn: "ரத்து செய்",
     noCourses: "முதலில் இந்த தரத்திற்கு ஒரு அலகுடன் கூடிய கட்டணப் பாடநெறியை உருவாக்கவும்.",
+    pdfLabel: "PDF பயிற்சித் தாள் இணைக்கவும் (விருப்பம்)",
+    pdfHint: "PDF கோப்பைத் தேர்ந்தெடுக்கவும்",
+    removePdf: "நீக்கு",
   },
 };

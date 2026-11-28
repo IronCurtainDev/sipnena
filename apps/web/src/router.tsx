@@ -193,10 +193,67 @@ const routeTree = rootRoute.addChildren([
   teacherPage("/teacher/classes", Pages.TeacherClassesPage),
   teacherPage("/teacher/students", Pages.TeacherStudentsPage),
   teacherPage("/teacher/assignments", Pages.TeacherAssignmentsPage),
-  teacherPage("/teacher/quizzes", Pages.TeacherQuizzesPage),
+  createRoute({
+    getParentRoute: () => rootRoute,
+    path: "/teacher/quizzes",
+    beforeLoad: () => {
+      throw redirect({
+        to: "/teacher/exam-prep",
+        search: { tab: "quizzes" },
+        replace: true,
+      });
+    },
+    component: Pages.TeacherQuizzesPage,
+  }),
+  createRoute({
+    getParentRoute: () => rootRoute,
+    path: "/teacher/exam-prep",
+    beforeLoad: requireTeacherSession,
+    validateSearch: (
+      search: Record<string, unknown>,
+    ): { tab?: "papers" | "quizzes" | "bank" | "reviews" } => {
+      const tab = search.tab;
+      if (
+        tab === "papers" ||
+        tab === "quizzes" ||
+        tab === "bank" ||
+        tab === "reviews"
+      ) {
+        return { tab };
+      }
+      return {};
+    },
+    component: Pages.TeacherExamPrepPage,
+  }),
   teacherPage("/teacher/doubts", Pages.TeacherDoubtsPage),
   teacherPage("/teacher/schedule", Pages.TeacherSchedulePage),
   teacherPage("/teacher/profile", Pages.TeacherProfilePage),
+  createRoute({
+    getParentRoute: () => rootRoute,
+    path: "/teacher/aiyoquiz",
+    beforeLoad: (ctx) => {
+      requireTeacherSession(ctx);
+      throw redirect({ to: "/aiyoquiz/studio" });
+    },
+    component: () => null,
+  }),
+  teacherPage("/aiyoquiz/studio", Pages.AiyoQuizStudioPage),
+  createRoute({
+    getParentRoute: () => rootRoute,
+    path: "/aiyoquiz/join",
+    validateSearch: (search: Record<string, unknown>): { code?: string } => ({
+      code:
+        typeof search.code === "string"
+          ? search.code.slice(0, 6).toUpperCase()
+          : undefined,
+    }),
+    component: Pages.AiyoQuizJoinPage,
+  }),
+  createRoute({
+    getParentRoute: () => rootRoute,
+    path: "/aiyoquiz/play/$joinCode",
+    component: Pages.AiyoQuizPlayPage,
+  }),
   publicPage("/admin", Pages.AdminPage),
   publicPage("/admin/payments", Pages.AdminPaymentsPage),
   publicPage("/admin/syllabus", Pages.AdminSyllabusPage),

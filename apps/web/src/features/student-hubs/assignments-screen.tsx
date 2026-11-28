@@ -125,6 +125,8 @@ export function StudentAssignmentsScreen() {
                 dueAt={item.dueAt}
                 maxScore={item.maxScore ?? 10}
                 submissionMode={item.submissionMode}
+                attachmentName={item.attachmentName}
+                attachmentUrl={item.attachmentUrl}
                 lang={lang}
                 onToast={showToast}
               />

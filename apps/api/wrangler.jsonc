@@ -24,6 +24,14 @@
       "bucket_name": "react-hono-template-files",
     },
   ],
+  "durable_objects": {
+    "bindings": [
+      { "name": "AIYO_QUIZ_ROOM", "class_name": "AiyoQuizRoom" },
+    ],
+  },
+  "migrations": [
+    { "tag": "v1-aiyoquiz-room", "new_sqlite_classes": ["AiyoQuizRoom"] },
+  ],
   "version_metadata": { "binding": "CF_VERSION_METADATA" },
   // Daily maintenance (src/maintenance.ts); inherited by every environment.
   "triggers": { "crons": ["17 3 * * *"] },
@@ -49,6 +57,14 @@
       "namespace_id": "1003",
       "simple": {
         "limit": 10,
+        "period": 60,
+      },
+    },
+    {
+      "name": "AIYO_RATE_LIMITER",
+      "namespace_id": "1004",
+      "simple": {
+        "limit": 20,
         "period": 60,
       },
     },
@@ -96,6 +112,11 @@
           "bucket_name": "sipnena-sandbox-files",
         },
       ],
+      "durable_objects": {
+        "bindings": [
+          { "name": "AIYO_QUIZ_ROOM", "class_name": "AiyoQuizRoom" },
+        ],
+      },
       "version_metadata": { "binding": "CF_VERSION_METADATA" },
       "ratelimits": [
         {
@@ -112,6 +133,11 @@
           "name": "UPLOAD_RATE_LIMITER",
           "namespace_id": "3003",
           "simple": { "limit": 10, "period": 60 },
+        },
+        {
+          "name": "AIYO_RATE_LIMITER",
+          "namespace_id": "3004",
+          "simple": { "limit": 20, "period": 60 },
         },
       ],
       "vars": {
@@ -140,6 +166,11 @@
           "bucket_name": "react-hono-template-develop-files",
         },
       ],
+      "durable_objects": {
+        "bindings": [
+          { "name": "AIYO_QUIZ_ROOM", "class_name": "AiyoQuizRoom" },
+        ],
+      },
       "version_metadata": { "binding": "CF_VERSION_METADATA" },
       "ratelimits": [
         {
@@ -156,6 +187,11 @@
           "name": "UPLOAD_RATE_LIMITER",
           "namespace_id": "2003",
           "simple": { "limit": 10, "period": 60 },
+        },
+        {
+          "name": "AIYO_RATE_LIMITER",
+          "namespace_id": "2004",
+          "simple": { "limit": 20, "period": 60 },
         },
       ],
       "vars": {

@@ -35,6 +35,25 @@ export const PERMISSIONS = {
     group: "Developer",
     label: "Open API docs and developer tools",
   },
+  "aiyoquiz:create": { group: "AiyoQuiz", label: "Create AiyoQuiz quizzes" },
+  "aiyoquiz:update-own": {
+    group: "AiyoQuiz",
+    label: "Edit own AiyoQuiz quizzes",
+  },
+  "aiyoquiz:list-own": {
+    group: "AiyoQuiz",
+    label: "List own AiyoQuiz quizzes",
+  },
+  "aiyoquiz:delete-own": {
+    group: "AiyoQuiz",
+    label: "Delete own AiyoQuiz quizzes",
+  },
+  "aiyoquiz:host": { group: "AiyoQuiz", label: "Host a live AiyoQuiz session" },
+  "aiyoquiz:join": { group: "AiyoQuiz", label: "Join a live AiyoQuiz session" },
+  "aiyoquiz:view-results-own": {
+    group: "AiyoQuiz",
+    label: "View own AiyoQuiz session results",
+  },
 } as const satisfies Record<string, { group: string; label: string }>;
 
 export type Permission = keyof typeof PERMISSIONS;

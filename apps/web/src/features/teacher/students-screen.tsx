@@ -21,7 +21,8 @@ function daysSince(iso: string | undefined): number {
 
 export function TeacherStudentsScreen() {
   const { courseId: routeCourseId } = useParams({ strict: false });
-  const [lang, setLang] = useSipNenaLanguage();
+  const lang = "en" as const;
+  const setLang = () => {};
   const { store } = useCoursesStore();
   const [courseFilter, setCourseFilter] = useState(
     routeCourseId ?? store.courses[0]?.id ?? "",

@@ -195,6 +195,117 @@
         }
       },
       "updatedAt": "2026-11-26T16:06:51.000Z"
+    },
+    "/aiyoquiz/studio": {
+      "targetKind": "new-ui",
+      "projectId": "1e5bfb5a-4dbc-4e42-b759-8d503f7a5e66",
+      "activeDraftId": "1d524caf-2c3c-474b-9e4e-2cbfcbfb2c52",
+      "canvasUrl": "https://superdesign.dev/teams/c5c180d2-7762-4bd4-925c-557ec432c967/projects/1e5bfb5a-4dbc-4e42-b759-8d503f7a5e66",
+      "previewUrl": "https://p.superdesign.dev/draft/1d524caf-2c3c-474b-9e4e-2cbfcbfb2c52",
+      "designSystemPath": ".superdesign/design-system.md",
+      "designDirection": "AhaSlides-like 3-pane editor for MCQ and word cloud",
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        "apps/web/src/styles/global.css"
+      ],
+      "drafts": {
+        "b08c3159-f001-4d22-b384-0f8e47b99b93": {
+          "title": "SipNena AiyoQuiz Presentation Builder",
+          "visualDirection": "AhaSlides-like slide-rail presentation builder",
+          "currentVersion": 1
+        },
+        "a0c3e1a7-6189-48d4-a55d-8c88a64245e6": {
+          "title": "AiyoQuiz presentation library",
+          "visualDirection": "Presentation-style quiz library cards",
+          "parentDraftId": "b08c3159-f001-4d22-b384-0f8e47b99b93",
+          "currentVersion": 1
+        },
+        "1d524caf-2c3c-474b-9e4e-2cbfcbfb2c52": {
+          "title": "SipNena AiyoQuiz Editor",
+          "visualDirection": "AhaSlides-like 3-pane editor for MCQ and word cloud",
+          "currentVersion": 1
+        }
+      },
+      "updatedAt": "2026-11-28T18:05:00.000Z"
+    },
+    "/aiyoquiz/projector": {
+      "targetKind": "new-ui",
+      "projectId": "1e5bfb5a-4dbc-4e42-b759-8d503f7a5e66",
+      "activeDraftId": "00d44a2c-64bb-4702-b29b-bd329849c117",
+      "canvasUrl": "https://superdesign.dev/teams/c5c180d2-7762-4bd4-925c-557ec432c967/projects/1e5bfb5a-4dbc-4e42-b759-8d503f7a5e66",
+      "previewUrl": "https://p.superdesign.dev/draft/00d44a2c-64bb-4702-b29b-bd329849c117",
+      "designSystemPath": ".superdesign/design-system.md",
+      "designDirection": "Shareable join-link lobby with giant code",
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        "apps/web/src/styles/global.css"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "39d4977f6144d49e83bb57d207023ad15b965f12931f83ce106bea48af4956e1",
+        "apps/web/src/styles/global.css": "96d5890bb7fa4c1f82b5b08fb1b0b53df75c1fbfd45ff58f8d4a203c8a4e973a"
+      },
+      "drafts": {
+        "00d44a2c-64bb-4702-b29b-bd329849c117": {
+          "title": "AiyoQuiz share lobby",
+          "visualDirection": "Shareable join-link lobby with giant code",
+          "parentDraftId": "b08c3159-f001-4d22-b384-0f8e47b99b93",
+          "currentVersion": 1
+        }
+      },
+      "updatedAt": "2026-11-28T17:20:00.000Z"
+    },
+    "/aiyoquiz/phone": {
+      "targetKind": "new-ui",
+      "projectId": "1e5bfb5a-4dbc-4e42-b759-8d503f7a5e66",
+      "activeDraftId": "6455f8d0-aebc-4173-b532-7b3bbd613b4a",
+      "canvasUrl": "https://superdesign.dev/teams/c5c180d2-7762-4bd4-925c-557ec432c967/projects/1e5bfb5a-4dbc-4e42-b759-8d503f7a5e66",
+      "previewUrl": "https://p.superdesign.dev/draft/6455f8d0-aebc-4173-b532-7b3bbd613b4a",
+      "designSystemPath": ".superdesign/design-system.md",
+      "designDirection": "Premium phone answer tiles and You are #N hero",
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        "apps/web/src/styles/global.css"
+      ],
+      "drafts": {
+        "2f3e167f-7427-46ee-ab92-9d6362a022ca": {
+          "title": "AiyoQuiz phone player",
+          "visualDirection": "Nickname join and large phone answer buttons",
+          "parentDraftId": "8cdc3575-e48c-4332-83f5-221e5307d237",
+          "currentVersion": 1
+        },
+        "6455f8d0-aebc-4173-b532-7b3bbd613b4a": {
+          "title": "SipNena AiyoQuiz Player",
+          "visualDirection": "Premium phone answer tiles and You are #N hero",
+          "currentVersion": 1
+        }
+      },
+      "updatedAt": "2026-11-28T17:35:00.000Z"
+    },
+    "/aiyoquiz/live-show": {
+      "targetKind": "new-ui",
+      "projectId": "1e5bfb5a-4dbc-4e42-b759-8d503f7a5e66",
+      "activeDraftId": "7d8658a2-1630-46d1-b66c-924e3e701e7f",
+      "canvasUrl": "https://superdesign.dev/teams/c5c180d2-7762-4bd4-925c-557ec432c967/projects/1e5bfb5a-4dbc-4e42-b759-8d503f7a5e66",
+      "previewUrl": "https://p.superdesign.dev/draft/7d8658a2-1630-46d1-b66c-924e3e701e7f",
+      "designSystemPath": ".superdesign/design-system.md",
+      "designDirection": "Premium AhaSlides-feel projector question, tall bars, Olympic podium",
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        "apps/web/src/styles/global.css"
+      ],
+      "drafts": {
+        "7d8658a2-1630-46d1-b66c-924e3e701e7f": {
+          "title": "SipNena AiyoQuiz Live Experience",
+          "visualDirection": "Premium AhaSlides-feel projector question, tall bars, Olympic podium",
+          "currentVersion": 1
+        },
+        "6455f8d0-aebc-4173-b532-7b3bbd613b4a": {
+          "title": "SipNena AiyoQuiz Player",
+          "visualDirection": "Premium phone answer tiles and You are #N hero",
+          "currentVersion": 1
+        }
+      },
+      "updatedAt": "2026-11-28T17:35:00.000Z"
     }
   },
   "schemaVersion": 1

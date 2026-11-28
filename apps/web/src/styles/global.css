@@ -164,6 +164,183 @@
   animation: pageSlideFadeIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+@keyframes aiyoPhaseIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aiyoCountdownPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes aiyoPodiumRise {
+  from {
+    opacity: 0;
+    transform: translateY(28%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aiyoPodiumBounce {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes aiyoWordDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(8px, -10px, 0);
+  }
+}
+
+@keyframes aiyoWordIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes aiyoFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes aiyoChipPop {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes aiyoConfettiFall {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, -8%, 0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(12px, 110%, 0) rotate(220deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .aiyo-phase-in {
+    animation: aiyoPhaseIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .aiyo-countdown-pulse {
+    animation: aiyoCountdownPulse 0.7s ease-in-out infinite;
+  }
+  .aiyo-podium-rise {
+    animation: aiyoPodiumRise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .aiyo-podium-bounce {
+    animation: aiyoPodiumBounce 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+  }
+  .aiyo-chip-pop {
+    animation: aiyoChipPop 0.28s cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+  .aiyo-cloud {
+    display: block;
+    position: relative;
+    height: 18rem;
+    container-type: size;
+  }
+  .aiyo-cloud-compact {
+    height: 12rem;
+  }
+  .aiyo-cloud-word {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform: translate(calc(var(--x) * 1cqw), calc(var(--y) * 1cqh));
+    transition: transform 0.55s cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  .aiyo-word-drift {
+    display: inline-block;
+    animation: aiyoWordDrift 4.2s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+  }
+  .aiyo-word-in {
+    animation: aiyoWordIn 0.28s cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+  .aiyo-float {
+    display: inline-block;
+    animation: aiyoFloat 3.2s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+  }
+  .aiyo-tile-stagger {
+    animation: aiyoPhaseIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .aiyo-confetti-bit {
+    animation-name: aiyoConfettiFall;
+    animation-timing-function: ease-in;
+    animation-fill-mode: forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aiyo-confetti {
+    display: none;
+  }
+}
+
+.aiyo-cloud {
+  display: flex;
+  min-height: 8rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1.5rem;
+}
+
+.aiyo-slide {
+  --as-pink: #ff2d78;
+  --as-pink-soft: #ffd0e4;
+  --as-ink: #2b2b2b;
+  --as-muted: #8d8d8d;
+  --as-line: #e6e6e6;
+  --as-track: #f2f2f2;
+  --as-green: #1f9d55;
+  --as-stage: #f3f4f6;
+  --as-black: #1a1a1a;
+  --as-gold: #ffb703;
+  --as-blue: #4cc9f0;
+  color: var(--as-ink);
+  background: var(--as-stage);
+}
+
 /* SipNena Lanka Grove tokens — use classes, not inline style= (CSP style-src 'self') */
 .sipnena-onboarding {
   --sn-page-bg: #fefae0;

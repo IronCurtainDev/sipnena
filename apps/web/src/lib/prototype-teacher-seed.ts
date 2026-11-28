@@ -83,7 +83,8 @@ export interface TeacherQuizDraft {
 export type TeacherLiveDay =
   "Mon" | "Tue" | "Wed" | "Thu" | "Fri" | "Sat" | "Sun";
 
-export type TeacherLiveChannel = "Zoom Live" | "YouTube Live";
+export type TeacherLiveChannel =
+  "Microsoft Teams" | "Zoom Live" | "YouTube Live";
 
 export interface TeacherLiveSession {
   id: string;

@@ -4,6 +4,7 @@ import {
   FileCheck2,
   Home,
   Radio,
+  Presentation,
   User,
 } from "lucide-react";
 import type { PortalNavGroup, PortalNavLink } from "./nav-config";
@@ -33,6 +34,12 @@ export const STUDENT_NAV_GROUPS: PortalNavGroup[] = [
         to: "/assignments",
         icon: ClipboardList,
         label: { en: "Assignments", si: "පැවරුම්", ta: "ஒப்படைப்புகள்" },
+      },
+      {
+        to: "/aiyoquiz/join",
+        icon: Presentation,
+        label: { en: "AiyoQuiz", si: "AiyoQuiz", ta: "AiyoQuiz" },
+        matchPrefix: "/aiyoquiz",
       },
       {
         to: "/live-ask",

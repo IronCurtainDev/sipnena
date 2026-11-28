@@ -1,5 +1,7 @@
 /** Parse a YouTube watch / share / embed / shorts URL into a video id. */
-export function parseYoutubeVideoId(raw: string | undefined | null): string | null {
+export function parseYoutubeVideoId(
+  raw: string | undefined | null,
+): string | null {
   const value = raw?.trim();
   if (!value) return null;
 
@@ -12,14 +14,20 @@ export function parseYoutubeVideoId(raw: string | undefined | null): string | nu
       return id && /^[\w-]{11}$/.test(id) ? id : null;
     }
 
-    if (host === "youtube.com" || host === "m.youtube.com" || host === "music.youtube.com") {
+    if (
+      host === "youtube.com" ||
+      host === "m.youtube.com" ||
+      host === "music.youtube.com"
+    ) {
       if (url.pathname === "/watch") {
         const id = url.searchParams.get("v");
         return id && /^[\w-]{11}$/.test(id) ? id : null;
       }
       const parts = url.pathname.split("/").filter(Boolean);
       if (
-        (parts[0] === "embed" || parts[0] === "shorts" || parts[0] === "live") &&
+        (parts[0] === "embed" ||
+          parts[0] === "shorts" ||
+          parts[0] === "live") &&
         parts[1] &&
         /^[\w-]{11}$/.test(parts[1])
       ) {
@@ -74,6 +82,9 @@ export type YoutubePlayer = {
   seekTo: (seconds: number, allowSeekAhead: boolean) => void;
   getCurrentTime: () => number;
   getDuration: () => number;
+  getAvailableQualityLevels?: () => string[];
+  getPlaybackQuality?: () => string;
+  setPlaybackQuality?: (suggestedQuality: string) => void;
   destroy: () => void;
 };
 
@@ -88,7 +99,14 @@ type YoutubeNamespace = {
       playerVars?: Record<string, string | number>;
       events?: {
         onReady?: (event: { target: YoutubePlayer }) => void;
-        onStateChange?: (event: { data: number; target: YoutubePlayer }) => void;
+        onStateChange?: (event: {
+          data: number;
+          target: YoutubePlayer;
+        }) => void;
+        onPlaybackQualityChange?: (event: {
+          data: string;
+          target: YoutubePlayer;
+        }) => void;
       };
     },
   ) => YoutubePlayer;
@@ -130,7 +148,11 @@ export function loadYoutubeIframeApi(): Promise<YoutubeNamespace> {
       finish();
     };
 
-    if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
+    if (
+      !document.querySelector(
+        'script[src="https://www.youtube.com/iframe_api"]',
+      )
+    ) {
       const tag = document.createElement("script");
       tag.src = "https://www.youtube.com/iframe_api";
       tag.async = true;

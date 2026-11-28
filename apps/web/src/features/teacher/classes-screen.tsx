@@ -17,7 +17,8 @@ import { formatGrade, formatMedium } from "@/lib/i18n-common";
 import { BUILDER_EXTRA_COPY } from "./course-builder-strings";
 
 export function TeacherClassesScreen() {
-  const [lang, setLang] = useSipNenaLanguage();
+  const lang = "en" as const;
+  const setLang = () => {};
   const extra = BUILDER_EXTRA_COPY[lang];
   const { store } = useCoursesStore();
   const { toast, showToast } = useToastMessage();

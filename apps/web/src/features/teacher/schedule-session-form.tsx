@@ -19,7 +19,11 @@ const DAYS: TeacherLiveDay[] = [
   "Sat",
   "Sun",
 ];
-const CHANNELS: TeacherLiveChannel[] = ["Zoom Live", "YouTube Live"];
+const CHANNELS: TeacherLiveChannel[] = [
+  "Microsoft Teams",
+  "Zoom Live",
+  "YouTube Live",
+];
 
 export type SessionFormValue = Omit<TeacherLiveSession, "id" | "streamKey"> & {
   id?: string;
@@ -50,7 +54,7 @@ export function ScheduleSessionForm({
     initial?.mediumLabel ?? "Sinhala & English",
   );
   const [channel, setChannel] = useState<TeacherLiveChannel>(
-    initial?.channel ?? "Zoom Live",
+    initial?.channel ?? "Microsoft Teams",
   );
   const [meetingUrl, setMeetingUrl] = useState(initial?.meetingUrl ?? "");
 
@@ -205,9 +209,11 @@ export function ScheduleSessionForm({
           value={meetingUrl}
           onChange={(event) => setMeetingUrl(event.target.value)}
           placeholder={
-            channel === "YouTube Live"
-              ? copy.meetingUrlPlaceholderYoutube
-              : copy.meetingUrlPlaceholderZoom
+            channel === "Microsoft Teams"
+              ? copy.meetingUrlPlaceholderTeams
+              : channel === "YouTube Live"
+                ? copy.meetingUrlPlaceholderYoutube
+                : copy.meetingUrlPlaceholderZoom
           }
           spellCheck={false}
           autoCapitalize="none"

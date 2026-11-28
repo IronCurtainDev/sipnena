@@ -174,6 +174,7 @@ describe("roles and permissions", () => {
     expect(roles.data.map((role) => role.name)).toEqual([
       "admin",
       "support",
+      "teacher",
       "user",
     ]);
     const adminRole = roles.data.find((role) => role.name === "admin")!;

@@ -36,6 +36,7 @@ export interface TeacherScheduleCopy {
   mediumPlaceholder: string;
   channelField: string;
   meetingUrlField: string;
+  meetingUrlPlaceholderTeams: string;
   meetingUrlPlaceholderZoom: string;
   meetingUrlPlaceholderYoutube: string;
   meetingUrlMissing: string;
@@ -55,13 +56,14 @@ export const TEACHER_EXTRA_COPY: Record<AppLanguage, TeacherScheduleCopy> = {
   en: {
     tutorBannerBadge: "Registered Educator Workspace",
     tutorTitleLine: "Welcome to your teacher studio",
-    tutorSubLine: "Create courses, live sessions, and quizzes for your students",
+    tutorSubLine:
+      "Create courses, live sessions, and quizzes for your students",
     quickUploadBtn: "+ New Course",
     quickQuizBtn: "+ Build MCQ Quiz",
     schedulePageTitle: "Live sessions",
     scheduleHeading: "Live sessions",
     scheduleSub:
-      "Schedule, edit, and host your online Zoom or YouTube classes.",
+      "Schedule, edit, and host your online Teams, Zoom, or YouTube classes.",
     newSessionBtn: "New session",
     emptyHeading: "Schedule your first live session",
     emptyBody: "Add a day, time, and topic so students can join on time.",
@@ -89,9 +91,10 @@ export const TEACHER_EXTRA_COPY: Record<AppLanguage, TeacherScheduleCopy> = {
     mediumPlaceholder: "Sinhala & English",
     channelField: "Channel",
     meetingUrlField: "Meeting / live link",
+    meetingUrlPlaceholderTeams: "https://teams.microsoft.com/l/meetup-join/…",
     meetingUrlPlaceholderZoom: "https://zoom.us/j/…",
     meetingUrlPlaceholderYoutube: "https://youtube.com/live/…",
-    meetingUrlMissing: "Add a Zoom or YouTube link in Edit.",
+    meetingUrlMissing: "Add a Teams, Zoom, or YouTube link in Edit.",
     openMeetingBtn: "Open link",
     meetingOpenedToast: "Opening meeting link…",
     saveSessionBtn: "Save session",
@@ -112,7 +115,7 @@ export const TEACHER_EXTRA_COPY: Record<AppLanguage, TeacherScheduleCopy> = {
     schedulePageTitle: "සජීවී පන්ති",
     scheduleHeading: "සජීවී පන්ති",
     scheduleSub:
-      "Zoom හෝ YouTube සජීවී පන්ති සැලසුම් කර, සංස්කරණය කර, සත්කාරකත්වය කරන්න.",
+      "Teams, Zoom හෝ YouTube සජීවී පන්ති සැලසුම් කර, සංස්කරණය කර, සත්කාරකත්වය කරන්න.",
     newSessionBtn: "නව පන්තිය",
     emptyHeading: "පළමු සජීවී පන්තිය සැලසුම් කරන්න",
     emptyBody:
@@ -141,9 +144,10 @@ export const TEACHER_EXTRA_COPY: Record<AppLanguage, TeacherScheduleCopy> = {
     mediumPlaceholder: "සිංහල සහ ඉංග්‍රීසි",
     channelField: "නාලිකාව",
     meetingUrlField: "රැස්වීම / සජීවී සබැඳිය",
+    meetingUrlPlaceholderTeams: "https://teams.microsoft.com/l/meetup-join/…",
     meetingUrlPlaceholderZoom: "https://zoom.us/j/…",
     meetingUrlPlaceholderYoutube: "https://youtube.com/live/…",
-    meetingUrlMissing: "සංස්කරණයෙන් Zoom හෝ YouTube සබැඳියක් එක් කරන්න.",
+    meetingUrlMissing: "සංස්කරණයෙන් Teams, Zoom හෝ YouTube සබැඳියක් එක් කරන්න.",
     openMeetingBtn: "සබැඳිය විවෘත කරන්න",
     meetingOpenedToast: "රැස්වීම් සබැඳිය විවෘත වෙමින්…",
     saveSessionBtn: "පන්තිය සුරකින්න",
@@ -158,13 +162,14 @@ export const TEACHER_EXTRA_COPY: Record<AppLanguage, TeacherScheduleCopy> = {
   ta: {
     tutorBannerBadge: "பதிவுசெய்யப்பட்ட ஆசிரியர் பணியிடம்",
     tutorTitleLine: "உங்கள் ஆசிரியர் ஸ்டுடியோவிற்கு வரவேற்கிறோம்",
-    tutorSubLine: "பாடநெறிகள், நேரலை வகுப்புகள் மற்றும் வினாடி வினாக்களை உருவாக்குங்கள்",
+    tutorSubLine:
+      "பாடநெறிகள், நேரலை வகுப்புகள் மற்றும் வினாடி வினாக்களை உருவாக்குங்கள்",
     quickUploadBtn: "+ புதிய பாடநெறி",
     quickQuizBtn: "+ MCQ வினா",
     schedulePageTitle: "நேரலை வகுப்புகள்",
     scheduleHeading: "நேரலை வகுப்புகள்",
     scheduleSub:
-      "Zoom அல்லது YouTube நேரலை வகுப்புகளைத் திட்டமிட்டு திருத்தி நடத்துங்கள்.",
+      "Teams, Zoom அல்லது YouTube நேரலை வகுப்புகளைத் திட்டமிட்டு திருத்தி நடத்துங்கள்.",
     newSessionBtn: "புதிய வகுப்பு",
     emptyHeading: "முதல் நேரலை வகுப்பைத் திட்டமிடுக",
     emptyBody:
@@ -193,10 +198,11 @@ export const TEACHER_EXTRA_COPY: Record<AppLanguage, TeacherScheduleCopy> = {
     mediumPlaceholder: "சிங்களம் & ஆங்கிலம்",
     channelField: "சேனல்",
     meetingUrlField: "சந்திப்பு / நேரலை இணைப்பு",
+    meetingUrlPlaceholderTeams: "https://teams.microsoft.com/l/meetup-join/…",
     meetingUrlPlaceholderZoom: "https://zoom.us/j/…",
     meetingUrlPlaceholderYoutube: "https://youtube.com/live/…",
     meetingUrlMissing:
-      "திருத்தத்தில் Zoom அல்லது YouTube இணைப்பைச் சேர்க்கவும்.",
+      "திருத்தத்தில் Teams, Zoom அல்லது YouTube இணைப்பைச் சேர்க்கவும்.",
     openMeetingBtn: "இணைப்பைத் திறக்க",
     meetingOpenedToast: "சந்திப்பு இணைப்பு திறக்கப்படுகிறது…",
     saveSessionBtn: "வகுப்பைச் சேமி",

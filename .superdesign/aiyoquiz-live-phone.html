@@ -1,0 +1,245 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SipNena AiyoQuiz Premium Mobile Player</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700;800&display=swap');
+
+    :root {
+      --sn-primary: #01472e;
+      --sn-primary-hover: #013825;
+      --sn-sage: #ccd5ae;
+      --sn-olive: #e9edc9;
+      --sn-cream: #fefae0;
+      --sn-moss: #a3b18a;
+      --sn-text-main: #01472e;
+      --sn-text-secondary: #4a5d4e;
+      --sn-border: rgba(1, 71, 46, 0.12);
+    }
+
+    body {
+      font-family: 'Noto Sans', sans-serif;
+      background-color: #f3f4f6;
+      margin: 0;
+      padding: 0;
+    }
+
+    .sn-button-primary {
+      background-color: var(--sn-primary);
+      color: white;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1.125rem;
+      transition: background-color 0.2s;
+      width: 100%;
+    }
+
+    .sn-button-primary:hover {
+      background-color: var(--sn-primary-hover);
+    }
+
+    .sn-card-answer {
+      background-color: white;
+      border: 2px solid var(--sn-border);
+      padding: 1.25rem;
+      border-radius: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      width: 100%;
+      transition: all 0.2s;
+    }
+
+    .sn-card-answer:active {
+      border-color: var(--sn-primary);
+      background-color: var(--sn-olive);
+    }
+
+    .sn-rank-hero {
+      background-color: var(--sn-primary);
+      color: white;
+      border-radius: 2rem;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+    }
+
+    .sn-podium-item {
+      background: var(--sn-surface);
+      border: 1px solid var(--sn-border);
+      border-radius: 1rem;
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <div class="min-h-screen bg-gray-50 flex items-start justify-center py-12 px-6 lg:px-0 gap-12 overflow-x-auto" data-sd-id="1">
+    
+    <!-- SCREEN 1: ANSWERING -->
+    <div class="flex-shrink-0 w-[390px] h-[844px] bg-[#FEFAE0] rounded-[48px] border-[8px] border-gray-900 overflow-hidden shadow-2xl relative flex flex-col" data-sd-id="2">
+      <header class="p-6 pt-12 flex justify-between items-center" data-sd-id="3">
+        <div data-sd-id="4">
+          <p class="text-[10px] font-bold text-[#01472E] tracking-widest uppercase opacity-60 mb-1" data-sd-id="5">AIYOQUIZ LIVE</p>
+          <h1 class="text-sm font-extrabold text-[#01472E]" data-sd-id="6">General Science • Gr 8</h1>
+        </div>
+        <div class="w-10 h-10 rounded-full bg-[#E9EDC9] flex items-center justify-center" data-sd-id="7">
+           <iconify-icon icon="lucide:user" class="text-[#01472E]"></iconify-icon>
+        </div>
+      </header>
+
+      <main class="flex-1 px-6 py-4 flex flex-col" data-sd-id="8">
+        <div class="flex justify-center mb-8" data-sd-id="9">
+          <div class="w-32 h-32 rounded-full border-8 border-[#CCD5AE] flex items-center justify-center" data-sd-id="10">
+            <span class="text-5xl font-black text-[#01472E]" data-sd-id="11">18</span>
+          </div>
+        </div>
+
+        <div class="mb-8" data-sd-id="12">
+          <h2 class="text-2xl font-extrabold text-[#01472E] leading-tight" data-sd-id="13">What is H2O commonly called?</h2>
+        </div>
+
+        <div class="space-y-4" data-sd-id="14">
+          <button class="sn-card-answer group" id="answer-a" data-sd-id="15">
+            <span class="w-10 h-10 rounded-lg bg-[#E9EDC9] flex items-center justify-center text-[#01472E] font-bold" data-sd-id="16">A</span>
+            <span class="text-lg font-bold text-[#01472E]" data-sd-id="17">Water</span>
+          </button>
+          <button class="sn-card-answer group" id="answer-b" data-sd-id="18">
+            <span class="w-10 h-10 rounded-lg bg-[#E9EDC9] flex items-center justify-center text-[#01472E] font-bold" data-sd-id="19">B</span>
+            <span class="text-lg font-bold text-[#01472E]" data-sd-id="20">Oxygen</span>
+          </button>
+          <button class="sn-card-answer group" id="answer-c" data-sd-id="21">
+            <span class="w-10 h-10 rounded-lg bg-[#E9EDC9] flex items-center justify-center text-[#01472E] font-bold" data-sd-id="22">C</span>
+            <span class="text-lg font-bold text-[#01472E]" data-sd-id="23">Salt</span>
+          </button>
+          <button class="sn-card-answer group" id="answer-d" data-sd-id="24">
+            <span class="w-10 h-10 rounded-lg bg-[#E9EDC9] flex items-center justify-center text-[#01472E] font-bold" data-sd-id="25">D</span>
+            <span class="text-lg font-bold text-[#01472E]" data-sd-id="26">Iron</span>
+          </button>
+        </div>
+      </main>
+
+      <footer class="p-6" data-sd-id="27">
+        <div class="w-full bg-white h-2 rounded-full overflow-hidden" data-sd-id="28">
+          <div class="bg-[#01472E] h-full w-1/3" data-sd-id="29"></div>
+        </div>
+        <p class="text-center text-[11px] text-[#4A5D4E] mt-3 font-medium uppercase tracking-widest" data-sd-id="30">Question 4 of 12</p>
+      </footer>
+    </div>
+
+    <!-- SCREEN 2: RESULTS -->
+    <div class="flex-shrink-0 w-[390px] h-[844px] bg-[#E9EDC9] rounded-[48px] border-[8px] border-gray-900 overflow-hidden shadow-2xl relative flex flex-col" data-sd-id="31">
+      <main class="flex-1 flex flex-col items-center justify-center p-8 text-center" data-sd-id="32">
+        <div class="w-24 h-24 bg-[#01472E] rounded-full flex items-center justify-center mb-6 shadow-lg" data-sd-id="33">
+          <iconify-icon icon="lucide:check" class="text-white text-5xl"></iconify-icon>
+        </div>
+        
+        <h2 class="text-4xl font-black text-[#01472E] mb-2" data-sd-id="34">Correct!</h2>
+        <p class="text-2xl font-bold text-[#01472E] mb-8" data-sd-id="35">+120 pts</p>
+        
+        <div class="bg-white/50 rounded-2xl p-6 mb-12" data-sd-id="36">
+          <p class="text-[#4A5D4E] font-medium leading-relaxed italic" data-sd-id="37">
+            "Water is a chemical compound consisting of two hydrogen atoms and one oxygen atom."
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3" data-sd-id="38">
+          <div class="flex gap-1" data-sd-id="39">
+            <div class="w-2 h-2 bg-[#01472E] rounded-full animate-bounce" style="animation-delay: 0s" data-sd-id="40"></div>
+            <div class="w-2 h-2 bg-[#01472E] rounded-full animate-bounce" style="animation-delay: 0.2s" data-sd-id="41"></div>
+            <div class="w-2 h-2 bg-[#01472E] rounded-full animate-bounce" style="animation-delay: 0.4s" data-sd-id="42"></div>
+          </div>
+          <p class="text-[#01472E] font-bold text-sm uppercase tracking-wide" data-sd-id="43">Waiting for podium...</p>
+        </div>
+      </main>
+    </div>
+
+    <!-- SCREEN 3: YOUR RANK -->
+    <div class="flex-shrink-0 w-[390px] h-[844px] bg-[#FEFAE0] rounded-[48px] border-[8px] border-gray-900 overflow-hidden shadow-2xl relative flex flex-col" data-sd-id="44">
+      <div class="p-6" data-sd-id="45">
+        <div class="sn-rank-hero" data-sd-id="46">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] opacity-80 mb-2" data-sd-id="47">Current Standings</p>
+          <h2 class="text-4xl font-black mb-1" data-sd-id="48">You are #2</h2>
+          <p class="text-xl font-bold text-[#CCD5AE]" data-sd-id="49">840 pts</p>
+        </div>
+      </div>
+
+      <main class="flex-1 px-6 overflow-y-auto pb-8" data-sd-id="50">
+        <h3 class="text-[#01472E] font-extrabold text-sm uppercase tracking-widest mb-4" data-sd-id="51">Top 3 Players</h3>
+        <div class="space-y-3 mb-8" data-sd-id="52">
+          <div class="flex items-center justify-between p-4 bg-white border-2 border-[#01472E]/10 rounded-2xl" data-sd-id="53">
+            <div class="flex items-center gap-4" data-sd-id="54">
+              <span class="text-2xl font-black text-[#01472E]" data-sd-id="55">1</span>
+              <div data-sd-id="56">
+                <p class="font-bold text-[#01472E]" data-sd-id="57">Arjun Perera</p>
+                <p class="text-xs text-[#4A5D4E]" data-sd-id="58">Grade 9B</p>
+              </div>
+            </div>
+            <span class="font-bold text-[#01472E]" data-sd-id="59">920</span>
+          </div>
+          
+          <div class="flex items-center justify-between p-4 bg-[#CCD5AE] border-2 border-[#01472E] rounded-2xl shadow-sm ring-2 ring-[#01472E]/5" data-sd-id="60">
+            <div class="flex items-center gap-4" data-sd-id="61">
+              <span class="text-2xl font-black text-[#01472E]" data-sd-id="62">2</span>
+              <div data-sd-id="63">
+                <p class="font-bold text-[#01472E]" data-sd-id="64">You (Me)</p>
+                <p class="text-xs text-[#4A5D4E]" data-sd-id="65">Grade 8C</p>
+              </div>
+            </div>
+            <span class="font-bold text-[#01472E]" data-sd-id="66">840</span>
+          </div>
+
+          <div class="flex items-center justify-between p-4 bg-white border-2 border-[#01472E]/10 rounded-2xl" data-sd-id="67">
+            <div class="flex items-center gap-4" data-sd-id="68">
+              <span class="text-2xl font-black text-[#01472E]" data-sd-id="69">3</span>
+              <div data-sd-id="70">
+                <p class="font-bold text-[#01472E]" data-sd-id="71">Saanya K.</p>
+                <p class="text-xs text-[#4A5D4E]" data-sd-id="72">Grade 8A</p>
+              </div>
+            </div>
+            <span class="font-bold text-[#01472E]" data-sd-id="73">810</span>
+          </div>
+        </div>
+
+        <h3 class="text-[#01472E] font-extrabold text-sm uppercase tracking-widest mb-4" data-sd-id="74">Runners Up</h3>
+        <div class="divide-y divide-[#01472E]/10" data-sd-id="75">
+          <div class="flex justify-between py-3" data-sd-id="76">
+            <span class="text-[#4A5D4E] font-bold" data-sd-id="77">4. Hashan D.</span>
+            <span class="text-[#4A5D4E]" data-sd-id="78">790</span>
+          </div>
+          <div class="flex justify-between py-3" data-sd-id="79">
+            <span class="text-[#4A5D4E] font-bold" data-sd-id="80">5. Minoli W.</span>
+            <span class="text-[#4A5D4E]" data-sd-id="81">750</span>
+          </div>
+          <div class="flex justify-between py-3" data-sd-id="82">
+            <span class="text-[#4A5D4E] font-bold" data-sd-id="83">6. Thilan G.</span>
+            <span class="text-[#4A5D4E]" data-sd-id="84">710</span>
+          </div>
+          <div class="flex justify-between py-3" data-sd-id="85">
+            <span class="text-[#4A5D4E] font-bold" data-sd-id="86">7. Ruwan M.</span>
+            <span class="text-[#4A5D4E]" data-sd-id="87">680</span>
+          </div>
+          <div class="flex justify-between py-3" data-sd-id="88">
+            <span class="text-[#4A5D4E] font-bold" data-sd-id="89">8. Kavindi S.</span>
+            <span class="text-[#4A5D4E]" data-sd-id="90">620</span>
+          </div>
+        </div>
+      </main>
+
+      <footer class="p-6" data-sd-id="91">
+        <button class="sn-button-primary" id="next-btn" data-sd-id="92">
+          Next Question
+        </button>
+      </footer>
+    </div>
+
+  </div>
+
+</body></html>

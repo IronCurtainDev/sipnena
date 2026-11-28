@@ -13,7 +13,6 @@ export const EN_HOME_STRINGS: HomeStrings = {
   examFocusTitle: "EXAM FOCUS",
   examFocusDesc:
     "School syllabus lessons to help you get ready for G.C.E. O/L exams.",
-  termBadge: "TERM 2 ACTIVE",
   greetingTitle: "Ayubowan! 👋",
   greetingBilingualSub: "සුබ දවසක් • வணக்கம்",
   heroSubtitle: "Keep up your daily study habit with easy school lessons.",
@@ -65,9 +64,6 @@ export const EN_HOME_STRINGS: HomeStrings = {
   studyTipPrefix: "Study Tip:",
   studyTipText:
     "Short 15-minute study sessions help you remember lessons much better before term tests.",
-  termProgressTitle: "Term 2 Progress",
-  targetWeekLabel: "Target: Week 6",
-  termProgressDesc: "12 of 25 Term 2 lessons completed on time.",
   statusOpeningLesson:
     "Opening Grade 8 Science — Lesson 4: Mirrors & Image Formation...",
   statusOpeningSubject: "Opening subject lessons:",

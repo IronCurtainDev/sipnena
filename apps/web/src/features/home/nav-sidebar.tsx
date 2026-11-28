@@ -100,14 +100,9 @@ export function DesktopSidebar({ activeTab, lang }: DesktopSidebarProps) {
       </div>
 
       <div className="mt-4 space-y-1.5 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface-selected)] p-4">
-        <div className="flex items-center justify-between gap-1">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--sn-primary)]">
-            <GraduationCap className="h-5 w-5 shrink-0" aria-hidden="true" />
-            <span>{t.examFocusTitle}</span>
-          </div>
-          <span className="rounded-full bg-[var(--sn-primary)] px-2.5 py-0.5 text-xs font-bold text-white">
-            {t.termBadge}
-          </span>
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--sn-primary)]">
+          <GraduationCap className="h-5 w-5 shrink-0" aria-hidden="true" />
+          <span>{t.examFocusTitle}</span>
         </div>
         <p className="text-xs font-medium leading-relaxed text-[var(--sn-text-secondary)] sm:text-sm">
           {t.examFocusDesc}

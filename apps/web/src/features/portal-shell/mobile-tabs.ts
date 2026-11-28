@@ -57,9 +57,9 @@ export const MOBILE_TABS_BY_ROLE: Record<DemoRole, PortalNavLink[]> = {
       label: { en: "Courses", si: "පාඨමාලා", ta: "பாடநெறி" },
     },
     {
-      to: "/teacher/quizzes",
+      to: "/teacher/exam-prep",
       icon: ClipboardList,
-      label: { en: "Quizzes", si: "ප්‍රශ්නාවලි", ta: "வினாடிகள்" },
+      label: { en: "Exam Prep", si: "විභාග", ta: "பரீட்சை" },
     },
     {
       to: "/teacher/doubts",

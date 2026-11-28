@@ -33,10 +33,6 @@ export function HeroBanner({ lang, onToggleOffline }: HeroCardProps) {
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0 space-y-1.5">
-          <p className="text-sm font-semibold text-[var(--sn-text-secondary)]">
-            {t.termBadge}
-          </p>
-
           <h1 className="text-2xl font-bold leading-normal text-[var(--sn-text-main)] sm:text-[1.75rem]">
             {greetingText}
           </h1>

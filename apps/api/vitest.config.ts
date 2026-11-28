@@ -10,6 +10,9 @@ export default defineConfig(async () => ({
         compatibilityFlags: ["nodejs_compat"],
         d1Databases: ["DB"],
         r2Buckets: ["FILES"],
+        durableObjects: {
+          AIYO_QUIZ_ROOM: "AiyoQuizRoom",
+        },
         bindings: {
           TEST_MIGRATIONS: await readD1Migrations("./drizzle/migrations"),
           ENVIRONMENT: "development",

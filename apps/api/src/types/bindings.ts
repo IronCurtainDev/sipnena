@@ -5,9 +5,12 @@ export type RateLimiter = {
 export type Bindings = {
   DB: D1Database;
   FILES: R2Bucket;
+  // Typed at call sites via AiyoQuizRoom RPC methods (initialize).
+  AIYO_QUIZ_ROOM?: DurableObjectNamespace;
   AUTH_RATE_LIMITER?: RateLimiter;
   EMAIL_RATE_LIMITER?: RateLimiter;
   UPLOAD_RATE_LIMITER?: RateLimiter;
+  AIYO_RATE_LIMITER?: RateLimiter;
   CF_VERSION_METADATA?: WorkerVersionMetadata;
   ENVIRONMENT?: "development" | "staging" | "production";
   API_KEY?: string;

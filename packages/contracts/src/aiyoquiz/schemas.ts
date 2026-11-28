@@ -1,0 +1,154 @@
+import { z } from "zod";
+
+export const AIYO_GRADES = [6, 7, 8, 9, 10, 11] as const;
+export const AIYO_QUIZ_STATUSES = ["draft", "ready"] as const;
+export const AIYO_QUESTION_KINDS = ["mcq", "word_cloud"] as const;
+export const AIYO_SESSION_STATUSES = ["lobby", "live", "ended"] as const;
+export const AIYO_AVATARS = [
+  "🦊",
+  "🐼",
+  "🦁",
+  "🐸",
+  "🦉",
+  "🐯",
+  "🦄",
+  "🐶",
+] as const;
+
+export const aiyoAvatarSchema = z.enum(AIYO_AVATARS).meta({ id: "AiyoAvatar" });
+
+export const AIYO_SUBJECTS = [
+  "Science",
+  "Mathematics",
+  "English",
+  "History",
+  "Geography",
+  "ICT",
+  "Buddhism",
+  "Other",
+] as const;
+
+const aiyoGradeLiteralSchema = z.union([
+  z.literal(6),
+  z.literal(7),
+  z.literal(8),
+  z.literal(9),
+  z.literal(10),
+  z.literal(11),
+]);
+
+export const aiyoGradeSchema = z.coerce
+  .number()
+  .pipe(aiyoGradeLiteralSchema)
+  .meta({ id: "AiyoGrade" });
+
+export const aiyoQuestionInputSchema = z
+  .object({
+    kind: z.enum(AIYO_QUESTION_KINDS).default("mcq"),
+    prompt: z.string().trim().min(1).max(500),
+    options: z.array(z.string().trim().min(1).max(200)).max(4).optional(),
+    correctIndex: z.number().int().min(0).max(3).optional(),
+    explanation: z.string().trim().max(1000).optional(),
+    timeLimitSeconds: z.number().int().min(5).max(180).default(30),
+    maxPoints: z.number().int().min(1).max(1000).default(100),
+    minPoints: z.number().int().min(0).max(1000).default(50),
+    fasterAnswers: z.boolean().default(true),
+  })
+  .superRefine((value, ctx) => {
+    if (value.minPoints > value.maxPoints) {
+      ctx.addIssue({
+        code: "custom",
+        message: "Minimum points cannot exceed maximum points",
+        path: ["minPoints"],
+      });
+    }
+    if (value.kind === "word_cloud") return;
+    const options = value.options ?? [];
+    if (options.length < 2) {
+      ctx.addIssue({
+        code: "custom",
+        message: "Add at least two options",
+        path: ["options"],
+      });
+    }
+    if (
+      value.correctIndex === undefined ||
+      value.correctIndex >= options.length
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        message: "correctIndex must point at an option",
+        path: ["correctIndex"],
+      });
+    }
+  })
+  .meta({ id: "AiyoQuestionInput" });
+
+export const aiyoQuestionSchema = z
+  .object({
+    id: z.string().min(1),
+    sortOrder: z.number().int().min(0),
+    kind: z.enum(AIYO_QUESTION_KINDS),
+    prompt: z.string().min(1).max(500),
+    options: z.array(z.string().min(1).max(200)).max(4),
+    correctIndex: z.number().int().min(0).max(3),
+    explanation: z.string().max(1000).optional(),
+    timeLimitSeconds: z.number().int().min(5).max(180),
+    maxPoints: z.number().int().min(1).max(1000),
+    minPoints: z.number().int().min(0).max(1000),
+    fasterAnswers: z.boolean(),
+  })
+  .meta({ id: "AiyoQuestion" });
+
+export const aiyoQuizSchema = z
+  .object({
+    id: z.string().min(1),
+    title: z.string().min(1).max(200),
+    grade: aiyoGradeSchema,
+    subject: z.enum(AIYO_SUBJECTS),
+    status: z.enum(AIYO_QUIZ_STATUSES),
+    joinCode: z.string().length(6),
+    questionCount: z.number().int().min(0),
+    createdAt: z.iso.datetime(),
+    updatedAt: z.iso.datetime(),
+  })
+  .meta({ id: "AiyoQuiz" });
+
+export const aiyoQuizDetailSchema = aiyoQuizSchema
+  .extend({
+    questions: z.array(aiyoQuestionSchema),
+  })
+  .meta({ id: "AiyoQuizDetail" });
+
+export const aiyoLiveSessionSchema = z
+  .object({
+    id: z.string().min(1),
+    quizId: z.string().min(1),
+    quizTitle: z.string().min(1),
+    joinCode: z.string().length(6),
+    status: z.enum(AIYO_SESSION_STATUSES),
+    startedAt: z.iso.datetime().nullable(),
+    endedAt: z.iso.datetime().nullable(),
+    createdAt: z.iso.datetime(),
+  })
+  .meta({ id: "AiyoLiveSession" });
+
+export const aiyoLiveResultSchema = z
+  .object({
+    userId: z.string().min(1),
+    displayName: z.string().min(1).max(100),
+    score: z.number().int().min(0),
+    correctCount: z.number().int().min(0),
+    answerMsTotal: z.number().int().min(0),
+    rank: z.number().int().min(1),
+  })
+  .meta({ id: "AiyoLiveResult" });
+
+export type AiyoAvatar = z.infer<typeof aiyoAvatarSchema>;
+export type AiyoGrade = z.infer<typeof aiyoGradeSchema>;
+export type AiyoQuestionInput = z.infer<typeof aiyoQuestionInputSchema>;
+export type AiyoQuestion = z.infer<typeof aiyoQuestionSchema>;
+export type AiyoQuiz = z.infer<typeof aiyoQuizSchema>;
+export type AiyoQuizDetail = z.infer<typeof aiyoQuizDetailSchema>;
+export type AiyoLiveSession = z.infer<typeof aiyoLiveSessionSchema>;
+export type AiyoLiveResult = z.infer<typeof aiyoLiveResultSchema>;

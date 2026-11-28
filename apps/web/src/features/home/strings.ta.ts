@@ -13,7 +13,6 @@ export const TA_HOME_STRINGS: HomeStrings = {
   examFocusTitle: "பரீட்சை இலக்கு",
   examFocusDesc:
     "சாதாரண தரம் (O/L) பரீட்சைக்கு நன்கு தயாராக பாடசாலைப் பாடத்திட்டப் பாடங்கள்.",
-  termBadge: "2ஆம் தவணை",
   greetingTitle: "ஆயுபோவன்! 👋",
   greetingBilingualSub: "வணக்கம் • இன்றைய பாடங்களைத் தொடங்குவோம்",
   heroSubtitle:
@@ -66,10 +65,6 @@ export const TA_HOME_STRINGS: HomeStrings = {
   studyTipPrefix: "படிப்புக் குறிப்பு:",
   studyTipText:
     "தவணைப் பரீட்சைக்கு முன் தினமும் 15 நிமிடங்கள் கவனமாகப் படிப்பது பாடங்களை நன்கு நினைவில் வைக்க உதவும்.",
-  termProgressTitle: "2ஆம் தவணை முன்னேற்றம்",
-  targetWeekLabel: "இலக்கு: வாரம் 6",
-  termProgressDesc:
-    "இந்தத் தவணையின் 25 பாடங்களில் 12 பாடங்கள் சரியான நேரத்தில் முடிக்கப்பட்டுள்ளன.",
   statusOpeningLesson: "தரம் 8 விஞ்ஞானம் — பாடம் 4 திறக்கப்படுகிறது...",
   statusOpeningSubject: "பாடங்கள் திறக்கப்படுகின்றன:",
   statusOpeningCourse: "பாடநெறி திறக்கப்படுகிறது:",

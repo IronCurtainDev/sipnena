@@ -1,28 +1,7 @@
 import { Calendar, Lightbulb } from "lucide-react";
-import {
-  getCourseProgressPercent,
-  getStudentEnrollments,
-  resolveActiveStudentId,
-  useCoursesStore,
-} from "@/data/courses";
 import type { AppLanguage } from "@/lib/language";
 import { TIMETABLE_ITEMS } from "./mock-data";
 import { HOME_STRINGS } from "./strings";
-
-function useOverallTermProgress(): number {
-  const { store } = useCoursesStore();
-  const studentId = resolveActiveStudentId(store.activeStudentId);
-  const enrolled = getStudentEnrollments(store, studentId);
-  if (enrolled.length === 0) return 0;
-  let completed = 0;
-  let total = 0;
-  for (const enrollment of enrolled) {
-    const p = getCourseProgressPercent(store, studentId, enrollment.courseId);
-    completed += p.completed;
-    total += p.total;
-  }
-  return total > 0 ? Math.round((completed / total) * 100) : 0;
-}
 
 interface TimetableProgressProps {
   lang: AppLanguage;
@@ -124,55 +103,12 @@ export function StudyTipWidget({ lang }: { lang: AppLanguage }) {
   );
 }
 
-export function TermProgressWidget({ lang }: { lang: AppLanguage }) {
-  const t = HOME_STRINGS[lang];
-  const pct = useOverallTermProgress();
-
-  return (
-    <div className="space-y-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-4 sm:p-5">
-      <div className="flex items-center justify-between gap-2">
-        <h3 className="text-sm font-bold text-[var(--sn-text-main)] sm:text-base">
-          {t.termProgressTitle}
-        </h3>
-        <span className="rounded-full border border-emerald-200/60 bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
-          {t.targetWeekLabel}
-        </span>
-      </div>
-
-      <div className="flex items-center gap-3">
-        <div
-          role="progressbar"
-          aria-valuenow={pct}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-label={t.termProgressTitle}
-          className="h-2.5 flex-1 overflow-hidden rounded-full bg-[var(--sn-surface-muted)]"
-        >
-          <div
-            className="sn-progress h-full rounded-full bg-emerald-500"
-            style={{ width: `${pct}%` }}
-            data-progress={pct}
-          />
-        </div>
-        <span className="shrink-0 text-sm font-bold text-[var(--sn-text-main)]">
-          {pct}%
-        </span>
-      </div>
-
-      <p className="text-xs font-medium leading-snug text-[var(--sn-text-secondary)] sm:text-sm">
-        {t.termProgressDesc}
-      </p>
-    </div>
-  );
-}
-
-/** Compact next-session + term progress for phones (aside is desktop/tablet). */
+/** Compact next-session for phones (aside is desktop/tablet). */
 export function MobileSupportStrip({
   lang,
   onJoinSession,
 }: TimetableProgressProps) {
   const t = HOME_STRINGS[lang];
-  const pct = useOverallTermProgress();
   const next = TIMETABLE_ITEMS[0];
   if (!next) return null;
 
@@ -203,31 +139,6 @@ export function MobileSupportStrip({
           </p>
         </div>
       </button>
-
-      <div className="flex items-center gap-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3.5 py-3">
-        <div className="min-w-0 flex-1">
-          <div className="text-xs font-bold text-[var(--sn-text-main)]">
-            {t.termProgressTitle}
-          </div>
-          <div
-            role="progressbar"
-            aria-valuenow={pct}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-label={t.termProgressTitle}
-            className="mt-1.5 h-2 overflow-hidden rounded-full bg-[var(--sn-surface-muted)]"
-          >
-            <div
-              className="sn-progress h-full rounded-full bg-emerald-500"
-              style={{ width: `${pct}%` }}
-              data-progress={pct}
-            />
-          </div>
-        </div>
-        <span className="shrink-0 text-sm font-bold text-[var(--sn-text-main)]">
-          {pct}%
-        </span>
-      </div>
     </section>
   );
 }

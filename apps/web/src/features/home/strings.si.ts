@@ -13,7 +13,6 @@ export const SI_HOME_STRINGS: HomeStrings = {
   examFocusTitle: "විභාග අරමුණ",
   examFocusDesc:
     "සාමාන්‍ය පෙළ (O/L) විභාගයට හොඳින් සූදානම් වීමට පාසල් විෂය නිර්දේශ පාඩම්.",
-  termBadge: "2 වන වාරය",
   greetingTitle: "ආයුබෝවන්! 👋",
   greetingBilingualSub: "සුබ දවසක් • අද පාඩම් පටන් ගමු",
   heroSubtitle: "පාසල් විෂය නිර්දේශයට අදාළ සරල පාඩම් සමඟ අදත් ඉදිරියට යමු.",
@@ -65,9 +64,6 @@ export const SI_HOME_STRINGS: HomeStrings = {
   studyTipPrefix: "පුංචි උපදෙසක්:",
   studyTipText:
     "වාර විභාගයට කලින් දිනකට මිනිත්තු 15 බැගින් පාඩම් කිරීමෙන් පාඩම් හොඳින් මතක තබා ගන්න පුළුවන්.",
-  termProgressTitle: "2 වන වාරයේ ප්‍රගතිය",
-  targetWeekLabel: "ඉලක්කය: 6 වන සතිය",
-  termProgressDesc: "මෙම වාරයේ පාඩම් 25න් 12ක් නියමිත වෙලාවට අවසන් කර ඇත.",
   statusOpeningLesson: "8 ශ්‍රේණිය විද්‍යාව — 4 වන පාඩම විවෘත වෙමින්...",
   statusOpeningSubject: "විෂය පාඩම් විවෘත වෙමින්:",
   statusOpeningCourse: "පාඨමාලාව විවෘත වෙමින්:",

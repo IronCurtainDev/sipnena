@@ -12,7 +12,13 @@ Each entry should include:
 
 Application API changes remain additive. Removed fields, tightened validation, changed error meanings, and authentication changes require an explicit compatibility decision and a new API version when they cannot remain backward compatible.
 
-## Unreleased (OpenAPI 1.4.0)
+## Unreleased (OpenAPI 1.5.0)
+
+- Added `/api/v1/aiyoquiz`: quiz CRUD, live session start, join-code lookup, session results, and WebSocket upgrade at `/live/{joinCode}`. New schemas under `Aiyo*`. New permissions: `aiyoquiz:create`, `aiyoquiz:update-own`, `aiyoquiz:list-own`, `aiyoquiz:delete-own`, `aiyoquiz:host`, `aiyoquiz:join`, `aiyoquiz:view-results-own`. Migration `0008_thin_starfox` adds `aiyo_*` tables, a `teacher` role, and default-user AiyoQuiz permissions for MVP testing. New Durable Object `AiyoQuizRoom` (wrangler tag `v1-aiyoquiz-room`). New error codes: `AIYO_QUIZ_NOT_FOUND`, `AIYO_QUIZ_NOT_READY`, `AIYO_SESSION_NOT_FOUND`, `AIYO_SESSION_ENDED`, `AIYO_JOIN_CODE_TAKEN`.
+- Mobile impact: none required for existing clients; new endpoints are additive. Reviewers: Hono/React and Flutter developers before mobile join UI.
+- Rollout: apply migration `0008_thin_starfox` and Durable Object migration `v1-aiyoquiz-room` before deploying the Worker. WebSockets/DO need Workers Paid in production.
+
+## Previously unreleased (OpenAPI 1.4.0)
 
 - Better Auth and its Drizzle adapter are aligned on `1.7.14`. Unexpected auth failures retain the existing redacted `{ code, message }` 5xx response instead of exposing internal errors; documented success and 4xx response shapes are unchanged.
 - Role mutations now use atomic `role:create`, `role:update`, and `role:delete` permissions. Ban and unban are separate `user:ban` and `user:unban` actions. The legacy `role:manage` request value remains an input-only compatibility alias; migration `0006_atomic_role_permissions` expands stored permissions while retaining the legacy row for one rollback-compatible release.

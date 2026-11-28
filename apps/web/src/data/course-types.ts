@@ -71,6 +71,8 @@ export type Item =
       dueAt?: string;
       maxScore?: number;
       submissionMode?: "both" | "text_only" | "image_only";
+      attachmentName?: string;
+      attachmentUrl?: string;
     };
 
 export interface Lesson {

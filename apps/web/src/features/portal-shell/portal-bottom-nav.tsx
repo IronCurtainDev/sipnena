@@ -35,6 +35,8 @@ export function PortalMobileBottomBar({
           <Link
             key={item.to}
             to={item.to}
+            target={item.newTab ? "_blank" : undefined}
+            rel={item.newTab ? "noreferrer" : undefined}
             onClick={onTabClick}
             className={`flex min-h-[48px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-xs font-bold ${
               active ? theme.badgePillCls : "text-[var(--sn-text-muted)]"

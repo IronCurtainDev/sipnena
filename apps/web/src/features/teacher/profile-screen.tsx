@@ -14,7 +14,8 @@ import { updatePrototypeState } from "@/lib/prototype-state";
 import { TEACHER_PROFILE_COPY } from "./profile-strings";
 
 export function TeacherProfileScreen() {
-  const [lang, setLang] = useSipNenaLanguage();
+  const lang = "en" as const;
+  const setLang = () => {};
   const { store } = useCoursesStore();
   const { toast, showToast } = useToastMessage();
   const copy = TEACHER_PROFILE_COPY[lang];

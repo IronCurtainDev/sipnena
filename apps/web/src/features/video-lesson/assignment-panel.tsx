@@ -16,6 +16,8 @@ interface AssignmentLessonPanelProps {
   dueAt?: string;
   maxScore: number;
   submissionMode?: "both" | "text_only" | "image_only";
+  attachmentName?: string;
+  attachmentUrl?: string;
   lang: AppLanguage;
   onToast: (msg: string) => void;
 }
@@ -89,6 +91,8 @@ export function AssignmentLessonPanel({
   dueAt,
   maxScore,
   submissionMode = "both",
+  attachmentName,
+  attachmentUrl,
   lang,
   onToast,
 }: AssignmentLessonPanelProps) {
@@ -153,6 +157,19 @@ export function AssignmentLessonPanel({
       <p className="text-base leading-relaxed text-[var(--sn-text-secondary)]">
         {instructions}
       </p>
+
+      {attachmentUrl ? (
+        <a
+          href={attachmentUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          download={attachmentName ?? "assignment.pdf"}
+          className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-cream)] px-4 py-2 text-sm font-bold text-[var(--sn-primary)] hover:bg-[var(--sn-olive)]"
+        >
+          <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{attachmentName ?? "assignment.pdf"}</span>
+        </a>
+      ) : null}
 
       {isGraded ? (
         <div className="space-y-1.5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-950">

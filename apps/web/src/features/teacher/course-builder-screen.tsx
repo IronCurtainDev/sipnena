@@ -23,7 +23,8 @@ type BuilderTab = "curriculum" | "info";
 
 export function TeacherCourseBuilderScreen() {
   const { courseId } = useParams({ from: "/teacher/courses/$courseId" });
-  const [lang, setLang] = useSipNenaLanguage();
+  const lang = "en" as const;
+  const setLang = () => {};
   const { toast, showToast } = useToastMessage();
   const copy = TEACHER_COURSE_COPY[lang];
   const extra = BUILDER_EXTRA_COPY[lang];

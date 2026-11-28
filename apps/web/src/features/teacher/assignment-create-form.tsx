@@ -13,6 +13,7 @@ import {
 import { formatGrade } from "@/lib/i18n-common";
 import type { AppLanguage } from "@/lib/language";
 import { CREATE_ASSIGNMENT_COPY } from "./assignment-copy";
+import { AssignmentPdfPicker } from "./assignment-pdf-picker";
 
 interface AssignmentCreateFormProps {
   lang: AppLanguage;
@@ -54,6 +55,8 @@ export function AssignmentCreateForm({
   const [submissionMode, setSubmissionMode] = useState<
     "both" | "text_only" | "image_only"
   >("both");
+  const [pdfName, setPdfName] = useState("");
+  const [pdfUrl, setPdfUrl] = useState("");
 
   const syncCourseForGrade = (nextGrade: Grade | "all") => {
     setGrade(nextGrade);
@@ -99,12 +102,16 @@ export function AssignmentCreateForm({
           maxScore: Math.max(1, Number(maxScore) || 10),
           dueAt: dueAt || undefined,
           submissionMode,
+          attachmentName: pdfName || undefined,
+          attachmentUrl: pdfUrl || undefined,
         },
       ],
     });
     setTitle("");
     setInstructions("");
     setDueAt("");
+    setPdfName("");
+    setPdfUrl("");
     onCreated();
   };
 
@@ -239,6 +246,21 @@ export function AssignmentCreateForm({
           />
         </label>
       </div>
+
+      <AssignmentPdfPicker
+        label={t.pdfLabel}
+        hint={t.pdfHint}
+        removeLabel={t.removePdf}
+        pdfName={pdfName}
+        onSelect={(name, dataUrl) => {
+          setPdfName(name);
+          setPdfUrl(dataUrl);
+        }}
+        onClear={() => {
+          setPdfName("");
+          setPdfUrl("");
+        }}
+      />
 
       <div className="flex flex-wrap gap-2">
         <button

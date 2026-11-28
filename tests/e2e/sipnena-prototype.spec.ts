@@ -237,7 +237,8 @@ test("SipNena checkout bank slip, admin approval, parent/teacher portals & utili
   await expect(page.getByTestId("teacher-course-builder-topbar")).toBeVisible();
   await expect(page.getByTestId("teacher-curriculum-rail")).toBeVisible();
   await page.goto("/teacher/quizzes");
-  await expect(page).toHaveURL(/\/teacher\/quizzes\/?$/);
+  await expect(page).toHaveURL(/\/teacher\/exam-prep/);
+  await page.getByTestId("teacher-exam-prep-tab-quizzes").click();
   await expect(page.getByTestId("teacher-quiz-list")).toBeVisible();
   await page.goto("/teacher/doubts");
   await expect(

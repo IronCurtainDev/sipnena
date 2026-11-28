@@ -207,12 +207,14 @@ export function SipNenaPortalShell({
                 </Link>
               )}
 
-              <CompactLanguageSwitcher
-                selectedLang={lang}
-                onLanguageChange={onLanguageChange}
-                size="sm"
-                showLabel={false}
-              />
+              {activeRole !== "teacher" && (
+                <CompactLanguageSwitcher
+                  selectedLang={lang}
+                  onLanguageChange={onLanguageChange}
+                  size="sm"
+                  showLabel={false}
+                />
+              )}
 
               {activeRole === "student" ? (
                 <Link

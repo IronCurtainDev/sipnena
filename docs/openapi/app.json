@@ -128,6 +128,492 @@
         ],
         "type": "object"
       },
+      "AiyoAvatar": {
+        "enum": [
+          "🦊",
+          "🐼",
+          "🦁",
+          "🐸",
+          "🦉",
+          "🐯",
+          "🦄",
+          "🐶"
+        ],
+        "type": "string"
+      },
+      "AiyoGrade": {
+        "type": "number"
+      },
+      "AiyoGuestJoinResponse": {
+        "properties": {
+          "data": {
+            "properties": {
+              "displayName": {
+                "maxLength": 24,
+                "minLength": 1,
+                "type": "string"
+              },
+              "joinCode": {
+                "maxLength": 6,
+                "minLength": 6,
+                "type": "string"
+              },
+              "playerKey": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "quizTitle": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "joinCode",
+              "quizTitle",
+              "displayName",
+              "playerKey"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "type": "object"
+      },
+      "AiyoLiveResult": {
+        "properties": {
+          "answerMsTotal": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "correctCount": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "displayName": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "rank": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "score": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "userId": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "userId",
+          "displayName",
+          "score",
+          "correctCount",
+          "answerMsTotal",
+          "rank"
+        ],
+        "type": "object"
+      },
+      "AiyoLiveResultsResponse": {
+        "properties": {
+          "data": {
+            "properties": {
+              "results": {
+                "items": {
+                  "$ref": "#/components/schemas/AiyoLiveResult"
+                },
+                "type": "array"
+              },
+              "session": {
+                "$ref": "#/components/schemas/AiyoLiveSession"
+              }
+            },
+            "required": [
+              "session",
+              "results"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "type": "object"
+      },
+      "AiyoLiveSession": {
+        "properties": {
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "endedAt": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "joinCode": {
+            "maxLength": 6,
+            "minLength": 6,
+            "type": "string"
+          },
+          "quizId": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "quizTitle": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "startedAt": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "lobby",
+              "live",
+              "ended"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "quizId",
+          "quizTitle",
+          "joinCode",
+          "status",
+          "startedAt",
+          "endedAt",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "AiyoLiveSessionResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/AiyoLiveSession"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "type": "object"
+      },
+      "AiyoQuestion": {
+        "properties": {
+          "correctIndex": {
+            "maximum": 3,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "explanation": {
+            "maxLength": 1000,
+            "type": "string"
+          },
+          "fasterAnswers": {
+            "type": "boolean"
+          },
+          "id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "mcq",
+              "word_cloud"
+            ],
+            "type": "string"
+          },
+          "maxPoints": {
+            "maximum": 1000,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "minPoints": {
+            "maximum": 1000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "options": {
+            "items": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 4,
+            "type": "array"
+          },
+          "prompt": {
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          },
+          "sortOrder": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "timeLimitSeconds": {
+            "maximum": 180,
+            "minimum": 5,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "sortOrder",
+          "kind",
+          "prompt",
+          "options",
+          "correctIndex",
+          "timeLimitSeconds",
+          "maxPoints",
+          "minPoints",
+          "fasterAnswers"
+        ],
+        "type": "object"
+      },
+      "AiyoQuestionInput": {
+        "properties": {
+          "correctIndex": {
+            "maximum": 3,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "explanation": {
+            "maxLength": 1000,
+            "type": "string"
+          },
+          "fasterAnswers": {
+            "default": true,
+            "type": "boolean"
+          },
+          "kind": {
+            "default": "mcq",
+            "enum": [
+              "mcq",
+              "word_cloud"
+            ],
+            "type": "string"
+          },
+          "maxPoints": {
+            "default": 100,
+            "maximum": 1000,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "minPoints": {
+            "default": 50,
+            "maximum": 1000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "options": {
+            "items": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 4,
+            "type": "array"
+          },
+          "prompt": {
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          },
+          "timeLimitSeconds": {
+            "default": 30,
+            "maximum": 180,
+            "minimum": 5,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "prompt"
+        ],
+        "type": "object"
+      },
+      "AiyoQuiz": {
+        "properties": {
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "grade": {
+            "$ref": "#/components/schemas/AiyoGrade"
+          },
+          "id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "joinCode": {
+            "maxLength": 6,
+            "minLength": 6,
+            "type": "string"
+          },
+          "questionCount": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "ready"
+            ],
+            "type": "string"
+          },
+          "subject": {
+            "enum": [
+              "Science",
+              "Mathematics",
+              "English",
+              "History",
+              "Geography",
+              "ICT",
+              "Buddhism",
+              "Other"
+            ],
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "grade",
+          "subject",
+          "status",
+          "joinCode",
+          "questionCount",
+          "createdAt",
+          "updatedAt"
+        ],
+        "type": "object"
+      },
+      "AiyoQuizDetail": {
+        "properties": {
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "grade": {
+            "$ref": "#/components/schemas/AiyoGrade"
+          },
+          "id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "joinCode": {
+            "maxLength": 6,
+            "minLength": 6,
+            "type": "string"
+          },
+          "questionCount": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/AiyoQuestion"
+            },
+            "type": "array"
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "ready"
+            ],
+            "type": "string"
+          },
+          "subject": {
+            "enum": [
+              "Science",
+              "Mathematics",
+              "English",
+              "History",
+              "Geography",
+              "ICT",
+              "Buddhism",
+              "Other"
+            ],
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "grade",
+          "subject",
+          "status",
+          "joinCode",
+          "questionCount",
+          "createdAt",
+          "updatedAt",
+          "questions"
+        ],
+        "type": "object"
+      },
+      "AiyoQuizListResponse": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/AiyoQuiz"
+            },
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PaginationMeta"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ],
+        "type": "object"
+      },
+      "AiyoQuizResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/AiyoQuizDetail"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "type": "object"
+      },
       "ConfigResponse": {
         "properties": {
           "apiVersion": {
@@ -155,12 +641,73 @@
         ],
         "type": "object"
       },
+      "CreateAiyoQuizRequest": {
+        "properties": {
+          "grade": {
+            "$ref": "#/components/schemas/AiyoGrade"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/AiyoQuestionInput"
+            },
+            "maxItems": 40,
+            "minItems": 1,
+            "type": "array"
+          },
+          "status": {
+            "default": "draft",
+            "enum": [
+              "draft",
+              "ready"
+            ],
+            "type": "string"
+          },
+          "subject": {
+            "enum": [
+              "Science",
+              "Mathematics",
+              "English",
+              "History",
+              "Geography",
+              "ICT",
+              "Buddhism",
+              "Other"
+            ],
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "grade",
+          "subject",
+          "questions"
+        ],
+        "type": "object"
+      },
+      "CreateAiyoSessionRequest": {
+        "properties": {
+          "quizId": {
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "quizId"
+        ],
+        "type": "object"
+      },
       "ErrorResponse": {
         "properties": {
           "error": {
             "properties": {
               "code": {
-                "description": "Stable machine-readable code. Known values: API_KEY_NOT_CONFIGURED, AUTH_NOT_CONFIGURED, CLIENT_IP_UNAVAILABLE, EMAIL_DELIVERY_FAILED, EMAIL_NOT_CONFIGURED, EMAIL_NOT_VERIFIED, EMPTY_UPLOAD, FILE_CONTENT_NOT_FOUND, FILE_CONTENT_INVALID, FILE_NOT_FOUND, FORBIDDEN, HTTP_ERROR, INTERNAL_SERVER_ERROR, INVALID_API_KEY, INVALID_CURSOR, INVALID_FILE_NAME, INVALID_ORIGIN, NOT_FOUND, PAYLOAD_TOO_LARGE, RATE_LIMITED, RATE_LIMIT_UNAVAILABLE, STORAGE_NOT_CONFIGURED, STORAGE_QUOTA_EXCEEDED, UNAUTHORIZED, UNSUPPORTED_FILE_TYPE, UPLOAD_TOO_LARGE, VALIDATION_ERROR, CONFIGURATION_INVALID, ROLE_NOT_FOUND, ROLE_NAME_TAKEN, ROLE_IN_USE, ROLE_PROTECTED, INVALID_IDEMPOTENCY_KEY, IDEMPOTENCY_CONFLICT, BOT_VERIFICATION_FAILED, ACCOUNT_CLEANUP_INCOMPLETE. Treat unknown codes as a generic failure.",
+                "description": "Stable machine-readable code. Known values: API_KEY_NOT_CONFIGURED, AUTH_NOT_CONFIGURED, CLIENT_IP_UNAVAILABLE, EMAIL_DELIVERY_FAILED, EMAIL_NOT_CONFIGURED, EMAIL_NOT_VERIFIED, EMPTY_UPLOAD, FILE_CONTENT_NOT_FOUND, FILE_CONTENT_INVALID, FILE_NOT_FOUND, FORBIDDEN, HTTP_ERROR, INTERNAL_SERVER_ERROR, INVALID_API_KEY, INVALID_CURSOR, INVALID_FILE_NAME, INVALID_ORIGIN, NOT_FOUND, PAYLOAD_TOO_LARGE, RATE_LIMITED, RATE_LIMIT_UNAVAILABLE, STORAGE_NOT_CONFIGURED, STORAGE_QUOTA_EXCEEDED, UNAUTHORIZED, UNSUPPORTED_FILE_TYPE, UPLOAD_TOO_LARGE, VALIDATION_ERROR, CONFIGURATION_INVALID, ROLE_NOT_FOUND, ROLE_NAME_TAKEN, ROLE_IN_USE, ROLE_PROTECTED, INVALID_IDEMPOTENCY_KEY, IDEMPOTENCY_CONFLICT, BOT_VERIFICATION_FAILED, ACCOUNT_CLEANUP_INCOMPLETE, AIYO_QUIZ_NOT_FOUND, AIYO_QUIZ_NOT_READY, AIYO_SESSION_NOT_FOUND, AIYO_SESSION_ENDED, AIYO_JOIN_CODE_TAKEN, AIYO_ROOM_FULL. Treat unknown codes as a generic failure.",
                 "type": "string"
               },
               "issues": {
@@ -326,6 +873,26 @@
           "expiresAt",
           "createdAt",
           "inviterId"
+        ],
+        "type": "object"
+      },
+      "JoinAiyoQuizRequest": {
+        "properties": {
+          "avatar": {
+            "$ref": "#/components/schemas/AiyoAvatar"
+          },
+          "displayName": {
+            "maxLength": 24,
+            "minLength": 1,
+            "type": "string"
+          },
+          "joinCode": {
+            "pattern": "^[A-Z0-9]{6}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "joinCode"
         ],
         "type": "object"
       },
@@ -576,6 +1143,47 @@
         ],
         "type": "object"
       },
+      "UpdateAiyoQuizRequest": {
+        "properties": {
+          "grade": {
+            "$ref": "#/components/schemas/AiyoGrade"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/AiyoQuestionInput"
+            },
+            "maxItems": 40,
+            "minItems": 1,
+            "type": "array"
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "ready"
+            ],
+            "type": "string"
+          },
+          "subject": {
+            "enum": [
+              "Science",
+              "Mathematics",
+              "English",
+              "History",
+              "Geography",
+              "ICT",
+              "Buddhism",
+              "Other"
+            ],
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "User": {
         "properties": {
           "banExpires": {
@@ -706,7 +1314,7 @@
   },
   "info": {
     "title": "MVP application API",
-    "version": "1.4.0"
+    "version": "1.5.0"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -14683,7 +15291,14 @@
                             "role:create",
                             "role:update",
                             "role:delete",
-                            "api-docs:view"
+                            "api-docs:view",
+                            "aiyoquiz:create",
+                            "aiyoquiz:update-own",
+                            "aiyoquiz:list-own",
+                            "aiyoquiz:delete-own",
+                            "aiyoquiz:host",
+                            "aiyoquiz:join",
+                            "aiyoquiz:view-results-own"
                           ],
                           "type": "string"
                         },
@@ -14695,7 +15310,7 @@
                         }
                       ]
                     },
-                    "maxItems": 22,
+                    "maxItems": 29,
                     "type": "array"
                   }
                 },
@@ -15084,7 +15699,14 @@
                             "role:create",
                             "role:update",
                             "role:delete",
-                            "api-docs:view"
+                            "api-docs:view",
+                            "aiyoquiz:create",
+                            "aiyoquiz:update-own",
+                            "aiyoquiz:list-own",
+                            "aiyoquiz:delete-own",
+                            "aiyoquiz:host",
+                            "aiyoquiz:join",
+                            "aiyoquiz:view-results-own"
                           ],
                           "type": "string"
                         },
@@ -15096,7 +15718,7 @@
                         }
                       ]
                     },
-                    "maxItems": 22,
+                    "maxItems": 29,
                     "type": "array"
                   }
                 },
@@ -15728,6 +16350,1567 @@
         ],
         "tags": [
           "Admin"
+        ]
+      }
+    },
+    "/api/v1/aiyoquiz/join": {
+      "post": {
+        "operationId": "joinAiyoQuiz",
+        "parameters": [
+          {
+            "description": "Required gateway key for every /api request.",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "schema": {
+              "example": "<api-key>",
+              "type": "string"
+            }
+          },
+          {
+            "description": "JSON request body.",
+            "in": "header",
+            "name": "Content-Type",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Browser origin; native bearer clients may omit this header.",
+            "in": "header",
+            "name": "Origin",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JoinAiyoQuizRequest",
+                "properties": {}
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiyoGuestJoinResponse"
+                }
+              }
+            },
+            "description": "Guest player ticket for this join code"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "tags": [
+          "AiyoQuiz"
+        ]
+      }
+    },
+    "/api/v1/aiyoquiz/quizzes": {
+      "get": {
+        "operationId": "listAiyoQuizzes",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "maxLength": 512,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 50,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "grade",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/AiyoGrade"
+            }
+          },
+          {
+            "in": "query",
+            "name": "subject",
+            "required": false,
+            "schema": {
+              "enum": [
+                "Science",
+                "Mathematics",
+                "English",
+                "History",
+                "Geography",
+                "ICT",
+                "Buddhism",
+                "Other"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Required gateway key for every /api request.",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "schema": {
+              "example": "<api-key>",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Bearer access token returned by sign-in for native clients. Browser clients may use the session cookie instead.",
+            "in": "header",
+            "name": "Authorization",
+            "required": false,
+            "schema": {
+              "example": "Bearer <session-token>",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiyoQuizListResponse"
+                }
+              }
+            },
+            "description": "Own AiyoQuiz quizzes"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": [],
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": [],
+            "bearerAuth": []
+          }
+        ],
+        "tags": [
+          "AiyoQuiz"
+        ]
+      },
+      "post": {
+        "operationId": "createAiyoQuiz",
+        "parameters": [
+          {
+            "description": "Required gateway key for every /api request.",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "schema": {
+              "example": "<api-key>",
+              "type": "string"
+            }
+          },
+          {
+            "description": "JSON request body.",
+            "in": "header",
+            "name": "Content-Type",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Browser origin; native bearer clients may omit this header.",
+            "in": "header",
+            "name": "Origin",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Bearer access token returned by sign-in for native clients. Browser clients may use the session cookie instead.",
+            "in": "header",
+            "name": "Authorization",
+            "required": false,
+            "schema": {
+              "example": "Bearer <session-token>",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAiyoQuizRequest",
+                "properties": {}
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiyoQuizResponse"
+                }
+              }
+            },
+            "description": "Created quiz"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": [],
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": [],
+            "bearerAuth": []
+          }
+        ],
+        "tags": [
+          "AiyoQuiz"
+        ]
+      }
+    },
+    "/api/v1/aiyoquiz/quizzes/{id}": {
+      "delete": {
+        "operationId": "deleteAiyoQuiz",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Required gateway key for every /api request.",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "schema": {
+              "example": "<api-key>",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Browser origin; native bearer clients may omit this header.",
+            "in": "header",
+            "name": "Origin",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Bearer access token returned by sign-in for native clients. Browser clients may use the session cookie instead.",
+            "in": "header",
+            "name": "Authorization",
+            "required": false,
+            "schema": {
+              "example": "Bearer <session-token>",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": [],
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": [],
+            "bearerAuth": []
+          }
+        ],
+        "tags": [
+          "AiyoQuiz"
+        ]
+      },
+      "get": {
+        "operationId": "getAiyoQuiz",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Required gateway key for every /api request.",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "schema": {
+              "example": "<api-key>",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Bearer access token returned by sign-in for native clients. Browser clients may use the session cookie instead.",
+            "in": "header",
+            "name": "Authorization",
+            "required": false,
+            "schema": {
+              "example": "Bearer <session-token>",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiyoQuizResponse"
+                }
+              }
+            },
+            "description": "Quiz detail"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": [],
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": [],
+            "bearerAuth": []
+          }
+        ],
+        "tags": [
+          "AiyoQuiz"
+        ]
+      },
+      "patch": {
+        "operationId": "updateAiyoQuiz",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Required gateway key for every /api request.",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "schema": {
+              "example": "<api-key>",
+              "type": "string"
+            }
+          },
+          {
+            "description": "JSON request body.",
+            "in": "header",
+            "name": "Content-Type",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Browser origin; native bearer clients may omit this header.",
+            "in": "header",
+            "name": "Origin",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Bearer access token returned by sign-in for native clients. Browser clients may use the session cookie instead.",
+            "in": "header",
+            "name": "Authorization",
+            "required": false,
+            "schema": {
+              "example": "Bearer <session-token>",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAiyoQuizRequest",
+                "properties": {}
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiyoQuizResponse"
+                }
+              }
+            },
+            "description": "Updated quiz"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": [],
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": [],
+            "bearerAuth": []
+          }
+        ],
+        "tags": [
+          "AiyoQuiz"
+        ]
+      }
+    },
+    "/api/v1/aiyoquiz/sessions": {
+      "post": {
+        "operationId": "createAiyoSession",
+        "parameters": [
+          {
+            "description": "Required gateway key for every /api request.",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "schema": {
+              "example": "<api-key>",
+              "type": "string"
+            }
+          },
+          {
+            "description": "JSON request body.",
+            "in": "header",
+            "name": "Content-Type",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Browser origin; native bearer clients may omit this header.",
+            "in": "header",
+            "name": "Origin",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Bearer access token returned by sign-in for native clients. Browser clients may use the session cookie instead.",
+            "in": "header",
+            "name": "Authorization",
+            "required": false,
+            "schema": {
+              "example": "Bearer <session-token>",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAiyoSessionRequest",
+                "properties": {}
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiyoLiveSessionResponse"
+                }
+              }
+            },
+            "description": "Live lobby created"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": [],
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": [],
+            "bearerAuth": []
+          }
+        ],
+        "tags": [
+          "AiyoQuiz"
+        ]
+      }
+    },
+    "/api/v1/aiyoquiz/sessions/{id}/results": {
+      "get": {
+        "operationId": "getAiyoSessionResults",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Required gateway key for every /api request.",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "schema": {
+              "example": "<api-key>",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Bearer access token returned by sign-in for native clients. Browser clients may use the session cookie instead.",
+            "in": "header",
+            "name": "Authorization",
+            "required": false,
+            "schema": {
+              "example": "Bearer <session-token>",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiyoLiveResultsResponse"
+                }
+              }
+            },
+            "description": "Finished session results"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": [],
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": [],
+            "bearerAuth": []
+          }
+        ],
+        "tags": [
+          "AiyoQuiz"
+        ]
+      }
+    },
+    "/api/v1/aiyoquiz/sessions/code/{joinCode}": {
+      "get": {
+        "operationId": "getAiyoSessionByCode",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "joinCode",
+            "required": true,
+            "schema": {
+              "pattern": "^[A-Z0-9]{6}$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Required gateway key for every /api request.",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "schema": {
+              "example": "<api-key>",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Bearer access token returned by sign-in for native clients. Browser clients may use the session cookie instead.",
+            "in": "header",
+            "name": "Authorization",
+            "required": false,
+            "schema": {
+              "example": "Bearer <session-token>",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiyoLiveSessionResponse"
+                }
+              }
+            },
+            "description": "Lobby metadata"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": [],
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": [],
+            "bearerAuth": []
+          }
+        ],
+        "tags": [
+          "AiyoQuiz"
         ]
       }
     },

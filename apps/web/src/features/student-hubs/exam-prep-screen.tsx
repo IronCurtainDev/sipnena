@@ -1,81 +1,58 @@
-import { Link } from "@tanstack/react-router";
-import { BarChart3, FileCheck2, FileSpreadsheet, History } from "lucide-react";
+import { useState } from "react";
+import { AlertCircle, FileCheck2 } from "lucide-react";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
+import {
+  PAPER_KIND_LABELS,
+  PAPER_KINDS,
+  useExamPrepStore,
+  type PaperKind,
+} from "@/features/exam-prep/store";
+import {
+  StudentExamSections,
+  type StudentExamTab,
+} from "@/features/exam-prep/student-sections";
 
 export function ExamPrepHubScreen() {
   const [lang, setLang] = useSipNenaLanguage();
-  const title =
-    lang === "si"
-      ? "විභාග සූදානම"
-      : lang === "ta"
-        ? "பரீட்சை ஆயத்தம்"
-        : "Exam Prep";
+  const [tab, setTab] = useState<StudentExamTab>("papers");
+  const [kindFilter, setKindFilter] = useState<PaperKind | "all">("all");
+  const { state, update } = useExamPrepStore();
 
-  const cards = [
+  const title =
+    lang === "si" ? "විභාග සූදානම" : lang === "ta" ? "பரீட்சை ஆயத்தம்" : "Exam Prep";
+
+  const paperCount = state.papers.filter((p) => p.published).length;
+  const wrongCount = state.wrongAnswers.filter((w) => w.publishedToStudents)
+    .length;
+
+  const mainTabs: {
+    id: StudentExamTab;
+    label: string;
+    count: number;
+    icon: typeof FileCheck2;
+  }[] = [
     {
-      to: "/past-papers",
+      id: "papers",
+      label:
+        lang === "si"
+          ? "ප්‍රශ්න පත්‍ර"
+          : lang === "ta"
+            ? "வினாத்தாள்கள்"
+            : "All Papers",
+      count: paperCount,
       icon: FileCheck2,
-      title:
-        lang === "si"
-          ? "පසුගිය ප්‍රශ්න පත්‍ර"
-          : lang === "ta"
-            ? "கடந்த வினாத்தாள்கள்"
-            : "Past Papers & Marking Schemes",
-      desc:
-        lang === "si"
-          ? "O/L සහ ශ්‍රේණි ප්‍රශ්න පත්‍ර ලකුණු පටිපාටි සමඟ"
-          : lang === "ta"
-            ? "புள்ளித்திட்டத்துடன் கடந்த கால வினாத்தாள்கள்"
-            : "Practice O/L and term papers with official marking points.",
     },
     {
-      to: "/term-tests",
-      icon: FileSpreadsheet,
-      title:
+      id: "wrong-answers",
+      label:
         lang === "si"
-          ? "පළාත් වාර විභාග"
+          ? "වැරදි සමාලෝචනය"
           : lang === "ta"
-            ? "தவணைப் பரீட்சைகள்"
-            : "Provincial Term Tests",
-      desc:
-        lang === "si"
-          ? "1, 2, 3 වාර විභාග ප්‍රශ්න පත්‍ර සහ පිළිතුරු"
-          : lang === "ta"
-            ? "தவணை 1, 2, 3 மாகாண வினாத்தாள்கள்"
-            : "Term 1, 2, and 3 zonal and school paper sets.",
-    },
-    {
-      to: "/quiz-history",
-      icon: History,
-      title:
-        lang === "si"
-          ? "ප්‍රශ්නාවලි ඉතිහාසය"
-          : lang === "ta"
-            ? "வினாடி வரலாறு"
-            : "Quiz History & Scores",
-      desc:
-        lang === "si"
-          ? "ඔබ කළ සියලු ප්‍රශ්නාවලි සහ ලකුණු ප්‍රවණතා"
-          : lang === "ta"
-            ? "நீங்கள் செய்த வினாடிகளும் மதிப்பெண்களும்"
-            : "Review past attempts, pass scores, and accuracy trends.",
-    },
-    {
-      to: "/progress",
-      icon: BarChart3,
-      title:
-        lang === "si"
-          ? "ප්‍රගතිය සහ වැරදි බැංකුව"
-          : lang === "ta"
-            ? "முன்னேற்றம் & தவறுகள் வங்கி"
-            : "Progress & Mistake Bank",
-      desc:
-        lang === "si"
-          ? "වැරදුණු ප්‍රශ්න නැවත පුහුණු වන්න"
-          : lang === "ta"
-            ? "தவறிய கேள்விகளை மீண்டும் பயிற்சி செய்க"
-            : "Retry questions you missed and track subject mastery.",
+            ? "தவறுகள் மீள்பார்வை"
+            : "Wrong Answer Review",
+      count: wrongCount,
+      icon: AlertCircle,
     },
   ];
 
@@ -86,30 +63,97 @@ export function ExamPrepHubScreen() {
       title={title}
       roleOverride="student"
     >
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {cards.map((card) => {
-          const Icon = card.icon;
-          return (
-            <Link
-              key={card.to}
-              to={card.to}
-              className="flex min-h-28 items-start gap-4 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 shadow-xs transition hover:border-[var(--sn-primary)]"
-            >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--sn-olive)] text-[var(--sn-primary)]">
-                <Icon className="h-6 w-6" aria-hidden="true" />
-              </span>
-              <div className="space-y-1">
-                <h2 className="text-lg font-extrabold text-[var(--sn-text-main)]">
-                  {card.title}
-                </h2>
-                <p className="text-sm text-[var(--sn-text-secondary)]">
-                  {card.desc}
-                </p>
-              </div>
-            </Link>
-          );
-        })}
+      <div className="space-y-6" data-testid="student-exam-prep">
+        <p className="text-sm text-[var(--sn-text-secondary)]">
+          {lang === "si"
+            ? "ගුරුවරු පළ කළ සියලු පත්‍ර වර්ග එක තැනකින්."
+            : lang === "ta"
+              ? "ஆசிரியர் வெளியிட்ட அனைத்து வினாத்தாள் வகைகளும் இங்கே."
+              : "Past, semester, model, practice, and quiz papers from your teachers — in one place."}
+        </p>
+
+        <div className="flex flex-wrap gap-2">
+          {mainTabs.map((item) => {
+            const Icon = item.icon;
+            const active = tab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setTab(item.id)}
+                className={`inline-flex min-h-11 items-center gap-2 rounded-xl border px-4 text-sm font-bold ${
+                  active
+                    ? "border-[var(--sn-primary)] bg-[var(--sn-primary)] text-white"
+                    : "border-[var(--sn-border)] bg-[var(--sn-surface)] text-[var(--sn-text-main)]"
+                }`}
+              >
+                <Icon className="h-4 w-4" aria-hidden="true" />
+                {item.label} ({item.count})
+              </button>
+            );
+          })}
+        </div>
+
+        {tab === "papers" ? (
+          <div className="flex flex-wrap gap-2">
+            <KindChip
+              active={kindFilter === "all"}
+              label={`All (${paperCount})`}
+              onClick={() => setKindFilter("all")}
+            />
+            {PAPER_KINDS.map((kind) => (
+              <KindChip
+                key={kind}
+                active={kindFilter === kind}
+                label={`${PAPER_KIND_LABELS[kind]} (${state.papers.filter((p) => p.published && p.category === kind).length})`}
+                onClick={() => setKindFilter(kind)}
+              />
+            ))}
+          </div>
+        ) : null}
+
+        <StudentExamSections
+          lang={lang}
+          tab={tab}
+          papers={state.papers}
+          wrongAnswers={state.wrongAnswers}
+          kindFilter={kindFilter}
+          onToggleReviewed={(id) =>
+            update((prev) => ({
+              ...prev,
+              wrongAnswers: prev.wrongAnswers.map((w) =>
+                w.id === id
+                  ? { ...w, reviewedByStudent: !w.reviewedByStudent }
+                  : w,
+              ),
+            }))
+          }
+        />
       </div>
     </SipNenaPortalShell>
+  );
+}
+
+function KindChip({
+  active,
+  label,
+  onClick,
+}: {
+  active: boolean;
+  label: string;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`min-h-10 rounded-xl border px-3 text-xs font-bold ${
+        active
+          ? "border-[var(--sn-primary)] bg-[var(--sn-primary)] text-white"
+          : "border-[var(--sn-border)] bg-[var(--sn-surface)] text-[var(--sn-text-main)]"
+      }`}
+    >
+      {label}
+    </button>
   );
 }

@@ -1,0 +1,330 @@
+<!DOCTYPE html><html lang="en" class="h-full"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SipNena AiyoQuiz Editor</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest: #01472E;
+      --forest-hover: #013825;
+      --sage: #CCD5AE;
+      --olive: #E9EDC9;
+      --cream: #FEFAE0;
+      --moss: #A3B18A;
+      --ink: #01472E;
+      --muted: #4A5D4E;
+      --surface: #FFFFFF;
+      --border: rgba(1, 71, 46, 0.12);
+    }
+    body {
+      font-family: 'Noto Sans', sans-serif;
+      background-color: var(--cream);
+      color: var(--ink);
+      margin: 0;
+    }
+    .btn-primary {
+      background-color: var(--forest);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      transition: background-color 0.2s;
+    }
+    .btn-primary:hover {
+      background-color: var(--forest-hover);
+    }
+    .btn-outline {
+      border: 1.5px solid var(--forest);
+      color: var(--forest);
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+    }
+    .sidebar-thumb {
+      aspect-ratio: 16/10;
+      background: var(--surface);
+      border: 2px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .sidebar-thumb.active {
+      border-color: var(--forest);
+    }
+    .preview-card {
+      aspect-ratio: 16/9;
+      box-shadow: 0 10px 30px -10px rgba(1, 71, 46, 0.1);
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--forest);
+      ring: 1px solid var(--forest);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeIn 0.4s ease-out forwards;
+    }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#01472E',
+            sage: '#CCD5AE',
+            olive: '#E9EDC9',
+            cream: '#FEFAE0',
+            muted: '#4A5D4E',
+            ink: '#01472E',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="flex flex-col h-screen overflow-hidden" data-sd-id="1">
+    <!-- TOP BAR -->
+    <header class="h-16 bg-white border-b border-forest/10 flex items-center justify-between px-6 z-50 shrink-0" data-sd-id="2">
+      <div class="flex items-center gap-6" data-sd-id="3">
+        <a href="#" id="back-to-dashboard" class="flex items-center gap-2 text-muted hover:text-forest transition-colors" data-sd-id="4">
+          <iconify-icon icon="lucide:arrow-left" class="text-xl"></iconify-icon>
+          <span class="font-medium" data-sd-id="5">Back</span>
+        </a>
+        <div class="h-6 w-px bg-forest/10" data-sd-id="6"></div>
+        <div class="flex items-center gap-4" data-sd-id="7">
+          <input type="text" value="Grade 8 Science — Warm-up" class="text-lg font-bold text-forest bg-transparent border-none p-0 focus:ring-0 w-64" data-sd-id="8">
+          <div class="flex gap-2" data-sd-id="9">
+            <select class="text-xs font-semibold uppercase tracking-wider text-muted bg-olive/30 border border-forest/10 px-2 py-1 rounded" data-sd-id="10">
+              <option data-sd-id="11">Grade 8</option>
+            </select>
+            <select class="text-xs font-semibold uppercase tracking-wider text-muted bg-olive/30 border border-forest/10 px-2 py-1 rounded" data-sd-id="12">
+              <option data-sd-id="13">Science</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3" data-sd-id="14">
+        <button class="btn-outline text-sm py-2 px-4" id="btn-save-draft" data-sd-id="15">Save draft</button>
+        <button class="btn-primary text-sm py-2 px-4" id="btn-save-ready" data-sd-id="16">Save &amp; ready</button>
+      </div>
+    </header>
+
+    <div class="flex flex-1 overflow-hidden" data-sd-id="17">
+      <!-- LEFT RAIL: Thumbnails -->
+      <aside class="w-[220px] bg-white border-r border-forest/10 flex flex-col p-4 gap-4 overflow-y-auto shrink-0" data-sd-id="18">
+        <div class="space-y-4" data-sd-id="19">
+          <!-- Slide 1 MCQ -->
+          <div class="space-y-1" data-sd-id="20">
+            <div class="flex justify-between items-center text-[10px] font-bold text-muted uppercase" data-sd-id="21">
+              <span data-sd-id="22">1. Multiple Choice</span>
+              <iconify-icon icon="lucide:more-vertical"></iconify-icon>
+            </div>
+            <button class="sidebar-thumb active w-full rounded-lg overflow-hidden relative shadow-sm border-2" data-sd-id="23">
+              <div class="p-2 flex flex-col gap-1 h-full" data-sd-id="24">
+                <div class="h-1.5 w-3/4 bg-forest/10 rounded" data-sd-id="25"></div>
+                <div class="grid grid-cols-2 gap-1 mt-1" data-sd-id="26">
+                  <div class="h-3 bg-forest rounded-sm" data-sd-id="27"></div>
+                  <div class="h-3 bg-forest/5 rounded-sm" data-sd-id="28"></div>
+                  <div class="h-3 bg-forest/5 rounded-sm" data-sd-id="29"></div>
+                  <div class="h-3 bg-forest/5 rounded-sm" data-sd-id="30"></div>
+                </div>
+              </div>
+            </button>
+          </div>
+
+          <!-- Slide 2 Word Cloud -->
+          <div class="space-y-1" data-sd-id="31">
+            <div class="flex justify-between items-center text-[10px] font-bold text-muted uppercase" data-sd-id="32">
+              <span data-sd-id="33">2. Word Cloud</span>
+              <iconify-icon icon="lucide:more-vertical"></iconify-icon>
+            </div>
+            <button class="sidebar-thumb w-full rounded-lg overflow-hidden relative shadow-sm border-2 border-transparent" data-sd-id="34">
+              <div class="p-2 flex flex-col items-center justify-center h-full gap-1" data-sd-id="35">
+                <div class="flex flex-wrap gap-0.5 justify-center" data-sd-id="36">
+                  <span class="px-1 bg-sage/30 rounded-full text-[6px] border border-sage/20" data-sd-id="37">Water</span>
+                  <span class="px-1 bg-sage/30 rounded-full text-[6px] border border-sage/20" data-sd-id="38">H2O</span>
+                  <span class="px-1 bg-sage/30 rounded-full text-[6px] border border-sage/20" data-sd-id="39">Life</span>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-auto relative" data-sd-id="40">
+          <button class="w-full flex items-center justify-center gap-2 py-3 border-2 border-dashed border-forest/20 rounded-xl text-forest font-bold text-sm hover:bg-olive/20 transition-colors group" id="add-slide-btn" data-sd-id="41">
+            <iconify-icon icon="lucide:plus-circle" class="text-lg group-hover:scale-110 transition-transform"></iconify-icon>
+            <span data-sd-id="42">New slide</span>
+          </button>
+          
+          <!-- New Slide Popover (Mockup) -->
+          <div class="absolute bottom-full mb-2 left-0 right-0 bg-white border border-forest/10 rounded-xl shadow-xl p-2 hidden" id="slide-types-popover" data-sd-id="43">
+            <button class="w-full text-left p-3 hover:bg-olive/20 rounded-lg flex items-center gap-3" data-sd-id="44">
+              <iconify-icon icon="lucide:check-circle" class="text-forest"></iconify-icon>
+              <span class="text-sm font-semibold" data-sd-id="45">Multiple choice</span>
+            </button>
+            <button class="w-full text-left p-3 hover:bg-olive/20 rounded-lg flex items-center gap-3" data-sd-id="46">
+              <iconify-icon icon="lucide:cloud" class="text-forest"></iconify-icon>
+              <span class="text-sm font-semibold" data-sd-id="47">Word cloud</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER: Audience Preview -->
+      <main class="flex-1 bg-cream flex flex-col items-center justify-center p-12 overflow-auto" data-sd-id="48">
+        <div class="w-full max-w-5xl flex flex-col gap-8 animate-fade" data-sd-id="49">
+          <div class="flex items-center justify-between" data-sd-id="50">
+            <span class="text-xs font-bold uppercase tracking-widest text-muted/60" data-sd-id="51">Audience View Preview</span>
+            <div class="flex gap-4 text-muted" data-sd-id="52">
+               <iconify-icon icon="lucide:monitor"></iconify-icon>
+               <iconify-icon icon="lucide:smartphone"></iconify-icon>
+            </div>
+          </div>
+          
+          <div class="preview-card w-full bg-white rounded-[2rem] p-12 flex flex-col border border-forest/5 relative overflow-hidden" data-sd-id="53">
+            <!-- Watermark -->
+            <div class="absolute top-8 left-8 text-forest opacity-10 font-black tracking-tighter text-2xl" data-sd-id="54">SipNena</div>
+            
+            <div class="flex-1 flex flex-col items-center justify-center text-center gap-12" data-sd-id="55">
+              <h1 class="text-4xl md:text-5xl font-extrabold text-forest leading-tight max-w-3xl" data-sd-id="56">
+                What is H2O commonly called?
+              </h1>
+              
+              <div class="grid grid-cols-2 gap-4 w-full max-w-4xl" data-sd-id="57">
+                <div class="bg-forest p-6 rounded-2xl flex items-center gap-4 text-white shadow-lg border-2 border-forest" data-sd-id="58">
+                  <span class="w-10 h-10 flex items-center justify-center rounded-lg bg-white/20 font-bold text-xl" data-sd-id="59">A</span>
+                  <span class="text-2xl font-bold" data-sd-id="60">Water</span>
+                  <iconify-icon icon="lucide:check" class="ml-auto text-3xl"></iconify-icon>
+                </div>
+                <div class="bg-white p-6 rounded-2xl flex items-center gap-4 text-forest border-2 border-forest/10" data-sd-id="61">
+                  <span class="w-10 h-10 flex items-center justify-center rounded-lg bg-olive font-bold text-xl" data-sd-id="62">B</span>
+                  <span class="text-2xl font-bold" data-sd-id="63">Oxygen</span>
+                </div>
+                <div class="bg-white p-6 rounded-2xl flex items-center gap-4 text-forest border-2 border-forest/10" data-sd-id="64">
+                  <span class="w-10 h-10 flex items-center justify-center rounded-lg bg-olive font-bold text-xl" data-sd-id="65">C</span>
+                  <span class="text-2xl font-bold" data-sd-id="66">Salt</span>
+                </div>
+                <div class="bg-white p-6 rounded-2xl flex items-center gap-4 text-forest border-2 border-forest/10" data-sd-id="67">
+                  <span class="w-10 h-10 flex items-center justify-center rounded-lg bg-olive font-bold text-xl" data-sd-id="68">D</span>
+                  <span class="text-2xl font-bold" data-sd-id="69">Iron</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="absolute bottom-8 right-8 flex items-center gap-2 text-muted font-bold text-sm" data-sd-id="70">
+              <iconify-icon icon="lucide:users"></iconify-icon>
+              <span data-sd-id="71">0 Participants</span>
+            </div>
+          </div>
+
+          <div class="flex justify-center" data-sd-id="72">
+            <p class="text-sm text-muted" data-sd-id="73">This is exactly what students will see on the classroom display.</p>
+          </div>
+        </div>
+      </main>
+
+      <!-- RIGHT PANEL: Content Editor -->
+      <aside class="w-[320px] bg-white border-l border-forest/10 flex flex-col shrink-0" data-sd-id="74">
+        <div class="p-5 border-b border-forest/10" data-sd-id="75">
+          <h2 class="text-lg font-extrabold text-forest" data-sd-id="76">Content</h2>
+        </div>
+        <div class="flex-1 overflow-y-auto p-5 space-y-6" data-sd-id="77">
+          <!-- Question Text -->
+          <div class="space-y-2" data-sd-id="78">
+            <label class="text-xs font-bold text-muted uppercase" data-sd-id="79">Question Prompt</label>
+            <textarea class="w-full bg-olive/20 border border-forest/10 rounded-lg p-3 text-sm min-h-[100px] resize-none focus:ring-1 focus:ring-forest" placeholder="Enter your question..." data-sd-id="80">What is H2O commonly called?</textarea>
+          </div>
+
+          <!-- Options -->
+          <div class="space-y-4" data-sd-id="81">
+            <label class="text-xs font-bold text-muted uppercase block" data-sd-id="82">Options</label>
+            
+            <!-- Option A -->
+            <div class="space-y-2" data-sd-id="83">
+              <div class="flex items-center justify-between" data-sd-id="84">
+                <span class="text-[10px] font-bold text-forest bg-sage/30 px-2 py-0.5 rounded" data-sd-id="85">Option A</span>
+                <label class="flex items-center gap-1.5 cursor-pointer" data-sd-id="86">
+                  <input type="radio" name="correct" checked="" class="accent-forest w-3 h-3" data-sd-id="87">
+                  <span class="text-[10px] font-bold text-forest" data-sd-id="88">Correct</span>
+                </label>
+              </div>
+              <input type="text" value="Water" class="w-full bg-white border border-forest/20 rounded-lg p-2.5 text-sm" data-sd-id="89">
+            </div>
+
+            <!-- Option B -->
+            <div class="space-y-2" data-sd-id="90">
+              <div class="flex items-center justify-between" data-sd-id="91">
+                <span class="text-[10px] font-bold text-muted bg-gray-100 px-2 py-0.5 rounded" data-sd-id="92">Option B</span>
+                <label class="flex items-center gap-1.5 cursor-pointer" data-sd-id="93">
+                  <input type="radio" name="correct" class="accent-forest w-3 h-3" data-sd-id="94">
+                  <span class="text-[10px] font-bold text-muted" data-sd-id="95">Correct</span>
+                </label>
+              </div>
+              <input type="text" value="Oxygen" class="w-full bg-white border border-forest/10 rounded-lg p-2.5 text-sm" data-sd-id="96">
+            </div>
+
+            <!-- Option C -->
+            <div class="space-y-2" data-sd-id="97">
+               <div class="flex items-center justify-between" data-sd-id="98">
+                <span class="text-[10px] font-bold text-muted bg-gray-100 px-2 py-0.5 rounded" data-sd-id="99">Option C</span>
+                <label class="flex items-center gap-1.5 cursor-pointer" data-sd-id="100">
+                  <input type="radio" name="correct" class="accent-forest w-3 h-3" data-sd-id="101">
+                  <span class="text-[10px] font-bold text-muted" data-sd-id="102">Correct</span>
+                </label>
+              </div>
+              <input type="text" value="Salt" class="w-full bg-white border border-forest/10 rounded-lg p-2.5 text-sm" data-sd-id="103">
+            </div>
+
+            <!-- Option D -->
+            <div class="space-y-2" data-sd-id="104">
+               <div class="flex items-center justify-between" data-sd-id="105">
+                <span class="text-[10px] font-bold text-muted bg-gray-100 px-2 py-0.5 rounded" data-sd-id="106">Option D</span>
+                <label class="flex items-center gap-1.5 cursor-pointer" data-sd-id="107">
+                  <input type="radio" name="correct" class="accent-forest w-3 h-3" data-sd-id="108">
+                  <span class="text-[10px] font-bold text-muted" data-sd-id="109">Correct</span>
+                </label>
+              </div>
+              <input type="text" value="Iron" class="w-full bg-white border border-forest/10 rounded-lg p-2.5 text-sm" data-sd-id="110">
+            </div>
+          </div>
+
+          <!-- Explanation -->
+          <div class="space-y-2 border-t border-forest/10 pt-6" data-sd-id="111">
+            <label class="text-xs font-bold text-muted uppercase" data-sd-id="112">Explanation (Optional)</label>
+            <textarea class="w-full bg-white border border-forest/10 rounded-lg p-3 text-sm min-h-[80px] resize-none" placeholder="Explain the answer to help students learn..." data-sd-id="113"></textarea>
+            <p class="text-[10px] text-muted italic" data-sd-id="114">Shown after the quiz results are revealed.</p>
+          </div>
+        </div>
+        
+        <div class="p-5 bg-olive/10 border-t border-forest/10" data-sd-id="115">
+          <button class="w-full text-xs font-bold text-forest uppercase tracking-widest flex items-center justify-center gap-2 hover:opacity-80" data-sd-id="116">
+            <iconify-icon icon="lucide:settings" class="text-base"></iconify-icon>
+            Slide Settings
+          </button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    // Simple toggle for the new slide popover
+    const addBtn = document.getElementById('add-slide-btn');
+    const popover = document.getElementById('slide-types-popover');
+
+    addBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      popover.classList.toggle('hidden');
+    });
+
+    document.addEventListener('click', () => {
+      popover.classList.add('hidden');
+    });
+  </script>
+
+</body></html>

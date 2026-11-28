@@ -111,9 +111,7 @@ test("P0 & P3 nav gating, language sync, Admin Hub, Signup hygiene, and layout a
   ).toBeVisible();
 
   await page.goto("/exam-prep");
-  await expect(
-    page.getByRole("main").locator('a[href="/past-papers"]'),
-  ).toBeVisible();
+  await expect(page.getByTestId("student-exam-prep")).toBeVisible();
   await page.goto("/live-ask");
   await expect(
     page.getByRole("main").locator('a[href="/doubts"]'),
@@ -127,7 +125,7 @@ test("P0 & P3 nav gating, language sync, Admin Hub, Signup hygiene, and layout a
     "/live-ask",
     "/me",
     "/teacher/courses",
-    "/teacher/quizzes",
+    "/teacher/exam-prep",
     "/admin",
   ]) {
     await auditLayout(page, r, "en");
@@ -138,7 +136,7 @@ test("P0 & P3 nav gating, language sync, Admin Hub, Signup hygiene, and layout a
     "/home",
     "/courses",
     "/teacher/courses",
-    "/teacher/quizzes",
+    "/teacher/exam-prep",
     "/parent",
     "/admin",
   ]) {
@@ -220,7 +218,9 @@ test("P2 Multi-question Quiz Builder, Analytics, Bank & P3 Rewards Leaderboard",
 
   await page.goto("/teacher/quizzes");
   await page.getByRole("button", { name: "English (En)" }).first().click();
-  await expect(page).toHaveURL(/\/teacher\/quizzes/);
+  await expect(page).toHaveURL(/\/teacher\/exam-prep/);
+  await expect(page.getByTestId("teacher-exam-prep")).toBeVisible();
+  await page.getByTestId("teacher-exam-prep-tab-quizzes").click();
   await expect(page.getByTestId("teacher-quiz-list")).toBeVisible();
 
   await page
@@ -244,7 +244,7 @@ test("P2 Multi-question Quiz Builder, Analytics, Bank & P3 Rewards Leaderboard",
   await page.getByTestId("teacher-quiz-save-btn").click();
   await expect(page.getByTestId("teacher-quiz-edit")).toHaveCount(0);
 
-  await page.getByRole("button", { name: /Question Bank/i }).click();
+  await page.getByTestId("teacher-exam-prep-tab-bank").click();
   await expect(page.locator("main ul li").first()).toBeVisible();
 
   await page.goto("/me");

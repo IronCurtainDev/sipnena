@@ -24,6 +24,18 @@ const USERS = [
     email: "member@example.com",
     role: "user",
   },
+  {
+    id: "00000000-0000-4000-8000-000000000004",
+    name: "Nimali Teacher",
+    email: "teacher@example.com",
+    role: "teacher,user",
+  },
+  {
+    id: "00000000-0000-4000-8000-000000000005",
+    name: "Kasun Student",
+    email: "student@example.com",
+    role: "user",
+  },
 ];
 
 const ORG = {
@@ -111,6 +123,8 @@ async function main() {
     console.log("  admin@example.com   (admin)");
     console.log("  support@example.com (support)");
     console.log("  member@example.com  (user)");
+    console.log("  teacher@example.com (teacher+user) — AiyoQuiz host");
+    console.log("  student@example.com (user) — AiyoQuiz join");
     console.log("Organization: Acme Corporation (acme-corp)");
   } finally {
     await rm(tempPath, { force: true }).catch(() => undefined);

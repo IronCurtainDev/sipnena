@@ -25,7 +25,8 @@ function sortSessions(sessions: TeacherLiveSession[]) {
 }
 
 export function TeacherScheduleScreen() {
-  const [lang, setLang] = useSipNenaLanguage();
+  const lang = "en" as const;
+  const setLang = () => {};
   const { state, update } = usePrototypeState();
   const { toast, showToast } = useToastMessage();
   const copy = TEACHER_EXTRA_COPY[lang];

@@ -28,7 +28,8 @@ import { TEACHER_COPY } from "./strings";
 const DAY_ORDER = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] as const;
 
 export function TeacherStudioHomeScreen() {
-  const [lang, setLang] = useSipNenaLanguage();
+  const lang = "en" as const;
+  const setLang = () => {};
   const { state } = usePrototypeState();
   const { store } = useCoursesStore();
   const copy = TEACHER_COPY[lang];
@@ -260,7 +261,7 @@ export function TeacherStudioHomeScreen() {
         </Link>
 
         <Link
-          to="/teacher/quizzes"
+          to="/teacher/exam-prep"
           className="group rounded-3xl border border-teal-200 bg-white p-5 shadow-xs transition hover:border-[#0B3B3C]"
         >
           <ClipboardList className="h-6 w-6 text-[#0B3B3C]" />

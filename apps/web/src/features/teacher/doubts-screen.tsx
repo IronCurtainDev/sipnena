@@ -9,7 +9,8 @@ import { usePrototypeState } from "@/lib/prototype-state";
 import { TEACHER_COPY } from "./strings";
 
 export function TeacherDoubtsScreen() {
-  const [lang, setLang] = useSipNenaLanguage();
+  const lang = "en" as const;
+  const setLang = () => {};
   const { state, replyToDoubt } = usePrototypeState();
   const { toast, showToast } = useToastMessage();
   const copy = TEACHER_COPY[lang];

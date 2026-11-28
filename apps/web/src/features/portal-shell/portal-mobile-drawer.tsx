@@ -114,6 +114,8 @@ export function PortalMobileDrawer({
                   <Link
                     key={item.to}
                     to={item.to}
+                    target={item.newTab ? "_blank" : undefined}
+                    rel={item.newTab ? "noreferrer" : undefined}
                     onClick={() => {
                       onNavClick();
                       onClose();

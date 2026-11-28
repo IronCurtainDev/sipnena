@@ -83,6 +83,7 @@ it("seeds the built-in roles over existing users", async () => {
   expect(roles.map(({ name, system }) => ({ name, system }))).toEqual([
     { name: "admin", system: true },
     { name: "support", system: false },
+    { name: "teacher", system: true },
     { name: "user", system: true },
   ]);
   expect(roles.find((role) => role.name === "support")?.permissions).toEqual([

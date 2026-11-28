@@ -105,6 +105,11 @@ export const TeacherQuizzesPage = lazyRouteComponent(
   "TeacherQuizzesPage",
 );
 
+export const TeacherExamPrepPage = lazyRouteComponent(
+  () => import("./routes/portals"),
+  "TeacherExamPrepPage",
+);
+
 export const TeacherDoubtsPage = lazyRouteComponent(
   () => import("./routes/portals"),
   "TeacherDoubtsPage",
@@ -118,6 +123,21 @@ export const TeacherSchedulePage = lazyRouteComponent(
 export const TeacherProfilePage = lazyRouteComponent(
   () => import("./routes/portals"),
   "TeacherProfilePage",
+);
+
+export const AiyoQuizStudioPage = lazyRouteComponent(
+  () => import("./routes/aiyoquiz"),
+  "AiyoQuizStudioPage",
+);
+
+export const AiyoQuizJoinPage = lazyRouteComponent(
+  () => import("./routes/aiyoquiz"),
+  "AiyoQuizJoinPage",
+);
+
+export const AiyoQuizPlayPage = lazyRouteComponent(
+  () => import("./routes/aiyoquiz"),
+  "AiyoQuizPlayPage",
 );
 
 export const AdminPaymentsPage = lazyRouteComponent(

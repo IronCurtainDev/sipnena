@@ -13,7 +13,6 @@ import { MySubjectsSection, NewCoursesSection } from "./courses-and-subjects";
 import {
   TimetableWidget,
   StudyTipWidget,
-  TermProgressWidget,
   MobileSupportStrip,
 } from "./timetable-progress-widgets";
 import { HOME_STRINGS } from "./strings";
@@ -223,9 +222,6 @@ export function SipNenaHomeScreen() {
                 onJoinSession={() => void navigate({ to: "/lesson" })}
               />
               <StudyTipWidget lang={lang} />
-              <div className="sm:col-span-2 lg:col-span-1">
-                <TermProgressWidget lang={lang} />
-              </div>
             </aside>
           </div>
         </main>

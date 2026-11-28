@@ -20,6 +20,7 @@ import { adminTargetGuard } from "./modules/access/admin-target.guard";
 import { roleAssignmentGuard } from "./modules/access/role-assignment.guard";
 import { adminAuthAudit } from "./modules/admin/admin.audit";
 import { adminRoutes } from "./modules/admin/admin.routes";
+import { aiyoquizRoutes } from "./modules/aiyoquiz/aiyoquiz.routes";
 import { filesRoutes } from "./modules/files/files.routes";
 import { systemRoutes } from "./modules/system/system.routes";
 import { createRouter } from "./openapi/router";
@@ -29,13 +30,12 @@ import { AppError } from "./lib/errors";
 import type { AppEnv } from "./types/context";
 
 // Bump the minor version for additive /api/v1 changes and record them in API_CHANGELOG.md.
-const OPENAPI_VERSION = "1.4.0";
+const OPENAPI_VERSION = "1.5.0";
 
-// Telescope is a local debugging tool only; the dashboard is guarded by
-// developmentOnly middleware. Disable at module level so hono-telescope does
-// not throw when deployed to staging or production without dashboard creds.
+// Telescope is a local debugging tool only. Routes are gated by developmentOnly
+// so staging/production never serve the dashboard even if enabled here.
 const telescope = createTelescope({
-  enabled: false,
+  enabled: true,
   storage: memoryStorage({ maxEntries: 500 }),
   dashboardPath: "/api/telescope",
   ignorePaths: ["/api/telescope", "/api/docs", "/api/openapi.json"],
@@ -168,6 +168,7 @@ export function createApp() {
     .use("/api/v1/*", idempotencyMiddleware)
     .route("/api/v1/access", accessRoutes)
     .route("/api/v1/admin", adminRoutes)
+    .route("/api/v1/aiyoquiz", aiyoquizRoutes)
     .route("/api/v1/files", filesRoutes);
 
   app.doc31("/api/openapi.json", {

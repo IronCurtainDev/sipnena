@@ -16,7 +16,8 @@ import { AssignmentMarkingPanel } from "./assignment-marking-panel";
 import { AssignmentPublishedList } from "./assignment-published-list";
 
 export function TeacherAssignmentsScreen() {
-  const [lang, setLang] = useSipNenaLanguage();
+  const lang = "en" as const;
+  const setLang = () => {};
   const { store } = useCoursesStore();
   const { toast, showToast } = useToastMessage();
   const t = ASSIGN_COPY[lang];

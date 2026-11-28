@@ -39,11 +39,26 @@ export const apiKeyMiddleware = createMiddleware<AppEnv>(async (c, next) => {
       503,
     );
   }
-  if (!accepted.includes(c.req.header(API_KEY_HEADER) ?? "")) {
+  const provided =
+    c.req.header(API_KEY_HEADER) ??
+    // Browser WebSocket upgrades cannot set custom headers; allow the key on
+    // the AiyoQuiz live path only.
+    (isAiyoLiveUpgrade(c.req.raw)
+      ? new URL(c.req.url).searchParams.get(API_KEY_HEADER)
+      : null) ??
+    "";
+  if (!accepted.includes(provided)) {
     throw new AppError("INVALID_API_KEY", "A valid API key is required", 401);
   }
   await next();
 });
+
+function isAiyoLiveUpgrade(request: Request) {
+  if (request.headers.get("Upgrade")?.toLowerCase() !== "websocket") {
+    return false;
+  }
+  return /^\/api\/v1\/aiyoquiz\/live\//.test(new URL(request.url).pathname);
+}
 
 // Installed mobile builds keep their key until users update, so rotation adds
 // the new key to API_KEYS and removes the old one only after old builds expire.

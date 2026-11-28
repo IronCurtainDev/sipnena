@@ -22,7 +22,8 @@ import { TeacherCourseCard } from "./teacher-course-card";
 type StatusFilter = "all" | PublishStatus;
 
 export function TeacherCoursesLibraryScreen() {
-  const [lang, setLang] = useSipNenaLanguage();
+  const lang = "en" as const;
+  const setLang = () => {};
   const { store } = useCoursesStore();
   const { toast, showToast } = useToastMessage();
   const navigate = useNavigate();

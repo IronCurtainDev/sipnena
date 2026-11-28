@@ -7,6 +7,7 @@ import {
   type YoutubePlayer,
 } from "@/lib/youtube";
 import { formatVideoTime } from "./video-player-controls";
+import { YoutubeQualityMenu } from "./youtube-quality-menu";
 
 interface YoutubeLessonEmbedProps {
   src: string;
@@ -28,6 +29,8 @@ export function YoutubeLessonEmbed({
   const [seconds, setSeconds] = useState(0);
   const [totalSeconds, setTotalSeconds] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [qualityLevels, setQualityLevels] = useState<string[]>([]);
+  const [currentQuality, setCurrentQuality] = useState("auto");
 
   const videoId = parseYoutubeVideoId(src);
   const poster = videoId
@@ -65,13 +68,24 @@ export function YoutubeLessonEmbed({
               setReady(true);
               const duration = Math.floor(event.target.getDuration());
               if (duration > 0) setTotalSeconds(duration);
+              const levels = event.target.getAvailableQualityLevels?.() ?? [];
+              if (levels.length > 0) setQualityLevels(levels);
+              const q = event.target.getPlaybackQuality?.();
+              if (q) setCurrentQuality(q);
               if (isPlayingRef.current) event.target.playVideo();
               else event.target.pauseVideo();
             },
             onStateChange: (event) => {
+              const levels = event.target.getAvailableQualityLevels?.() ?? [];
+              if (levels.length > 0) setQualityLevels(levels);
+              const q = event.target.getPlaybackQuality?.();
+              if (q) setCurrentQuality(q);
               if (event.data === YT.PlayerState.ENDED && isPlayingRef.current) {
                 onTogglePlayRef.current();
               }
+            },
+            onPlaybackQualityChange: (event) => {
+              if (event.data) setCurrentQuality(event.data);
             },
           },
         });
@@ -239,18 +253,28 @@ export function YoutubeLessonEmbed({
           <span className="text-sm font-semibold tabular-nums">
             {formatVideoTime(seconds)} / {formatVideoTime(totalSeconds)}
           </span>
-          <button
-            type="button"
-            onClick={toggleFullscreen}
-            className="ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-xl hover:bg-white/10"
-            aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
-          >
-            {isFullscreen ? (
-              <Minimize2 className="h-5 w-5" aria-hidden="true" />
-            ) : (
-              <Maximize2 className="h-5 w-5" aria-hidden="true" />
-            )}
-          </button>
+          <div className="ml-auto flex items-center gap-1">
+            <YoutubeQualityMenu
+              levels={qualityLevels}
+              currentQuality={currentQuality}
+              onSelectQuality={(level) => {
+                playerRef.current?.setPlaybackQuality?.(level);
+                setCurrentQuality(level);
+              }}
+            />
+            <button
+              type="button"
+              onClick={toggleFullscreen}
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl hover:bg-white/10"
+              aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
+            >
+              {isFullscreen ? (
+                <Minimize2 className="h-5 w-5" aria-hidden="true" />
+              ) : (
+                <Maximize2 className="h-5 w-5" aria-hidden="true" />
+              )}
+            </button>
+          </div>
         </div>
       </div>
     </div>

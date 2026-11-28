@@ -10,7 +10,6 @@ export interface HomeStrings {
   langGroupAria: string;
   examFocusTitle: string;
   examFocusDesc: string;
-  termBadge: string;
   greetingTitle: string;
   greetingBilingualSub: string;
   heroSubtitle: string;
@@ -61,9 +60,6 @@ export interface HomeStrings {
   tt2_sub: string;
   studyTipPrefix: string;
   studyTipText: string;
-  termProgressTitle: string;
-  targetWeekLabel: string;
-  termProgressDesc: string;
   statusOpeningLesson: string;
   statusOpeningSubject: string;
   statusOpeningCourse: string;
