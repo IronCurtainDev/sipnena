@@ -65,6 +65,7 @@ export const mutationGuard = createMiddleware<AppEnv>(async (c, next) => {
   // verified address before an authenticated user may mutate state.
   if (
     c.env.ENVIRONMENT !== "development" &&
+    c.env.EMAIL_MODE === "resend" &&
     !c.get("session").user.emailVerified
   ) {
     throw new AppError(

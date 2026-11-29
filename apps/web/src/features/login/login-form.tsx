@@ -60,14 +60,16 @@ export function LoginForm({ t, selectedLang, onCreateAccountClick }: Props) {
           return;
         }
 
-        checkAuth(
+        const signInData = checkAuth(
           await authClient.signIn.email({ email, password, callbackURL }),
-        );
+        ) as { user?: { role?: string | null } } | undefined;
         queryClient.clear();
         setStatusMsg({ type: "success", text: t.loginSuccessMsg });
         setTimeout(() => {
           if (destination && destination !== "/") {
             window.location.assign(destination);
+          } else if (signInData?.user?.role === "teacher") {
+            void navigate({ to: "/teacher" });
           } else {
             void navigate({ to: "/account" });
           }
