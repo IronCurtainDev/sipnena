@@ -71,6 +71,7 @@ export async function createQuiz(
         ownerUserId,
         title: input.title,
         grade: input.grade,
+        learnerGroup: input.learnerGroup,
         subject: input.subject,
         status: input.status,
         joinCode: generateJoinCode(),
@@ -96,12 +97,14 @@ export async function updateOwnQuiz(
   const patch: {
     title?: string;
     grade?: number;
+    learnerGroup?: string;
     subject?: string;
     status?: string;
     updatedAt: string;
   } = { updatedAt: nowIso() };
   if (input.title !== undefined) patch.title = input.title;
   if (input.grade !== undefined) patch.grade = input.grade;
+  if (input.learnerGroup !== undefined) patch.learnerGroup = input.learnerGroup;
   if (input.subject !== undefined) patch.subject = input.subject;
   if (input.status !== undefined) patch.status = input.status;
   await updateQuiz(env.DB, quizId, patch);

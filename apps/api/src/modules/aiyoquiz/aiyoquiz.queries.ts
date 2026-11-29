@@ -48,6 +48,7 @@ function publicQuiz(
     id: row.id,
     title: row.title,
     grade: row.grade as AiyoQuiz["grade"],
+    learnerGroup: row.learnerGroup === "adult" ? "adult" : "school",
     subject: row.subject as AiyoQuiz["subject"],
     status: row.status as AiyoQuiz["status"],
     joinCode: row.joinCode,
@@ -77,7 +78,11 @@ function publicQuestion(row: typeof aiyoQuestion.$inferSelect): AiyoQuestion {
 export async function listOwnQuizzes(
   d1: D1Database,
   ownerUserId: string,
-  input: PaginationRequest & { grade?: number; subject?: string },
+  input: PaginationRequest & {
+    grade?: number;
+    learnerGroup?: string;
+    subject?: string;
+  },
 ) {
   const cursor = input.cursor ? decodeCursor(input.cursor) : null;
   const pageFilter = cursor
@@ -85,6 +90,9 @@ export async function listOwnQuizzes(
     : undefined;
   const filters = [eq(aiyoQuiz.ownerUserId, ownerUserId), pageFilter];
   if (input.grade !== undefined) filters.push(eq(aiyoQuiz.grade, input.grade));
+  if (input.learnerGroup) {
+    filters.push(eq(aiyoQuiz.learnerGroup, input.learnerGroup));
+  }
   if (input.subject) filters.push(eq(aiyoQuiz.subject, input.subject));
 
   const rows = await createDb(d1)

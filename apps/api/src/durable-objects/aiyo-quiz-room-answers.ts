@@ -23,7 +23,13 @@ export function applyMcqAnswer(
   const question = state.questions[state.questionIndex];
   const player = state.players[userId];
   if (!question || !player || questionKind(question) !== "mcq") return null;
-  const elapsedMs = Math.max(0, now - (state.questionStartedAt ?? now));
+  if (
+    state.questionStartedAt === null ||
+    now < state.questionStartedAt
+  ) {
+    return null;
+  }
+  const elapsedMs = Math.max(0, now - state.questionStartedAt);
   const award = mcqAward(question, optionIndex, elapsedMs);
   if (!award) return null;
   state.answers[userId] = { optionIndex, elapsedMs };

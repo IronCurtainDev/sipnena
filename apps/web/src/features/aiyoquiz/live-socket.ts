@@ -26,6 +26,7 @@ export type LiveMessage =
       kind: "mcq" | "word_cloud";
       prompt: string;
       options: string[];
+      opensAt: number;
       endsAt: number;
       serverNow: number;
       fasterAnswers?: boolean;

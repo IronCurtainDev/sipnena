@@ -39,7 +39,8 @@ export function questionPayload(state: RoomState, userId?: string) {
   const question = state.questions[state.questionIndex];
   if (!question || state.questionStartedAt === null) return null;
   const kind = questionKind(question);
-  const endsAt = state.questionStartedAt + state.questionSeconds * 1000;
+  const opensAt = state.questionStartedAt;
+  const endsAt = opensAt + state.questionSeconds * 1000;
   const answer = userId ? state.answers[userId] : undefined;
   return {
     type: "question" as const,
@@ -48,6 +49,7 @@ export function questionPayload(state: RoomState, userId?: string) {
     kind,
     prompt: question.prompt,
     options: kind === "mcq" ? question.options : [],
+    opensAt,
     endsAt,
     serverNow: Date.now(),
     fasterAnswers: kind === "mcq" && questionScoreRule(question).fasterAnswers,

@@ -110,7 +110,7 @@ export function AiyoBuilderRail({
 
   return (
     <aside
-      className="flex w-full shrink-0 flex-col border-[var(--as-line)] bg-white lg:w-60 lg:border-r"
+      className="flex min-h-0 w-full shrink-0 flex-col border-[var(--as-line)] bg-white lg:w-60 lg:border-r"
       data-testid="aiyoquiz-builder-rail"
     >
       <div
@@ -153,11 +153,11 @@ export function AiyoBuilderRail({
         ) : null}
       </div>
 
-      <ul className="flex gap-2.5 overflow-x-auto p-3 lg:flex-1 lg:flex-col lg:overflow-y-auto">
+      <ul className="flex flex-1 flex-col gap-2.5 overflow-y-auto p-3">
         {thumbs.map((thumb, order) => {
           const active = samePick(selected, thumb.pick);
           return (
-            <li key={thumb.key} className="min-w-[10.5rem] shrink-0 lg:min-w-0">
+            <li key={thumb.key} className="min-w-0">
               <button
                 type="button"
                 className={`w-full rounded-xl border bg-white p-2.5 text-left transition-colors ${

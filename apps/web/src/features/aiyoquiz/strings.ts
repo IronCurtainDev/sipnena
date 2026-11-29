@@ -56,6 +56,7 @@ export type AiyoCopy = {
   answerLocked: string;
   yourRank: string;
   wordPrompt: string;
+  wordDuplicate: string;
   answered: string;
   points: string;
   teacherHome: string;
@@ -69,12 +70,13 @@ export type AiyoCopy = {
   markCorrect: string;
   waitingPlayers: string;
   waitingPodium: string;
+  getReady: string;
 };
 
 export const AIYO_COPY: { en: AiyoCopy } = {
   en: {
     title: "AiyoQuiz",
-    subtitle: "Live classroom quizzes for Grades 6–11",
+    subtitle: "Live classroom quizzes for school and adult learning",
     library: "My quizzes",
     create: "New quiz",
     importJson: "Import from JSON",
@@ -132,6 +134,7 @@ export const AIYO_COPY: { en: AiyoCopy } = {
     answerLocked: "Answer locked",
     yourRank: "You are",
     wordPrompt: "Add a word",
+    wordDuplicate: "You already added that",
     answered: "Answered",
     points: "Points",
     teacherHome: "Teacher home",
@@ -144,6 +147,7 @@ export const AIYO_COPY: { en: AiyoCopy } = {
     deleteSlide: "Delete slide",
     markCorrect: "Mark as correct",
     waitingPlayers: "Waiting for players to join...",
-    waitingPodium: "Waiting for podium…",
+    waitingPodium: "Waiting for your teacher…",
+    getReady: "Get ready…",
   },
 };

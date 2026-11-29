@@ -37,7 +37,7 @@ export function AiyoBuilderContentPanel({
 
   return (
     <aside
-      className="flex w-full shrink-0 flex-col gap-5 overflow-y-auto border-[var(--as-line)] bg-white p-4 lg:w-[24rem] lg:border-l"
+      className="flex min-h-0 w-full shrink-0 flex-col gap-5 overflow-y-auto border-[var(--as-line)] bg-white p-4 pb-24 lg:w-[24rem] lg:border-l lg:pb-4"
       data-testid="aiyoquiz-content-panel"
     >
       <div className="space-y-1.5">

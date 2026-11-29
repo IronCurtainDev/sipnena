@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import type { AiyoGrade, AiyoQuiz } from "@repo/contracts";
 import { FileJson, Plus, RefreshCw } from "lucide-react";
+import type { AudienceFilter } from "./catalogue";
 import { AiyoQuizFilterBar, type QuizStatusFilter } from "./quiz-filter-bar";
 import { AiyoQuizLibraryCard } from "./quiz-library-card";
 import type { AiyoCopy } from "./strings";
@@ -11,6 +12,12 @@ type QuizLibraryProps = {
   copy: AiyoCopy;
   studio: AiyoStudioCopy;
   quizzes: AiyoQuiz[];
+  audience: AudienceFilter;
+  gradeFilter: "all" | AiyoGrade;
+  subjectFilter: "all" | AiyoSubject;
+  onAudience: (value: AudienceFilter) => void;
+  onGradeFilter: (value: "all" | AiyoGrade) => void;
+  onSubjectFilter: (value: "all" | AiyoSubject) => void;
   busyId?: string | null;
   statusBusyId?: string | null;
   refreshing?: boolean;
@@ -32,6 +39,12 @@ export function AiyoQuizLibrary({
   copy,
   studio,
   quizzes,
+  audience,
+  gradeFilter,
+  subjectFilter,
+  onAudience,
+  onGradeFilter,
+  onSubjectFilter,
   busyId,
   statusBusyId,
   refreshing,
@@ -49,10 +62,6 @@ export function AiyoQuizLibrary({
   onDelete,
 }: QuizLibraryProps) {
   const [statusFilter, setStatusFilter] = useState<QuizStatusFilter>("all");
-  const [gradeFilter, setGradeFilter] = useState<"all" | AiyoGrade>("all");
-  const [subjectFilter, setSubjectFilter] = useState<"all" | AiyoSubject>(
-    "all",
-  );
   const [search, setSearch] = useState("");
 
   const counts = useMemo(() => {
@@ -71,9 +80,6 @@ export function AiyoQuizLibrary({
     const query = search.trim().toLowerCase();
     return quizzes.filter((quiz) => {
       if (statusFilter !== "all" && quiz.status !== statusFilter) return false;
-      if (gradeFilter !== "all" && quiz.grade !== gradeFilter) return false;
-      if (subjectFilter !== "all" && quiz.subject !== subjectFilter)
-        return false;
       if (
         query &&
         !quiz.title.toLowerCase().includes(query) &&
@@ -83,18 +89,20 @@ export function AiyoQuizLibrary({
       }
       return true;
     });
-  }, [quizzes, statusFilter, gradeFilter, subjectFilter, search]);
+  }, [quizzes, statusFilter, search]);
 
   const hasFilters =
     statusFilter !== "all" ||
+    audience !== "all" ||
     gradeFilter !== "all" ||
     subjectFilter !== "all" ||
     search.trim().length > 0;
 
   const resetFilters = () => {
     setStatusFilter("all");
-    setGradeFilter("all");
-    setSubjectFilter("all");
+    onAudience("all");
+    onGradeFilter("all");
+    onSubjectFilter("all");
     setSearch("");
   };
 
@@ -159,23 +167,25 @@ export function AiyoQuizLibrary({
         </div>
       </div>
 
-      {quizzes.length > 0 ? (
+      {quizzes.length > 0 || hasFilters ? (
         <AiyoQuizFilterBar
           copy={copy}
           studio={studio}
           counts={counts}
           statusFilter={statusFilter}
+          audience={audience}
           gradeFilter={gradeFilter}
           subjectFilter={subjectFilter}
           search={search}
           onStatusFilter={setStatusFilter}
-          onGradeFilter={setGradeFilter}
-          onSubjectFilter={setSubjectFilter}
+          onAudience={onAudience}
+          onGradeFilter={onGradeFilter}
+          onSubjectFilter={onSubjectFilter}
           onSearch={setSearch}
         />
       ) : null}
 
-      {!quizzes.length ? (
+      {!quizzes.length && !hasFilters ? (
         <div className="flex flex-col items-center justify-center gap-4 rounded-2xl border border-dashed border-[var(--as-line)] bg-white p-12 text-center">
           <p className="max-w-md text-lg font-medium text-[var(--as-muted)]">
             {copy.empty}
@@ -216,6 +226,9 @@ export function AiyoQuizLibrary({
         </div>
       ) : (
         <>
+          <p className="text-sm font-medium text-[var(--as-muted)]">
+            {studio.showingCount.replace("{count}", String(filtered.length))}
+          </p>
           <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
             {filtered.map((quiz) => (
               <AiyoQuizLibraryCard

@@ -1,6 +1,7 @@
 import { z } from "zod";
 
-export const AIYO_GRADES = [6, 7, 8, 9, 10, 11] as const;
+export const AIYO_GRADES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] as const;
+export const AIYO_LEARNER_GROUPS = ["school", "adult"] as const;
 export const AIYO_QUIZ_STATUSES = ["draft", "ready"] as const;
 export const AIYO_QUESTION_KINDS = ["mcq", "word_cloud"] as const;
 export const AIYO_SESSION_STATUSES = ["lobby", "live", "ended"] as const;
@@ -24,29 +25,65 @@ export const AIYO_AVATARS = [
 export const aiyoAvatarSchema = z.enum(AIYO_AVATARS).meta({ id: "AiyoAvatar" });
 
 export const AIYO_SUBJECTS = [
+  "Sinhala",
+  "Tamil",
   "Science",
   "Mathematics",
   "English",
   "History",
   "Geography",
+  "Civic Education",
+  "Health and Physical Education",
+  "Aesthetics",
+  "Art",
+  "Music",
+  "Dance",
+  "Drama",
   "ICT",
+  "Agriculture",
+  "Design and Technology",
   "Buddhism",
+  "Hinduism",
+  "Christianity",
+  "Islam",
+  "Physics",
+  "Chemistry",
+  "Biology",
+  "Accounting",
+  "Business Studies",
+  "Economics",
+  "General English",
+  "Digital Skills",
+  "Career Skills",
+  "Life Skills",
+  "General Knowledge",
   "Other",
 ] as const;
 
 const aiyoGradeLiteralSchema = z.union([
+  z.literal(1),
+  z.literal(2),
+  z.literal(3),
+  z.literal(4),
+  z.literal(5),
   z.literal(6),
   z.literal(7),
   z.literal(8),
   z.literal(9),
   z.literal(10),
   z.literal(11),
+  z.literal(12),
+  z.literal(13),
 ]);
 
 export const aiyoGradeSchema = z.coerce
   .number()
   .pipe(aiyoGradeLiteralSchema)
   .meta({ id: "AiyoGrade" });
+
+export const aiyoLearnerGroupSchema = z
+  .enum(AIYO_LEARNER_GROUPS)
+  .meta({ id: "AiyoLearnerGroup" });
 
 export const aiyoQuestionInputSchema = z
   .object({
@@ -122,6 +159,7 @@ export const aiyoQuizSchema = z
     id: z.string().min(1),
     title: z.string().min(1).max(200),
     grade: aiyoGradeSchema,
+    learnerGroup: aiyoLearnerGroupSchema.default("school"),
     subject: z.enum(AIYO_SUBJECTS),
     status: z.enum(AIYO_QUIZ_STATUSES),
     joinCode: z.string().length(6),
@@ -164,6 +202,7 @@ export const aiyoLiveResultSchema = z
 
 export type AiyoAvatar = z.infer<typeof aiyoAvatarSchema>;
 export type AiyoGrade = z.infer<typeof aiyoGradeSchema>;
+export type AiyoLearnerGroup = z.infer<typeof aiyoLearnerGroupSchema>;
 export type AiyoQuestionInput = z.infer<typeof aiyoQuestionInputSchema>;
 export type AiyoQuestion = z.infer<typeof aiyoQuestionSchema>;
 export type AiyoQuiz = z.infer<typeof aiyoQuizSchema>;

@@ -5,6 +5,7 @@ import {
   AIYO_SUBJECTS,
   aiyoAvatarSchema,
   aiyoGradeSchema,
+  aiyoLearnerGroupSchema,
   aiyoQuestionInputSchema,
 } from "./schemas";
 
@@ -29,6 +30,7 @@ export const aiyoJoinCodeParamsSchema = z
 export const aiyoQuizListQuerySchema = paginationRequestSchema
   .extend({
     grade: aiyoGradeSchema.optional(),
+    learnerGroup: aiyoLearnerGroupSchema.optional(),
     subject: z.enum(AIYO_SUBJECTS).optional(),
   })
   .meta({ id: "AiyoQuizListQuery" });
@@ -37,6 +39,7 @@ export const createAiyoQuizRequestSchema = z
   .object({
     title: z.string().trim().min(1).max(200),
     grade: aiyoGradeSchema,
+    learnerGroup: aiyoLearnerGroupSchema.default("school"),
     subject: z.enum(AIYO_SUBJECTS),
     status: z.enum(AIYO_QUIZ_STATUSES).default("draft"),
     questions: z.array(aiyoQuestionInputSchema).min(1).max(40),
@@ -47,6 +50,7 @@ export const updateAiyoQuizRequestSchema = z
   .object({
     title: z.string().trim().min(1).max(200).optional(),
     grade: aiyoGradeSchema.optional(),
+    learnerGroup: aiyoLearnerGroupSchema.optional(),
     subject: z.enum(AIYO_SUBJECTS).optional(),
     status: z.enum(AIYO_QUIZ_STATUSES).optional(),
     questions: z.array(aiyoQuestionInputSchema).min(1).max(40).optional(),

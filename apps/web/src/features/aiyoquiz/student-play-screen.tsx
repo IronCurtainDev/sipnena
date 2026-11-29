@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { getAiyoJoinInfo } from "./api";
-import type { AiyoWord, LiveMessage } from "./live-socket";
+import type { LiveMessage } from "./live-socket";
 import { openAiyoLiveSocket } from "./live-socket";
 import { PlayerBody } from "./player-panels";
 import {
@@ -27,7 +27,6 @@ export function StudentAiyoPlayScreen({ joinCode }: StudentPlayProps) {
   const [picked, setPicked] = useState<number | null>(null);
   const [word, setWord] = useState("");
   const [sentWords, setSentWords] = useState<string[]>([]);
-  const [cloud, setCloud] = useState<AiyoWord[]>([]);
   const [points, setPoints] = useState<number | null>(null);
   const [phase, setPhase] = useState<ConnectionPhase>("connecting");
   const [retryKey, setRetryKey] = useState(0);
@@ -69,24 +68,25 @@ export function StudentAiyoPlayScreen({ joinCode }: StudentPlayProps) {
         if (next.type === "answer_ack") {
           if (typeof next.points === "number") setPoints(next.points);
           if (next.word) {
-            setSentWords((current) =>
-              current.includes(next.word!) ? current : [...current, next.word!],
-            );
+            const added = next.word;
+            setSentWords((current) => {
+              const key = added.toLocaleLowerCase();
+              if (current.some((item) => item.toLocaleLowerCase() === key)) {
+                return current;
+              }
+              return [...current, added];
+            });
             setWord("");
           }
           return;
         }
-        if (next.type === "word_cloud") {
-          setCloud(next.words);
-          return;
-        }
+        if (next.type === "word_cloud") return;
         if (next.type === "answer_progress") return;
         lastTypeRef.current = next.type;
         setMessage(next);
         if (next.type === "question") {
           setPicked(next.submitted ? (next.optionIndex ?? null) : null);
           setSentWords(next.words ?? []);
-          setCloud(next.cloud ?? []);
           setPoints(null);
           setWord("");
         }
@@ -174,7 +174,6 @@ export function StudentAiyoPlayScreen({ joinCode }: StudentPlayProps) {
           points={points}
           word={word}
           sentWords={sentWords}
-          cloud={cloud}
           playerKey={ticket.playerKey}
           displayName={ticket.displayName}
           avatar={ticket.avatar}
@@ -187,6 +186,12 @@ export function StudentAiyoPlayScreen({ joinCode }: StudentPlayProps) {
           onSendWord={() => {
             const text = word.trim();
             if (!text) return;
+            const key = text.toLocaleLowerCase();
+            if (
+              sentWords.some((item) => item.toLocaleLowerCase() === key)
+            ) {
+              return;
+            }
             sendRef.current({ type: "word", text });
           }}
         />

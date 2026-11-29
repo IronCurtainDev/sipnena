@@ -63,13 +63,14 @@ export function PlayerRank({
               </span>
               <div className="relative h-11 min-w-0 flex-1 overflow-hidden rounded-md bg-[var(--as-track)]">
                 <div
-                  className={`aiyo-bar-fill absolute inset-y-0 left-0 flex items-center gap-1 px-3 ${
+                  className={`aiyo-bar-fill absolute inset-y-0 left-0 rounded-md ${
                     row.rank === 1
-                      ? "bg-[var(--as-pink)] text-white"
-                      : "bg-[var(--as-black)] text-white"
+                      ? "bg-[var(--as-pink)]/35"
+                      : "bg-[var(--as-black)]/20"
                   }`}
                   style={{ width: ready ? `${width}%` : "14%" }}
-                >
+                />
+                <div className="relative z-10 flex h-full min-w-0 items-center gap-1 px-3 text-[var(--as-ink)]">
                   <span className="truncate text-sm font-semibold">
                     {row.avatar ? `${row.avatar} ` : ""}
                     {row.displayName}

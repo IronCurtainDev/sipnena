@@ -7,9 +7,11 @@ import {
   aiyoQuizResponseSchema,
   type CreateAiyoQuizRequest,
   type JoinAiyoQuizRequest,
+  type AiyoLearnerGroup,
   type UpdateAiyoQuizRequest,
 } from "@repo/contracts";
 import { apiClient } from "@/lib/api/client";
+import type { AiyoSubject } from "./types";
 
 async function readError(response: Response) {
   try {
@@ -23,15 +25,8 @@ async function readError(response: Response) {
 export async function listAiyoQuizzes(
   query: {
     grade?: string;
-    subject?:
-      | "Science"
-      | "Mathematics"
-      | "English"
-      | "History"
-      | "Geography"
-      | "ICT"
-      | "Buddhism"
-      | "Other";
+    learnerGroup?: AiyoLearnerGroup;
+    subject?: AiyoSubject;
     cursor?: string;
   } = {},
 ) {

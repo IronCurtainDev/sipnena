@@ -13,6 +13,7 @@ export function toDuplicateQuizRequest(
   return {
     title: `${detail.title} (Copy)`.slice(0, 200),
     grade: detail.grade,
+    learnerGroup: detail.learnerGroup,
     subject: detail.subject,
     status: "draft",
     questions: detail.questions.map((q) =>

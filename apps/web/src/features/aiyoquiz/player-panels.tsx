@@ -2,11 +2,10 @@ import { Check, Users, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { AiyoMark } from "./aiyo-mark";
 import { playAiyoSfx, unlockAiyoSfx } from "./live-sfx";
-import type { AiyoWord, LiveMessage } from "./live-socket";
+import type { LiveMessage } from "./live-socket";
 import { McqPlay, WordPlay } from "./player-question-panels";
 import { PlayerRank } from "./player-rank";
 import type { AiyoCopy } from "./strings";
-import { AiyoWordCloud } from "./word-cloud-view";
 
 export function PlayerBody({
   copy,
@@ -15,7 +14,6 @@ export function PlayerBody({
   points,
   word,
   sentWords,
-  cloud,
   playerKey,
   displayName,
   avatar,
@@ -30,7 +28,6 @@ export function PlayerBody({
   points: number | null;
   word: string;
   sentWords: string[];
-  cloud: AiyoWord[];
   playerKey: string;
   displayName?: string;
   avatar?: string;
@@ -96,7 +93,6 @@ export function PlayerBody({
         prompt={message.prompt}
         word={word}
         sentWords={sentWords}
-        cloud={cloud}
         onWord={onWord}
         onSend={onSendWord}
       />
@@ -109,6 +105,7 @@ export function PlayerBody({
         prompt={message.prompt}
         options={message.options}
         picked={picked}
+        opensAt={message.opensAt}
         endsAt={message.endsAt}
         serverNow={message.serverNow}
         onPick={(index) => {
@@ -139,7 +136,9 @@ export function PlayerBody({
           </div>
         ) : null}
         {message.kind === "word_cloud" ? (
-          <AiyoWordCloud words={message.words} compact />
+          <h1 className="text-2xl font-semibold text-[var(--as-ink)]">
+            {copy.waitingPodium}
+          </h1>
         ) : (
           <h1 className="text-3xl font-semibold text-[var(--as-ink)]">
             {won ? copy.correct : copy.answerLocked}

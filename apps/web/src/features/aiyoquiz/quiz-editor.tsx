@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { AiyoGrade, AiyoQuizDetail } from "@repo/contracts";
+import type { AiyoGrade, AiyoLearnerGroup, AiyoQuizDetail } from "@repo/contracts";
 import { ConfirmDialog } from "@/components/app/confirm-dialog";
 import { AiyoBuilderCanvas } from "./builder-canvas";
 import { AiyoBuilderContentPanel } from "./builder-content-panel";
@@ -16,6 +16,10 @@ import { AiyoEditorChrome } from "./editor-chrome";
 import type { AiyoCopy } from "./strings";
 import type { AiyoStudioCopy } from "./studio-strings";
 import type { AiyoSubject } from "./types";
+import {
+  DEFAULT_SCHOOL_GRADE,
+  defaultSubjectFor,
+} from "./catalogue";
 
 export type { QuizDraft };
 
@@ -41,9 +45,15 @@ export function AiyoQuizEditor({
   onPresent,
 }: QuizEditorProps) {
   const [title, setTitle] = useState(initial?.title ?? "");
-  const [grade, setGrade] = useState<AiyoGrade>(initial?.grade ?? 8);
+  const [grade, setGrade] = useState<AiyoGrade>(
+    initial?.grade ?? DEFAULT_SCHOOL_GRADE,
+  );
+  const [learnerGroup, setLearnerGroup] = useState<AiyoLearnerGroup>(
+    initial?.learnerGroup ?? "school",
+  );
   const [subject, setSubject] = useState<AiyoSubject>(
-    initial?.subject ?? "Science",
+    initial?.subject ??
+      defaultSubjectFor(initial?.learnerGroup ?? "school", DEFAULT_SCHOOL_GRADE),
   );
   const [status, setStatus] = useState<"draft" | "ready">(
     initial?.status ?? "draft",
@@ -99,6 +109,7 @@ export function AiyoQuizEditor({
     const result = validateQuizDraft({
       title,
       grade,
+      learnerGroup,
       subject,
       status: targetStatus,
       questions,
@@ -128,6 +139,7 @@ export function AiyoQuizEditor({
         studio={studio}
         title={title}
         grade={grade}
+        learnerGroup={learnerGroup}
         subject={subject}
         status={status}
         dirty={dirty}
@@ -139,6 +151,15 @@ export function AiyoQuizEditor({
         }}
         onGrade={(next) => {
           setGrade(next);
+          setSubject(defaultSubjectFor(learnerGroup, next));
+          setDirty(true);
+        }}
+        onLearnerGroup={(next) => {
+          setLearnerGroup(next);
+          const nextGrade =
+            next === "adult" ? DEFAULT_SCHOOL_GRADE : grade || DEFAULT_SCHOOL_GRADE;
+          if (next === "adult") setGrade(DEFAULT_SCHOOL_GRADE);
+          setSubject(defaultSubjectFor(next, nextGrade));
           setDirty(true);
         }}
         onSubject={(next) => {
@@ -181,7 +202,7 @@ export function AiyoQuizEditor({
               role="tab"
               aria-selected={mobileTab === tab}
               onClick={() => setMobileTab(tab)}
-              className={`min-h-9 rounded-lg text-xs font-bold ${
+              className={`min-h-10 rounded-lg text-xs font-bold ${
                 mobileTab === tab
                   ? "bg-white text-[var(--as-ink)] shadow-xs"
                   : "text-[var(--as-muted)]"
@@ -193,7 +214,7 @@ export function AiyoQuizEditor({
         </div>
       </div>
 
-      <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
+      <div className="flex min-h-0 flex-1 flex-col pb-20 lg:flex-row lg:pb-0">
         <div
           className={`${
             mobileTab === "slides" ? "flex min-h-0 flex-1" : "hidden"
@@ -249,7 +270,7 @@ export function AiyoQuizEditor({
               onApplyTimingAll={applyTimingToAll}
             />
           ) : (
-            <aside className="w-full shrink-0 border-l border-[var(--as-line)] bg-white p-5 text-sm text-[var(--as-muted)] lg:w-[24rem]">
+            <aside className="w-full shrink-0 border-l border-[var(--as-line)] bg-white p-5 pb-24 text-sm text-[var(--as-muted)] lg:w-[24rem] lg:pb-5">
               {studio.leaderboardNote}
             </aside>
           )}

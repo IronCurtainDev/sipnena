@@ -13,6 +13,15 @@ export function createAiyoquizRoutes(
   return [
     createRoute({
       getParentRoute: () => rootRoute,
+      path: "/aiyoquiz",
+      beforeLoad: async (ctx) => {
+        await requireSession(ctx);
+        throw redirect({ to: "/aiyoquiz/studio" });
+      },
+      component: () => null,
+    }),
+    createRoute({
+      getParentRoute: () => rootRoute,
       path: "/teacher/aiyoquiz",
       beforeLoad: async (ctx) => {
         await requireSession(ctx);

@@ -20,13 +20,12 @@ import {
   parkLobbyPlayer,
 } from "./aiyo-quiz-room-players";
 import {
-  AUTO_LEADERBOARD_MS,
   emptyRoomState,
   hostEffect,
   hydrateRoomState,
   podiumRows,
+  questionCueMs,
   questionLimitSeconds,
-  shouldScheduleAutoLeaderboard,
   withQuestionKinds,
   type RoomState,
 } from "./aiyo-quiz-scoring";
@@ -148,9 +147,6 @@ export class AiyoQuizRoom extends DurableObject<Bindings> {
 
   override async alarm() {
     if (this.#state.phase === "question") await this.#showResults();
-    else if (shouldScheduleAutoLeaderboard(this.#state)) {
-      await this.#showLeaderboard();
-    }
   }
 
   async #admitPlayer(userId: string) {
@@ -178,12 +174,12 @@ export class AiyoQuizRoom extends DurableObject<Bindings> {
       await this.#end();
       return;
     }
+    const question = this.#state.questions[index];
+    const cueMs = questionCueMs(question);
     this.#state.phase = "question";
     this.#state.questionIndex = index;
-    this.#state.questionStartedAt = Date.now();
-    this.#state.questionSeconds = questionLimitSeconds(
-      this.#state.questions[index],
-    );
+    this.#state.questionStartedAt = Date.now() + cueMs;
+    this.#state.questionSeconds = questionLimitSeconds(question);
     this.#state.answers = {};
     for (const player of Object.values(this.#state.players)) {
       player.lastPoints = 0;
@@ -209,9 +205,6 @@ export class AiyoQuizRoom extends DurableObject<Bindings> {
     await this.#persist();
     const payload = resultsPayload(this.#state);
     if (payload) this.#broadcast(payload);
-    if (shouldScheduleAutoLeaderboard(this.#state)) {
-      await this.ctx.storage.setAlarm(Date.now() + AUTO_LEADERBOARD_MS);
-    }
   }
 
   async #showLeaderboard() {

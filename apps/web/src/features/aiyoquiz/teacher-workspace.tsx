@@ -1,9 +1,5 @@
 import { useEffect, useState } from "react";
-import type {
-  AiyoQuiz,
-  AiyoQuizDetail,
-  CreateAiyoQuizRequest,
-} from "@repo/contracts";
+import type { AiyoQuizDetail, CreateAiyoQuizRequest } from "@repo/contracts";
 import {
   createAiyoQuiz,
   deleteAiyoQuiz,
@@ -16,41 +12,22 @@ import { AiyoJsonImportPanel } from "./json-import-panel";
 import { AiyoPresenterStage } from "./presenter-stage";
 import { AiyoQuizEditor, type QuizDraft } from "./quiz-editor";
 import { AiyoQuizLibrary } from "./quiz-library";
-import type { AiyoCopy } from "./strings";
-import type { AiyoStudioCopy } from "./studio-strings";
 import { syncQuizUrl, toDuplicateQuizRequest } from "./workspace-helpers";
-
-type Mode =
-  | { kind: "list" }
-  | { kind: "create" }
-  | { kind: "import" }
-  | { kind: "edit"; id: string }
-  | {
-      kind: "host";
-      quizId: string;
-      joinCode: string;
-      sessionId: string;
-      quizTitle: string;
-    };
-
-type TeacherWorkspaceProps = {
-  copy: AiyoCopy;
-  studio: AiyoStudioCopy;
-  quizzes: AiyoQuiz[];
-  refreshing?: boolean;
-  hasMore?: boolean;
-  loadingMore?: boolean;
-  onLoadMore?: () => void;
-  onRefresh: () => Promise<void>;
-  onQuizzesChange: (updater: (prev: AiyoQuiz[]) => AiyoQuiz[]) => void;
-  onError: (message: string) => void;
-  onNotice: (message: string) => void;
-};
+import type {
+  TeacherWorkspaceProps,
+  WorkspaceMode,
+} from "./workspace-types";
 
 export function AiyoTeacherWorkspace({
   copy,
   studio,
   quizzes,
+  audience,
+  gradeFilter,
+  subjectFilter,
+  onAudience,
+  onGradeFilter,
+  onSubjectFilter,
   refreshing,
   hasMore,
   loadingMore,
@@ -60,7 +37,7 @@ export function AiyoTeacherWorkspace({
   onError,
   onNotice,
 }: TeacherWorkspaceProps) {
-  const [mode, setMode] = useState<Mode>({ kind: "list" });
+  const [mode, setMode] = useState<WorkspaceMode>({ kind: "list" });
   const [editing, setEditing] = useState<AiyoQuizDetail | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [statusBusyId, setStatusBusyId] = useState<string | null>(null);
@@ -121,9 +98,9 @@ export function AiyoTeacherWorkspace({
         onNotice(studio.savedNotice);
         return;
       }
+      syncQuizUrl();
       const sessionRow = await startAiyoSession(saved.id);
       setEditing(saved);
-      syncQuizUrl(saved.id);
       setMode({
         kind: "host",
         quizId: saved.id,
@@ -138,37 +115,10 @@ export function AiyoTeacherWorkspace({
     }
   };
 
-  const handleStatusChange = (id: string, status: "draft" | "ready") => {
-    onNotice("");
-    void runBusy(
-      id,
-      async () => {
-        const updated = await updateAiyoQuiz(id, { status });
-        onQuizzesChange((prev) =>
-          prev.map((item) =>
-            item.id === id
-              ? {
-                  ...item,
-                  status: updated.status,
-                  updatedAt: updated.updatedAt,
-                }
-              : item,
-          ),
-        );
-        onNotice(
-          status === "ready"
-            ? studio.statusUpdatedReady
-            : studio.statusUpdatedDraft,
-        );
-      },
-      setStatusBusyId,
-    );
-  };
-
   const launchHost = (quizId: string) =>
     runBusy(quizId, async () => {
+      syncQuizUrl();
       const sessionRow = await startAiyoSession(quizId);
-      syncQuizUrl(quizId);
       setMode({
         kind: "host",
         quizId,
@@ -185,6 +135,12 @@ export function AiyoTeacherWorkspace({
           copy={copy}
           studio={studio}
           quizzes={quizzes}
+          audience={audience}
+          gradeFilter={gradeFilter}
+          subjectFilter={subjectFilter}
+          onAudience={onAudience}
+          onGradeFilter={onGradeFilter}
+          onSubjectFilter={onSubjectFilter}
           busyId={busyId}
           statusBusyId={statusBusyId}
           refreshing={refreshing}
@@ -201,7 +157,32 @@ export function AiyoTeacherWorkspace({
             onError("");
             setMode({ kind: "import" });
           }}
-          onStatusChange={handleStatusChange}
+          onStatusChange={(id, status) => {
+            onNotice("");
+            void runBusy(
+              id,
+              async () => {
+                const updated = await updateAiyoQuiz(id, { status });
+                onQuizzesChange((prev) =>
+                  prev.map((item) =>
+                    item.id === id
+                      ? {
+                          ...item,
+                          status: updated.status,
+                          updatedAt: updated.updatedAt,
+                        }
+                      : item,
+                  ),
+                );
+                onNotice(
+                  status === "ready"
+                    ? studio.statusUpdatedReady
+                    : studio.statusUpdatedDraft,
+                );
+              },
+              setStatusBusyId,
+            );
+          }}
           onEdit={(id) =>
             void runBusy(id, async () => {
               setEditing(await getAiyoQuiz(id));

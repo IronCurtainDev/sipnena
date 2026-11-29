@@ -8,11 +8,16 @@ function hashWord(text: string) {
   return hash;
 }
 
-function place(text: string, seed: number) {
-  const mixed = hashWord(text) ^ (seed * 997);
+/** Stable hash placement; size only clamps inward so counts never reshuffle spots. */
+function place(text: string, fontRem: number) {
+  const hash = hashWord(text);
+  const widthPct = Math.min(42, Math.max(10, text.length * fontRem * 1.15 + 6));
+  const heightPct = Math.min(28, Math.max(8, fontRem * 7 + 4));
+  const maxX = Math.max(8, 96 - widthPct);
+  const maxY = Math.max(8, 94 - heightPct);
   return {
-    x: 4 + (mixed % 74),
-    y: 6 + ((mixed >>> 8) % 72),
+    x: Math.min(4 + (hash % 88), maxX),
+    y: Math.min(4 + ((hash >>> 8) % 88), maxY),
   };
 }
 
@@ -24,7 +29,6 @@ export function AiyoWordCloud({
   compact?: boolean;
 }) {
   const max = words.reduce((best, word) => Math.max(best, word.count), 1);
-  const seed = words.reduce((total, word) => total + word.count, 0);
 
   return (
     <div
@@ -32,8 +36,8 @@ export function AiyoWordCloud({
       data-testid="aiyoquiz-word-cloud"
     >
       {words.map((word) => {
-        const spot = place(word.text, seed);
         const size = 1.05 + (word.count / max) * (compact ? 0.7 : 1.6);
+        const spot = place(word.text, size);
         return (
           <span
             key={word.text}
@@ -42,7 +46,9 @@ export function AiyoWordCloud({
           >
             <span
               className="aiyo-word-drift"
-              style={{ animationDelay: `${(hashWord(word.text) % 12) / 10}s` }}
+              style={{
+                animationDelay: `${((hashWord(word.text) % 25) / 10).toFixed(1)}s`,
+              }}
             >
               <span className="aiyo-word-in">
                 <span

@@ -1,14 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { applyWordAnswer } from "../src/durable-objects/aiyo-quiz-room-answers";
 import {
-  AUTO_LEADERBOARD_MS,
+  applyMcqAnswer,
+  applyWordAnswer,
+} from "../src/durable-objects/aiyo-quiz-room-answers";
+import {
   canonicalWord,
   emptyRoomState,
   hostEffect,
   normalizeWord,
   issuedEntry,
+  QUESTION_CUE_MS,
+  questionCueMs,
   scoreAnswer,
-  shouldScheduleAutoLeaderboard,
   wordCloud,
   type RoomState,
 } from "../src/durable-objects/aiyo-quiz-scoring";
@@ -97,6 +100,87 @@ describe("AiyoQuiz scoring", () => {
     expect(state.players.p?.score).toBe(0);
   });
 
+  it("cues faster-answer MCQ before answers open", () => {
+    const question = {
+      id: "1",
+      sortOrder: 0,
+      kind: "mcq" as const,
+      prompt: "Q",
+      options: ["A", "B"],
+      correctIndex: 0,
+      fasterAnswers: true,
+    };
+    expect(questionCueMs(question)).toBe(QUESTION_CUE_MS);
+    expect(questionCueMs({ ...question, fasterAnswers: false })).toBe(0);
+    expect(
+      questionCueMs({
+        ...question,
+        kind: "word_cloud",
+        options: [],
+        fasterAnswers: false,
+      }),
+    ).toBe(0);
+
+    const state: RoomState = {
+      ...emptyRoomState(),
+      phase: "question",
+      questionIndex: 0,
+      questionStartedAt: 5_000,
+      questions: [question],
+      players: {
+        p: {
+          userId: "p",
+          displayName: "A",
+          score: 0,
+          correctCount: 0,
+          answerMsTotal: 0,
+          lastPoints: 0,
+        },
+      },
+    };
+    expect(applyMcqAnswer(state, "p", 0, 4_999)).toBeNull();
+    const late = applyMcqAnswer(state, "p", 0, 5_000);
+    expect(late).toEqual({ accepted: true, points: 100, correct: true });
+    expect(state.answers.p?.elapsedMs).toBe(0);
+  });
+
+  it("lets many students submit the same word and counts them", () => {
+    const player = (userId: string, displayName: string) => ({
+      userId,
+      displayName,
+      score: 0,
+      correctCount: 0,
+      answerMsTotal: 0,
+      lastPoints: 0,
+    });
+    const state: RoomState = {
+      ...emptyRoomState(),
+      phase: "question",
+      questionIndex: 0,
+      questionStartedAt: 1_000,
+      players: {
+        a: player("a", "A"),
+        b: player("b", "B"),
+      },
+      questions: [
+        {
+          id: "1",
+          sortOrder: 0,
+          kind: "word_cloud",
+          prompt: "Ideas",
+          options: [],
+          correctIndex: 0,
+        },
+      ],
+    };
+    expect(applyWordAnswer(state, "a", "Cat", 1_100)?.words).toEqual([
+      { text: "Cat", count: 1 },
+    ]);
+    expect(applyWordAnswer(state, "b", "cat", 1_200)?.words).toEqual([
+      { text: "Cat", count: 2 },
+    ]);
+  });
+
   it("opens the leaderboard after an MCQ and skips it after a word cloud", () => {
     const state: RoomState = {
       ...emptyRoomState(),
@@ -134,8 +218,7 @@ describe("AiyoQuiz scoring", () => {
     expect(hostEffect(state, "next")).toEqual({ type: "end" });
   });
 
-  it("schedules auto podium only after MCQ results", () => {
-    expect(AUTO_LEADERBOARD_MS).toBe(4000);
+  it("keeps MCQ results until the host opens the leaderboard", () => {
     const state: RoomState = {
       ...emptyRoomState(),
       phase: "results",
@@ -149,21 +232,11 @@ describe("AiyoQuiz scoring", () => {
           options: ["A", "B"],
           correctIndex: 0,
         },
-        {
-          id: "2",
-          sortOrder: 1,
-          kind: "word_cloud",
-          prompt: "W",
-          options: [],
-          correctIndex: 0,
-        },
       ],
     };
-    expect(shouldScheduleAutoLeaderboard(state)).toBe(true);
-    state.questionIndex = 1;
-    expect(shouldScheduleAutoLeaderboard(state)).toBe(false);
-    state.phase = "question";
-    state.questionIndex = 0;
-    expect(shouldScheduleAutoLeaderboard(state)).toBe(false);
+    expect(hostEffect(state, "show_leaderboard")).toEqual({
+      type: "leaderboard",
+    });
+    expect(hostEffect(state, "next")).toEqual({ type: "leaderboard" });
   });
 });

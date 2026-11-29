@@ -51,6 +51,7 @@ function normalizeOne(raw: unknown): CreateAiyoQuizRequest | string {
   const candidate = {
     title: row.title ?? row.name,
     grade: row.grade,
+    learnerGroup: row.learnerGroup === "adult" ? "adult" : "school",
     subject: normalizeSubject(row.subject),
     status: row.status === "draft" ? "draft" : "ready",
     questions: Array.isArray(row.questions)

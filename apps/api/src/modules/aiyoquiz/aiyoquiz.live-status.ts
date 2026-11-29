@@ -36,7 +36,11 @@ async function readRoomSummary(
 export async function listQuizzesWithLiveStatus(
   env: Bindings,
   ownerUserId: string,
-  input: PaginationRequest & { grade?: number; subject?: string },
+  input: PaginationRequest & {
+    grade?: number;
+    learnerGroup?: string;
+    subject?: string;
+  },
 ) {
   const list = await listOwnQuizzes(env.DB, ownerUserId, input);
   const sessions = await listActiveSessionsForQuizzes(

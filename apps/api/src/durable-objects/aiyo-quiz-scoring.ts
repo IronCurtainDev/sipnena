@@ -10,6 +10,9 @@ export {
 
 export const MAX_AIYO_PLAYERS = 80;
 
+/** Faster-answer MCQ cue: prompt only before timer/answers open. */
+export const QUESTION_CUE_MS = 5000;
+
 export type QuestionKind = "mcq" | "word_cloud";
 
 export type RoomQuestion = {
@@ -98,16 +101,14 @@ export function hydrateRoomState(stored: RoomState): RoomState {
   };
 }
 
-export const AUTO_LEADERBOARD_MS = 4000;
-
 export function questionKind(question: RoomQuestion | undefined): QuestionKind {
   return question?.kind === "word_cloud" ? "word_cloud" : "mcq";
 }
 
-/** After MCQ results, schedule the podium. Word cloud never auto-opens the board. */
-export function shouldScheduleAutoLeaderboard(state: RoomState) {
-  if (state.phase !== "results") return false;
-  return questionKind(state.questions[state.questionIndex]) === "mcq";
+/** Cue delay before answers open; only faster-answer MCQ. */
+export function questionCueMs(question: RoomQuestion | undefined) {
+  if (questionKind(question) !== "mcq") return 0;
+  return questionScoreRule(question).fasterAnswers ? QUESTION_CUE_MS : 0;
 }
 
 export function withQuestionKinds(questions: RoomQuestion[]) {

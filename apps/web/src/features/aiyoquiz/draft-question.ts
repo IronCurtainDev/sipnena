@@ -1,5 +1,6 @@
 import type {
   AiyoGrade,
+  AiyoLearnerGroup,
   AiyoQuestionInput,
   AiyoQuizDetail,
 } from "@repo/contracts";
@@ -25,6 +26,7 @@ export type SlidePick =
 export type QuizDraft = {
   title: string;
   grade: AiyoGrade;
+  learnerGroup: AiyoLearnerGroup;
   subject: AiyoSubject;
   status: "draft" | "ready";
   questions: AiyoQuestionInput[];
@@ -152,6 +154,7 @@ export function toQuestionInput(
 export function validateQuizDraft(input: {
   title: string;
   grade: AiyoGrade;
+  learnerGroup: AiyoLearnerGroup;
   subject: AiyoSubject;
   status: "draft" | "ready";
   questions: DraftQuestion[];
@@ -180,6 +183,7 @@ export function validateQuizDraft(input: {
     draft: {
       title: titled,
       grade: input.grade,
+      learnerGroup: input.learnerGroup,
       subject: input.subject,
       status: input.status,
       questions: cleaned,

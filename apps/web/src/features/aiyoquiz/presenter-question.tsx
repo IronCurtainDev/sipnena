@@ -18,16 +18,33 @@ export function useCountdown(endsAt: number, serverNow: number) {
   return Math.ceil(left / 1000);
 }
 
+/** True once the synced clock reaches opensAt (answers + timer open). */
+export function useQuestionOpen(opensAt: number, serverNow: number) {
+  const [clock] = useState(() => ({ offset: serverNow - Date.now() }));
+  const [open, setOpen] = useState(() => serverNow >= opensAt);
+  useEffect(() => {
+    const tick = () => {
+      setOpen(Date.now() + clock.offset >= opensAt);
+    };
+    tick();
+    if (Date.now() + clock.offset >= opensAt) return;
+    const id = window.setInterval(tick, 100);
+    return () => window.clearInterval(id);
+  }, [opensAt, clock]);
+  return open;
+}
+
 /** Keeps the countdown mounted through the fast-points intro. */
 export function AiyoQuestionPhase({
   message,
   words,
-  intro,
 }: {
   message: Extract<LiveMessage, { type: "question" }>;
   words: AiyoWord[];
-  intro: boolean;
 }) {
+  const open = useQuestionOpen(message.opensAt, message.serverNow);
+  const intro =
+    message.kind === "mcq" && Boolean(message.fasterAnswers) && !open;
   return (
     <div className="relative flex min-h-0 flex-1 flex-col">
       <div

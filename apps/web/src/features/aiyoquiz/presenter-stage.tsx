@@ -48,13 +48,6 @@ export function AiyoPresenterStage({
   const [muted, setMuted] = useState(() => isAiyoSfxMuted());
   const sendRef = useRef<(payload: object) => void>(() => {});
   const lastPhase = useRef("");
-  const introKey = message?.type === "question" ? message.index : -1;
-  const [introFor, setIntroFor] = useState(introKey);
-  const [intro, setIntro] = useState(false);
-  if (introFor !== introKey) {
-    setIntroFor(introKey);
-    setIntro(introKey >= 0);
-  }
 
   useEffect(() => {
     const client = openAiyoLiveSocket(
@@ -85,12 +78,6 @@ export function AiyoPresenterStage({
       client.close();
     };
   }, [joinCode, sessionId, copy.error]);
-
-  useEffect(() => {
-    if (introKey < 0) return;
-    const id = window.setTimeout(() => setIntro(false), 5000);
-    return () => window.clearTimeout(id);
-  }, [introKey]);
 
   useEffect(() => {
     if (!message) return;
@@ -137,14 +124,14 @@ export function AiyoPresenterStage({
           />
         ) : null}
         {message?.type === "question" ? (
-          <AiyoQuestionPhase message={message} words={words} intro={intro} />
+          <AiyoQuestionPhase message={message} words={words} />
         ) : null}
         {message?.type === "results" ? (
-          <div className="aiyo-phase-in flex flex-1 flex-col px-6 py-8">
-            <h1 className="text-center text-3xl font-semibold sm:text-4xl">
+          <div className="aiyo-phase-in flex flex-1 flex-col px-4 py-8 sm:px-8">
+            <h1 className="text-center text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">
               {message.prompt}
             </h1>
-            <div className="mt-8 flex flex-1 items-end">
+            <div className="mt-8 flex flex-1 flex-col justify-center">
               {message.kind === "word_cloud" ? (
                 <AiyoWordCloud words={words} />
               ) : (

@@ -44,8 +44,8 @@ export function AiyoPresenterLobby({
                 roamClasses[index % roamClasses.length]
               }`}
               style={{
-                left: `${20 + ((index * 23) % 60)}%`,
-                top: `${22 + ((index * 19) % 52)}%`,
+                left: `${24 + ((index * 19) % 48)}%`,
+                top: `${28 + ((index * 17) % 40)}%`,
                 animationDelay: `${(index % 5) * 0.4}s`,
               }}
             >

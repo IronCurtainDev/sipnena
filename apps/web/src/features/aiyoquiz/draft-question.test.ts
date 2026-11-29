@@ -38,6 +38,7 @@ describe("AiyoQuiz draft question helpers", () => {
     const validated = validateQuizDraft({
       title: "Science",
       grade: 8,
+      learnerGroup: "school",
       subject: "Science",
       status: "ready",
       questions: [first, second],
@@ -54,6 +55,7 @@ describe("AiyoQuiz draft question helpers", () => {
     const validated = validateQuizDraft({
       title: "   ",
       grade: 7,
+      learnerGroup: "school",
       subject: "Mathematics",
       status: "ready",
       questions: [

@@ -24,6 +24,7 @@ Cloudflare serves React assets directly, including SPA navigation fallback. `ass
 | `apps/api/src/db`             | D1 connection and schema                               |
 | `apps/api/drizzle/migrations` | Reviewed SQL migrations and generated metadata         |
 | `apps/web/src/features`       | Feature UI, queries, and mutations                     |
+| `apps/web/src/features/aiyoquiz` + `apps/api/src/modules/aiyoquiz` + `packages/contracts/src/aiyoquiz` | Standalone live-quiz module: own grades/subjects (`AIYO_*`), own `aiyo_*` D1 tables; do not mix with SipNena 6–11 course/syllabus catalogs (see [aiyoquiz](aiyoquiz.md#module-boundary-do-not-mix-with-sipnena)) |
 | `apps/web/src/routes`         | Small page composition and navigation                  |
 | `apps/web/src/components`     | shadcn/ui primitives, app building blocks, and layouts |
 | `packages/contracts`          | Application Zod inputs, outputs, and inferred types    |

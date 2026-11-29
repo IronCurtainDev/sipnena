@@ -16,6 +16,7 @@ export const aiyoQuiz = sqliteTable(
       .references(() => user.id, { onDelete: "cascade" }),
     title: text("title").notNull(),
     grade: integer("grade").notNull(),
+    learnerGroup: text("learner_group").notNull().default("school"),
     subject: text("subject").notNull(),
     status: text("status").notNull(),
     joinCode: text("join_code").notNull(),

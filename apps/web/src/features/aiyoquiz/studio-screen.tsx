@@ -1,11 +1,13 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import type { AiyoQuiz } from "@repo/contracts";
+import type { AiyoGrade, AiyoQuiz } from "@repo/contracts";
 import { AlertCircle, CheckCircle2, X } from "lucide-react";
 import { authClient } from "@/lib/auth/client";
 import { listAiyoQuizzes } from "./api";
+import type { AudienceFilter } from "./catalogue";
 import { AiyoStudioShell } from "./studio-shell";
 import { AiyoTeacherWorkspace } from "./teacher-workspace";
+import type { AiyoSubject } from "./types";
 import { useAiyoCopy } from "./use-aiyo-copy";
 
 export function AiyoQuizStudioScreen() {
@@ -18,12 +20,33 @@ export function AiyoQuizStudioScreen() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [loaded, setLoaded] = useState(false);
+  const [audience, setAudience] = useState<AudienceFilter>("all");
+  const [gradeFilter, setGradeFilter] = useState<"all" | AiyoGrade>("all");
+  const [subjectFilter, setSubjectFilter] = useState<"all" | AiyoSubject>(
+    "all",
+  );
+
+  const listQuery = useMemo(() => {
+    const query: {
+      grade?: string;
+      learnerGroup?: "school" | "adult";
+      subject?: AiyoSubject;
+    } = {};
+    if (audience !== "all") query.learnerGroup = audience;
+    if (audience === "school" && gradeFilter !== "all") {
+      query.grade = String(gradeFilter);
+    }
+    if (audience !== "all" && subjectFilter !== "all") {
+      query.subject = subjectFilter;
+    }
+    return query;
+  }, [audience, gradeFilter, subjectFilter]);
 
   const refresh = useCallback(async () => {
     setRefreshing(true);
     setError("");
     try {
-      const result = await listAiyoQuizzes({});
+      const result = await listAiyoQuizzes(listQuery);
       setQuizzes(result.data);
       setNextCursor(result.meta.nextCursor ?? null);
     } catch (err) {
@@ -32,14 +55,17 @@ export function AiyoQuizStudioScreen() {
       setRefreshing(false);
       setLoaded(true);
     }
-  }, [copy.error]);
+  }, [copy.error, listQuery]);
 
   const loadMore = useCallback(async () => {
     if (!nextCursor || loadingMore) return;
     setLoadingMore(true);
     setError("");
     try {
-      const result = await listAiyoQuizzes({ cursor: nextCursor });
+      const result = await listAiyoQuizzes({
+        ...listQuery,
+        cursor: nextCursor,
+      });
       setQuizzes((prev) => {
         const seen = new Set(prev.map((q) => q.id));
         return [...prev, ...result.data.filter((q) => !seen.has(q.id))];
@@ -50,12 +76,16 @@ export function AiyoQuizStudioScreen() {
     } finally {
       setLoadingMore(false);
     }
-  }, [nextCursor, loadingMore, copy.error]);
+  }, [nextCursor, loadingMore, copy.error, listQuery]);
+
+  const sessionUserId = session?.user.id;
 
   useEffect(() => {
-    if (!session) return;
+    if (!sessionUserId) return;
     let cancelled = false;
-    void listAiyoQuizzes({})
+    // Keep workspace mounted after first load so host/edit mode survives
+    // tab focus and session object refreshes.
+    void listAiyoQuizzes(listQuery)
       .then((result) => {
         if (cancelled) return;
         setQuizzes(result.data);
@@ -73,10 +103,10 @@ export function AiyoQuizStudioScreen() {
     return () => {
       cancelled = true;
     };
-  }, [session, copy.error]);
+  }, [sessionUserId, copy.error, listQuery]);
 
   useEffect(() => {
-    if (!session) return;
+    if (!sessionUserId) return;
     const onVisible = () => {
       if (document.visibilityState === "visible") void refresh();
     };
@@ -87,7 +117,18 @@ export function AiyoQuizStudioScreen() {
       window.removeEventListener("focus", onFocus);
       document.removeEventListener("visibilitychange", onVisible);
     };
-  }, [session, refresh]);
+  }, [sessionUserId, refresh]);
+
+  const handleAudience = (value: AudienceFilter) => {
+    setAudience(value);
+    setGradeFilter("all");
+    setSubjectFilter("all");
+  };
+
+  const handleGradeFilter = (value: "all" | AiyoGrade) => {
+    setGradeFilter(value);
+    setSubjectFilter("all");
+  };
 
   if (isPending || (session && !loaded)) {
     return (
@@ -171,6 +212,12 @@ export function AiyoQuizStudioScreen() {
         copy={copy}
         studio={studio}
         quizzes={quizzes}
+        audience={audience}
+        gradeFilter={gradeFilter}
+        subjectFilter={subjectFilter}
+        onAudience={handleAudience}
+        onGradeFilter={handleGradeFilter}
+        onSubjectFilter={setSubjectFilter}
         refreshing={refreshing}
         hasMore={Boolean(nextCursor)}
         loadingMore={loadingMore}

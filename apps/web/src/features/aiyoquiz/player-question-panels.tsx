@@ -1,8 +1,6 @@
 import { unlockAiyoSfx } from "./live-sfx";
-import type { AiyoWord } from "./live-socket";
-import { useCountdown } from "./presenter-question";
+import { useCountdown, useQuestionOpen } from "./presenter-question";
 import type { AiyoCopy } from "./strings";
-import { AiyoWordCloud } from "./word-cloud-view";
 
 const LETTERS = ["A", "B", "C", "D"];
 
@@ -11,6 +9,7 @@ export function McqPlay({
   prompt,
   options,
   picked,
+  opensAt,
   endsAt,
   serverNow,
   onPick,
@@ -19,12 +18,40 @@ export function McqPlay({
   prompt: string;
   options: string[];
   picked: number | null;
+  opensAt: number;
   endsAt: number;
   serverNow: number;
   onPick: (index: number) => void;
 }) {
+  const open = useQuestionOpen(opensAt, serverNow);
   const seconds = useCountdown(endsAt, serverNow);
-  const urgent = seconds > 0 && seconds <= 5;
+  const urgent = open && seconds > 0 && seconds <= 5;
+
+  if (!open) {
+    return (
+      <div
+        className="aiyo-phase-in space-y-5 text-center"
+        data-testid="aiyoquiz-question-cue"
+      >
+        <h1 className="text-2xl font-extrabold leading-tight">{prompt}</h1>
+        <p className="text-base font-semibold text-[var(--as-muted)]">
+          {copy.getReady}
+        </p>
+        <div className="flex items-center justify-center gap-2.5" aria-hidden>
+          <span className="aiyo-bounce-dot size-3 rounded-full bg-[var(--as-pink)]" />
+          <span
+            className="aiyo-bounce-dot size-3 rounded-full bg-[var(--as-gold)]"
+            style={{ animationDelay: "160ms" }}
+          />
+          <span
+            className="aiyo-bounce-dot size-3 rounded-full bg-[var(--as-blue)]"
+            style={{ animationDelay: "320ms" }}
+          />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="aiyo-phase-in space-y-5">
       <div className="flex justify-center">
@@ -72,7 +99,6 @@ export function WordPlay({
   prompt,
   word,
   sentWords,
-  cloud,
   onWord,
   onSend,
 }: {
@@ -80,15 +106,17 @@ export function WordPlay({
   prompt: string;
   word: string;
   sentWords: string[];
-  cloud: AiyoWord[];
   onWord: (value: string) => void;
   onSend: () => void;
 }) {
   const full = sentWords.length >= 12;
+  const trimmed = word.trim();
+  const duplicate =
+    trimmed.length > 0 &&
+    sentWords.some((item) => item.toLocaleLowerCase() === trimmed.toLocaleLowerCase());
   return (
     <div className="aiyo-phase-in space-y-4">
       <h1 className="text-2xl font-extrabold">{prompt}</h1>
-      <AiyoWordCloud words={cloud} compact />
       {sentWords.length ? (
         <p className="text-sm font-semibold text-[var(--as-muted)]">
           {sentWords.join(" · ")}
@@ -99,6 +127,7 @@ export function WordPlay({
           className="space-y-3"
           onSubmit={(event) => {
             event.preventDefault();
+            if (!trimmed || duplicate) return;
             unlockAiyoSfx();
             onSend();
           }}
@@ -111,9 +140,15 @@ export function WordPlay({
             data-testid="aiyoquiz-word-input"
             onChange={(event) => onWord(event.target.value)}
           />
+          {duplicate ? (
+            <p className="text-sm font-semibold text-[var(--as-muted)]">
+              {copy.wordDuplicate}
+            </p>
+          ) : null}
           <button
             type="submit"
-            className="min-h-14 w-full rounded-lg bg-[var(--as-pink)] text-base font-bold text-white"
+            disabled={!trimmed || duplicate}
+            className="min-h-14 w-full rounded-lg bg-[var(--as-pink)] text-base font-bold text-white disabled:opacity-50"
           >
             {copy.wordPrompt}
           </button>

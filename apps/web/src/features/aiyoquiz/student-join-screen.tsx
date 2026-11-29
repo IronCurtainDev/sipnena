@@ -16,7 +16,7 @@ import {
   type JoinError,
   type JoinInfo,
 } from "./join-screen-status";
-import { saveAiyoPlayer } from "./player-ticket";
+import { readAiyoPlayer, saveAiyoPlayer } from "./player-ticket";
 import { useAiyoCopy } from "./use-aiyo-copy";
 
 function codeFromLocation() {
@@ -69,6 +69,14 @@ export function StudentAiyoJoinScreen() {
 
   useEffect(() => {
     if (!validCode) return;
+    const existing = readAiyoPlayer(normalizedCode);
+    if (existing) {
+      void navigate({
+        to: "/aiyoquiz/play/$joinCode",
+        params: { joinCode: normalizedCode },
+      });
+      return;
+    }
     let cancelled = false;
     void getAiyoJoinInfo(normalizedCode)
       .then((next) => {
@@ -89,7 +97,7 @@ export function StudentAiyoJoinScreen() {
     return () => {
       cancelled = true;
     };
-  }, [normalizedCode, validCode]);
+  }, [normalizedCode, validCode, navigate]);
 
   const onSubmit = async (event: FormEvent) => {
     event.preventDefault();

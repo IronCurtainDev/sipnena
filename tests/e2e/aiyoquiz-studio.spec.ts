@@ -43,6 +43,17 @@ test("AiyoQuiz Studio is English-only with easy options, management, and status 
   await expect(page.getByTestId("aiyoquiz-editor")).toBeVisible();
 
   await page.getByLabel("Quiz title").fill("Gravity Check");
+  await expect(page.getByTestId("aiyoquiz-editor-school")).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await page.getByLabel("Grade").selectOption("9");
+  await page.getByLabel("Subject").selectOption("Science");
+  await page.getByTestId("aiyoquiz-editor-adult").click();
+  await expect(page.getByTestId("aiyoquiz-editor-adult-label")).toBeVisible();
+  await expect(page.getByLabel("Grade")).toHaveCount(0);
+  await page.getByLabel("Subject").selectOption("Digital Skills");
+  await page.getByTestId("aiyoquiz-editor-school").click();
   await page.getByLabel("Grade").selectOption("9");
   await page.getByLabel("Subject").selectOption("Science");
 
@@ -147,7 +158,15 @@ test("AiyoQuiz Studio is English-only with easy options, management, and status 
     .click();
   await expect(page.getByText("Quiz moved to drafts.")).toBeVisible();
 
-  // Filters & search work smoothly.
+  // Filters & search work smoothly (All / School / Adult + status).
+  await expect(page.getByTestId("aiyoquiz-audience-all")).toBeVisible();
+  await page.getByTestId("aiyoquiz-audience-school").click();
+  await expect(page.getByTestId("aiyoquiz-grade-all")).toBeVisible();
+  await expect(page.getByTestId("aiyoquiz-subject-all")).toBeVisible();
+  await page.getByTestId("aiyoquiz-audience-adult").click();
+  await expect(page.getByTestId("aiyoquiz-grade-all")).toHaveCount(0);
+  await expect(page.getByTestId("aiyoquiz-subject-all")).toBeVisible();
+  await page.getByTestId("aiyoquiz-audience-all").click();
   await page.getByTestId("aiyoquiz-filter-ready").click();
   await expect(page.getByText("No quizzes match these filters.")).toBeVisible();
   await page.getByTestId("aiyoquiz-filter-all").click();

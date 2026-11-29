@@ -12,6 +12,7 @@ import {
   Users,
 } from "lucide-react";
 import { ConfirmDialog } from "@/components/app/confirm-dialog";
+import { learnerLabel } from "./catalogue";
 import type { AiyoCopy } from "./strings";
 import type { AiyoStudioCopy } from "./studio-strings";
 
@@ -153,7 +154,7 @@ export function AiyoQuizLibraryCard({
           {quiz.title}
         </h2>
         <p className="text-sm font-medium text-[var(--as-muted)]">
-          Grade {quiz.grade} · {quiz.subject}
+          {learnerLabel(quiz.learnerGroup, quiz.grade)} · {quiz.subject}
         </p>
 
         <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--as-line)] bg-[var(--as-stage)] px-3 py-2">
