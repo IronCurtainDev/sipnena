@@ -23,7 +23,7 @@ type BuilderTab = "curriculum" | "info";
 
 export function TeacherCourseBuilderScreen() {
   const { courseId } = useParams({ from: "/teacher/courses/$courseId" });
-  const lang = "en" as const;
+  const lang = "en" as "en" | "si" | "ta";
   const setLang = () => {};
   const { toast, showToast } = useToastMessage();
   const copy = TEACHER_COURSE_COPY[lang];

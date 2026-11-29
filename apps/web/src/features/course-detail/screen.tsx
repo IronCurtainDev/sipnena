@@ -114,8 +114,8 @@ export function SipNenaCourseDetailScreen(props?: {
             <div className="space-y-4">
               <CourseBreadcrumbBar
                 t={t}
-                courseTitle={course.title}
-                subjectLabel={course.subjectGradePill}
+                courseTitle={course.title ?? ""}
+                subjectLabel={course.subjectGradePill ?? ""}
                 isSaved={isSaved}
                 onBackToCourses={handleBackToCourses}
                 onShare={() => showToast(t.parentShareMsg)}

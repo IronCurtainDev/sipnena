@@ -35,7 +35,7 @@ const OPENAPI_VERSION = "1.5.0";
 // Telescope is a local debugging tool only. Routes are gated by developmentOnly
 // so staging/production never serve the dashboard even if enabled here.
 const telescope = createTelescope({
-  enabled: true,
+  enabled: process.env.NODE_ENV !== "production",
   storage: memoryStorage({ maxEntries: 500 }),
   dashboardPath: "/api/telescope",
   ignorePaths: ["/api/telescope", "/api/docs", "/api/openapi.json"],

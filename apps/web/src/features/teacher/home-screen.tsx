@@ -28,7 +28,7 @@ import { TEACHER_COPY } from "./strings";
 const DAY_ORDER = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] as const;
 
 export function TeacherStudioHomeScreen() {
-  const lang = "en" as const;
+  const lang = "en" as "en" | "si" | "ta";
   const setLang = () => {};
   const { state } = usePrototypeState();
   const { store } = useCoursesStore();

@@ -21,7 +21,7 @@ function daysSince(iso: string | undefined): number {
 
 export function TeacherStudentsScreen() {
   const { courseId: routeCourseId } = useParams({ strict: false });
-  const lang = "en" as const;
+  const lang = "en" as "en" | "si" | "ta";
   const setLang = () => {};
   const { store } = useCoursesStore();
   const [courseFilter, setCourseFilter] = useState(
