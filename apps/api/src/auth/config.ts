@@ -71,10 +71,12 @@ function computeAuthSettings(env: Bindings) {
   }
   const baseURL = url.origin;
   const development = env.ENVIRONMENT === "development";
+  const staging = env.ENVIRONMENT === "staging";
   if (
     !["http:", "https:"].includes(url.protocol) ||
     (!development &&
-      (!baseURL.startsWith("https://") || env.EMAIL_MODE !== "resend"))
+      (!baseURL.startsWith("https://") ||
+        (!staging && env.EMAIL_MODE !== "resend")))
   ) {
     throw new AppError(
       "AUTH_NOT_CONFIGURED",
@@ -96,7 +98,7 @@ function computeAuthSettings(env: Bindings) {
       503,
     );
   }
-  if (!development && (!env.RESEND_API_KEY || !env.EMAIL_FROM)) {
+  if (env.EMAIL_MODE === "resend" && (!env.RESEND_API_KEY || !env.EMAIL_FROM)) {
     throw new AppError(
       "EMAIL_NOT_CONFIGURED",
       "Email delivery is not configured",
