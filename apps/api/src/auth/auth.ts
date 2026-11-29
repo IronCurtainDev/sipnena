@@ -157,7 +157,7 @@ export function createAuth(env: Bindings): Auth<AuthOptions> {
     },
     emailAndPassword: {
       enabled: true,
-      requireEmailVerification: true,
+      requireEmailVerification: env.EMAIL_MODE === "resend",
       minPasswordLength: 8,
       maxPasswordLength: 128,
       revokeSessionsOnPasswordReset: true,
