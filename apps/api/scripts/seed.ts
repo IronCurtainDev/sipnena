@@ -3,7 +3,9 @@ import { spawnSync } from "node:child_process";
 import { rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
-const PASSWORD = "Password1234!";
+const DEFAULT_PASSWORD = "Password1234!";
+const TEACHER_EMAIL = "alokadevapriya7@gmail.com";
+const TEACHER_PASSWORD = "12345678";
 
 const USERS = [
   {
@@ -27,8 +29,9 @@ const USERS = [
   {
     id: "00000000-0000-4000-8000-000000000004",
     name: "Nimali Teacher",
-    email: "teacher@example.com",
+    email: TEACHER_EMAIL,
     role: "teacher,user",
+    password: TEACHER_PASSWORD,
   },
   {
     id: "00000000-0000-4000-8000-000000000005",
@@ -66,7 +69,7 @@ async function generateSeedSql() {
   ];
 
   for (const user of USERS) {
-    const passwordHash = await hashPassword(PASSWORD);
+    const passwordHash = await hashPassword(user.password ?? DEFAULT_PASSWORD);
     const accountId = user.id.replace("-8000-", "-8001-");
     statements.push(
       `INSERT INTO user (id, name, email, email_verified, role, banned, created_at, updated_at)
@@ -119,11 +122,13 @@ async function main() {
     }
 
     console.log("Local database seeded.");
-    console.log("Accounts use password Password1234!:");
+    console.log("Accounts use password Password1234! unless noted:");
     console.log("  admin@example.com   (admin)");
     console.log("  support@example.com (support)");
     console.log("  member@example.com  (user)");
-    console.log("  teacher@example.com (teacher+user) — AiyoQuiz host");
+    console.log(
+      `  ${TEACHER_EMAIL} (teacher+user) — AiyoQuiz host, password ${TEACHER_PASSWORD}`,
+    );
     console.log("  student@example.com (user) — AiyoQuiz join");
     console.log("Organization: Acme Corporation (acme-corp)");
   } finally {

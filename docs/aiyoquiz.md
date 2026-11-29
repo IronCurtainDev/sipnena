@@ -44,8 +44,8 @@ pnpm dev
 ```
 
 1. Apply migrations and seed: `pnpm --filter @repo/api db:migrate:local && pnpm db:seed`
-2. Sign in at `/login` with a seeded Better Auth account (password `Password1234!`):
-   - Host: `teacher@example.com` (or `admin@example.com`)
+2. Sign in at `/login` with a seeded Better Auth account:
+   - Host: `alokadevapriya7@gmail.com` (password `12345678`) or `admin@example.com` (password `Password1234!`)
 3. Open `/teacher/aiyoquiz`. It enters the AiyoQuiz studio. The teacher nav item AiyoQuiz opens that studio in a new tab.
 4. Create a ready quiz with one multiple-choice item and one word cloud (manual editor or **Import from JSON**), then **Host live**.
 5. On the lobby, **Copy link** and open that URL (`/aiyoquiz/join?code=XXXXXX`) in a second window. Pick an emoji and join. The server assigns the name. Ending the quiz and presenting again keeps the same code. No student sign-in.
