@@ -16,6 +16,7 @@ import {
 } from "./components/layout/status-pages";
 import { OrganizationGate } from "./features/organizations/organization-gate";
 import { authClient } from "./lib/auth/client";
+import { hasRole } from "./lib/auth/roles";
 import { safeRedirect } from "./lib/auth/redirect";
 import { hasTeacherLocalSession } from "./lib/portal-local-auth";
 import * as Pages from "./route-components";
@@ -32,13 +33,23 @@ async function requireSession({ location }: { location: ParsedLocation }) {
     });
 }
 
-function requireTeacherSession({ location }: { location: ParsedLocation }) {
-  if (!hasTeacherLocalSession()) {
+async function requireTeacherSession({
+  location,
+}: {
+  location: ParsedLocation;
+}) {
+  if (hasTeacherLocalSession()) return;
+  const { data, error } = await authClient.getSession();
+  if (error) throw new Error(error.message ?? "Unable to check your session.");
+  if (!data) {
     throw redirect({
       to: "/login",
       search: { redirect: safeRedirect(location.href) },
       replace: true,
     });
+  }
+  if (!hasRole(data.user.role, "teacher", "admin")) {
+    throw redirect({ to: "/account", replace: true });
   }
 }
 
