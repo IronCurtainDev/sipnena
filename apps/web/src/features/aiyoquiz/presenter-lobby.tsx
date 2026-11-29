@@ -1,23 +1,33 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { playAiyoSfx } from "./live-sfx";
+import { aiyoJoinUrl, LobbyQr } from "./present-join-bar";
 
 export function AiyoPresenterLobby({
-  total,
+  joinCode,
   players,
 }: {
-  total: number;
+  joinCode: string;
   players: Array<{ userId: string; displayName: string; avatar?: string }>;
 }) {
   const prevCount = useRef(players.length);
+  const joinUrl = aiyoJoinUrl(joinCode);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     if (players.length > prevCount.current) playAiyoSfx("join");
     prevCount.current = players.length;
   }, [players.length]);
 
+  const copyLink = () => {
+    void navigator.clipboard.writeText(joinUrl).then(() => {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    });
+  };
+
   const ready =
     players.length === 0
-      ? "Waiting for players to join..."
+      ? "Waiting for players to join…"
       : players.length === 1
         ? "1 player ready"
         : `${players.length} players ready`;
@@ -29,12 +39,45 @@ export function AiyoPresenterLobby({
       className="aiyo-phase-in relative flex flex-1 flex-col items-center justify-center overflow-hidden px-6 text-center"
       data-testid="aiyoquiz-lobby"
     >
-      <div className="relative z-10">
-        <h1 className="text-4xl font-semibold text-[var(--as-ink)] sm:text-5xl">
-          Quiz question 1 of {Math.max(total, 1)}
-        </h1>
-        <p className="mt-3 text-lg text-[var(--as-muted)]">{ready}</p>
+      {/* Full-screen join code splash */}
+      <div className="relative z-10 flex flex-col items-center gap-6">
+        <p className="text-sm font-semibold uppercase tracking-widest text-[var(--as-muted)]">
+          Go to{" "}
+          <button
+            type="button"
+            onClick={copyLink}
+            className="underline underline-offset-2 hover:text-[var(--as-ink)]"
+          >
+            {copied
+              ? "Link copied!"
+              : joinUrl.replace(/^https?:\/\//, "")}
+          </button>
+        </p>
+
+        {/* Giant join code */}
+        <div className="flex flex-col items-center gap-2">
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[var(--as-muted)]">
+            Join code
+          </p>
+          <span
+            className="rounded-2xl border-4 border-[var(--as-pink)] bg-[var(--as-pink-soft)] px-8 py-4 font-mono text-7xl font-black tracking-[0.18em] text-[var(--as-pink)] sm:text-8xl lg:text-9xl"
+            data-testid="aiyoquiz-join-code"
+          >
+            {joinCode}
+          </span>
+        </div>
+
+        {/* QR code */}
+        <div className="rounded-2xl border border-[var(--as-line)] bg-white p-3 text-[var(--as-ink)]">
+          <LobbyQr text={joinUrl} />
+        </div>
+
+        <p className="text-base font-semibold text-[var(--as-muted)]">
+          {ready}
+        </p>
       </div>
+
+      {/* Floating player avatars */}
       {players.length > 0 ? (
         <ul className="pointer-events-none absolute inset-0 overflow-hidden">
           {players.map((player, index) => (

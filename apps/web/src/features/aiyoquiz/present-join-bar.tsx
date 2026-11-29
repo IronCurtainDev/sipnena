@@ -6,6 +6,7 @@ export function aiyoJoinUrl(joinCode: string) {
   return `${window.location.origin}/aiyoquiz/join?code=${encodeURIComponent(joinCode)}`;
 }
 
+/** Slim top bar shown during all phases (URL + mark only). */
 export function PresentJoinBar({ joinCode }: { joinCode: string }) {
   const joinUrl = aiyoJoinUrl(joinCode);
   const [copied, setCopied] = useState(false);
@@ -31,25 +32,20 @@ export function PresentJoinBar({ joinCode }: { joinCode: string }) {
           {copied ? "Link copied" : visible}
         </span>
       </button>
-      <span className="sr-only" data-testid="aiyoquiz-join-code">
-        {joinCode}
-      </span>
-      <div className="flex shrink-0 items-center gap-3">
-        <JoinQr text={joinUrl} />
-        <AiyoMark />
-      </div>
+      <AiyoMark />
     </header>
   );
 }
 
-function JoinQr({ text }: { text: string }) {
+/** Large QR code rendered as an SVG (used in lobby splash). */
+export function LobbyQr({ text }: { text: string }) {
   const grid = encodeQr(text);
   if (!grid) return null;
   const size = grid.length;
   return (
     <svg
       viewBox={`-2 -2 ${size + 4} ${size + 4}`}
-      className="size-10 text-[var(--as-ink)]"
+      className="size-40 sm:size-52"
       role="img"
       aria-label="Join QR code"
     >

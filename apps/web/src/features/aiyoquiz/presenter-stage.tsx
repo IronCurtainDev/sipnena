@@ -112,14 +112,16 @@ export function AiyoPresenterStage({
       className="aiyo-slide fixed inset-0 z-50 flex flex-col bg-white"
       data-testid="aiyoquiz-host"
     >
-      <PresentJoinBar joinCode={joinCode} />
+      {message?.type !== "lobby" && message !== null ? (
+        <PresentJoinBar joinCode={joinCode} />
+      ) : null}
       <div className="flex min-h-0 flex-1 flex-col overflow-auto">
         {error ? (
           <p className="px-6 pt-4 text-sm text-red-700">{error}</p>
         ) : null}
         {message?.type === "lobby" || !message ? (
           <AiyoPresenterLobby
-            total={message?.type === "lobby" ? (message.total ?? 1) : 1}
+            joinCode={joinCode}
             players={lobbyPlayers}
           />
         ) : null}
