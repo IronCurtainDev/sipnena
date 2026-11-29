@@ -13,6 +13,10 @@ export function saveAiyoPlayer(ticket: AiyoPlayerTicket) {
   sessionStorage.setItem(STORAGE_KEY, JSON.stringify(ticket));
 }
 
+export function clearAiyoPlayer() {
+  sessionStorage.removeItem(STORAGE_KEY);
+}
+
 export function readAiyoPlayer(joinCode: string): AiyoPlayerTicket | null {
   try {
     const raw = sessionStorage.getItem(STORAGE_KEY);

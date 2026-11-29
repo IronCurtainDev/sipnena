@@ -6,6 +6,7 @@ import {
   type ParsedLocation,
   type RouteComponent,
 } from "@tanstack/react-router";
+import { createAiyoquizRoutes } from "./aiyoquiz-routes";
 import { AppShell } from "./components/layout/app-shell";
 import {
   FullScreen,
@@ -228,32 +229,7 @@ const routeTree = rootRoute.addChildren([
   teacherPage("/teacher/doubts", Pages.TeacherDoubtsPage),
   teacherPage("/teacher/schedule", Pages.TeacherSchedulePage),
   teacherPage("/teacher/profile", Pages.TeacherProfilePage),
-  createRoute({
-    getParentRoute: () => rootRoute,
-    path: "/teacher/aiyoquiz",
-    beforeLoad: (ctx) => {
-      requireTeacherSession(ctx);
-      throw redirect({ to: "/aiyoquiz/studio" });
-    },
-    component: () => null,
-  }),
-  teacherPage("/aiyoquiz/studio", Pages.AiyoQuizStudioPage),
-  createRoute({
-    getParentRoute: () => rootRoute,
-    path: "/aiyoquiz/join",
-    validateSearch: (search: Record<string, unknown>): { code?: string } => ({
-      code:
-        typeof search.code === "string"
-          ? search.code.slice(0, 6).toUpperCase()
-          : undefined,
-    }),
-    component: Pages.AiyoQuizJoinPage,
-  }),
-  createRoute({
-    getParentRoute: () => rootRoute,
-    path: "/aiyoquiz/play/$joinCode",
-    component: Pages.AiyoQuizPlayPage,
-  }),
+  ...createAiyoquizRoutes(rootRoute, requireSession),
   publicPage("/admin", Pages.AdminPage),
   publicPage("/admin/payments", Pages.AdminPaymentsPage),
   publicPage("/admin/syllabus", Pages.AdminSyllabusPage),

@@ -4,6 +4,12 @@ export const AIYO_GRADES = [6, 7, 8, 9, 10, 11] as const;
 export const AIYO_QUIZ_STATUSES = ["draft", "ready"] as const;
 export const AIYO_QUESTION_KINDS = ["mcq", "word_cloud"] as const;
 export const AIYO_SESSION_STATUSES = ["lobby", "live", "ended"] as const;
+export const AIYO_LIVE_PHASES = [
+  "lobby",
+  "question",
+  "results",
+  "leaderboard",
+] as const;
 export const AIYO_AVATARS = [
   "🦊",
   "🐼",
@@ -100,6 +106,17 @@ export const aiyoQuestionSchema = z
   })
   .meta({ id: "AiyoQuestion" });
 
+export const aiyoLiveSummarySchema = z
+  .object({
+    sessionId: z.string().min(1),
+    status: z.enum(["lobby", "live"]),
+    phase: z.enum(AIYO_LIVE_PHASES),
+    playerCount: z.number().int().min(0),
+    questionIndex: z.number().int().min(-1),
+    questionTotal: z.number().int().min(0),
+  })
+  .meta({ id: "AiyoLiveSummary" });
+
 export const aiyoQuizSchema = z
   .object({
     id: z.string().min(1),
@@ -109,6 +126,7 @@ export const aiyoQuizSchema = z
     status: z.enum(AIYO_QUIZ_STATUSES),
     joinCode: z.string().length(6),
     questionCount: z.number().int().min(0),
+    liveSession: aiyoLiveSummarySchema.nullable().optional(),
     createdAt: z.iso.datetime(),
     updatedAt: z.iso.datetime(),
   })
@@ -151,4 +169,5 @@ export type AiyoQuestion = z.infer<typeof aiyoQuestionSchema>;
 export type AiyoQuiz = z.infer<typeof aiyoQuizSchema>;
 export type AiyoQuizDetail = z.infer<typeof aiyoQuizDetailSchema>;
 export type AiyoLiveSession = z.infer<typeof aiyoLiveSessionSchema>;
+export type AiyoLiveSummary = z.infer<typeof aiyoLiveSummarySchema>;
 export type AiyoLiveResult = z.infer<typeof aiyoLiveResultSchema>;

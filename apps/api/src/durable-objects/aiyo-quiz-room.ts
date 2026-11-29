@@ -10,19 +10,20 @@ import {
   lobbyPayload,
   questionPayload,
   resultsPayload,
+  roomSummary,
   snapshotFor,
 } from "./aiyo-quiz-payloads";
 import { applyMcqAnswer, applyWordAnswer } from "./aiyo-quiz-room-answers";
-import { nextAiyoName, takenAiyoNames } from "./aiyo-quiz-names";
-import { claimIssuedPlayer, parkLobbyPlayer } from "./aiyo-quiz-room-players";
+import {
+  claimIssuedPlayer,
+  issueRoomPlayer,
+  parkLobbyPlayer,
+} from "./aiyo-quiz-room-players";
 import {
   AUTO_LEADERBOARD_MS,
-  MAX_AIYO_PLAYERS,
-  cleanAvatar,
-  cleanDisplayName,
   emptyRoomState,
   hostEffect,
-  playerSlots,
+  hydrateRoomState,
   podiumRows,
   questionLimitSeconds,
   shouldScheduleAutoLeaderboard,
@@ -30,13 +31,18 @@ import {
   type RoomState,
 } from "./aiyo-quiz-scoring";
 import {
+  parseSocketCommand,
   sendSocket,
   type AiyoRoomInit,
   type ClientRole,
   type IssuedPlayer,
 } from "./aiyo-quiz-room-types";
 
-export type { AiyoRoomInit, IssuedPlayer } from "./aiyo-quiz-room-types";
+export type {
+  AiyoRoomInit,
+  IssuedPlayer,
+  RoomSummary,
+} from "./aiyo-quiz-room-types";
 
 export class AiyoQuizRoom extends DurableObject<Bindings> {
   #state: RoomState = emptyRoomState();
@@ -45,14 +51,16 @@ export class AiyoQuizRoom extends DurableObject<Bindings> {
     super(ctx, env);
     void this.ctx.blockConcurrencyWhile(async () => {
       const stored = await this.ctx.storage.get<RoomState>("room");
-      if (!stored) return;
-      this.#state = {
-        ...emptyRoomState(),
-        ...stored,
-        issued: stored.issued ?? {},
-        questions: withQuestionKinds(stored.questions ?? []),
-      };
+      if (stored) this.#state = hydrateRoomState(stored);
     });
+  }
+
+  summary() {
+    return roomSummary(this.#state);
+  }
+
+  async forceEnd() {
+    await this.#end();
   }
 
   async initialize(input: AiyoRoomInit) {
@@ -75,25 +83,9 @@ export class AiyoQuizRoom extends DurableObject<Bindings> {
     displayName?: string;
     avatar?: string;
   }): Promise<IssuedPlayer> {
-    if (!this.#state.sessionId) return { ok: false, reason: "not_ready" };
-    if (this.#state.phase === "ended") return { ok: false, reason: "ended" };
-    const displayName = cleanDisplayName(
-      nextAiyoName(
-        takenAiyoNames(this.#state.issued, this.#state.players),
-        input.displayName,
-      ),
-    );
-    if (!displayName) return { ok: false, reason: "name" };
-    if (playerSlots(this.#state) >= MAX_AIYO_PLAYERS) {
-      return { ok: false, reason: "full" };
-    }
-    const playerKey = crypto.randomUUID();
-    this.#state.issued[playerKey] = {
-      displayName,
-      avatar: cleanAvatar(input.avatar),
-    };
-    await this.#persist();
-    return { ok: true, playerKey, displayName };
+    const result = issueRoomPlayer(this.#state, input);
+    if (result.ok) await this.#persist();
+    return result;
   }
 
   override async fetch(request: Request) {
@@ -132,16 +124,10 @@ export class AiyoQuizRoom extends DurableObject<Bindings> {
     message: string | ArrayBuffer,
   ) {
     if (typeof message !== "string") return;
-    const tags = this.ctx.getTags(ws);
-    const role = tags[0] as ClientRole | undefined;
-    const userId = tags[1];
+    const [role, userId] = this.ctx.getTags(ws) as [ClientRole?, string?];
     if (!role || !userId) return;
-    let parsed: { type?: string; optionIndex?: number; text?: string };
-    try {
-      parsed = JSON.parse(message) as typeof parsed;
-    } catch {
-      return;
-    }
+    const parsed = parseSocketCommand(message);
+    if (!parsed) return;
     if (role === "host") await this.#handleHost(parsed.type ?? "");
     else if (parsed.type === "answer") {
       await this.#handleMcq(userId, Number(parsed.optionIndex));

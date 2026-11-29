@@ -73,6 +73,7 @@ export function openAiyoLiveSocket(
   onMessage: (message: LiveMessage) => void,
   onError?: (error: Event) => void,
   playerKey?: string,
+  onClose?: (event: CloseEvent) => void,
 ) {
   const protocol = window.location.protocol === "https:" ? "wss" : "ws";
   const url = new URL(
@@ -94,6 +95,11 @@ export function openAiyoLiveSocket(
   if (onError) {
     socket.addEventListener("error", (event) => {
       if (!ignoreError) onError(event);
+    });
+  }
+  if (onClose) {
+    socket.addEventListener("close", (event) => {
+      if (!ignoreError) onClose(event);
     });
   }
   return {

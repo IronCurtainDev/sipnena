@@ -1,6 +1,7 @@
 import { Trophy } from "lucide-react";
 import { useEffect, useState } from "react";
 import { AiyoConfetti } from "./live-confetti";
+import { playAiyoSfx } from "./live-sfx";
 import type { AiyoBoardRow } from "./live-socket";
 import type { AiyoCopy } from "./strings";
 
@@ -19,6 +20,7 @@ export function PlayerRank({
   const maxScore = Math.max(1, ...top.map((row) => row.score));
   const [ready, setReady] = useState(false);
   useEffect(() => {
+    playAiyoSfx("podium");
     const id = window.requestAnimationFrame(() => setReady(true));
     return () => window.cancelAnimationFrame(id);
   }, [rows]);
@@ -31,7 +33,10 @@ export function PlayerRank({
           className="aiyo-podium-bounce relative z-10 rounded-[2rem] bg-[var(--as-pink)] px-6 py-8 text-center text-white"
           data-testid="aiyoquiz-your-rank"
         >
-          <Trophy className="mx-auto size-8 text-white" aria-hidden />
+          <Trophy
+            className="aiyo-celebrate-bounce mx-auto size-8 text-white"
+            aria-hidden
+          />
           <p className="mt-2 text-xs font-bold uppercase tracking-[0.2em] opacity-80">
             {copy.leaderboard}
           </p>
@@ -58,7 +63,7 @@ export function PlayerRank({
               </span>
               <div className="relative h-11 min-w-0 flex-1 overflow-hidden rounded-md bg-[var(--as-track)]">
                 <div
-                  className={`absolute inset-y-0 left-0 flex items-center gap-1 px-3 ${
+                  className={`aiyo-bar-fill absolute inset-y-0 left-0 flex items-center gap-1 px-3 ${
                     row.rank === 1
                       ? "bg-[var(--as-pink)] text-white"
                       : "bg-[var(--as-black)] text-white"

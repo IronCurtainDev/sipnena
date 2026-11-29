@@ -6,7 +6,11 @@ import type {
 } from "@repo/contracts";
 import { and, asc, desc, eq, inArray, sql } from "drizzle-orm";
 import { createDb } from "../../db/client";
-import { aiyoQuestion, aiyoQuiz } from "../../db/schema/aiyoquiz";
+import {
+  aiyoLiveSession,
+  aiyoQuestion,
+  aiyoQuiz,
+} from "../../db/schema/aiyoquiz";
 import { decodeCursor, encodeCursor } from "../../lib/cursor";
 import { AppError } from "../../lib/errors";
 
@@ -214,5 +218,8 @@ export async function deleteOwnQuiz(
   quizId: string,
 ) {
   await findOwnedQuiz(d1, ownerUserId, quizId);
-  await createDb(d1).delete(aiyoQuiz).where(eq(aiyoQuiz.id, quizId));
+  const db = createDb(d1);
+  // Remove sessions owned with this quiz first because aiyo_live_session uses ON DELETE RESTRICT.
+  await db.delete(aiyoLiveSession).where(eq(aiyoLiveSession.quizId, quizId));
+  await db.delete(aiyoQuiz).where(eq(aiyoQuiz.id, quizId));
 }

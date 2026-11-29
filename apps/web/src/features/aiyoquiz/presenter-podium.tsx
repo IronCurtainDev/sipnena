@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { AiyoConfetti } from "./live-confetti";
+import { playAiyoSfx } from "./live-sfx";
 import type { AiyoBoardRow } from "./live-socket";
 
 const TONES = [
@@ -37,19 +38,25 @@ export function AiyoPodium({
         {top.length} {top.length === 1 ? "player" : "players"}
       </p>
       <ol className="relative z-10 mx-auto flex w-full max-w-3xl flex-col gap-3">
-        {top.map((row) => {
+        {top.map((row, idx) => {
           const width = Math.max(16, Math.round((row.score / maxScore) * 100));
           const tone = TONES[Math.min(row.rank - 1, TONES.length - 1)];
           const crowned = winner && row.rank === 1;
           return (
-            <li key={row.userId} className="flex items-center gap-3">
+            <li
+              key={row.userId}
+              className="aiyo-tile-stagger flex items-center gap-3"
+              style={{ animationDelay: `${idx * 70}ms` }}
+            >
               <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--as-track)] text-sm font-semibold text-[var(--as-muted)]">
                 {row.rank}
               </span>
               <div className="relative h-12 min-w-0 flex-1 overflow-hidden rounded-md bg-[var(--as-track)]">
                 <div
-                  className={`absolute inset-y-0 left-0 flex items-center gap-2 rounded-md px-3 ${tone} ${
-                    crowned ? "ring-4 ring-[var(--as-pink)]" : ""
+                  className={`aiyo-bar-fill absolute inset-y-0 left-0 flex items-center gap-2 rounded-md px-3 ${tone} ${
+                    crowned
+                      ? "aiyo-celebrate-bounce ring-4 ring-[var(--as-pink)]"
+                      : ""
                   }`}
                   style={{ width: ready ? `${width}%` : "12%" }}
                 >
@@ -72,8 +79,10 @@ export function AiyoPodium({
           data-testid={last ? "aiyoquiz-show-winner" : "aiyoquiz-next"}
           className="min-h-11 rounded-lg border border-[var(--as-line)] bg-white px-6 text-sm font-semibold text-[var(--as-ink)] shadow-sm"
           onClick={() => {
-            if (last) setWinner(true);
-            else onNext?.();
+            if (last) {
+              setWinner(true);
+              playAiyoSfx("podium");
+            } else onNext?.();
           }}
         >
           {last ? "Show Winner" : "Next"}

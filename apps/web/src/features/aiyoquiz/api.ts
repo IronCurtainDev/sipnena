@@ -1,5 +1,6 @@
 import {
   aiyoGuestJoinResponseSchema,
+  aiyoJoinInfoResponseSchema,
   aiyoLiveResultsResponseSchema,
   aiyoLiveSessionResponseSchema,
   aiyoQuizListResponseSchema,
@@ -77,6 +78,22 @@ export async function startAiyoSession(quizId: string) {
   });
   if (!response.ok) throw new Error(await readError(response));
   return aiyoLiveSessionResponseSchema.parse(await response.json()).data;
+}
+
+export async function endAiyoSession(sessionId: string) {
+  const response = await apiClient.api.v1.aiyoquiz.sessions[":id"].end.$post({
+    param: { id: sessionId },
+  });
+  if (!response.ok) throw new Error(await readError(response));
+  return aiyoLiveSessionResponseSchema.parse(await response.json()).data;
+}
+
+export async function getAiyoJoinInfo(joinCode: string) {
+  const response = await apiClient.api.v1.aiyoquiz.join[":joinCode"].$get({
+    param: { joinCode },
+  });
+  if (!response.ok) throw new Error(await readError(response));
+  return aiyoJoinInfoResponseSchema.parse(await response.json()).data;
 }
 
 export async function joinAiyoQuiz(body: JoinAiyoQuizRequest) {

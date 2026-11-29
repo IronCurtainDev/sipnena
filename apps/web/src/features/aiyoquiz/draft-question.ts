@@ -1,4 +1,11 @@
-import type { AiyoQuestionInput } from "@repo/contracts";
+import type {
+  AiyoGrade,
+  AiyoQuestionInput,
+  AiyoQuizDetail,
+} from "@repo/contracts";
+import type { AiyoSubject } from "./types";
+
+export const OPTION_LETTERS = ["A", "B", "C", "D"] as const;
 
 export type DraftQuestion = {
   kind: "mcq" | "word_cloud";
@@ -14,6 +21,14 @@ export type DraftQuestion = {
 
 export type SlidePick =
   { kind: "question"; index: number } | { kind: "board"; after: number };
+
+export type QuizDraft = {
+  title: string;
+  grade: AiyoGrade;
+  subject: AiyoSubject;
+  status: "draft" | "ready";
+  questions: AiyoQuestionInput[];
+};
 
 const DEFAULTS = {
   timeLimitSeconds: 30,
@@ -35,6 +50,38 @@ export function blankQuestion(
   };
 }
 
+export function fromDetailQuestion(
+  question: AiyoQuizDetail["questions"][number],
+): DraftQuestion {
+  return {
+    kind: question.kind === "word_cloud" ? "word_cloud" : "mcq",
+    prompt: question.prompt,
+    options: question.kind === "word_cloud" ? [] : [...question.options],
+    correctIndex: question.correctIndex,
+    explanation: question.explanation ?? "",
+    timeLimitSeconds: question.timeLimitSeconds,
+    maxPoints: question.maxPoints,
+    minPoints: question.minPoints,
+    fasterAnswers: question.fasterAnswers,
+  };
+}
+
+export function duplicateDraftQuestion(question: DraftQuestion): DraftQuestion {
+  return {
+    ...question,
+    options: [...question.options],
+  };
+}
+
+export function moveArrayItem<T>(items: T[], from: number, to: number): T[] {
+  if (to < 0 || to >= items.length || from === to) return items;
+  const next = [...items];
+  const [item] = next.splice(from, 1);
+  if (item === undefined) return items;
+  next.splice(to, 0, item);
+  return next;
+}
+
 function clampScore(question: DraftQuestion) {
   const maxPoints = Math.min(1000, Math.max(1, question.maxPoints || 100));
   const minPoints = Math.min(maxPoints, Math.max(0, question.minPoints || 0));
@@ -43,6 +90,29 @@ function clampScore(question: DraftQuestion) {
     Math.max(5, question.timeLimitSeconds || 30),
   );
   return { maxPoints, minPoints, timeLimitSeconds };
+}
+
+export function findQuestionIssue(
+  question: DraftQuestion,
+  index: number,
+): string | null {
+  const slideLabel = `Slide ${index + 1}`;
+  if (!question.prompt.trim()) {
+    return `${slideLabel}: Add a question prompt.`;
+  }
+  if (question.kind === "word_cloud") return null;
+  const nonEmptyCount = question.options.filter((opt) => opt.trim()).length;
+  if (nonEmptyCount < 2) {
+    return `${slideLabel}: Add at least 2 answer options.`;
+  }
+  if (!question.options[question.correctIndex]?.trim()) {
+    return `${slideLabel}: The selected correct answer option cannot be empty.`;
+  }
+  return null;
+}
+
+export function isQuestionIncomplete(question: DraftQuestion): boolean {
+  return findQuestionIssue(question, 0) !== null;
 }
 
 export function toQuestionInput(
@@ -59,18 +129,61 @@ export function toQuestionInput(
       ...scores,
     };
   }
-  const options = question.options
-    .map((option) => option.trim())
-    .filter(Boolean);
-  if (options.length < 2) return null;
+  const kept = question.options
+    .map((option, index) => ({
+      text: option.trim(),
+      isCorrect: index === question.correctIndex,
+    }))
+    .filter((item) => item.text.length > 0);
+  if (kept.length < 2) return null;
+  const mappedCorrect = kept.findIndex((item) => item.isCorrect);
+  if (mappedCorrect < 0) return null;
   return {
     kind: "mcq",
     prompt,
-    options,
-    correctIndex: Math.min(question.correctIndex, options.length - 1),
+    options: kept.map((item) => item.text),
+    correctIndex: mappedCorrect,
     explanation: question.explanation.trim() || undefined,
     fasterAnswers: question.fasterAnswers,
     ...scores,
+  };
+}
+
+export function validateQuizDraft(input: {
+  title: string;
+  grade: AiyoGrade;
+  subject: AiyoSubject;
+  status: "draft" | "ready";
+  questions: DraftQuestion[];
+  fallbackUntitled: boolean;
+}):
+  | { ok: true; draft: QuizDraft; titled: string }
+  | { ok: false; message: string; slideIndex?: number } {
+  const titled =
+    input.title.trim() || (input.fallbackUntitled ? "Untitled quiz" : "");
+  if (!titled) {
+    return { ok: false, message: "Add a quiz title before saving." };
+  }
+  for (let index = 0; index < input.questions.length; index += 1) {
+    const issue = findQuestionIssue(input.questions[index]!, index);
+    if (issue) return { ok: false, message: issue, slideIndex: index };
+  }
+  const cleaned = input.questions
+    .map(toQuestionInput)
+    .filter((question): question is AiyoQuestionInput => question !== null);
+  if (!cleaned.length) {
+    return { ok: false, message: "Add at least one complete question." };
+  }
+  return {
+    ok: true,
+    titled,
+    draft: {
+      title: titled,
+      grade: input.grade,
+      subject: input.subject,
+      status: input.status,
+      questions: cleaned,
+    },
   };
 }
 

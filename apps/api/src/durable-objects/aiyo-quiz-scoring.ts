@@ -89,6 +89,15 @@ export function emptyRoomState(): RoomState {
   };
 }
 
+export function hydrateRoomState(stored: RoomState): RoomState {
+  return {
+    ...emptyRoomState(),
+    ...stored,
+    issued: stored.issued ?? {},
+    questions: withQuestionKinds(stored.questions ?? []),
+  };
+}
+
 export const AUTO_LEADERBOARD_MS = 4000;
 
 export function questionKind(question: RoomQuestion | undefined): QuestionKind {

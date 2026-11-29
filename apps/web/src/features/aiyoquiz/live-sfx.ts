@@ -52,12 +52,42 @@ export function unlockAiyoSfx() {
   }
 }
 
+function playCelebrateChime() {
+  try {
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext?: typeof AudioContext })
+        .webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const notes = [523.25, 659.25, 783.99, 1046.5];
+    notes.forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.value = freq;
+      const start = ctx.currentTime + idx * 0.08;
+      gain.gain.setValueAtTime(0.001, start);
+      gain.gain.exponentialRampToValueAtTime(0.14, start + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.35);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + 0.36);
+    });
+    window.setTimeout(() => void ctx.close().catch(() => {}), 800);
+  } catch {
+    /* ignore */
+  }
+}
+
 export function playAiyoSfx(name: AiyoSfx) {
   if (muted || typeof window === "undefined") return;
   try {
     const audio = clip(name).cloneNode(true) as HTMLAudioElement;
     audio.volume = name === "tick" ? 0.45 : 0.7;
     void audio.play();
+    if (name === "podium") playCelebrateChime();
   } catch {
     /* ignore */
   }

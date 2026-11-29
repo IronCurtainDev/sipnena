@@ -308,6 +308,105 @@
     animation-timing-function: ease-in;
     animation-fill-mode: forwards;
   }
+  .aiyo-bar-fill {
+    transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .aiyo-celebrate-bounce {
+    animation:
+      aiyoPodiumBounce 0.7s cubic-bezier(0.22, 1, 0.36, 1) both,
+      aiyoFloat 2.4s ease-in-out 0.7s infinite;
+  }
+  .aiyo-loading-bar {
+    animation: aiyoLoadingBar 5s linear forwards;
+  }
+  .aiyo-bounce-dot {
+    animation: aiyoBounceDot 1s ease-in-out infinite;
+  }
+  .aiyo-roam-a {
+    animation: aiyoRoamA 11s ease-in-out infinite alternate;
+  }
+  .aiyo-roam-b {
+    animation: aiyoRoamB 13s ease-in-out infinite alternate;
+  }
+  .aiyo-roam-c {
+    animation: aiyoRoamC 12s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes aiyoRoamA {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-6deg) scale(1);
+  }
+  25% {
+    transform: translate3d(28vw, -18vh, 0) rotate(10deg) scale(1.08);
+  }
+  50% {
+    transform: translate3d(-22vw, -24vh, 0) rotate(-10deg) scale(0.96);
+  }
+  75% {
+    transform: translate3d(24vw, 18vh, 0) rotate(8deg) scale(1.1);
+  }
+  100% {
+    transform: translate3d(-26vw, 14vh, 0) rotate(-8deg) scale(1);
+  }
+}
+
+@keyframes aiyoRoamB {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(6deg) scale(1);
+  }
+  25% {
+    transform: translate3d(-28vw, 16vh, 0) rotate(-12deg) scale(1.1);
+  }
+  50% {
+    transform: translate3d(20vw, 22vh, 0) rotate(10deg) scale(0.95);
+  }
+  75% {
+    transform: translate3d(-20vw, -20vh, 0) rotate(-8deg) scale(1.06);
+  }
+  100% {
+    transform: translate3d(26vw, -12vh, 0) rotate(12deg) scale(1);
+  }
+}
+
+@keyframes aiyoRoamC {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translate3d(18vw, 22vh, 0) rotate(12deg) scale(1.08);
+  }
+  50% {
+    transform: translate3d(-26vw, 8vh, 0) rotate(-10deg) scale(1.02);
+  }
+  75% {
+    transform: translate3d(14vw, -24vh, 0) rotate(8deg) scale(0.96);
+  }
+  100% {
+    transform: translate3d(-18vw, -16vh, 0) rotate(-12deg) scale(1.05);
+  }
+}
+
+@keyframes aiyoLoadingBar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes aiyoBounceDot {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0) scale(0.9);
+    opacity: 0.6;
+  }
+  40% {
+    transform: translateY(-8px) scale(1.15);
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

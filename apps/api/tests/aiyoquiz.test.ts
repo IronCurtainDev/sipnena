@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   aiyoGuestJoinResponseSchema,
+  aiyoJoinInfoResponseSchema,
   aiyoQuizListResponseSchema,
   aiyoQuizResponseSchema,
   aiyoLiveSessionResponseSchema,
@@ -139,6 +140,34 @@ describe("AiyoQuiz bank and live session", () => {
     expect(AIYO_PLAYER_NAMES).toContain(guest.displayName);
     expect(guest.playerKey.length).toBeGreaterThan(8);
 
+    const joinInfo = await request(`/api/v1/aiyoquiz/join/${live.joinCode}`);
+    expect(joinInfo.status, await joinInfo.clone().text()).toBe(200);
+    const infoData = aiyoJoinInfoResponseSchema.parse(
+      await joinInfo.json(),
+    ).data;
+    expect(infoData.quizTitle).toBe("Live host quiz");
+    expect(infoData.status).toBe("lobby");
+    expect(infoData.playerCount).toBe(1);
+
+    const hostList = await request("/api/v1/aiyoquiz/quizzes", { headers });
+    expect(hostList.status).toBe(200);
+    const liveQuizRow = aiyoQuizListResponseSchema
+      .parse(await hostList.json())
+      .data.find((row) => row.id === quiz.id);
+    expect(liveQuizRow?.liveSession?.status).toBe("lobby");
+    expect(liveQuizRow?.liveSession?.playerCount).toBe(1);
+
+    const endRes = await request(`/api/v1/aiyoquiz/sessions/${live.id}/end`, {
+      method: "POST",
+      headers,
+    });
+    expect(endRes.status, await endRes.clone().text()).toBe(200);
+    const endedList = await request("/api/v1/aiyoquiz/quizzes", { headers });
+    const endedRow = aiyoQuizListResponseSchema
+      .parse(await endedList.json())
+      .data.find((row) => row.id === quiz.id);
+    expect(endedRow?.liveSession).toBeNull();
+
     const hostDenied = await request(
       `/api/v1/aiyoquiz/live/${live.joinCode}?role=host`,
     );
@@ -166,6 +195,34 @@ describe("AiyoQuiz bank and live session", () => {
     ).data;
     expect(restarted.joinCode).toBe(quiz.joinCode);
     expect(restarted.id).not.toBe(live.id);
+
+    const toggledDraft = await request(`/api/v1/aiyoquiz/quizzes/${quiz.id}`, {
+      method: "PATCH",
+      headers,
+      body: JSON.stringify({ status: "draft" }),
+    });
+    expect(toggledDraft.status).toBe(200);
+    const draftDetail = aiyoQuizResponseSchema.parse(
+      await toggledDraft.json(),
+    ).data;
+    expect(draftDetail.status).toBe("draft");
+    expect(draftDetail.questions).toHaveLength(3);
+
+    const toggledReady = await request(`/api/v1/aiyoquiz/quizzes/${quiz.id}`, {
+      method: "PATCH",
+      headers,
+      body: JSON.stringify({ status: "ready" }),
+    });
+    expect(toggledReady.status).toBe(200);
+    expect(
+      aiyoQuizResponseSchema.parse(await toggledReady.json()).data.status,
+    ).toBe("ready");
+
+    const deletedHosted = await request(`/api/v1/aiyoquiz/quizzes/${quiz.id}`, {
+      method: "DELETE",
+      headers,
+    });
+    expect(deletedHosted.status).toBe(204);
   });
 
   it("stores a word-cloud question without options", async () => {

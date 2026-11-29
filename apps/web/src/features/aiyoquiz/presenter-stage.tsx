@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { AiyoLiveResult } from "@repo/contracts";
 import { Volume2, VolumeX } from "lucide-react";
-import { getAiyoSessionResults } from "./api";
+import { endAiyoSession, getAiyoSessionResults } from "./api";
 import { AiyoColumnChart } from "./column-chart";
 import {
   isAiyoSfxMuted,
@@ -29,6 +29,7 @@ type PresenterProps = {
   sessionId: string;
   quizTitle: string;
   onExit: () => void;
+  onReset?: () => void;
 };
 
 export function AiyoPresenterStage({
@@ -37,6 +38,7 @@ export function AiyoPresenterStage({
   sessionId,
   quizTitle,
   onExit,
+  onReset,
 }: PresenterProps) {
   void quizTitle;
   const [message, setMessage] = useState<LiveMessage | null>(null);
@@ -46,12 +48,7 @@ export function AiyoPresenterStage({
   const [muted, setMuted] = useState(() => isAiyoSfxMuted());
   const sendRef = useRef<(payload: object) => void>(() => {});
   const lastPhase = useRef("");
-  const introKey =
-    message?.type === "question" &&
-    message.kind === "mcq" &&
-    message.fasterAnswers
-      ? message.index
-      : -1;
+  const introKey = message?.type === "question" ? message.index : -1;
   const [introFor, setIntroFor] = useState(introKey);
   const [intro, setIntro] = useState(false);
   if (introFor !== introKey) {
@@ -91,7 +88,7 @@ export function AiyoPresenterStage({
 
   useEffect(() => {
     if (introKey < 0) return;
-    const id = window.setTimeout(() => setIntro(false), 2000);
+    const id = window.setTimeout(() => setIntro(false), 5000);
     return () => window.clearTimeout(id);
   }, [introKey]);
 
@@ -193,6 +190,13 @@ export function AiyoPresenterStage({
         ) : null}
       </div>
       <footer className="flex shrink-0 flex-wrap items-center gap-2 border-t border-[var(--as-line)] px-4 py-2">
+        <span
+          className="inline-flex items-center gap-1.5 rounded-full bg-[var(--as-pink-soft)] px-3 py-1 text-xs font-bold text-[var(--as-pink)]"
+          data-testid="aiyoquiz-presenting-status"
+        >
+          <span className="size-2 animate-pulse rounded-full bg-[var(--as-pink)]" />
+          Presenting
+        </span>
         {message?.type === "question" ? (
           <FooterButton
             testId="aiyoquiz-reveal"
@@ -212,6 +216,22 @@ export function AiyoPresenterStage({
         {message?.type !== "ended" ? (
           <FooterButton onClick={() => send({ type: "end" })}>
             {copy.end}
+          </FooterButton>
+        ) : null}
+        <FooterButton
+          testId="aiyoquiz-stop-presenting"
+          onClick={() => {
+            send({ type: "end" });
+            void endAiyoSession(sessionId)
+              .catch(() => {})
+              .finally(() => onExit());
+          }}
+        >
+          Stop presenting
+        </FooterButton>
+        {onReset ? (
+          <FooterButton testId="aiyoquiz-reset" onClick={onReset}>
+            Reset
           </FooterButton>
         ) : null}
         <button

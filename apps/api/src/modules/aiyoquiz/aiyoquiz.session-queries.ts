@@ -1,5 +1,5 @@
 import type { AiyoLiveResult, AiyoLiveSession } from "@repo/contracts";
-import { and, asc, desc, eq } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, ne } from "drizzle-orm";
 import { createDb } from "../../db/client";
 import {
   aiyoLiveResult,
@@ -54,6 +54,25 @@ export async function findSessionByJoinCode(d1: D1Database, joinCode: string) {
     throw new AppError("AIYO_SESSION_NOT_FOUND", "Session was not found", 404);
   }
   return row;
+}
+
+export function listActiveSessionsForQuizzes(
+  d1: D1Database,
+  hostUserId: string,
+  quizIds: string[],
+) {
+  if (!quizIds.length) return Promise.resolve([]);
+  return createDb(d1)
+    .select()
+    .from(aiyoLiveSession)
+    .where(
+      and(
+        eq(aiyoLiveSession.hostUserId, hostUserId),
+        inArray(aiyoLiveSession.quizId, quizIds),
+        ne(aiyoLiveSession.status, "ended"),
+      ),
+    )
+    .orderBy(desc(aiyoLiveSession.createdAt));
 }
 
 export async function findOwnedSession(

@@ -1,52 +1,128 @@
-import { useState, type FormEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { joinAiyoQuiz } from "./api";
+import { getAiyoJoinInfo, joinAiyoQuiz } from "./api";
 import { AiyoMark } from "./aiyo-mark";
 import { AIYO_AVATARS, defaultAiyoAvatar, type AiyoAvatar } from "./avatars";
+import {
+  AiyoJoinErrorAlert,
+  AiyoJoinStatusBanner,
+  friendlyJoinSubmitError,
+  type JoinError,
+  type JoinInfo,
+} from "./join-screen-status";
 import { saveAiyoPlayer } from "./player-ticket";
 import { useAiyoCopy } from "./use-aiyo-copy";
 
 function codeFromLocation() {
   const value = new URLSearchParams(window.location.search).get("code") ?? "";
-  return value.slice(0, 6).toUpperCase();
+  return value
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, "")
+    .slice(0, 6);
 }
 
-const AVATAR_COPY = {
-  en: { choose: "Choose an emoji as your avatar", change: "Change avatar" },
-  si: { choose: "අවතාරයට ඉමෝජියක් තෝරන්න", change: "අවතාරය වෙනස් කරන්න" },
-  ta: {
-    choose: "அவதாரத்திற்கு ஈமோஜியைத் தேர்ந்தெடுக்கவும்",
-    change: "அவதாரத்தை மாற்று",
-  },
-};
+type InfoErrorState = { code: string; message: string } | null;
 
 export function StudentAiyoJoinScreen() {
-  const { copy, lang } = useAiyoCopy();
-  const phrases = AVATAR_COPY[lang];
+  const { copy } = useAiyoCopy();
   const navigate = useNavigate();
+  const inputRef = useRef<HTMLInputElement | null>(null);
   const presetCode = codeFromLocation();
   const [code, setCode] = useState(presetCode);
   const [avatar, setAvatar] = useState<AiyoAvatar>(defaultAiyoAvatar);
   const [pickAvatar, setPickAvatar] = useState(false);
-  const [error, setError] = useState("");
+  const [joinInfo, setJoinInfo] = useState<JoinInfo | null>(null);
+  const [infoError, setInfoError] = useState<InfoErrorState>(null);
+  const [loadingInfo, setLoadingInfo] = useState(false);
+  const [error, setError] = useState<JoinError>(null);
   const [busy, setBusy] = useState(false);
+
+  const normalizedCode = code.trim().toUpperCase();
+  const validCode = /^[A-Z0-9]{6}$/.test(normalizedCode);
   const codeLocked = /^[A-Z0-9]{6}$/.test(presetCode);
+  const activeInfo =
+    validCode && joinInfo?.joinCode === normalizedCode ? joinInfo : null;
+  const activeInfoError =
+    validCode && infoError?.code === normalizedCode ? infoError.message : "";
+
+  const fetchInfo = useCallback(async (targetCode: string) => {
+    setLoadingInfo(true);
+    setInfoError(null);
+    try {
+      setJoinInfo(await getAiyoJoinInfo(targetCode));
+    } catch (err) {
+      setJoinInfo(null);
+      setInfoError({
+        code: targetCode,
+        message: err instanceof Error ? err.message : "",
+      });
+    } finally {
+      setLoadingInfo(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!validCode) return;
+    let cancelled = false;
+    void getAiyoJoinInfo(normalizedCode)
+      .then((next) => {
+        if (!cancelled) {
+          setJoinInfo(next);
+          setInfoError(null);
+        }
+      })
+      .catch((err: unknown) => {
+        if (!cancelled) {
+          setJoinInfo(null);
+          setInfoError({
+            code: normalizedCode,
+            message: err instanceof Error ? err.message : "",
+          });
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [normalizedCode, validCode]);
 
   const onSubmit = async (event: FormEvent) => {
     event.preventDefault();
-    const joinCode = code.trim().toUpperCase();
-    if (!/^[A-Z0-9]{6}$/.test(joinCode)) {
-      setError(copy.error);
+    if (!normalizedCode) {
+      setError({
+        title: "Enter a join code",
+        detail: "Type the 6-character code shown on your teacher's screen.",
+        codeIssue: true,
+      });
+      inputRef.current?.focus();
+      return;
+    }
+    if (!validCode) {
+      setError({
+        title: "Join code must be 6 characters",
+        detail: `You entered ${normalizedCode.length} of 6 characters. Check the full code on your teacher's screen.`,
+        codeIssue: true,
+      });
+      inputRef.current?.focus();
       return;
     }
     setBusy(true);
-    setError("");
+    setError(null);
     try {
-      const ticket = await joinAiyoQuiz({ joinCode, avatar });
+      const ticket = await joinAiyoQuiz({ joinCode: normalizedCode, avatar });
       saveAiyoPlayer({ ...ticket, avatar });
-      void navigate({ to: "/aiyoquiz/play/$joinCode", params: { joinCode } });
+      void navigate({
+        to: "/aiyoquiz/play/$joinCode",
+        params: { joinCode: normalizedCode },
+      });
     } catch (err) {
-      setError(err instanceof Error ? err.message : copy.error);
+      const msg = err instanceof Error ? err.message : "";
+      setError(friendlyJoinSubmitError(msg, normalizedCode));
     } finally {
       setBusy(false);
     }
@@ -57,19 +133,23 @@ export function StudentAiyoJoinScreen() {
       className="aiyo-slide mx-auto flex min-h-svh w-full max-w-md flex-col bg-white px-6 py-10"
       data-testid="aiyoquiz-join"
     >
-      <div className="mb-10 flex justify-center">
+      <div className="mb-8 flex justify-center">
         <AiyoMark />
       </div>
-      <form
-        className="space-y-6"
-        onSubmit={(event) => {
-          void onSubmit(event);
-        }}
-      >
+      <form className="space-y-6" onSubmit={(e) => void onSubmit(e)}>
         <p className="text-sm text-[var(--as-muted)]">{copy.studentJoinHint}</p>
 
+        <AiyoJoinStatusBanner
+          info={activeInfo}
+          infoError={error ? "" : activeInfoError}
+          loading={loadingInfo}
+          onRefresh={() => void fetchInfo(normalizedCode)}
+        />
+
         <div className="space-y-3">
-          <p className="text-sm text-[var(--as-ink)]">{phrases.choose}</p>
+          <p className="text-sm text-[var(--as-ink)]">
+            Choose an emoji as your avatar
+          </p>
           <div className="flex items-center gap-4">
             <span className="text-6xl" aria-hidden>
               {avatar}
@@ -79,7 +159,7 @@ export function StudentAiyoJoinScreen() {
               className="text-sm font-semibold text-[var(--as-pink)]"
               onClick={() => setPickAvatar((open) => !open)}
             >
-              {phrases.change}
+              Change avatar
             </button>
           </div>
           {pickAvatar ? (
@@ -108,25 +188,43 @@ export function StudentAiyoJoinScreen() {
 
         {codeLocked ? null : (
           <label className="block space-y-2">
-            <span className="text-sm text-[var(--as-ink)]">
-              {copy.joinCode}
+            <span className="flex items-center justify-between text-sm font-semibold text-[var(--as-ink)]">
+              <span>{copy.joinCode}</span>
+              <span className="text-xs font-medium text-[var(--as-muted)]">
+                {normalizedCode.length}/6 characters
+              </span>
             </span>
             <input
-              className="min-h-14 w-full rounded-lg border border-[var(--as-line)] px-4 text-center font-mono text-3xl font-black tracking-[0.35em] uppercase"
+              ref={inputRef}
+              className={`min-h-14 w-full rounded-xl border-2 px-4 text-center font-mono text-3xl font-black tracking-[0.35em] uppercase outline-none transition-colors ${
+                error?.codeIssue
+                  ? "border-red-400 bg-red-50/30 focus:border-red-500"
+                  : "border-[var(--as-line)] bg-white focus:border-[var(--as-pink)]"
+              }`}
               value={code}
               maxLength={6}
+              placeholder="ABC123"
               autoComplete="off"
+              aria-invalid={Boolean(error?.codeIssue)}
               data-testid="aiyoquiz-join-input"
-              onChange={(event) => setCode(event.target.value.toUpperCase())}
+              onChange={(event) => {
+                const cleaned = event.target.value
+                  .toUpperCase()
+                  .replace(/[^A-Z0-9]/g, "")
+                  .slice(0, 6);
+                setCode(cleaned);
+                if (error) setError(null);
+              }}
             />
           </label>
         )}
 
-        {error ? <p className="text-sm text-red-700">{error}</p> : null}
+        <AiyoJoinErrorAlert error={error} />
+
         <button
           type="submit"
           disabled={busy}
-          className="min-h-12 w-full rounded-lg bg-[var(--as-pink)] text-base font-bold text-white disabled:opacity-60"
+          className="min-h-12 w-full rounded-xl bg-[var(--as-pink)] text-base font-bold text-white transition-transform active:scale-[0.98] disabled:opacity-60"
         >
           {copy.joinCta}
         </button>

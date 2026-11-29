@@ -1,12 +1,25 @@
+import type { RoomSummary } from "./aiyo-quiz-room-types";
 import { questionScoreRule } from "./aiyo-quiz-score";
 import {
   answerCounts,
   leaderboard,
+  playerSlots,
   questionKind,
   scoreAnswer,
   wordCloud,
   type RoomState,
 } from "./aiyo-quiz-scoring";
+
+export function roomSummary(state: RoomState): RoomSummary | null {
+  if (!state.sessionId || state.phase === "ended") return null;
+  return {
+    sessionId: state.sessionId,
+    phase: state.phase,
+    playerCount: playerSlots(state),
+    questionIndex: state.questionIndex,
+    questionTotal: state.questions.length,
+  };
+}
 
 export function lobbyPayload(state: RoomState) {
   return {

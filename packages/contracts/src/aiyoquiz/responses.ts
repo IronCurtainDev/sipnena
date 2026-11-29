@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { paginationMetaSchema } from "../common/pagination";
 import {
+  AIYO_LIVE_PHASES,
   aiyoLiveResultSchema,
   aiyoLiveSessionSchema,
   aiyoQuizDetailSchema,
@@ -21,6 +22,18 @@ export const aiyoQuizListResponseSchema = z
 export const aiyoLiveSessionResponseSchema = z
   .object({ data: aiyoLiveSessionSchema })
   .meta({ id: "AiyoLiveSessionResponse" });
+
+export const aiyoJoinInfoResponseSchema = z
+  .object({
+    data: z.object({
+      joinCode: z.string().length(6),
+      quizTitle: z.string().min(1),
+      status: z.enum(["lobby", "live"]),
+      phase: z.enum(AIYO_LIVE_PHASES),
+      playerCount: z.number().int().min(0),
+    }),
+  })
+  .meta({ id: "AiyoJoinInfoResponse" });
 
 export const aiyoGuestJoinResponseSchema = z
   .object({

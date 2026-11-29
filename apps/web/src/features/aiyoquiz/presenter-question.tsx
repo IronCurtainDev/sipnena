@@ -46,8 +46,8 @@ export function AiyoQuestionPhase({
         />
       </div>
       {intro ? (
-        <div className="absolute inset-0 bg-white">
-          <AiyoFastIntro index={message.index} total={message.total} />
+        <div className="absolute inset-0 flex flex-col bg-white">
+          <AiyoFastIntro prompt={message.prompt} />
         </div>
       ) : null}
     </div>

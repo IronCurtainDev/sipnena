@@ -1,12 +1,20 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
+import { getAiyoJoinInfo } from "./api";
 import type { AiyoWord, LiveMessage } from "./live-socket";
 import { openAiyoLiveSocket } from "./live-socket";
 import { PlayerBody } from "./player-panels";
-import { readAiyoPlayer, type AiyoPlayerTicket } from "./player-ticket";
+import {
+  clearAiyoPlayer,
+  readAiyoPlayer,
+  type AiyoPlayerTicket,
+} from "./player-ticket";
+import { StudentSessionStatusCard } from "./student-status-card";
 import { useAiyoCopy } from "./use-aiyo-copy";
 
 type StudentPlayProps = { joinCode: string };
+type ConnectionPhase =
+  "connecting" | "connected" | "ended" | "rejoin" | "disconnected";
 
 export function StudentAiyoPlayScreen({ joinCode }: StudentPlayProps) {
   const { copy } = useAiyoCopy();
@@ -21,7 +29,9 @@ export function StudentAiyoPlayScreen({ joinCode }: StudentPlayProps) {
   const [sentWords, setSentWords] = useState<string[]>([]);
   const [cloud, setCloud] = useState<AiyoWord[]>([]);
   const [points, setPoints] = useState<number | null>(null);
-  const [error, setError] = useState("");
+  const [phase, setPhase] = useState<ConnectionPhase>("connecting");
+  const [retryKey, setRetryKey] = useState(0);
+  const lastTypeRef = useRef<LiveMessage["type"] | null>(null);
 
   useEffect(() => {
     if (!ticket) {
@@ -29,12 +39,33 @@ export function StudentAiyoPlayScreen({ joinCode }: StudentPlayProps) {
     }
   }, [ticket, joinCode, navigate]);
 
+  const inspectDrop = useCallback(async () => {
+    if (lastTypeRef.current === "ended") {
+      setPhase("ended");
+      return;
+    }
+    try {
+      await getAiyoJoinInfo(joinCode);
+      // Session is active on server, so stored playerKey belongs to an older round.
+      setPhase("rejoin");
+    } catch (err) {
+      const msg = err instanceof Error ? err.message.toLowerCase() : "";
+      if (msg.includes("ended") || msg.includes("not found")) {
+        setPhase("ended");
+      } else {
+        setPhase("disconnected");
+      }
+    }
+  }, [joinCode]);
+
   useEffect(() => {
     if (!ticket) return;
+    let settled = false;
     const client = openAiyoLiveSocket(
       joinCode,
       "player",
       (next) => {
+        setPhase("connected");
         if (next.type === "answer_ack") {
           if (typeof next.points === "number") setPoints(next.points);
           if (next.word) {
@@ -50,6 +81,7 @@ export function StudentAiyoPlayScreen({ joinCode }: StudentPlayProps) {
           return;
         }
         if (next.type === "answer_progress") return;
+        lastTypeRef.current = next.type;
         setMessage(next);
         if (next.type === "question") {
           setPicked(next.submitted ? (next.optionIndex ?? null) : null);
@@ -59,16 +91,42 @@ export function StudentAiyoPlayScreen({ joinCode }: StudentPlayProps) {
           setWord("");
         }
       },
-      () => setError(copy.error),
+      () => {
+        if (settled) return;
+        settled = true;
+        void inspectDrop();
+      },
       ticket.playerKey,
+      () => {
+        if (settled) return;
+        settled = true;
+        void inspectDrop();
+      },
     );
     sendRef.current = client.send;
-    return () => client.close();
-  }, [joinCode, ticket, copy.error]);
+    return () => {
+      settled = true;
+      client.close();
+    };
+  }, [joinCode, ticket, retryKey, inspectDrop]);
+
+  const handleRejoin = () => {
+    clearAiyoPlayer();
+    void navigate({ to: "/aiyoquiz/join", search: { code: joinCode } });
+  };
+
+  const handleJoinOther = () => {
+    clearAiyoPlayer();
+    void navigate({ to: "/aiyoquiz/join" });
+  };
 
   if (!ticket) {
     return <p className="p-6 text-[var(--as-muted)]">{copy.loading}</p>;
   }
+
+  const endedWithoutScores =
+    message?.type === "ended" &&
+    message.leaderboard.every((row) => row.score === 0);
 
   return (
     <main
@@ -81,29 +139,58 @@ export function StudentAiyoPlayScreen({ joinCode }: StudentPlayProps) {
           {ticket.displayName}
         </p>
       ) : null}
-      {error ? <p className="text-sm text-red-700">{error}</p> : null}
-      <PlayerBody
-        copy={copy}
-        message={message}
-        picked={picked}
-        points={points}
-        word={word}
-        sentWords={sentWords}
-        cloud={cloud}
-        playerKey={ticket.playerKey}
-        displayName={ticket.displayName}
-        avatar={ticket.avatar}
-        onPick={(index) => {
-          setPicked(index);
-          sendRef.current({ type: "answer", optionIndex: index });
-        }}
-        onWord={setWord}
-        onSendWord={() => {
-          const text = word.trim();
-          if (!text) return;
-          sendRef.current({ type: "word", text });
-        }}
-      />
+
+      {endedWithoutScores ||
+      phase === "ended" ||
+      phase === "rejoin" ||
+      phase === "disconnected" ? (
+        <StudentSessionStatusCard
+          joinCode={joinCode}
+          variant={
+            phase === "rejoin" || phase === "disconnected" ? phase : "ended"
+          }
+          onRejoin={handleRejoin}
+          onJoinOther={handleJoinOther}
+          onRetrySocket={() => {
+            setPhase("connecting");
+            setRetryKey((k) => k + 1);
+          }}
+        />
+      ) : !message ? (
+        <div className="flex flex-1 flex-col items-center justify-center gap-2 text-center">
+          <span className="size-8 animate-spin rounded-full border-4 border-[var(--as-pink-soft)] border-t-[var(--as-pink)]" />
+          <p className="mt-2 text-base font-semibold text-[var(--as-ink)]">
+            Connecting to live quiz…
+          </p>
+          <p className="text-sm text-[var(--as-muted)]">
+            Joining room {joinCode}
+          </p>
+        </div>
+      ) : (
+        <PlayerBody
+          copy={copy}
+          message={message}
+          picked={picked}
+          points={points}
+          word={word}
+          sentWords={sentWords}
+          cloud={cloud}
+          playerKey={ticket.playerKey}
+          displayName={ticket.displayName}
+          avatar={ticket.avatar}
+          onJoinOther={handleJoinOther}
+          onPick={(index) => {
+            setPicked(index);
+            sendRef.current({ type: "answer", optionIndex: index });
+          }}
+          onWord={setWord}
+          onSendWord={() => {
+            const text = word.trim();
+            if (!text) return;
+            sendRef.current({ type: "word", text });
+          }}
+        />
+      )}
     </main>
   );
 }
