@@ -65,6 +65,14 @@ export function AiyoPresenterLobby({
           >
             {joinCode}
           </span>
+          <p
+            data-testid="aiyoquiz-host-joined-count"
+            className="mt-1 inline-flex items-center rounded-full bg-[var(--as-track)] px-3 py-1 text-sm font-semibold text-[var(--as-ink)]"
+          >
+            {players.length === 1
+              ? "1 student joined"
+              : `${players.length} students joined`}
+          </p>
         </div>
 
         {/* QR code */}

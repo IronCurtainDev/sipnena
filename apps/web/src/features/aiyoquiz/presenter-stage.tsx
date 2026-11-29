@@ -46,6 +46,7 @@ export function AiyoPresenterStage({
   const [error, setError] = useState("");
   const [saved, setSaved] = useState<AiyoLiveResult[] | null>(null);
   const [muted, setMuted] = useState(() => isAiyoSfxMuted());
+  const [progress, setProgress] = useState({ answered: 0, players: 0 });
   const sendRef = useRef<(payload: object) => void>(() => {});
   const lastPhase = useRef("");
 
@@ -54,12 +55,21 @@ export function AiyoPresenterStage({
       joinCode,
       "host",
       (next) => {
-        if (next.type === "answer_progress") return;
+        if (next.type === "answer_progress") {
+          setProgress({ answered: next.answered, players: next.players });
+          return;
+        }
+        if (next.type === "lobby") {
+          setProgress({ answered: 0, players: next.players.length });
+        }
         if (next.type === "word_cloud") {
           setWords(next.words);
           return;
         }
-        if (next.type === "question") setWords(next.cloud ?? []);
+        if (next.type === "question") {
+          setWords(next.cloud ?? []);
+          setProgress((prev) => ({ answered: 0, players: prev.players }));
+        }
         if (next.type === "results" && next.kind === "word_cloud") {
           setWords(next.words);
         }
@@ -126,7 +136,11 @@ export function AiyoPresenterStage({
           />
         ) : null}
         {message?.type === "question" ? (
-          <AiyoQuestionPhase message={message} words={words} />
+          <AiyoQuestionPhase
+            message={message}
+            words={words}
+            progress={progress}
+          />
         ) : null}
         {message?.type === "results" ? (
           <div className="aiyo-phase-in flex flex-1 flex-col px-4 py-8 sm:px-8">

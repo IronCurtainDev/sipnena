@@ -38,9 +38,11 @@ export function useQuestionOpen(opensAt: number, serverNow: number) {
 export function AiyoQuestionPhase({
   message,
   words,
+  progress,
 }: {
   message: Extract<LiveMessage, { type: "question" }>;
   words: AiyoWord[];
+  progress: { answered: number; players: number };
 }) {
   const open = useQuestionOpen(message.opensAt, message.serverNow);
   const intro =
@@ -60,6 +62,7 @@ export function AiyoQuestionPhase({
           endsAt={message.endsAt}
           serverNow={message.serverNow}
           words={words}
+          progress={progress}
         />
       </div>
       {intro ? (
@@ -79,6 +82,7 @@ export function AiyoPresenterQuestion({
   endsAt,
   serverNow,
   words,
+  progress,
 }: {
   index: number;
   total: number;
@@ -87,11 +91,12 @@ export function AiyoPresenterQuestion({
   endsAt: number;
   serverNow: number;
   words: AiyoWord[];
+  progress: { answered: number; players: number };
 }) {
   const seconds = useCountdown(endsAt, serverNow);
   const lastTick = useRef<number | null>(null);
   const totalSec = Math.max(1, Math.round((endsAt - serverNow) / 1000));
-  const progress = Math.min(1, Math.max(0, seconds / totalSec));
+  const ringProgress = Math.min(1, Math.max(0, seconds / totalSec));
   const urgent = seconds > 0 && seconds <= 5;
   const ring = 2 * Math.PI * 54;
 
@@ -109,12 +114,18 @@ export function AiyoPresenterQuestion({
         data-testid="aiyoquiz-question"
       >
         <div className="flex items-start justify-between gap-6">
-          <h2 className="max-w-5xl text-left text-4xl font-semibold leading-tight text-[var(--as-ink)] sm:text-5xl">
-            {prompt}
-          </h2>
-          <p className="text-3xl font-semibold text-[var(--as-muted)]">
-            {seconds}
-          </p>
+          <div>
+            <h2 className="max-w-5xl text-left text-4xl font-semibold leading-tight text-[var(--as-ink)] sm:text-5xl">
+              {prompt}
+            </h2>
+            <p
+              data-testid="aiyoquiz-host-answered-count"
+              className="mt-3 text-sm font-semibold text-[var(--as-muted)]"
+            >
+              Answered: {progress.answered} / {progress.players} students
+            </p>
+          </div>
+          <p className="text-3xl font-semibold text-[var(--as-muted)]">{seconds}</p>
         </div>
         <div className="mt-6 w-full flex-1">
           <AiyoWordCloud words={words} />
@@ -134,6 +145,12 @@ export function AiyoPresenterQuestion({
       <h2 className="mt-4 max-w-5xl text-4xl font-semibold leading-tight text-[var(--as-ink)] sm:text-5xl">
         {prompt}
       </h2>
+      <p
+        data-testid="aiyoquiz-host-answered-count"
+        className="mt-4 text-sm font-semibold text-[var(--as-muted)]"
+      >
+        Answered: {progress.answered} / {progress.players} students
+      </p>
       <div
         className={`relative mt-10 flex size-40 items-center justify-center rounded-full bg-[var(--as-track)] ${
           urgent ? "aiyo-countdown-pulse" : ""
@@ -153,7 +170,7 @@ export function AiyoPresenterQuestion({
             strokeWidth="8"
             strokeLinecap="round"
             strokeDasharray={ring}
-            strokeDashoffset={ring * (1 - progress)}
+            strokeDashoffset={ring * (1 - ringProgress)}
           />
         </svg>
         <span className="relative text-5xl font-semibold text-[var(--as-ink)]">

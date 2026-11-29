@@ -79,7 +79,7 @@ test("AiyoQuiz Studio is English-only with easy options, management, and status 
   await expect(page.getByText("Quiz saved.")).toBeVisible();
   await expect(page.getByText("Gravity Check")).toBeVisible();
 
-  // Host live, return to Studio while presenting, and verify live status + joined student count.
+  // Host live and verify host lobby counter.
   await page.getByRole("button", { name: "Mark ready" }).click();
   await expect(page.getByText("Quiz marked ready to host.")).toBeVisible();
   await page.getByRole("button", { name: "Host live" }).click();
@@ -87,11 +87,9 @@ test("AiyoQuiz Studio is English-only with easy options, management, and status 
   const joinCode = (
     await page.getByTestId("aiyoquiz-join-code").innerText()
   ).trim();
-  await page.getByRole("button", { name: "Back" }).click();
-  await expect(page.getByTestId("aiyoquiz-library")).toBeVisible();
-  await expect(page.getByText("Presenting").first()).toBeVisible();
-  await expect(page.getByText("In lobby")).toBeVisible();
-  await expect(page.getByText("0 students joined")).toBeVisible();
+  await expect(page.getByTestId("aiyoquiz-host-joined-count")).toHaveText(
+    "0 students joined",
+  );
 
   // Guest student opens join link -> sees 0 students joined -> joins lobby.
   const studentOneCtx = await browser.newContext();
@@ -106,6 +104,28 @@ test("AiyoQuiz Studio is English-only with easy options, management, and status 
   await expect(
     studentOne.getByTestId("aiyoquiz-lobby-player-count"),
   ).toHaveText("1 student in lobby");
+  await expect(page.getByTestId("aiyoquiz-host-joined-count")).toHaveText(
+    "1 student joined",
+  );
+
+  // Host starts question and sees answered counter update live.
+  await page.getByTestId("aiyoquiz-start").click();
+  await expect(page.getByTestId("aiyoquiz-host-answered-count")).toHaveText(
+    "Answered: 0 / 1 students",
+  );
+  await expect(studentOne.getByTestId("aiyoquiz-option-0")).toBeVisible({
+    timeout: 20000,
+  });
+  await studentOne.getByTestId("aiyoquiz-option-0").click();
+  await expect(page.getByTestId("aiyoquiz-host-answered-count")).toHaveText(
+    "Answered: 1 / 1 students",
+  );
+
+  // Return to Studio while presenting and verify live status + joined student count.
+  await page.getByRole("button", { name: "Back" }).click();
+  await expect(page.getByTestId("aiyoquiz-library")).toBeVisible();
+  await expect(page.getByText("Presenting").first()).toBeVisible();
+  await expect(page.getByText("1 student joined")).toBeVisible();
 
   // Second guest student on join screen sees 1 student joined before joining.
   const studentTwoCtx = await browser.newContext();
