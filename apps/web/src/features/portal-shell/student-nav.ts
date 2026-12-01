@@ -35,7 +35,7 @@ export const STUDENT_NAV_GROUPS: PortalNavGroup[] = [
         to: "/exam-prep",
         icon: FileCheck2,
         label: { en: "Exam prep", si: "විභාග සූදානම", ta: "பரீட்சை" },
-        matchPrefix: "/past-papers",
+        matchPrefix: "/exam-prep",
       },
       {
         to: "/assignments",

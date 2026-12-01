@@ -9,7 +9,6 @@ import {
 import {
   PAPER_KIND_LABELS,
   type ManagedPaper,
-  type PaperKind,
   type WrongAnswerItem,
 } from "./store";
 
@@ -20,7 +19,6 @@ interface StudentExamSectionsProps {
   tab: StudentExamTab;
   papers: ManagedPaper[];
   wrongAnswers: WrongAnswerItem[];
-  kindFilter: PaperKind | "all";
   onToggleReviewed: (id: string) => void;
 }
 
@@ -44,15 +42,12 @@ export function StudentExamSections({
   tab,
   papers,
   wrongAnswers,
-  kindFilter,
   onToggleReviewed,
 }: StudentExamSectionsProps) {
   const { store } = useCoursesStore();
 
   if (tab === "papers") {
-    const items = papers.filter(
-      (p) => p.published && (kindFilter === "all" || p.category === kindFilter),
-    );
+    const items = papers.filter((p) => p.published);
     if (items.length === 0) {
       return (
         <p className="rounded-2xl border border-dashed border-[var(--sn-border)] bg-[var(--sn-olive)]/40 p-8 text-center text-base text-[var(--sn-text-secondary)]">
@@ -80,12 +75,6 @@ export function StudentExamSections({
                 Grade {paper.grade}
               </span>
             </div>
-            <p className="text-sm text-[var(--sn-text-secondary)]">
-              {paper.subject} · {paper.medium} · {paper.year}
-              {paper.term ? ` · ${paper.term}` : ""}
-              {paper.province ? ` · ${paper.province}` : ""} · {paper.paperType}{" "}
-              · {paper.durationMinutes} min · {paper.totalMarks} marks
-            </p>
             {paper.markingSchemeNote ? (
               <p className="rounded-xl bg-[var(--sn-olive)]/50 p-2.5 text-sm text-[var(--sn-text-secondary)]">
                 <strong>Marking Scheme:</strong> {paper.markingSchemeNote}

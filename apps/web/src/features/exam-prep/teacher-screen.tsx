@@ -82,8 +82,7 @@ export function TeacherExamPrepScreen() {
       <div className="space-y-5" data-testid="teacher-exam-prep">
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-4">
           <p className="text-sm text-[var(--sn-text-secondary)]">
-            One place for papers of every kind, quizzes, the question bank, and
-            wrong-answer reviews. Print or save as PDF from the browser.
+            Papers, quizzes, bank, and reviews — print from the browser.
           </p>
           <Link
             to="/exam-prep"

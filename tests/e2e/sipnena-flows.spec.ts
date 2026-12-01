@@ -99,6 +99,15 @@ test("P0 & P3 nav gating, language sync, Admin Hub, Signup hygiene, and layout a
   await expect(
     page.locator("aside a[href='/live-ask']:visible").first(),
   ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /^Exam Prep$/i }).first(),
+  ).toBeVisible();
+  await expect(page.getByRole("link", { name: /^Past Papers$/i })).toHaveCount(
+    0,
+  );
+  await expect(
+    page.getByRole("link", { name: /^Mistake Bank$/i }),
+  ).toHaveCount(0);
 
   await page.goto("/home?demo=1");
   await expect(
@@ -107,6 +116,8 @@ test("P0 & P3 nav gating, language sync, Admin Hub, Signup hygiene, and layout a
 
   await page.goto("/exam-prep");
   await expect(page.getByTestId("student-exam-prep")).toBeVisible();
+  await expect(page.getByRole("button", { name: /All Papers/i })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Past$/i })).toHaveCount(0);
   await page.goto("/live-ask");
   await expect(
     page.getByRole("main").locator('a[href="/doubts"]'),
@@ -245,6 +256,9 @@ test("P2 Multi-question Quiz Builder, Analytics, Bank & P3 Rewards Leaderboard",
   await expect(page.getByTestId("teacher-quiz-edit")).toHaveCount(0);
 
   await page.getByTestId("teacher-exam-prep-tab-bank").click();
+  await expect(page.getByPlaceholder("Search questions...")).toBeVisible();
+  await expect(page.getByRole("button", { name: /^CSV$/i })).toHaveCount(0);
+  await expect(page.getByText("All Sources")).toHaveCount(0);
   await expect(page.locator("main ul li").first()).toBeVisible();
 
   await page.goto("/me");

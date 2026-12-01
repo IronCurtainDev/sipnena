@@ -2,12 +2,7 @@ import { useState } from "react";
 import { AlertCircle, FileCheck2 } from "lucide-react";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
-import {
-  PAPER_KIND_LABELS,
-  PAPER_KINDS,
-  useExamPrepStore,
-  type PaperKind,
-} from "@/features/exam-prep/store";
+import { useExamPrepStore } from "@/features/exam-prep/store";
 import {
   StudentExamSections,
   type StudentExamTab,
@@ -16,7 +11,6 @@ import {
 export function ExamPrepHubScreen() {
   const [lang, setLang] = useSipNenaLanguage();
   const [tab, setTab] = useState<StudentExamTab>("papers");
-  const [kindFilter, setKindFilter] = useState<PaperKind | "all">("all");
   const { state, update } = useExamPrepStore();
 
   const title =
@@ -63,10 +57,10 @@ export function ExamPrepHubScreen() {
 
   const subtitle =
     lang === "si"
-      ? "ගුරුවරු පළ කළ සියලු පත්‍ර වර්ග එක තැනකින්."
+      ? "ගුරුවරු පළ කළ පත්‍ර එක තැනකින්."
       : lang === "ta"
-        ? "ஆசிரியர் வெளியிட்ட அனைத்து வினாத்தாள் வகைகளும் இங்கே."
-        : "Past, semester, model, practice, and quiz papers from your teachers — in one place.";
+        ? "ஆசிரியர் வெளியிட்ட வினாத்தாள்கள் இங்கே."
+        : "Published papers from your teachers — in one place.";
 
   return (
     <SipNenaPortalShell
@@ -102,36 +96,11 @@ export function ExamPrepHubScreen() {
           })}
         </div>
 
-        {tab === "papers" ? (
-          <div className="flex flex-wrap gap-2">
-            <KindChip
-              active={kindFilter === "all"}
-              label={
-                lang === "si"
-                  ? `සියල්ල (${paperCount})`
-                  : lang === "ta"
-                    ? `அனைத்தும் (${paperCount})`
-                    : `All (${paperCount})`
-              }
-              onClick={() => setKindFilter("all")}
-            />
-            {PAPER_KINDS.map((kind) => (
-              <KindChip
-                key={kind}
-                active={kindFilter === kind}
-                label={`${PAPER_KIND_LABELS[kind]} (${state.papers.filter((p) => p.published && p.category === kind).length})`}
-                onClick={() => setKindFilter(kind)}
-              />
-            ))}
-          </div>
-        ) : null}
-
         <StudentExamSections
           lang={lang}
           tab={tab}
           papers={state.papers}
           wrongAnswers={state.wrongAnswers}
-          kindFilter={kindFilter}
           onToggleReviewed={(id) =>
             update((prev) => ({
               ...prev,
@@ -145,29 +114,5 @@ export function ExamPrepHubScreen() {
         />
       </div>
     </SipNenaPortalShell>
-  );
-}
-
-function KindChip({
-  active,
-  label,
-  onClick,
-}: {
-  active: boolean;
-  label: string;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`min-h-12 rounded-xl border px-3.5 text-sm font-bold transition duration-200 motion-reduce:transition-none ${
-        active
-          ? "border-[var(--sn-primary)] bg-[var(--sn-primary)] text-white"
-          : "border-[var(--sn-border)] bg-[var(--sn-surface)] text-[var(--sn-text-main)] hover:bg-[var(--sn-olive)]"
-      }`}
-    >
-      {label}
-    </button>
   );
 }

@@ -6,19 +6,11 @@ const SHORTCUTS: {
   label: Record<AppLanguage, string>;
 }[] = [
   {
-    to: "/past-papers",
+    to: "/exam-prep",
     label: {
-      en: "Past Papers",
-      si: "පසුගිය ප්‍රශ්න පත්‍ර",
-      ta: "கடந்த வினாக்கள்",
-    },
-  },
-  {
-    to: "/term-tests",
-    label: {
-      en: "Term Tests",
-      si: "වාර විභාග",
-      ta: "தவணைப் பரீட்சை",
+      en: "Exam Prep",
+      si: "විභාග සූදානම",
+      ta: "பரீட்சை ஆயத்தம்",
     },
   },
   {
@@ -48,9 +40,9 @@ const SHORTCUTS: {
   {
     to: "/progress",
     label: {
-      en: "Mistake Bank",
-      si: "වැරදි බැංකුව",
-      ta: "தவறுகள் வங்கி",
+      en: "Progress",
+      si: "ප්‍රගතිය",
+      ta: "முன்னேற்றம்",
     },
   },
 ];
@@ -66,7 +58,7 @@ export function HomeShortcuts({ lang }: { lang: AppLanguage }) {
   return (
     <section
       aria-label={aria}
-      className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 xl:grid-cols-6"
+      className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 xl:grid-cols-5"
     >
       {SHORTCUTS.map((item) => (
         <Link
