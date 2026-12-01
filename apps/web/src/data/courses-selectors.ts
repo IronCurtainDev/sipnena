@@ -217,6 +217,39 @@ export function getCourseProgressPercent(
   };
 }
 
+/**
+ * Lesson a student should resume from: the first unfinished lesson in course
+ * order, or the final lesson when everything is already complete.
+ */
+export function getCourseResumeTarget(
+  state: CourseStoreState,
+  studentId: string,
+  courseId: string,
+): {
+  lessonId: string | null;
+  completed: number;
+  total: number;
+  percent: number;
+} {
+  const lessons = getLessonsForCourse(state, courseId, {
+    includeDrafts: false,
+  });
+  const progress = getCourseProgressPercent(state, studentId, courseId);
+  if (lessons.length === 0) {
+    return { lessonId: null, ...progress };
+  }
+  const completedSet = new Set(
+    getCompletedLessonIds(state, studentId, courseId),
+  );
+  const nextLesson = lessons.find((lesson) => !completedSet.has(lesson.id));
+  return {
+    lessonId: nextLesson?.id ?? lessons[lessons.length - 1]!.id,
+    completed: progress.completed,
+    total: progress.total,
+    percent: progress.percent,
+  };
+}
+
 export function getQuizWithQuestions(
   state: CourseStoreState,
   quizId: string | undefined,

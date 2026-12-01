@@ -161,4 +161,8 @@ export const STRINGS_TA: CourseDetailStrings = {
   trackerFootnote: "முன்னேற்றம் இந்தச் சாதனத்தில் சேமிக்கப்பட்டது",
   trackerFootnoteMobile: "முன்னேற்றம் இந்தச் சாதனத்தில் சேமிக்கப்பட்டது",
   continueLearningBtn: "கற்றலைத் தொடரவும்",
+  resumeProgressLabel: "{total} பாடங்களில் {completed} முடிந்தது",
+  resumeUpNextLabel: "அடுத்தது: {title}",
+  resumeAllDoneLabel:
+    "அனைத்து பாடங்களும் முடிந்தது. எந்தப் பாடத்தையும் மீண்டும் பார்க்கலாம்.",
 };

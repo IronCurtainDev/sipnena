@@ -1,3 +1,8 @@
+import {
+  mergeSeedGuardians,
+  mergeSeedLinks,
+  normalizeLinkRequests,
+} from "@/data/parent-guardian-links";
 import type { StudyMedium } from "./language-types";
 import { normalizeStoredTeacherDrafts } from "./normalize-teacher-drafts";
 import {
@@ -59,6 +64,10 @@ export function sanitizePrototypeState(
         )
         .map((session) => ({
           ...session,
+          teacherId:
+            typeof session.teacherId === "string" && session.teacherId
+              ? session.teacherId
+              : "tt-test-default",
           day: VALID_DAYS.has(session.day) ? session.day : "Mon",
           meetingUrl:
             typeof session.meetingUrl === "string" ? session.meetingUrl : "",
@@ -83,6 +92,13 @@ export function sanitizePrototypeState(
       typeof parsed.studentName === "string" ? parsed.studentName : "",
     activeChildId:
       typeof parsed.activeChildId === "string" ? parsed.activeChildId : "",
+    activeGuardianId:
+      typeof parsed.activeGuardianId === "string" && parsed.activeGuardianId
+        ? parsed.activeGuardianId
+        : INITIAL_PROTOTYPE_STATE.activeGuardianId,
+    parentGuardians: mergeSeedGuardians(parsed.parentGuardians),
+    parentGuardianLinks: mergeSeedLinks(parsed.parentGuardianLinks),
+    parentLinkRequests: normalizeLinkRequests(parsed.parentLinkRequests),
     selectedSubjects: safeStringArray(parsed.selectedSubjects, []),
     bookmarkedIds: safeStringArray(parsed.bookmarkedIds, []),
     downloadedIds: safeStringArray(parsed.downloadedIds, []),

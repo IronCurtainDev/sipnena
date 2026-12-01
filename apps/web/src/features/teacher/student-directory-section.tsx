@@ -1,18 +1,14 @@
 import { Link } from "@tanstack/react-router";
-import { AlertTriangle, Search, Users } from "lucide-react";
+import { Search, Users } from "lucide-react";
 import {
-  getCourseProgressPercent,
-  getStudentLastActiveAt,
-  getStudentQuizAttempts,
   pickLocalized,
-  studentHasCourseAccess,
   type Course,
   type CourseStoreState,
   type StudentAccount,
 } from "@/data/courses";
 import { formatGrade, formatMedium } from "@/lib/i18n-common";
 import type { AppLanguage } from "@/lib/language";
-import { CourseAccessCell } from "./course-access-cell";
+import { StudentDirectoryRow } from "./student-directory-row";
 
 export type StudentAccessFilter = "all" | "permitted" | "pending" | "locked";
 
@@ -22,11 +18,7 @@ interface StudentDirectorySectionProps {
   students: StudentAccount[];
   totalStudentCount: number;
   ownedCourses: Course[];
-  scopedCourse: Course | null;
-  activeCourseId: string;
-  routeCourseId?: string;
-  courseFilter: string;
-  onCourseFilterChange: (courseId: string) => void;
+  scopedCourse: Course;
   accessFilter: StudentAccessFilter;
   onAccessFilterChange: (filter: StudentAccessFilter) => void;
   gradeFilter: string;
@@ -40,11 +32,6 @@ interface StudentDirectorySectionProps {
   onToast: (msg: string) => void;
 }
 
-function daysSince(iso: string | undefined): number {
-  if (!iso) return 999;
-  return Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
-}
-
 export function StudentDirectorySection({
   lang,
   store,
@@ -52,10 +39,6 @@ export function StudentDirectorySection({
   totalStudentCount,
   ownedCourses,
   scopedCourse,
-  activeCourseId,
-  routeCourseId,
-  courseFilter,
-  onCourseFilterChange,
   accessFilter,
   onAccessFilterChange,
   gradeFilter,
@@ -68,19 +51,26 @@ export function StudentDirectorySection({
   onSelectStudent,
   onToast,
 }: StudentDirectorySectionProps) {
+  const scopeLabel = pickLocalized(scopedCourse.title, lang);
+
   return (
     <section className="space-y-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-base font-extrabold text-[var(--sn-primary)]">
-          Student Directory &amp; Course Permissions ({students.length})
-        </h2>
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <h2 className="text-base font-extrabold text-[var(--sn-primary)]">
+            Students ({students.length})
+          </h2>
+          <p className="text-xs text-[var(--sn-text-muted)]">
+            Grant or revoke access for {scopeLabel}. Revoke only appears here.
+          </p>
+        </div>
         <div className="flex flex-wrap gap-1.5">
           {(
             [
-              ["all", "All Students"],
-              ["permitted", "Has Access"],
-              ["pending", "Pending Request"],
-              ["locked", "No Access"],
+              ["all", "All"],
+              ["permitted", "Has access"],
+              ["pending", "Pending"],
+              ["locked", "No access"],
             ] as const
           ).map(([id, label]) => (
             <button
@@ -99,7 +89,7 @@ export function StudentDirectorySection({
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-[minmax(0,1fr)_9rem_10rem]">
         <label className="relative col-span-2 flex items-center sm:col-span-1">
           <Search className="pointer-events-none absolute left-3 h-4 w-4 text-[var(--sn-text-muted)]" />
           <input
@@ -110,21 +100,6 @@ export function StudentDirectorySection({
             className="min-h-11 w-full rounded-xl border border-[var(--sn-border)] pl-9 pr-3 text-sm"
           />
         </label>
-        {!routeCourseId ? (
-          <select
-            value={courseFilter}
-            onChange={(e) => onCourseFilterChange(e.target.value)}
-            aria-label="Filter by course"
-            className="min-h-11 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 text-sm font-medium"
-          >
-            <option value="all">All my courses</option>
-            {ownedCourses.map((c) => (
-              <option key={c.id} value={c.id}>
-                {pickLocalized(c.title, lang)}
-              </option>
-            ))}
-          </select>
-        ) : null}
         <select
           value={gradeFilter}
           onChange={(e) => onGradeFilterChange(e.target.value)}
@@ -164,7 +139,7 @@ export function StudentDirectorySection({
           <p className="mt-1 text-xs text-[var(--sn-text-secondary)]">
             {totalStudentCount === 0
               ? "Students sign up from their portal and request access to your courses."
-              : "Try clearing a filter to inspect other students."}
+              : "Clear a filter to see other students."}
           </p>
           {totalStudentCount === 0 && ownedCourses.length === 0 ? (
             <Link
@@ -180,96 +155,25 @@ export function StudentDirectorySection({
           <table className="min-w-full text-left text-sm">
             <thead>
               <tr className="border-b border-[var(--sn-border)] text-xs uppercase text-[var(--sn-text-muted)]">
-                <th className="py-2 pr-4">Student</th>
-                <th className="py-2 pr-4">Grade / Medium</th>
-                <th className="py-2 pr-4">
-                  {scopedCourse ? "Course Progress" : "Approved Courses"}
-                </th>
-                <th className="py-2 pr-4">Avg Quiz</th>
-                <th className="py-2 pr-4">Course Access</th>
-                <th className="py-2">Status</th>
+                <th className="py-2 pr-4 whitespace-nowrap">Student</th>
+                <th className="py-2 pr-4 whitespace-nowrap">Progress</th>
+                <th className="py-2 pr-4 whitespace-nowrap">Course Access</th>
+                <th className="py-2 whitespace-nowrap">Status</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--sn-border)]">
-              {students.map((stu) => {
-                const approvedCount = ownedCourses.filter((c) =>
-                  studentHasCourseAccess(store, c.id, stu.id),
-                ).length;
-                const prog = scopedCourse
-                  ? getCourseProgressPercent(store, stu.id, scopedCourse.id)
-                  : null;
-                const attempts = getStudentQuizAttempts(store, stu.id);
-                const avgQuiz =
-                  attempts.length > 0
-                    ? Math.round(
-                        (attempts.reduce(
-                          (s, a) => s + a.score / Math.max(1, a.total),
-                          0,
-                        ) /
-                          attempts.length) *
-                          100,
-                      )
-                    : null;
-                const inactiveDays = daysSince(
-                  getStudentLastActiveAt(store, stu.id),
-                );
-                const atRisk =
-                  inactiveDays >= 7 || (avgQuiz !== null && avgQuiz < 50);
-
-                return (
-                  <tr key={stu.id} className="hover:bg-[var(--sn-olive)]/30">
-                    <td className="py-3 pr-4">
-                      <button
-                        type="button"
-                        onClick={() => onSelectStudent(stu.id)}
-                        className="min-h-11 text-left font-bold text-[var(--sn-primary)] hover:underline"
-                      >
-                        <span className="block">{stu.name}</span>
-                        {stu.email ? (
-                          <span className="block text-xs font-normal text-[var(--sn-text-muted)]">
-                            {stu.email}
-                          </span>
-                        ) : null}
-                      </button>
-                    </td>
-                    <td className="py-3 pr-4 text-[var(--sn-text-secondary)]">
-                      {formatGrade(lang, stu.grade)} ·{" "}
-                      {formatMedium(lang, stu.medium)}
-                    </td>
-                    <td className="py-3 pr-4 font-bold">
-                      {prog
-                        ? `${prog.percent}%`
-                        : `${approvedCount} / ${ownedCourses.length}`}
-                    </td>
-                    <td className="py-3 pr-4 font-bold">
-                      {avgQuiz !== null ? `${avgQuiz}%` : "—"}
-                    </td>
-                    <td className="py-3 pr-4">
-                      <CourseAccessCell
-                        lang={lang}
-                        store={store}
-                        studentId={stu.id}
-                        courseFilter={activeCourseId}
-                        ownedCourses={ownedCourses}
-                        pendingCourseIds={pendingByStudent.get(stu.id)}
-                        onToast={onToast}
-                      />
-                    </td>
-                    <td className="py-3">
-                      {atRisk ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-950">
-                          <AlertTriangle className="h-3.5 w-3.5" />
-                          <span>At-risk</span>
-                        </span>
-                      ) : (
-                        <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-900">
-                          On track
-                        </span>
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
+              {students.map((student) => (
+                <StudentDirectoryRow
+                  key={student.id}
+                  lang={lang}
+                  store={store}
+                  student={student}
+                  scopedCourse={scopedCourse}
+                  pendingCourseIds={pendingByStudent.get(student.id)}
+                  onSelectStudent={onSelectStudent}
+                  onToast={onToast}
+                />
+              ))}
             </tbody>
           </table>
         </div>

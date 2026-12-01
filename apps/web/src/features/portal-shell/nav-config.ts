@@ -60,9 +60,9 @@ export const PORTAL_NAV_GROUPS: Record<DemoRole, PortalNavGroup[]> = {
           to: "/parent",
           icon: Users,
           label: {
-            en: "Parent Dashboard",
-            si: "දෙමාපිය පුවරුව",
-            ta: "பெற்றோர் பலகை",
+            en: "My children",
+            si: "මගේ දරුවන්",
+            ta: "என் பிள்ளைகள்",
           },
         },
         {
@@ -109,21 +109,12 @@ export const PORTAL_NAV_GROUPS: Record<DemoRole, PortalNavGroup[]> = {
           },
         },
         {
-          to: "/teacher/classes",
-          icon: Users,
-          label: {
-            en: "Classes & Notices",
-            si: "පන්ති සහ දැන්වීම්",
-            ta: "வகுப்பு & அறிவிப்புகள்",
-          },
-        },
-        {
           to: "/teacher/students",
           icon: GraduationCap,
           label: {
-            en: "Students & Access",
-            si: "සිසුන් සහ ප්‍රවේශය",
-            ta: "மாணவர் & அனுமதி",
+            en: "Students",
+            si: "සිසුන්",
+            ta: "மாணவர்கள்",
           },
         },
         {
@@ -226,6 +217,15 @@ export const PORTAL_NAV_GROUPS: Record<DemoRole, PortalNavGroup[]> = {
             en: "Students",
             si: "සිසුන්",
             ta: "மாணவர்கள்",
+          },
+        },
+        {
+          to: "/admin/links",
+          icon: Users,
+          label: {
+            en: "Parent links",
+            si: "දෙමාපිය සම්බන්ධ",
+            ta: "பெற்றோர் இணைப்பு",
           },
         },
       ],

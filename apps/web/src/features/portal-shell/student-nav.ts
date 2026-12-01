@@ -6,6 +6,7 @@ import {
   Radio,
   Presentation,
   User,
+  Users,
 } from "lucide-react";
 import type { PortalNavGroup, PortalNavLink } from "./nav-config";
 
@@ -23,6 +24,12 @@ export const STUDENT_NAV_GROUPS: PortalNavGroup[] = [
         icon: BookOpen,
         label: { en: "Subjects", si: "විෂයන්", ta: "பாடங்கள்" },
         matchPrefix: "/course",
+      },
+      {
+        to: "/teachers",
+        icon: Users,
+        label: { en: "Teachers", si: "ගුරුවරු", ta: "ஆசிரியர்கள்" },
+        matchPrefix: "/teachers",
       },
       {
         to: "/exam-prep",

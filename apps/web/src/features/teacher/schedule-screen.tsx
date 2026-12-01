@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Plus, Radio } from "lucide-react";
+import { getActiveTeacher } from "@/data/courses";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
-import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import {
   usePrototypeState,
@@ -9,10 +9,8 @@ import {
 } from "@/lib/prototype-state";
 import { TEACHER_EXTRA_COPY } from "./schedule-strings";
 import { ScheduleSessionCard } from "./schedule-session-card";
-import {
-  ScheduleSessionForm,
-  type SessionFormValue,
-} from "./schedule-session-form";
+import { ScheduleSessionDialog } from "./schedule-session-dialog";
+import type { SessionFormValue } from "./schedule-session-form";
 
 const DAY_ORDER = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] as const;
 
@@ -32,13 +30,24 @@ export function TeacherScheduleScreen() {
   const copy = TEACHER_EXTRA_COPY[lang];
   const [editingId, setEditingId] = useState<string | null>(null);
 
-  const sessions = sortSessions(state.teacherLiveSessions);
+  const activeTeacher = getActiveTeacher();
+  const sessions = sortSessions(
+    state.teacherLiveSessions.filter((session) =>
+      activeTeacher ? session.teacherId === activeTeacher.id : true,
+    ),
+  );
   const editingSession =
     editingId && editingId !== "new"
       ? (sessions.find((item) => item.id === editingId) ?? null)
       : null;
+  const dialogOpen = editingId !== null;
 
   const saveSession = (value: SessionFormValue) => {
+    const teacherId =
+      value.teacherId ||
+      editingSession?.teacherId ||
+      activeTeacher?.id ||
+      "tt-test-default";
     update((prev) => {
       if (value.id) {
         return {
@@ -49,6 +58,7 @@ export function TeacherScheduleScreen() {
                   ...item,
                   ...value,
                   id: value.id,
+                  teacherId,
                   streamKey: value.streamKey ?? item.streamKey,
                 }
               : item,
@@ -61,6 +71,7 @@ export function TeacherScheduleScreen() {
         teacherLiveSessions: [
           {
             id,
+            teacherId,
             day: value.day,
             time: value.time,
             subject: value.subject,
@@ -149,18 +160,7 @@ export function TeacherScheduleScreen() {
         </button>
       </section>
 
-      {editingId !== null ? (
-        <ScheduleSessionForm
-          key={editingId}
-          lang={lang}
-          copy={copy}
-          initial={editingSession}
-          onSave={saveSession}
-          onCancel={() => setEditingId(null)}
-        />
-      ) : null}
-
-      <section data-testid="teacher-live-sessions">
+      <section data-testid="teacher-live-sessions" className="mt-6">
         {sessions.length === 0 ? (
           <div className="rounded-[2rem] border-2 border-dashed border-[var(--sn-border)] bg-[var(--sn-olive)]/20 p-10 text-center">
             <Radio className="mx-auto h-10 w-10 text-[var(--sn-primary)] opacity-40" />
@@ -197,6 +197,17 @@ export function TeacherScheduleScreen() {
           </div>
         )}
       </section>
+
+      {dialogOpen ? (
+        <ScheduleSessionDialog
+          key={editingId}
+          lang={lang}
+          copy={copy}
+          initial={editingSession}
+          onSave={saveSession}
+          onClose={() => setEditingId(null)}
+        />
+      ) : null}
     </SipNenaPortalShell>
   );
 }

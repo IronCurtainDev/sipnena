@@ -23,6 +23,7 @@ import { CourseSyllabusSection } from "./course-syllabus-section";
 import { type LessonItem } from "./mock-data";
 import { COURSE_DETAIL_STRINGS } from "./strings";
 import { useCourseEnroll } from "./use-course-enroll";
+import { useCourseResume } from "./use-course-resume";
 
 export function SipNenaCourseDetailScreen(props?: {
   courseIdOverride?: string;
@@ -99,6 +100,7 @@ export function SipNenaCourseDetailScreen(props?: {
     setIsEnrollModalOpen,
     setIsEnrollSuccess,
   );
+  const { resume, startLearning } = useCourseResume(course, store, studentId);
 
   return (
     <div className="sipnena-onboarding flex min-h-svh flex-col bg-[var(--sn-page-bg)] text-[var(--sn-text-main)] antialiased sm:flex-row">
@@ -217,6 +219,7 @@ export function SipNenaCourseDetailScreen(props?: {
                   hasAccess={hasAccess}
                   studentSignedIn={Boolean(studentId)}
                   requestStatus={requestStatus}
+                  resume={resume}
                   onRequestAccess={handleRequestAccess}
                   onWatchPreview={() =>
                     void navigate({
@@ -224,7 +227,7 @@ export function SipNenaCourseDetailScreen(props?: {
                       params: { courseId: course.id },
                     })
                   }
-                  onEnroll={beginEnroll}
+                  onStartLearning={startLearning}
                   onContactDesk={() => showToast(t.contactDeskMsg)}
                 />
               </div>
@@ -240,8 +243,9 @@ export function SipNenaCourseDetailScreen(props?: {
           hasAccess={hasAccess}
           studentSignedIn={Boolean(studentId)}
           requestStatus={requestStatus}
+          resume={resume}
           onRequestAccess={handleRequestAccess}
-          onEnroll={beginEnroll}
+          onStartLearning={startLearning}
         />
       ) : null}
 

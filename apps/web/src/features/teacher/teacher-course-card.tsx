@@ -165,7 +165,7 @@ export function TeacherCourseCard({
         <Link
           to="/teacher/courses/$courseId/students"
           params={{ courseId: course.id }}
-          aria-label="Manage student access"
+          aria-label="Manage students"
           className={`inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border px-3.5 text-xs font-bold transition ${
             pendingCount > 0
               ? "border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100"
@@ -173,7 +173,7 @@ export function TeacherCourseCard({
           }`}
         >
           <ShieldCheck className="h-4 w-4" />
-          <span>Access</span>
+          <span>Students</span>
         </Link>
         <button
           type="button"

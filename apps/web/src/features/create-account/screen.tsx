@@ -40,11 +40,7 @@ export function CreateAccountScreen() {
   };
 
   const handleBack = () => {
-    if (window.history.length > 1) {
-      window.history.back();
-    } else {
-      void navigate({ to: "/welcome-language" });
-    }
+    void navigate({ to: "/create-account" });
   };
 
   return (

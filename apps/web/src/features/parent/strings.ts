@@ -1,108 +1,121 @@
+import type { GuardianRelationship } from "@/data/parent-guardian-links";
 import type { AppLanguage } from "@/lib/language";
 
 export interface ParentCopy {
   pageTitle: string;
-  guardianBadge: string;
   guardianGreeting: string;
   guardianSub: string;
-  switchChildPrompt: string;
-  olBadge: string;
-  weeklyWatchTime: string;
-  vsLastWeek: string;
+  linkChildBtn: string;
+  linkChildHint: string;
+  emptyTitle: string;
+  emptySub: string;
+  coursesLabel: string;
+  completedLabel: string;
+  quizzesLabel: string;
+  enrolledCourses: string;
   lessonsCompleted: string;
-  lessonsWord: string;
-  acrossTerm2: string;
-  liveAttendance: string;
+  quizAttempts: string;
   recentQuizScores: string;
-  fullAnalyticsLink: string;
-  completedPrefix: string;
-  examAlertsHeading: string;
-  activeClassCardHeading: string;
-  validUntilPrefix: string;
-  supportedPaymentSuffix: string;
-  renewCardBtn: string;
-  slipStatusBtn: string;
+  viewProgress: string;
+  submittedLabel: string;
+  noQuizzes: string;
   timetableHeading: string;
   fullTimetableLink: string;
+  backToChildren: string;
+  olBadge: string;
+  alsoLinkedHeading: string;
+  relationship: Record<GuardianRelationship, string>;
 }
 
 export const PARENT_COPY: Record<AppLanguage, ParentCopy> = {
   en: {
-    pageTitle: "Parent / Guardian Dashboard",
-    guardianBadge: "Family Monitoring & Fee Approvals",
-    guardianGreeting: "Guardian Overview",
+    pageTitle: "My children",
+    guardianGreeting: "Your children",
     guardianSub:
-      "Monitor attendance, term exam readiness, and Class Card slips for your children.",
-    switchChildPrompt: "Select Child Profile (Grades 6–11)",
-    olBadge: " (G.C.E. O/L)",
-    weeklyWatchTime: "Weekly Watch Time",
-    vsLastWeek: "+18% vs last week",
+      "Select a child to view learning progress and recent quiz scores.",
+    linkChildBtn: "Ask school to link",
+    linkChildHint: "School staff link children to your account after you ask.",
+    emptyTitle: "No linked children yet",
+    emptySub: "When a child is linked, their progress will show here.",
+    coursesLabel: "Courses",
+    completedLabel: "Completed",
+    quizzesLabel: "Quizzes",
+    enrolledCourses: "Enrolled Courses",
     lessonsCompleted: "Lessons Completed",
-    lessonsWord: "lessons",
-    acrossTerm2: "Across Term 2 school units",
-    liveAttendance: "Live Class Attendance",
-    recentQuizScores: "Recent Quiz & Past Paper Scores",
-    fullAnalyticsLink: "Full Analytics →",
-    completedPrefix: "Completed",
-    examAlertsHeading: "Upcoming Exam & Term Test Alerts",
-    activeClassCardHeading: "Active Class Card",
-    validUntilPrefix: "Valid until",
-    supportedPaymentSuffix: "Bank Slip & LankaQR supported",
-    renewCardBtn: "Renew Class Card",
-    slipStatusBtn: "Slip Status",
-    timetableHeading: "Child's Upcoming Tuition Classes",
+    quizAttempts: "Quiz Attempts",
+    recentQuizScores: "Recent Quiz Scores",
+    viewProgress: "View Progress →",
+    submittedLabel: "Submitted",
+    noQuizzes: "No quiz scores yet for this child.",
+    timetableHeading: "Upcoming Classes",
     fullTimetableLink: "Full Schedule →",
+    backToChildren: "Back to My children",
+    olBadge: " (G.C.E. O/L)",
+    alsoLinkedHeading: "Also linked",
+    relationship: {
+      mother: "Mother",
+      father: "Father",
+      guardian: "Guardian",
+    },
   },
   si: {
-    pageTitle: "දෙමාපිය / භාරකරු පාලක පුවරුව",
-    guardianBadge: "පවුල් අධීක්ෂණය සහ ගාස්තු අනුමැතිය",
-    guardianGreeting: "ප්‍රියානි පෙරේරා මහත්මිය — දෙමාපිය ද්වාරය",
+    pageTitle: "මගේ දරුවන්",
+    guardianGreeting: "ඔබේ දරුවන්",
     guardianSub:
-      "ඔබේ දරුවන්ගේ පැමිණීම, වාර විභාග සූදානම සහ පන්ති කාඩ්පත් මෙහි බලන්න.",
-    switchChildPrompt: "දරුවාගේ ගිණුම තෝරන්න (6–11 ශ්‍රේණි)",
-    olBadge: " (අ.පො.ස. සා/පෙළ)",
-    weeklyWatchTime: "සතිපතා නැරඹුම් කාලය",
-    vsLastWeek: "පසුගිය සතියට වඩා +18%",
+      "ඉගෙනුම් ප්‍රගතිය සහ මෑත ප්‍රශ්නාවලි ලකුණු බැලීමට දරුවෙකු තෝරන්න.",
+    linkChildBtn: "පාසලෙන් සම්බන්ධ කරන්න",
+    linkChildHint: "ඔබ ඉල්ලූ පසු පාසල් කාර්ය මණ්ඩලය දරුවන් සම්බන්ධ කරයි.",
+    emptyTitle: "සම්බන්ධිත දරුවන් නැත",
+    emptySub: "දරුවෙකු සම්බන්ධ වූ පසු ඔවුන්ගේ ප්‍රගතිය මෙහි පෙනේ.",
+    coursesLabel: "පාඨමාලා",
+    completedLabel: "අවසන්",
+    quizzesLabel: "ප්‍රශ්නාවලි",
+    enrolledCourses: "ලියාපදිංචි පාඨමාලා",
     lessonsCompleted: "අවසන් කළ පාඩම්",
-    lessonsWord: "පාඩම්",
-    acrossTerm2: "2 වන වාර පාසල් ඒකක ඇසුරින්",
-    liveAttendance: "සජීවී පන්ති පැමිණීම",
-    recentQuizScores: "මෑත ප්‍රශ්නාවලි සහ පසුගිය ප්‍රශ්න පත්‍ර ලකුණු",
-    fullAnalyticsLink: "සම්පූර්ණ විශ්ලේෂණය →",
-    completedPrefix: "සම්පූර්ණ කළේ",
-    examAlertsHeading: "ඉදිරි විභාග සහ වාර පරීක්ෂණ දැනුම්දීම්",
-    activeClassCardHeading: "සක්‍රිය පන්ති කාඩ්පත",
-    validUntilPrefix: "වලංගු දිනය:",
-    supportedPaymentSuffix: "බැංකු රිසිට්පත් සහ LankaQR සහාය දක්වයි",
-    renewCardBtn: "පන්ති කාඩ්පත අලුත් කරන්න",
-    slipStatusBtn: "රිසිට්පත් තත්ත්වය",
-    timetableHeading: "දරුවාගේ ඉදිරි උපකාරක පන්ති",
+    quizAttempts: "ප්‍රශ්නාවලි උත්සාහ",
+    recentQuizScores: "මෑත ප්‍රශ්නාවලි ලකුණු",
+    viewProgress: "ප්‍රගතිය බලන්න →",
+    submittedLabel: "ඉදිරිපත් කළා",
+    noQuizzes: "මෙම දරුවාට තවම ප්‍රශ්නාවලි ලකුණු නැත.",
+    timetableHeading: "ඉදිරි පන්ති",
     fullTimetableLink: "සම්පූර්ණ කාලසටහන →",
+    backToChildren: "මගේ දරුවන් වෙත",
+    olBadge: " (අ.පො.ස. සා/පෙළ)",
+    alsoLinkedHeading: "අනෙකුත් සම්බන්ධතා",
+    relationship: {
+      mother: "මව",
+      father: "පියා",
+      guardian: "භාරකරු",
+    },
   },
   ta: {
-    pageTitle: "பெற்றோர் / பாதுகாவலர் கட்டுப்பாட்டுப் பலகை",
-    guardianBadge: "குடும்பக் கண்காணிப்பு & கட்டண அனுமதி",
-    guardianGreeting: "திருமதி பிரியானி பெரேரா — பெற்றோர் பார்வை",
+    pageTitle: "என் பிள்ளைகள்",
+    guardianGreeting: "உங்கள் பிள்ளைகள்",
     guardianSub:
-      "உங்கள் பிள்ளைகளின் வருகை, தவணைப் பரீட்சை ஆயத்தம் மற்றும் அட்டைகளைக் கண்காணிக்கவும்.",
-    switchChildPrompt: "பிள்ளையின் சுயவிவரத்தைத் தேர்ந்தெடுக்கவும் (தரம் 6–11)",
-    olBadge: " (க.பொ.த. சா/த)",
-    weeklyWatchTime: "வாராந்த கற்றல் நேரம்",
-    vsLastWeek: "கடந்த வாரத்தை விட +18%",
+      "கற்றல் முன்னேற்றம் மற்றும் சமீபத்திய வினாடி வினா மதிப்பெண்களைக் காண ஒரு பிள்ளையைத் தேர்ந்தெடுக்கவும்.",
+    linkChildBtn: "பள்ளியிடம் இணைக்கக் கேளுங்கள்",
+    linkChildHint: "நீங்கள் கோரிய பின் பள்ளி ஊழியர் பிள்ளைகளை இணைப்பார்.",
+    emptyTitle: "இணைக்கப்பட்ட பிள்ளைகள் இல்லை",
+    emptySub: "ஒரு பிள்ளை இணைந்ததும் அவர்களின் முன்னேற்றம் இங்கே தோன்றும்.",
+    coursesLabel: "பாடநெறிகள்",
+    completedLabel: "முடிந்தவை",
+    quizzesLabel: "வினாடி வினா",
+    enrolledCourses: "பதிவு செய்யப்பட்ட பாடநெறிகள்",
     lessonsCompleted: "முடித்த பாடங்கள்",
-    lessonsWord: "பாடங்கள்",
-    acrossTerm2: "தவணை 2 பாடசாலை அலகுகளில்",
-    liveAttendance: "நேரலை வகுப்பு வருகை",
-    recentQuizScores: "சமீபத்திய வினாடி-வினா & கடந்த வினாத்தாள் மதிப்பெண்கள்",
-    fullAnalyticsLink: "முழுப் பகுப்பாய்வு →",
-    completedPrefix: "நிறைவடைந்தது",
-    examAlertsHeading: "வரவிருக்கும் பரீட்சை & தவணைத் தேர்வு அறிவிப்புகள்",
-    activeClassCardHeading: "செயலில் உள்ள வகுப்பு அட்டை",
-    validUntilPrefix: "செல்லுபடியாகும் திகதி:",
-    supportedPaymentSuffix: "வங்கி ரசீது & LankaQR ஆதரவு",
-    renewCardBtn: "வகுப்பு அட்டையைப் புதுப்பிக்கவும்",
-    slipStatusBtn: "ரசீது நிலை",
-    timetableHeading: "பிள்ளையின் வரவிருக்கும் வகுப்புகள்",
+    quizAttempts: "வினாடி வினா முயற்சிகள்",
+    recentQuizScores: "சமீபத்திய வினாடி வினா மதிப்பெண்கள்",
+    viewProgress: "முன்னேற்றத்தைப் பார் →",
+    submittedLabel: "சமர்ப்பிக்கப்பட்டது",
+    noQuizzes: "இந்தப் பிள்ளைக்கு இன்னும் வினாடி வினா மதிப்பெண்கள் இல்லை.",
+    timetableHeading: "வரவிருக்கும் வகுப்புகள்",
     fullTimetableLink: "முழு அட்டவணை →",
+    backToChildren: "என் பிள்ளைகளுக்குத் திரும்பு",
+    olBadge: " (க.பொ.த. சா/த)",
+    alsoLinkedHeading: "மேலும் இணைக்கப்பட்டோர்",
+    relationship: {
+      mother: "தாய்",
+      father: "தந்தை",
+      guardian: "பாதுகாவலர்",
+    },
   },
 };

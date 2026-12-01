@@ -111,7 +111,6 @@ test("all primary routes recover cleanly from legacy & malformed localStorage st
     "/teacher/courses/proto-1",
     "/teacher/exam-prep",
     "/teacher/students",
-    "/teacher/classes",
     "/parent",
     "/admin",
     "/admin/teachers",

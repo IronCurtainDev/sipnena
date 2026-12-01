@@ -26,7 +26,7 @@ export const MOBILE_TABS_BY_ROLE: Record<DemoRole, PortalNavLink[]> = {
     {
       to: "/parent",
       icon: Users,
-      label: { en: "Child", si: "දරුවා", ta: "பிள்ளை" },
+      label: { en: "Children", si: "දරුවන්", ta: "பிள்ளைகள்" },
     },
     {
       to: "/progress",

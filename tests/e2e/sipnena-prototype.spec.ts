@@ -14,7 +14,7 @@ test("SipNena renders full Sinhala and Tamil UI without English bleed", async ({
     ["/doubts", "ගැටළුවක් අසන්න", "Ask a Doubt"],
     ["/billing", "සක්‍රිය මාසික පන්ති කාඩ්පත්", "Active Monthly Class Cards"],
     ["/payment-status", "තහවුරු කිරීමට නියමිතයි", "Pending Verification"],
-    ["/parent", "දෙමාපිය / භාරකරු පාලක පුවරුව", "Weekly Watch Time"],
+    ["/parent", "මගේ දරුවන්", "Weekly Watch Time"],
     ["/teacher", "ගුරු මැදිරිය", "Active Students"],
     ["/admin", "පරිපාලක සහ මෙහෙයුම් මධ්‍යස්ථානය", "Admin & Operations Desk"],
     ["/search", "මෑත සෙවුම්", "Recent Searches"],
@@ -46,7 +46,7 @@ test("SipNena renders full Sinhala and Tamil UI without English bleed", async ({
     ["/doubts", "கேள்வி கேட்கவும்", "Ask a Doubt"],
     ["/billing", "செயலில் உள்ள மாதாந்த வகுப்பு அட்டைகள்", "Apply Voucher"],
     ["/payment-status", "சரிபார்ப்பு நிலுவையில்", "Pending Verification"],
-    ["/parent", "வாராந்த கற்றல் நேரம்", "Weekly Watch Time"],
+    ["/parent", "என் பிள்ளைகள்", "Weekly Watch Time"],
     ["/teacher", "ஆசிரியர் ஸ்டுடியோ", "MCQ Quiz Builder"],
     ["/admin", "நிர்வாகம் & செயற்பாட்டு மையம்", "Admin & Operations Desk"],
     ["/search", "சமீபத்திய தேடல்கள்", "Recent Searches"],
@@ -192,13 +192,18 @@ test("SipNena checkout bank slip, parent/teacher portals & utilities", async ({
   await expect(
     page.getByText(/Parent \/ Guardian Portal/i).first(),
   ).toBeVisible();
-  await expect(page.getByText(/Mrs\. Priyani Perera/i).first()).toBeVisible();
+  await expect(page.getByText(/Your children/i).first()).toBeVisible();
   await expect(page.getByText(/Kasun Perera/i).first()).toBeVisible();
+  await expect(page.getByText(/Nethmi Perera/i).first()).toBeVisible();
+  await expect(page.getByText(/Kavindu Perera/i)).toHaveCount(0);
   await expect(page.getByRole("link", { name: /^Past Papers$/i })).toHaveCount(
     0,
   );
-  await page.getByRole("button", { name: /Nethmi \(G11\)/i }).click();
-  await expect(page).toHaveURL(/\/parent\/child\/nethmi/);
+  await page.getByTestId("parent-child-card-stu-kasun").click();
+  await expect(page).toHaveURL(/\/parent\/child\/stu-kasun/);
+  await expect(page.getByTestId("parent-co-guardians")).toBeVisible();
+  await expect(page.getByText(/Sunil Perera/i).first()).toBeVisible();
+  await expect(page.getByText(/Malini Fernando/i).first()).toBeVisible();
 
   await page.goto("/teacher");
   await expect(

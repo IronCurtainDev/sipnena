@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import type { CourseAccessRequestStatus } from "@/data/courses";
 import type { CourseDetailData } from "./mock-data";
 import type { CourseDetailStrings } from "./strings.types";
+import type { CourseResume } from "./use-course-resume";
 
 interface CourseMobileEnrollBarProps {
   course: CourseDetailData;
@@ -10,8 +11,9 @@ interface CourseMobileEnrollBarProps {
   hasAccess: boolean;
   studentSignedIn: boolean;
   requestStatus: CourseAccessRequestStatus | null;
+  resume: CourseResume | null;
   onRequestAccess: () => void;
-  onEnroll: () => void;
+  onStartLearning: () => void;
 }
 
 export function CourseMobileEnrollBar({
@@ -20,29 +22,52 @@ export function CourseMobileEnrollBar({
   hasAccess,
   studentSignedIn,
   requestStatus,
+  resume,
   onRequestAccess,
-  onEnroll,
+  onStartLearning,
 }: CourseMobileEnrollBarProps) {
+  const progressLabel = resume
+    ? t.resumeProgressLabel
+        .replace("{completed}", String(resume.completed))
+        .replace("{total}", String(resume.total))
+    : "";
+  const hasStarted = Boolean(resume?.started);
+
   return (
     <div className="fixed inset-x-0 bottom-[calc(68px+env(safe-area-inset-bottom,0px))] z-20 flex items-center justify-between gap-3 border-t border-[var(--sn-border)] bg-[var(--sn-surface)] px-4 py-3 shadow-lg sm:hidden">
       <div className="min-w-0">
-        <div className="flex items-baseline gap-2">
-          <span className="text-xl font-bold text-[var(--sn-text-main)]">
-            {course.priceCurrent}
-          </span>
-        </div>
-        <div className="truncate text-xs font-semibold text-emerald-800">
-          {t.accessSubtitleMobile}
-        </div>
+        {hasAccess && resume ? (
+          <>
+            <div className="text-lg font-bold text-[var(--sn-text-main)]">
+              {resume.percent}%
+            </div>
+            <div className="truncate text-xs font-semibold text-emerald-800">
+              {progressLabel}
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="flex items-baseline gap-2">
+              <span className="text-xl font-bold text-[var(--sn-text-main)]">
+                {course.priceCurrent}
+              </span>
+            </div>
+            <div className="truncate text-xs font-semibold text-emerald-800">
+              {t.accessSubtitleMobile}
+            </div>
+          </>
+        )}
       </div>
 
       {hasAccess ? (
         <button
           type="button"
-          onClick={onEnroll}
+          onClick={onStartLearning}
           className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--sn-primary)] px-5 text-base font-bold text-white"
         >
-          <span>{t.enrollNowBtn}</span>
+          <span>
+            {hasStarted ? t.continueLearningBtn : t.startFirstLessonBtn}
+          </span>
           <ArrowRight className="h-5 w-5" aria-hidden="true" />
         </button>
       ) : !studentSignedIn ? (

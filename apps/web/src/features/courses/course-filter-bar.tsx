@@ -125,7 +125,7 @@ export function CourseFilterBar({
               type="button"
               onClick={() => onAccessFilterChange(opt.id)}
               aria-pressed={accessFilter === opt.id}
-              className={`min-h-[42px] rounded-full px-4 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] ${
+              className={`min-h-12 rounded-xl px-4 text-sm font-bold transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] motion-reduce:transition-none ${
                 accessFilter === opt.id
                   ? "bg-[var(--sn-primary)] text-[var(--sn-cream)]"
                   : "border border-[var(--sn-border)] bg-[var(--sn-surface)] text-[var(--sn-text-main)] hover:bg-[var(--sn-olive)]"
@@ -149,7 +149,7 @@ export function CourseFilterBar({
               type="button"
               onClick={() => onGradeChange("all")}
               aria-pressed={selectedGrade === "all"}
-              className={`min-h-[42px] rounded-xl px-3.5 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] ${
+              className={`min-h-12 rounded-xl px-3.5 text-sm font-bold transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] motion-reduce:transition-none ${
                 selectedGrade === "all"
                   ? "bg-[var(--sn-primary)] text-[var(--sn-cream)]"
                   : "border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] text-[var(--sn-text-main)] hover:bg-[var(--sn-olive)]"
@@ -169,7 +169,7 @@ export function CourseFilterBar({
                   type="button"
                   onClick={() => onGradeChange(g)}
                   aria-pressed={active}
-                  className={`min-h-[42px] rounded-xl px-3.5 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] ${
+                  className={`min-h-12 rounded-xl px-3.5 text-sm font-bold transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] motion-reduce:transition-none ${
                     active
                       ? "bg-[var(--sn-primary)] text-[var(--sn-cream)]"
                       : "border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] text-[var(--sn-text-main)] hover:bg-[var(--sn-olive)]"

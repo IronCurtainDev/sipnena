@@ -156,4 +156,7 @@ export const STRINGS_SI: CourseDetailStrings = {
   trackerFootnote: "ප්‍රගතිය මෙම උපාංගයේ සුරැකේ",
   trackerFootnoteMobile: "ප්‍රගතිය මෙම උපාංගයේ සුරැකේ",
   continueLearningBtn: "ඉගෙනීම කරගෙන යන්න",
+  resumeProgressLabel: "පාඩම් {total} න් {completed} ක් අවසන්",
+  resumeUpNextLabel: "ඊළඟට: {title}",
+  resumeAllDoneLabel: "සියලුම පාඩම් අවසන්. ඕනෑම පාඩමක් නැවත බලන්න.",
 };

@@ -107,6 +107,7 @@ type YoutubeNamespace = {
           data: string;
           target: YoutubePlayer;
         }) => void;
+        onError?: (event: { data: number; target: YoutubePlayer }) => void;
       };
     },
   ) => YoutubePlayer;
@@ -167,4 +168,77 @@ export function loadYoutubeIframeApi(): Promise<YoutubeNamespace> {
   });
 
   return iframeApiPromise;
+}
+
+/**
+ * Reads a YouTube video's length through a hidden IFrame player. Returns
+ * `null` when the link is invalid, unavailable, or detection times out.
+ */
+export async function fetchYoutubeDurationSeconds(
+  raw: string,
+  options?: { timeoutMs?: number; signal?: AbortSignal },
+): Promise<number | null> {
+  const videoId = parseYoutubeVideoId(raw);
+  if (!videoId || typeof document === "undefined") return null;
+  if (options?.signal?.aborted) return null;
+
+  const timeoutMs = options?.timeoutMs ?? 10000;
+  const YT = await loadYoutubeIframeApi();
+
+  return new Promise<number | null>((resolve) => {
+    const wrapper = document.createElement("div");
+    wrapper.setAttribute("aria-hidden", "true");
+    wrapper.style.cssText =
+      "position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none";
+    const host = document.createElement("div");
+    wrapper.appendChild(host);
+    document.body.appendChild(wrapper);
+
+    let settled = false;
+    let player: YoutubePlayer | null = null;
+    let poll: ReturnType<typeof setInterval> | null = null;
+    let timeout: ReturnType<typeof setTimeout> | null = null;
+
+    const cleanup = (value: number | null) => {
+      if (settled) return;
+      settled = true;
+      if (poll) clearInterval(poll);
+      if (timeout) clearTimeout(timeout);
+      try {
+        player?.destroy();
+      } catch {
+        // The IFrame may already be gone; nothing left to release.
+      }
+      wrapper.remove();
+      resolve(value);
+    };
+
+    options?.signal?.addEventListener("abort", () => cleanup(null), {
+      once: true,
+    });
+    timeout = setTimeout(() => cleanup(null), timeoutMs);
+
+    try {
+      player = new YT.Player(host, {
+        videoId,
+        width: 1,
+        height: 1,
+        playerVars: { autoplay: 0, controls: 0, playsinline: 1 },
+        events: {
+          onReady: (event) => {
+            player = event.target;
+            const read = () => {
+              const seconds = event.target.getDuration();
+              if (Number.isFinite(seconds) && seconds > 0) cleanup(seconds);
+            };
+            read();
+            poll = setInterval(read, 250);
+          },
+          onError: () => cleanup(null),
+        },
+      });
+    } catch {
+      cleanup(null);
+    }
+  });
 }

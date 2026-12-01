@@ -146,4 +146,7 @@ export interface CourseDetailStrings {
   trackerFootnote: string;
   trackerFootnoteMobile: string;
   continueLearningBtn: string;
+  resumeProgressLabel: string;
+  resumeUpNextLabel: string;
+  resumeAllDoneLabel: string;
 }

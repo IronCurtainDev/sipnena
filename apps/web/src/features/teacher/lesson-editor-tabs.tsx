@@ -5,6 +5,7 @@ import { BUILDER_EXTRA_COPY } from "./course-builder-strings";
 import type { CourseContentCopy } from "./course-content-strings";
 import type { TeacherCourseCopy } from "./course-strings";
 import { LessonNotesAndFilesTabs } from "./lesson-notes-files-tabs";
+import { useYoutubeDuration } from "./use-youtube-duration";
 
 interface LessonEditorTabsProps {
   lang: AppLanguage;
@@ -28,6 +29,10 @@ export function LessonEditorTabs({
   const extra = BUILDER_EXTRA_COPY[lang];
   const videoItem = draft.items.find((it) => it.type === "video");
   const assignItem = draft.items.find((it) => it.type === "assignment");
+  const vidUrl = videoItem?.type === "video" ? videoItem.url : "";
+  const durationStatus = useYoutubeDuration(vidUrl, (minutes) => {
+    if (minutes !== draft.durationMin) onPatch({ durationMin: minutes });
+  });
 
   const upsertSingleItem = <T extends Item["type"]>(
     type: T,
@@ -195,7 +200,6 @@ export function LessonEditorTabs({
     );
   }
 
-  const vidUrl = videoItem?.type === "video" ? videoItem.url : "";
   const youtubeOk = !vidUrl.trim() || isYoutubeUrl(vidUrl);
   return (
     <div className="space-y-3">
@@ -227,6 +231,21 @@ export function LessonEditorTabs({
       {!youtubeOk ? (
         <p className="text-sm font-semibold text-amber-800">
           Use a YouTube link only (youtube.com or youtu.be).
+        </p>
+      ) : null}
+      {youtubeOk && durationStatus === "loading" ? (
+        <p className="text-sm text-[var(--sn-text-muted)]">
+          {extra.youtubeDurationLoading}
+        </p>
+      ) : null}
+      {durationStatus === "ready" ? (
+        <p className="text-sm font-semibold text-emerald-700">
+          {extra.youtubeDurationReady(draft.durationMin ?? 0)}
+        </p>
+      ) : null}
+      {youtubeOk && durationStatus === "error" ? (
+        <p className="text-sm font-semibold text-amber-800">
+          {extra.youtubeDurationError}
         </p>
       ) : null}
     </div>

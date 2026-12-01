@@ -11,6 +11,7 @@ import type { CourseAccessRequestStatus } from "@/data/courses";
 import type { AppLanguage } from "@/lib/language";
 import type { CourseDetailData } from "./mock-data";
 import type { CourseDetailStrings } from "./strings.types";
+import type { CourseResume } from "./use-course-resume";
 
 interface CoursePurchaseSidebarProps {
   course: CourseDetailData;
@@ -19,10 +20,18 @@ interface CoursePurchaseSidebarProps {
   hasAccess: boolean;
   studentSignedIn: boolean;
   requestStatus: CourseAccessRequestStatus | null;
+  resume: CourseResume | null;
   onRequestAccess: () => void;
   onWatchPreview: () => void;
-  onEnroll: () => void;
+  onStartLearning: () => void;
   onContactDesk: () => void;
+}
+
+function resumeProgressText(resume: CourseResume, t: CourseDetailStrings) {
+  if (resume.total === 0) return "";
+  if (resume.completed >= resume.total) return t.resumeAllDoneLabel;
+  if (!resume.lessonTitle) return "";
+  return t.resumeUpNextLabel.replace("{title}", resume.lessonTitle);
 }
 
 export function CoursePurchaseSidebar({
@@ -32,9 +41,10 @@ export function CoursePurchaseSidebar({
   hasAccess,
   studentSignedIn,
   requestStatus,
+  resume,
   onRequestAccess,
   onWatchPreview,
-  onEnroll,
+  onStartLearning,
   onContactDesk,
 }: CoursePurchaseSidebarProps) {
   return (
@@ -81,7 +91,11 @@ export function CoursePurchaseSidebar({
           </div>
 
           <p className="text-sm leading-normal text-[var(--sn-text-muted)]">
-            {t.accessSubtitleDesktop}
+            {hasAccess && resume
+              ? t.resumeProgressLabel
+                  .replace("{completed}", String(resume.completed))
+                  .replace("{total}", String(resume.total))
+              : t.accessSubtitleDesktop}
           </p>
 
           <div className="space-y-2.5">
@@ -89,12 +103,22 @@ export function CoursePurchaseSidebar({
               <>
                 <button
                   type="button"
-                  onClick={onEnroll}
+                  onClick={onStartLearning}
                   className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--sn-primary)] px-5 text-base font-bold text-[var(--sn-cream)] transition hover:bg-[var(--sn-primary-hover)] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)]"
                 >
-                  <span>{t.enrollNowBtn}</span>
+                  <span>
+                    {resume?.started
+                      ? t.continueLearningBtn
+                      : t.startFirstLessonBtn}
+                  </span>
                   <ArrowRight className="h-5 w-5" aria-hidden="true" />
                 </button>
+
+                {resume ? (
+                  <p className="text-xs leading-normal text-[var(--sn-text-muted)]">
+                    {resumeProgressText(resume, t)}
+                  </p>
+                ) : null}
 
                 {course.modules.some((m) =>
                   m.lessons.some((l) => l.isFreePreview),

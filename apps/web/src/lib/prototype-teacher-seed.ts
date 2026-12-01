@@ -88,6 +88,8 @@ export type TeacherLiveChannel =
 
 export interface TeacherLiveSession {
   id: string;
+  /** Owning teacher account id (course-store teachers). */
+  teacherId: string;
   day: TeacherLiveDay;
   time: string;
   subject: string;

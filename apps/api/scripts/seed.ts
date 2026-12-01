@@ -6,6 +6,8 @@ import { resolve } from "node:path";
 const DEFAULT_PASSWORD = "Password1234!";
 const TEACHER_EMAIL = "alokadevapriya7@gmail.com";
 const TEACHER_PASSWORD = "12345678";
+const PROTOTYPE_TEACHER_EMAIL = "teacher@sipnena.test";
+const PROTOTYPE_TEACHER_PASSWORD = "password123";
 
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL?.trim();
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || DEFAULT_PASSWORD;
@@ -36,6 +38,13 @@ const USERS = [
     email: TEACHER_EMAIL,
     role: "teacher,user",
     password: TEACHER_PASSWORD,
+  },
+  {
+    id: "00000000-0000-4000-8000-000000000006",
+    name: "SipNena Test Teacher",
+    email: PROTOTYPE_TEACHER_EMAIL,
+    role: "teacher,user",
+    password: PROTOTYPE_TEACHER_PASSWORD,
   },
   {
     id: "00000000-0000-4000-8000-000000000005",
@@ -139,6 +148,9 @@ async function main() {
     console.log("  member@example.com  (user)");
     console.log(
       `  ${TEACHER_EMAIL} (teacher+user) — AiyoQuiz host, password ${TEACHER_PASSWORD}`,
+    );
+    console.log(
+      `  ${PROTOTYPE_TEACHER_EMAIL} (teacher+user) — UI test + AiyoQuiz host, password ${PROTOTYPE_TEACHER_PASSWORD}`,
     );
     console.log("  student@example.com (user) — AiyoQuiz join");
     console.log("Organization: Acme Corporation (acme-corp)");

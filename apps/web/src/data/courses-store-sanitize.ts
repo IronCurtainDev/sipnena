@@ -24,6 +24,7 @@ import {
   toStatus,
   toStringList,
 } from "./courses-store-helpers";
+import { withParentLinkedChildren } from "./parent-linked-students";
 
 export { isRecord };
 
@@ -194,9 +195,10 @@ export function normalizeCourseStore(raw: CourseStoreState): CourseStoreState {
       s.id === DEFAULT_TEST_STUDENT.id ||
       s.email.toLowerCase() === DEFAULT_TEST_STUDENT.email,
   );
-  const students = hasTestStudent
+  const withTestStudent = hasTestStudent
     ? normalizedStudents
     : [...normalizedStudents, DEFAULT_TEST_STUDENT];
+  const students = withParentLinkedChildren(withTestStudent);
   const rawClasses = toRecords(raw.classes);
   const rawTeachers = toRecords(raw.teachers);
   const parsedTeachers = Array.isArray(raw.teachers)

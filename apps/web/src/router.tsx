@@ -102,6 +102,25 @@ function publicPage<const Path extends string>(
   });
 }
 
+function redirectSearchPage<const Path extends string>(
+  path: Path,
+  Component: RouteComponent,
+) {
+  return createRoute({
+    getParentRoute: () => rootRoute,
+    path,
+    component: Component,
+    validateSearch: (
+      search: Record<string, unknown>,
+    ): { redirect?: string } => ({
+      redirect:
+        typeof search.redirect === "string"
+          ? safeRedirect(search.redirect)
+          : undefined,
+    }),
+  });
+}
+
 function teacherPage<const Path extends string>(
   path: Path,
   Component: RouteComponent,
@@ -151,25 +170,17 @@ const routeTree = rootRoute.addChildren([
   publicPage("/welcome-language", Pages.WelcomeLanguagePage),
   publicPage("/select-grade", Pages.SelectGradePage),
   publicPage("/select-medium", Pages.SelectMediumPage),
-  createRoute({
-    getParentRoute: () => rootRoute,
-    path: "/create-account",
-    component: Pages.CreateAccountPage,
-    validateSearch: (
-      search: Record<string, unknown>,
-    ): { redirect?: string } => ({
-      redirect:
-        typeof search.redirect === "string"
-          ? safeRedirect(search.redirect)
-          : undefined,
-    }),
-  }),
+  redirectSearchPage("/create-account", Pages.CreateAccountPage),
+  redirectSearchPage("/create-account/student", Pages.CreateAccountStudentPage),
+  publicPage("/create-account/parent", Pages.CreateAccountParentPage),
   publicPage("/pick-subjects", Pages.PickSubjectsPage),
   publicPage("/preparing-courses", Pages.PreparingCoursesPage),
   publicPage("/forgot-password", Pages.ForgotPasswordPage),
   publicPage("/reset-password", Pages.ResetPasswordPage),
   publicPage("/home", Pages.SipNenaHomePage),
   publicPage("/courses", Pages.CoursesPage),
+  publicPage("/teachers", Pages.StudentTeachersPage),
+  publicPage("/teachers/$teacherId", Pages.StudentTeacherDetailPage),
   publicPage("/course", Pages.CourseDetailPage),
   publicPage("/courses/$courseId", Pages.CourseDetailPage),
   publicPage("/courses/$courseId/lesson", Pages.VideoLessonPage),
@@ -190,6 +201,7 @@ const routeTree = rootRoute.addChildren([
   publicPage("/doubts", Pages.DoubtsPage),
   publicPage("/parent", Pages.ParentDashboardPage),
   publicPage("/parent/child/$studentId", Pages.ParentChildPage),
+  publicPage("/parent/link-request", Pages.ParentLinkRequestPage),
   teacherPage("/teacher", Pages.TeacherHomePage),
   teacherPage("/teacher/courses", Pages.TeacherCoursesPage),
   teacherPage("/teacher/courses/$courseId", Pages.TeacherCourseBuilderPage),
@@ -197,8 +209,10 @@ const routeTree = rootRoute.addChildren([
     "/teacher/courses/$courseId/preview",
     Pages.TeacherCoursePreviewPage,
   ),
-  teacherPage("/teacher/courses/$courseId/students", Pages.TeacherStudentsPage),
-  teacherPage("/teacher/classes", Pages.TeacherClassesPage),
+  teacherPage(
+    "/teacher/courses/$courseId/students",
+    Pages.TeacherCourseStudentsPage,
+  ),
   teacherPage("/teacher/students", Pages.TeacherStudentsPage),
   teacherPage("/teacher/assignments", Pages.TeacherAssignmentsPage),
   createRoute({
@@ -240,6 +254,7 @@ const routeTree = rootRoute.addChildren([
   publicPage("/admin", Pages.AdminPage),
   publicPage("/admin/teachers", Pages.AdminTeachersPage),
   publicPage("/admin/students", Pages.AdminStudentsPage),
+  publicPage("/admin/links", Pages.AdminParentLinksPage),
   publicPage("/search", Pages.SearchPage),
   publicPage("/exam-prep", Pages.ExamPrepHubPage),
   publicPage("/assignments", Pages.StudentAssignmentsPage),

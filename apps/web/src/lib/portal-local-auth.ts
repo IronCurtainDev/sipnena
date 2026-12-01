@@ -10,9 +10,30 @@ import {
 } from "@/data/courses";
 import { updatePrototypeState } from "@/lib/prototype-state";
 
+/** Login hint account — seeded in D1 so AiyoQuiz host APIs work. */
+export const PROTOTYPE_TEACHER_EMAIL = "teacher@sipnena.test";
+
 export type LocalLoginResult =
   | { kind: "teacher"; redirectTo: "/teacher" }
   | { kind: "student"; redirectTo: string };
+
+export function isPrototypeTeacherEmail(email: string): boolean {
+  return email.trim().toLowerCase() === PROTOTYPE_TEACHER_EMAIL;
+}
+
+/** Attach local course-store teacher after a real Better Auth sign-in. */
+export function syncLocalTeacherPortal(
+  email: string,
+  password: string,
+): void {
+  try {
+    loginTeacher(email, password);
+    logoutStudent();
+    updatePrototypeState((prev) => ({ ...prev, role: "teacher" }));
+  } catch (err) {
+    if (!(err instanceof TeacherMutationError)) throw err;
+  }
+}
 
 /**
  * Prototype login: match localStorage teacher, then student.

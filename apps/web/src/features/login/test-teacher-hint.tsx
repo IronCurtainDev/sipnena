@@ -13,6 +13,9 @@ export function TestTeacherHint({
         <div className="text-xs leading-snug text-slate-600">
           <span className="font-semibold text-slate-800">Test Teacher:</span>{" "}
           <code>teacher@sipnena.test</code> / <code>password123</code>
+          <span className="block text-slate-500">
+            Studio portal + AiyoQuiz live host
+          </span>
         </div>
         <button
           type="button"

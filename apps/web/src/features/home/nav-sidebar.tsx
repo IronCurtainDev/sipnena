@@ -9,6 +9,7 @@ import {
   Home,
   Radio,
   User,
+  Users,
 } from "lucide-react";
 
 interface DesktopSidebarProps {
@@ -29,6 +30,12 @@ const TOP_LINKS = [
     to: "/courses",
     icon: BookOpen,
     label: { en: "Subjects", si: "විෂයන්", ta: "பாடங்கள்" },
+  },
+  {
+    id: "teachers",
+    to: "/teachers",
+    icon: Users,
+    label: { en: "Teachers", si: "ගුරුවරු", ta: "ஆசிரியர்கள்" },
   },
   {
     id: "exam-prep",

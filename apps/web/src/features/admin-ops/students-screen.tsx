@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import {
   Activity,
@@ -77,6 +78,15 @@ export function AdminStudentsScreen() {
       title={copy.pageTitle}
       roleOverride="admin"
     >
+      <div className="flex justify-end">
+        <Link
+          to="/admin/links"
+          className="inline-flex h-11 items-center rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-4 text-sm font-bold text-[var(--sn-primary)]"
+          data-testid="admin-students-to-links"
+        >
+          Link parent to child →
+        </Link>
+      </div>
       <section className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="text-xl font-extrabold text-[var(--sn-text-main)]">

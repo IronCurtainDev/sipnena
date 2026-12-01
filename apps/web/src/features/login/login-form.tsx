@@ -8,12 +8,11 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { useAction } from "@/hooks/use-action";
-import { queryClient } from "@/lib/api/query-client";
 import { authClient, checkAuth } from "@/lib/auth/client";
 import { safeRedirect, searchParam } from "@/lib/auth/redirect";
-import { tryLocalPortalLogin } from "@/lib/portal-local-auth";
 import type { LoginStrings } from "./strings";
 import { LoginGoogleDivider } from "./login-google-divider";
+import { runEmailLogin } from "./login-submit";
 import { TestTeacherHint } from "./test-teacher-hint";
 
 interface Props {
@@ -54,33 +53,16 @@ export function LoginForm({ t, selectedLang, onCreateAccountClick }: Props) {
 
     void action.run(async () => {
       try {
-        const local = tryLocalPortalLogin(
+        await runEmailLogin({
           email,
           password,
-          explicitRedirect || undefined,
-        );
-        if (local) {
-          setStatusMsg({ type: "success", text: t.loginSuccessMsg });
-          setTimeout(() => {
-            window.location.assign(local.redirectTo);
-          }, 400);
-          return;
-        }
-
-        const signInData = checkAuth(
-          await authClient.signIn.email({ email, password, callbackURL }),
-        ) as { user?: { role?: string | null } } | undefined;
-        queryClient.clear();
-        setStatusMsg({ type: "success", text: t.loginSuccessMsg });
-        setTimeout(() => {
-          if (destination && destination !== "/") {
-            window.location.assign(destination);
-          } else if (signInData?.user?.role === "teacher") {
-            void navigate({ to: "/teacher" });
-          } else {
-            void navigate({ to: "/account" });
-          }
-        }, 500);
+          explicitRedirect,
+          destination,
+          callbackURL,
+          successMessage: t.loginSuccessMsg,
+          navigate,
+          onStatus: setStatusMsg,
+        });
       } catch (err: unknown) {
         const error = err as Error;
         setStatusMsg({

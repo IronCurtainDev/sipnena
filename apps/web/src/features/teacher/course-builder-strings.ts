@@ -31,10 +31,6 @@ export interface BuilderExtraCopy {
   dragHandleLabel: string;
   assignBtn: string;
   assignDialogTitle: string;
-  noClassesYet: string;
-  manageClassesLink: string;
-  startDateLabel: string;
-  unitDueDatesLabel: string;
   assignSaveBtn: string;
   assignedToast: string;
   savedJustNow: string;
@@ -50,20 +46,9 @@ export interface BuilderExtraCopy {
   stepBack: string;
   createCourseSubmit: string;
   mobileBackToTree: string;
-  classesPageTitle: string;
-  classesSubtitle: string;
-  createClassTitle: string;
-  classNameLabel: string;
-  classYearLabel: string;
-  createClassBtn: string;
-  inviteCodeLabel: string;
-  addStudentBtn: string;
-  studentNamePlaceholder: string;
-  postAnnouncementLabel: string;
-  announcementPlaceholder: string;
-  postAnnouncementBtn: string;
-  copyWhatsappNudge: string;
-  copiedToast: string;
+  youtubeDurationLoading: string;
+  youtubeDurationReady: (minutes: number) => string;
+  youtubeDurationError: string;
 }
 
 export const BUILDER_EXTRA_COPY: Record<AppLanguage, BuilderExtraCopy> = {
@@ -98,12 +83,7 @@ export const BUILDER_EXTRA_COPY: Record<AppLanguage, BuilderExtraCopy> = {
     movedAnnouncement: (name) => `Moved "${name}".`,
     dragHandleLabel: "Drag to reorder",
     assignBtn: "Student Access",
-    assignDialogTitle: "Manage course access & classes",
-    noClassesYet:
-      "No classes yet. You can still grant access to individual students below.",
-    manageClassesLink: "Manage classes",
-    startDateLabel: "Start date",
-    unitDueDatesLabel: "Optional unit due dates",
+    assignDialogTitle: "Manage course access",
     assignSaveBtn: "Save course permissions",
     assignedToast: "Course access permissions updated",
     savedJustNow: "Saved · just now",
@@ -119,22 +99,11 @@ export const BUILDER_EXTRA_COPY: Record<AppLanguage, BuilderExtraCopy> = {
     stepBack: "Back",
     createCourseSubmit: "Create course",
     mobileBackToTree: "Curriculum list",
-    classesPageTitle: "Classes & Notices",
-    classesSubtitle:
-      "Organize tuition batches, share invite codes, and post WhatsApp reminders. Manage per-course student access in Students & Access.",
-    createClassTitle: "Create a class",
-    classNameLabel: "Class name (e.g. 8A Sinhala 2026)",
-    classYearLabel: "Year",
-    createClassBtn: "Create class",
-    inviteCodeLabel: "Invite code",
-    addStudentBtn: "Add student",
-    studentNamePlaceholder: "Student full name",
-    postAnnouncementLabel: "Class announcement / WhatsApp nudge",
-    announcementPlaceholder:
-      "Share upcoming live time, unit reminder, or quiz note...",
-    postAnnouncementBtn: "Post notice",
-    copyWhatsappNudge: "Copy WhatsApp text",
-    copiedToast: "Copied notice text",
+    youtubeDurationLoading: "Detecting video duration…",
+    youtubeDurationReady: (minutes) =>
+      `Duration auto-set to ${minutes} min from the YouTube link.`,
+    youtubeDurationError:
+      "Could not read this video's duration. Enter it manually in Basics.",
   },
   si: {
     previewBannerDrafts: "පෙරදසුන — කෙටුම්පත් පාඩම් සිසුන්ට තවම නොපෙනේ",
@@ -166,14 +135,10 @@ export const BUILDER_EXTRA_COPY: Record<AppLanguage, BuilderExtraCopy> = {
     restoredToast: "නැවත සකසන ලදී.",
     movedAnnouncement: (name) => `"${name}" ස්ථානගත කළා.`,
     dragHandleLabel: "ඇදගෙන පෙළගස්වන්න",
-    assignBtn: "පන්තිවලට දෙන්න",
-    assignDialogTitle: "පන්ති සඳහා පාඨමාලාව පවරන්න",
-    noClassesYet: "තවම පන්ති නැත. පළමුව පන්තියක් සාදන්න.",
-    manageClassesLink: "පන්ති කළමනාකරණය",
-    startDateLabel: "ආරම්භක දිනය",
-    unitDueDatesLabel: "ඒකක භාරදිය යුතු දින (විකල්ප)",
-    assignSaveBtn: "තෝරාගත් පන්තිවලට පවරන්න",
-    assignedToast: "පන්තිවලට පාඨමාලාව පවරන ලදී",
+    assignBtn: "සිසුන්ට ප්‍රවේශය",
+    assignDialogTitle: "පාඨමාලා ප්‍රවේශය කළමනාකරණය",
+    assignSaveBtn: "ප්‍රවේශය සුරකින්න",
+    assignedToast: "පාඨමාලා ප්‍රවේශය යාවත්කාලීන කරන ලදී",
     savedJustNow: "සුරැකිණි · දැන්",
     savingNow: "සුරකිමින්…",
     unsavedChanges: "නොසුරැකි වෙනස්කම්",
@@ -187,21 +152,11 @@ export const BUILDER_EXTRA_COPY: Record<AppLanguage, BuilderExtraCopy> = {
     stepBack: "ආපසු",
     createCourseSubmit: "පාඨමාලාව සාදන්න",
     mobileBackToTree: "විෂය මාලාවට",
-    classesPageTitle: "පන්ති සහ දැන්වීම්",
-    classesSubtitle:
-      "පන්ති කණ්ඩායම් සාදා දැන්වීම් හා WhatsApp මතක් කිරීම් බෙදාගන්න.",
-    createClassTitle: "නව පන්තියක් සාදන්න",
-    classNameLabel: "පන්තියේ නම (උදා: 8A සිංහල 2026)",
-    classYearLabel: "වර්ෂය",
-    createClassBtn: "පන්තිය සාදන්න",
-    inviteCodeLabel: "ආරාධනා කේතය",
-    addStudentBtn: "සිසුවෙකු එක් කරන්න",
-    studentNamePlaceholder: "සිසුවාගේ නම",
-    postAnnouncementLabel: "පන්ති දැන්වීම / WhatsApp පණිවිඩය",
-    announcementPlaceholder: "පන්ති වේලාවන් හෝ පැවරුම් මතක් කිරීමක් ලියන්න...",
-    postAnnouncementBtn: "දැන්වීම පළ කරන්න",
-    copyWhatsappNudge: "WhatsApp පෙළ පිටපත් කරන්න",
-    copiedToast: "පණිවිඩය පිටපත් කළා",
+    youtubeDurationLoading: "වීඩියෝ දිග හඳුනා ගනිමින්…",
+    youtubeDurationReady: (minutes) =>
+      `YouTube සබැඳියෙන් දිග මිනිත්තු ${minutes} ලෙස ස්වයංක්‍රීයව සකසන ලදී.`,
+    youtubeDurationError:
+      "මෙම වීඩියෝවේ දිග කියවා ගත නොහැක. මූලික තොරතුරු තුළ අතින් ඇතුළත් කරන්න.",
   },
   ta: {
     previewBannerDrafts:
@@ -234,14 +189,10 @@ export const BUILDER_EXTRA_COPY: Record<AppLanguage, BuilderExtraCopy> = {
     restoredToast: "மீட்டெடுக்கப்பட்டது.",
     movedAnnouncement: (name) => `"${name}" மாற்றப்பட்டது.`,
     dragHandleLabel: "வரிசைப்படுத்த இழுக்கவும்",
-    assignBtn: "வகுப்புகளுக்கு வழங்கு",
-    assignDialogTitle: "வகுப்புகளுக்குப் பாடநெறியை வழங்கு",
-    noClassesYet: "வகுப்புகள் இல்லை. முதலில் ஒரு வகுப்பை உருவாக்கவும்.",
-    manageClassesLink: "வகுப்புகளை நிர்வகி",
-    startDateLabel: "தொடங்கும் திகதி",
-    unitDueDatesLabel: "அலகு முடிவுத் திகதிகள் (விருப்பம்)",
-    assignSaveBtn: "தேர்ந்த வகுப்புகளுக்கு வழங்கு",
-    assignedToast: "வகுப்புகளுக்குப் பாடநெறி வழங்கப்பட்டது",
+    assignBtn: "மாணவர் அணுகல்",
+    assignDialogTitle: "பாடநெறி அணுகலை நிர்வகி",
+    assignSaveBtn: "அணுகலைச் சேமி",
+    assignedToast: "பாடநெறி அணுகல் புதுப்பிக்கப்பட்டது",
     savedJustNow: "சேமிக்கப்பட்டது · இப்போது",
     savingNow: "சேமிக்கிறது…",
     unsavedChanges: "சேமிக்கப்படாத மாற்றங்கள்",
@@ -255,21 +206,10 @@ export const BUILDER_EXTRA_COPY: Record<AppLanguage, BuilderExtraCopy> = {
     stepBack: "பின்",
     createCourseSubmit: "பாடநெறியை உருவாக்கு",
     mobileBackToTree: "பாடத்திட்டப் பட்டியல்",
-    classesPageTitle: "வகுப்புகள் & அறிவிப்புகள்",
-    classesSubtitle:
-      "வகுப்புக் குழுக்களை உருவாக்கி அறிவிப்புகள் மற்றும் WhatsApp நினைவூட்டல்களைப் பகிருங்கள்.",
-    createClassTitle: "புதிய வகுப்பு உருவாக்கு",
-    classNameLabel: "வகுப்பு பெயர் (எ.கா. 8A தமிழ் 2026)",
-    classYearLabel: "ஆண்டு",
-    createClassBtn: "வகுப்பை உருவாக்கு",
-    inviteCodeLabel: "அழைப்புக் குறியீடு",
-    addStudentBtn: "மாணவரைச் சேர்",
-    studentNamePlaceholder: "மாணவர் முழுப்பெயர்",
-    postAnnouncementLabel: "வகுப்பு அறிவிப்பு / WhatsApp தகவல்",
-    announcementPlaceholder:
-      "நேரலை நேரம் அல்லது ஒப்படைப்பு நினைவூட்டலை எழுதுக...",
-    postAnnouncementBtn: "அறிவிப்பை இடு",
-    copyWhatsappNudge: "WhatsApp உரையை நகலெடு",
-    copiedToast: "அறிவிப்பு நகலெடுக்கப்பட்டது",
+    youtubeDurationLoading: "வீடியோ நீளம் கண்டறியப்படுகிறது…",
+    youtubeDurationReady: (minutes) =>
+      `YouTube இணைப்பிலிருந்து நீளம் ${minutes} நிமிடங்களாக தானாக அமைக்கப்பட்டது.`,
+    youtubeDurationError:
+      "இந்த வீடியோவின் நீளத்தை படிக்க முடியவில்லை. அடிப்படை பகுதியில் கைமுறையாக உள்ளிடவும்.",
   },
 };

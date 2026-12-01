@@ -61,6 +61,13 @@ export function ExamPrepHubScreen() {
     },
   ];
 
+  const subtitle =
+    lang === "si"
+      ? "ගුරුවරු පළ කළ සියලු පත්‍ර වර්ග එක තැනකින්."
+      : lang === "ta"
+        ? "ஆசிரியர் வெளியிட்ட அனைத்து வினாத்தாள் வகைகளும் இங்கே."
+        : "Past, semester, model, practice, and quiz papers from your teachers — in one place.";
+
   return (
     <SipNenaPortalShell
       lang={lang}
@@ -68,14 +75,10 @@ export function ExamPrepHubScreen() {
       title={title}
       roleOverride="student"
     >
-      <div className="space-y-6" data-testid="student-exam-prep">
-        <p className="text-sm text-[var(--sn-text-secondary)]">
-          {lang === "si"
-            ? "ගුරුවරු පළ කළ සියලු පත්‍ර වර්ග එක තැනකින්."
-            : lang === "ta"
-              ? "ஆசிரியர் வெளியிட்ட அனைத்து வினாத்தாள் வகைகளும் இங்கே."
-              : "Past, semester, model, practice, and quiz papers from your teachers — in one place."}
-        </p>
+      <div className="space-y-5" data-testid="student-exam-prep">
+        <section className="rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-4 py-4 sm:px-5">
+          <p className="text-base text-[var(--sn-text-secondary)]">{subtitle}</p>
+        </section>
 
         <div className="flex flex-wrap gap-2">
           {mainTabs.map((item) => {
@@ -86,10 +89,10 @@ export function ExamPrepHubScreen() {
                 key={item.id}
                 type="button"
                 onClick={() => setTab(item.id)}
-                className={`inline-flex min-h-11 items-center gap-2 rounded-xl border px-4 text-sm font-bold ${
+                className={`inline-flex min-h-12 items-center gap-2 rounded-xl border px-4 text-sm font-bold transition duration-200 motion-reduce:transition-none ${
                   active
                     ? "border-[var(--sn-primary)] bg-[var(--sn-primary)] text-white"
-                    : "border-[var(--sn-border)] bg-[var(--sn-surface)] text-[var(--sn-text-main)]"
+                    : "border-[var(--sn-border)] bg-[var(--sn-surface)] text-[var(--sn-text-main)] hover:bg-[var(--sn-olive)]"
                 }`}
               >
                 <Icon className="h-4 w-4" aria-hidden="true" />
@@ -103,7 +106,13 @@ export function ExamPrepHubScreen() {
           <div className="flex flex-wrap gap-2">
             <KindChip
               active={kindFilter === "all"}
-              label={`All (${paperCount})`}
+              label={
+                lang === "si"
+                  ? `සියල්ල (${paperCount})`
+                  : lang === "ta"
+                    ? `அனைத்தும் (${paperCount})`
+                    : `All (${paperCount})`
+              }
               onClick={() => setKindFilter("all")}
             />
             {PAPER_KINDS.map((kind) => (
@@ -152,10 +161,10 @@ function KindChip({
     <button
       type="button"
       onClick={onClick}
-      className={`min-h-10 rounded-xl border px-3 text-xs font-bold ${
+      className={`min-h-12 rounded-xl border px-3.5 text-sm font-bold transition duration-200 motion-reduce:transition-none ${
         active
           ? "border-[var(--sn-primary)] bg-[var(--sn-primary)] text-white"
-          : "border-[var(--sn-border)] bg-[var(--sn-surface)] text-[var(--sn-text-main)]"
+          : "border-[var(--sn-border)] bg-[var(--sn-surface)] text-[var(--sn-text-main)] hover:bg-[var(--sn-olive)]"
       }`}
     >
       {label}

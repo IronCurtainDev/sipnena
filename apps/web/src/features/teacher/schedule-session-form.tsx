@@ -64,6 +64,7 @@ export function ScheduleSessionForm({
     onSave({
       id: initial?.id,
       streamKey: initial?.streamKey,
+      teacherId: initial?.teacherId ?? "",
       topic: topic.trim(),
       day,
       time: time.trim(),
@@ -79,17 +80,9 @@ export function ScheduleSessionForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-4 rounded-[2rem] border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5"
+      className="space-y-4"
       data-testid="teacher-live-session-form"
-      aria-labelledby="teacher-live-form-heading"
     >
-      <h3
-        id="teacher-live-form-heading"
-        className="text-lg font-bold text-[var(--sn-text-main)]"
-      >
-        {initial ? copy.formEditHeading : copy.formCreateHeading}
-      </h3>
-
       <label className="block text-base font-bold" htmlFor="live-topic">
         <span className="mb-1.5 block">{copy.topicField}</span>
         <input

@@ -46,15 +46,18 @@ export function TeacherStudioHomeScreen() {
       : 99;
     return inactiveDays >= 7 || avg < 0.5;
   });
-  const tutorSessions = [...state.teacherLiveSessions].sort((a, b) => {
+  const activeTeacher = store.teachers.find(
+    (t) => t.id === store.activeTeacherId && t.status === "active",
+  );
+  const tutorSessions = [
+    ...state.teacherLiveSessions.filter((session) =>
+      activeTeacher ? session.teacherId === activeTeacher.id : true,
+    ),
+  ].sort((a, b) => {
     const dayDiff = DAY_ORDER.indexOf(a.day) - DAY_ORDER.indexOf(b.day);
     if (dayDiff !== 0) return dayDiff;
     return a.time.localeCompare(b.time);
   });
-
-  const activeTeacher = store.teachers.find(
-    (t) => t.id === store.activeTeacherId && t.status === "active",
-  );
   const ownedCourseIds = new Set(
     activeTeacher
       ? store.courses

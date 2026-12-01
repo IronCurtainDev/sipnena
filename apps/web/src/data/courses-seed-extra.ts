@@ -3,6 +3,7 @@ import type {
   StudentAccount,
   TeacherAccount,
 } from "./course-types";
+import { PARENT_LINKED_CHILDREN } from "./parent-linked-students";
 
 /** Default teacher account for local testing only. */
 export const DEFAULT_TEST_TEACHER: TeacherAccount = {
@@ -29,7 +30,7 @@ export const DEFAULT_TEST_STUDENT: StudentAccount = {
   xp: 0,
 };
 
-/** Fresh store — seeded with default test teacher and student accounts only. */
+/** Fresh store — test accounts plus linked parent-portal children. */
 export const INITIAL_COURSE_STORE: CourseStoreState = {
   version: 2,
   activeStudentId: null,
@@ -41,7 +42,7 @@ export const INITIAL_COURSE_STORE: CourseStoreState = {
   quizzes: [],
   questions: [],
   classes: [],
-  students: [DEFAULT_TEST_STUDENT],
+  students: [DEFAULT_TEST_STUDENT, ...PARENT_LINKED_CHILDREN],
   enrollments: [],
   accessRequests: [],
   progress: [],

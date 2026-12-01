@@ -254,7 +254,6 @@ export function TeacherCourseBuilderScreen() {
         <AssignCourseDialog
           lang={lang}
           courseId={course.id}
-          units={builder.units}
           open={assignOpen}
           onClose={() => setAssignOpen(false)}
           onAssigned={showToast}

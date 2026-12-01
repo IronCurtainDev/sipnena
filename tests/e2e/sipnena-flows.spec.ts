@@ -201,7 +201,12 @@ test("P1 Teacher 3-step course creation, preview, publish, student player, and P
   await expect(page.getByRole("button", { name: /^Marking/i })).toBeVisible();
 
   await page.goto("/teacher/students");
-  await expect(page.locator("table").first()).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Students", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Manage students" }).first(),
+  ).toBeVisible();
   expect(errors).toEqual([]);
 });
 

@@ -158,4 +158,7 @@ export const STRINGS_EN: CourseDetailStrings = {
   trackerFootnote: "Progress saved on this device",
   trackerFootnoteMobile: "Progress saved on this device",
   continueLearningBtn: "Continue Learning",
+  resumeProgressLabel: "{completed} of {total} lessons completed",
+  resumeUpNextLabel: "Up next: {title}",
+  resumeAllDoneLabel: "All lessons completed. Review any lesson anytime.",
 };

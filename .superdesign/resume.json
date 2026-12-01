@@ -10,13 +10,84 @@
       "projectId": "1e5bfb5a-4dbc-4e42-b759-8d503f7a5e66",
       "activeDraftId": "be4fb51e-33aa-4398-b676-0586377a93cb",
       "previewUrl": "https://p.superdesign.dev/draft/be4fb51e-33aa-4398-b676-0586377a93cb",
-      "designDirection": "Dense grade 6-11 home \u2014 full width, sticky rail"
+      "designDirection": "PortalShell Today \u2014 next lesson first, Lanka Grove",
+      "targetKind": "existing-ui",
+      "canvasUrl": "https://superdesign.dev/teams/c5c180d2-7762-4bd4-925c-557ec432c967/projects/1e5bfb5a-4dbc-4e42-b759-8d503f7a5e66",
+      "designSystemPath": ".superdesign/design-system.md",
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        "apps/web/src/features/portal-shell/portal-shell.tsx:58:218",
+        "apps/web/src/features/home/screen.tsx:63:227"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "39d4977f6144d49e83bb57d207023ad15b965f12931f83ce106bea48af4956e1",
+        "apps/web/src/features/portal-shell/portal-shell.tsx": "a5e5840ac23463d260f81f6c36bfbc420a299275361d86a1f162d5e07bc8cab9",
+        "apps/web/src/features/home/screen.tsx": "7bcff465c70315fb88496dd90c4a21700c050ea27f14727d03acf72d6cb2b3b5"
+      },
+      "drafts": {
+        "be4fb51e-33aa-4398-b676-0586377a93cb": {
+          "title": "SipNena Student Portal \u2014 Today",
+          "visualDirection": "PortalShell unified Today home",
+          "currentVersion": 2
+        }
+      },
+      "updatedAt": "2026-12-01T17:59:09.000Z"
     },
     "/courses": {
       "projectId": "1e5bfb5a-4dbc-4e42-b759-8d503f7a5e66",
       "activeDraftId": "d69550a1-b812-4a83-a26c-3bf774b9ef5a",
       "previewUrl": "https://p.superdesign.dev/draft/d69550a1-b812-4a83-a26c-3bf774b9ef5a",
-      "designDirection": "Grade-first dense catalog, sticky term rail"
+      "designDirection": "PortalShell Courses catalog \u2014 rounded-xl chips, calm cards",
+      "targetKind": "existing-ui",
+      "canvasUrl": "https://superdesign.dev/teams/c5c180d2-7762-4bd4-925c-557ec432c967/projects/1e5bfb5a-4dbc-4e42-b759-8d503f7a5e66",
+      "designSystemPath": ".superdesign/design-system.md",
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        "apps/web/src/features/portal-shell/portal-shell.tsx:58:218",
+        "apps/web/src/features/courses/screen.tsx:163:244",
+        "apps/web/src/features/courses/course-hero.tsx",
+        "apps/web/src/features/courses/course-filter-bar.tsx"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "39d4977f6144d49e83bb57d207023ad15b965f12931f83ce106bea48af4956e1",
+        "apps/web/src/features/portal-shell/portal-shell.tsx": "a5e5840ac23463d260f81f6c36bfbc420a299275361d86a1f162d5e07bc8cab9",
+        "apps/web/src/features/courses/screen.tsx": "4640da354fff49ea7b9936491ed703290b723fda55f15fbf4a175b570d35798b",
+        "apps/web/src/features/courses/course-hero.tsx": "cc93a35f0585a0fa8e05d7d4fddfe31e5680bb9c9ce1433f6e467c55933db0ff",
+        "apps/web/src/features/courses/course-filter-bar.tsx": "ea2832883998223fa73d2989c5d3b98ad63ca4a42e94279ebf04b2918e17ff0f"
+      },
+      "drafts": {
+        "d69550a1-b812-4a83-a26c-3bf774b9ef5a": {
+          "title": "SipNena Courses \u2014 Portal Shell Unification",
+          "visualDirection": "PortalShell unified courses catalog",
+          "currentVersion": 2
+        }
+      },
+      "updatedAt": "2026-12-01T17:59:09.000Z"
+    },
+    "/teachers": {
+      "targetKind": "new-ui",
+      "projectId": "1e5bfb5a-4dbc-4e42-b759-8d503f7a5e66",
+      "activeDraftId": "c4672205-68af-46ad-8c0e-8d5df0b6eacc",
+      "canvasUrl": "https://superdesign.dev/teams/c5c180d2-7762-4bd4-925c-557ec432c967/projects/1e5bfb5a-4dbc-4e42-b759-8d503f7a5e66",
+      "previewUrl": "https://p.superdesign.dev/draft/c4672205-68af-46ad-8c0e-8d5df0b6eacc",
+      "designSystemPath": ".superdesign/design-system.md",
+      "designDirection": "Student teachers directory with search and detail drawer",
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        "apps/web/src/features/student-teachers/screen.tsx"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "39d4977f6144d49e83bb57d207023ad15b965f12931f83ce106bea48af4956e1",
+        "apps/web/src/features/student-teachers/screen.tsx": "59e63087b5e13576cbfde33d03b2d3d660b510fd67e789aa8ea6c3183e1a9447"
+      },
+      "drafts": {
+        "c4672205-68af-46ad-8c0e-8d5df0b6eacc": {
+          "title": "SipNena Student Portal - Teachers Directory",
+          "visualDirection": "Search + grid + right drawer for subjects/courses/sessions",
+          "currentVersion": 1
+        }
+      },
+      "updatedAt": "2026-03-01T17:40:00.000Z"
     },
     "/enroll": {
       "projectId": "1e5bfb5a-4dbc-4e42-b759-8d503f7a5e66",
@@ -306,6 +377,349 @@
         }
       },
       "updatedAt": "2026-11-28T17:35:00.000Z"
+    },
+    "/teacher/students": {
+      "targetKind": "new-ui",
+      "projectId": "1e5bfb5a-4dbc-4e42-b759-8d503f7a5e66",
+      "activeDraftId": "d8e80946-a698-47a7-9bec-c4a55744268b",
+      "canvasUrl": "https://superdesign.dev/teams/c5c180d2-7762-4bd4-925c-557ec432c967/projects/1e5bfb5a-4dbc-4e42-b759-8d503f7a5e66",
+      "previewUrl": "https://p.superdesign.dev/draft/d8e80946-a698-47a7-9bec-c4a55744268b",
+      "designSystemPath": ".superdesign/design-system.md",
+      "designDirection": "Course-first students hub \u2014 pick a course, no stacked tabs",
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        "apps/web/src/features/teacher/students-hub-screen.tsx",
+        "apps/web/src/features/teacher/students-hub-card.tsx",
+        "apps/web/src/features/teacher/teacher-course-card.tsx"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "39d4977f6144d49e83bb57d207023ad15b965f12931f83ce106bea48af4956e1",
+        "apps/web/src/features/teacher/students-hub-screen.tsx": "158b2cbc12bbc1458ee743b6bc7236cfbe0c7c71d0167e15d5f7f0ea2e07b21b",
+        "apps/web/src/features/teacher/students-hub-card.tsx": "62c6c3234e2d2dce9c6cd3a471684e0af896876981f8b6d078320d27fafb9d6a",
+        "apps/web/src/features/teacher/teacher-course-card.tsx": "032b079ca3ff1b69a90c41bf2b0dbd98a8bd355492b6230a1200ea4d3cda4930"
+      },
+      "drafts": {
+        "d8e80946-a698-47a7-9bec-c4a55744268b": {
+          "title": "Teacher Students Hub \u2014 Course First",
+          "visualDirection": "Course-first students hub \u2014 pick a course, no stacked tabs",
+          "currentVersion": 1
+        }
+      },
+      "updatedAt": "2026-12-01T17:00:08.969Z"
+    },
+    "/teacher/courses/$courseId/students": {
+      "targetKind": "new-ui",
+      "projectId": "1e5bfb5a-4dbc-4e42-b759-8d503f7a5e66",
+      "activeDraftId": "b646e417-18d0-4818-81aa-a4492758dfb2",
+      "sourceTarget": "/teacher/students",
+      "sourceDraftId": "d8e80946-a698-47a7-9bec-c4a55744268b",
+      "canvasUrl": "https://superdesign.dev/teams/c5c180d2-7762-4bd4-925c-557ec432c967/projects/1e5bfb5a-4dbc-4e42-b759-8d503f7a5e66",
+      "previewUrl": "https://p.superdesign.dev/draft/b646e417-18d0-4818-81aa-a4492758dfb2",
+      "designSystemPath": ".superdesign/design-system.md",
+      "designDirection": "Course students page \u2014 pending Approve/Reject + roster-only Revoke",
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        "apps/web/src/features/teacher/course-students-screen.tsx",
+        "apps/web/src/features/teacher/access-requests-panel.tsx",
+        "apps/web/src/features/teacher/course-access-cell.tsx"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "39d4977f6144d49e83bb57d207023ad15b965f12931f83ce106bea48af4956e1",
+        "apps/web/src/features/teacher/course-students-screen.tsx": "ec78aaec2b460db67331fec1703e1e4c343db797a2b14dade821648d819ee8e4",
+        "apps/web/src/features/teacher/access-requests-panel.tsx": "1839857ff4439951af1a84a89a2fcd50351cb48171b69acd79cc6c5596d4900e",
+        "apps/web/src/features/teacher/course-access-cell.tsx": "e3af2a4339d76b1d626a56ddeb873fcb8779bbe5c261b58805f812dfa0cc771a"
+      },
+      "drafts": {
+        "b646e417-18d0-4818-81aa-a4492758dfb2": {
+          "title": "Course Students Access",
+          "visualDirection": "Course students page \u2014 pending Approve/Reject + roster-only Revoke",
+          "parentDraftId": "d8e80946-a698-47a7-9bec-c4a55744268b",
+          "currentVersion": 1
+        }
+      },
+      "updatedAt": "2026-12-01T17:00:08.969Z"
+    },
+    "/exam-prep": {
+      "targetKind": "existing-ui",
+      "projectId": "1e5bfb5a-4dbc-4e42-b759-8d503f7a5e66",
+      "activeDraftId": "726518f7-7619-4734-8311-117f58b3cd39",
+      "canvasUrl": "https://superdesign.dev/teams/c5c180d2-7762-4bd4-925c-557ec432c967/projects/1e5bfb5a-4dbc-4e42-b759-8d503f7a5e66",
+      "previewUrl": "https://p.superdesign.dev/draft/726518f7-7619-4734-8311-117f58b3cd39",
+      "designSystemPath": ".superdesign/design-system.md",
+      "designDirection": "PortalShell Exam Prep \u2014 match Courses chip/card grammar",
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        "apps/web/src/features/portal-shell/portal-shell.tsx:58:218",
+        "apps/web/src/features/student-hubs/exam-prep-screen.tsx",
+        "apps/web/src/features/exam-prep/student-sections.tsx"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "39d4977f6144d49e83bb57d207023ad15b965f12931f83ce106bea48af4956e1",
+        "apps/web/src/features/portal-shell/portal-shell.tsx": "a5e5840ac23463d260f81f6c36bfbc420a299275361d86a1f162d5e07bc8cab9",
+        "apps/web/src/features/student-hubs/exam-prep-screen.tsx": "5f25b616dc7c8b3a68b44a87fd97a98453de19c36de5563efb63dac0f895a9b8",
+        "apps/web/src/features/exam-prep/student-sections.tsx": "45e2a74176a4004ecea5b2dc27b0312835af67fc6a91ca9d99808eb79ea415ce"
+      },
+      "drafts": {
+        "726518f7-7619-4734-8311-117f58b3cd39": {
+          "title": "SipNena Student Exam Prep Hub",
+          "visualDirection": "PortalShell unified exam prep",
+          "currentVersion": 1
+        }
+      },
+      "updatedAt": "2026-12-01T17:59:09.000Z"
+    },
+    "/parent": {
+      "targetKind": "existing-ui",
+      "projectId": "1e5bfb5a-4dbc-4e42-b759-8d503f7a5e66",
+      "baselineDraftId": "94c1da55-d39d-47aa-b62d-0fe4af9e1723",
+      "activeDraftId": "8697ed68-33e7-4be4-9b6b-808becc7e1c5",
+      "canvasUrl": "https://superdesign.dev/teams/c5c180d2-7762-4bd4-925c-557ec432c967/projects/1e5bfb5a-4dbc-4e42-b759-8d503f7a5e66",
+      "previewUrl": "https://p.superdesign.dev/draft/8697ed68-33e7-4be4-9b6b-808becc7e1c5",
+      "designSystemPath": ".superdesign/design-system.md",
+      "designDirection": "Mother single-account \u2014 relationship pills, no switcher",
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        "apps/web/src/features/portal-shell/portal-shell.tsx:58:218",
+        "apps/web/src/features/parent/family-overview-screen.tsx",
+        "apps/web/src/features/parent/child-card.tsx",
+        "apps/web/src/features/parent/screen.tsx",
+        ".superdesign/init/theme.md"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "39d4977f6144d49e83bb57d207023ad15b965f12931f83ce106bea48af4956e1",
+        "apps/web/src/features/portal-shell/portal-shell.tsx": "a5e5840ac23463d260f81f6c36bfbc420a299275361d86a1f162d5e07bc8cab9",
+        "apps/web/src/features/parent/family-overview-screen.tsx": "a7387a1a975ff868cd091a397120361eeca23d1f0913d8c85d3eaa167cd6d957",
+        "apps/web/src/features/parent/child-card.tsx": "b32ec2ca8c0daac0c856d3fb6271c27362f47e1cb10f1bfaaef5e1c9abf09907",
+        "apps/web/src/features/parent/screen.tsx": "558273bc6ff4b15826f69ba4db7484a25bd169a4035a1005c6b9336e7d5a5f3f",
+        ".superdesign/init/theme.md": "7ce391dfe8d4a60d9eccedf006cfd879b2ec52364fe5102947a84e5d0f6536e4"
+      },
+      "drafts": {
+        "94c1da55-d39d-47aa-b62d-0fe4af9e1723": {
+          "title": "Current Parent Portal",
+          "visualDirection": "Pixel-perfect navy/sky chip switcher baseline",
+          "currentVersion": 1
+        },
+        "8697ed68-33e7-4be4-9b6b-808becc7e1c5": {
+          "title": "Parent Family Overview - Mother",
+          "visualDirection": "Mother single-account \u2014 relationship pills, no switcher",
+          "currentVersion": 3
+        },
+        "f31afe17-b664-4daf-b0af-96ef116e3232": {
+          "title": "SipNena Family Overview Dashboard",
+          "visualDirection": "Editorial olive-band child cards, hairline Forest borders",
+          "parentDraftId": "94c1da55-d39d-47aa-b62d-0fe4af9e1723",
+          "currentVersion": 1
+        }
+      },
+      "updatedAt": "2026-12-01T18:24:29.000Z"
+    },
+    "/parent/child/$studentId": {
+      "targetKind": "new-ui",
+      "projectId": "1e5bfb5a-4dbc-4e42-b759-8d503f7a5e66",
+      "activeDraftId": "719f9b94-3b04-4947-b1f7-f05446911c72",
+      "sourceTarget": "/parent",
+      "sourceDraftId": "8697ed68-33e7-4be4-9b6b-808becc7e1c5",
+      "canvasUrl": "https://superdesign.dev/teams/c5c180d2-7762-4bd4-925c-557ec432c967/projects/1e5bfb5a-4dbc-4e42-b759-8d503f7a5e66",
+      "previewUrl": "https://p.superdesign.dev/draft/719f9b94-3b04-4947-b1f7-f05446911c72",
+      "designSystemPath": ".superdesign/design-system.md",
+      "designDirection": "Child detail with Also linked co-guardians",
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        "apps/web/src/features/portal-shell/portal-shell.tsx:58:218",
+        "apps/web/src/features/parent/child-detail-screen.tsx",
+        "apps/web/src/features/parent/child-detail-panels.tsx",
+        "apps/web/src/features/parent/child-card.tsx",
+        ".superdesign/init/theme.md"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "39d4977f6144d49e83bb57d207023ad15b965f12931f83ce106bea48af4956e1",
+        "apps/web/src/features/portal-shell/portal-shell.tsx": "a5e5840ac23463d260f81f6c36bfbc420a299275361d86a1f162d5e07bc8cab9",
+        "apps/web/src/features/parent/child-detail-screen.tsx": "55afdfb1c224bbcce82f48441b7f825a42ffc1dbc27914db407568806ec4a700",
+        "apps/web/src/features/parent/child-detail-panels.tsx": "f42354e0f2abe022c2973a5387879dc3a2f537560905804004ed26da4d186d74",
+        "apps/web/src/features/parent/child-card.tsx": "b32ec2ca8c0daac0c856d3fb6271c27362f47e1cb10f1bfaaef5e1c9abf09907",
+        ".superdesign/init/theme.md": "7ce391dfe8d4a60d9eccedf006cfd879b2ec52364fe5102947a84e5d0f6536e4"
+      },
+      "drafts": {
+        "719f9b94-3b04-4947-b1f7-f05446911c72": {
+          "title": "Parent Child Detail - Mother Session",
+          "visualDirection": "Child detail with Also linked co-guardians",
+          "parentDraftId": "8697ed68-33e7-4be4-9b6b-808becc7e1c5",
+          "currentVersion": 2
+        }
+      },
+      "updatedAt": "2026-12-01T18:24:29.000Z"
+    },
+    "/parent/father": {
+      "targetKind": "new-ui",
+      "projectId": "1e5bfb5a-4dbc-4e42-b759-8d503f7a5e66",
+      "activeDraftId": "e13c79fe-cc33-4795-b364-33377750e249",
+      "sourceTarget": "/parent",
+      "sourceDraftId": "8697ed68-33e7-4be4-9b6b-808becc7e1c5",
+      "canvasUrl": "https://superdesign.dev/teams/c5c180d2-7762-4bd4-925c-557ec432c967/projects/1e5bfb5a-4dbc-4e42-b759-8d503f7a5e66",
+      "previewUrl": "https://p.superdesign.dev/draft/e13c79fe-cc33-4795-b364-33377750e249",
+      "designSystemPath": ".superdesign/design-system.md",
+      "designDirection": "Father login \u2014 Kasun + Kavindu",
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        "apps/web/src/features/portal-shell/portal-shell.tsx:58:218",
+        "apps/web/src/features/parent/family-overview-screen.tsx",
+        "apps/web/src/features/parent/child-card.tsx",
+        "apps/web/src/features/parent/screen.tsx",
+        ".superdesign/init/theme.md"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "39d4977f6144d49e83bb57d207023ad15b965f12931f83ce106bea48af4956e1",
+        "apps/web/src/features/portal-shell/portal-shell.tsx": "a5e5840ac23463d260f81f6c36bfbc420a299275361d86a1f162d5e07bc8cab9",
+        "apps/web/src/features/parent/family-overview-screen.tsx": "a7387a1a975ff868cd091a397120361eeca23d1f0913d8c85d3eaa167cd6d957",
+        "apps/web/src/features/parent/child-card.tsx": "b32ec2ca8c0daac0c856d3fb6271c27362f47e1cb10f1bfaaef5e1c9abf09907",
+        "apps/web/src/features/parent/screen.tsx": "558273bc6ff4b15826f69ba4db7484a25bd169a4035a1005c6b9336e7d5a5f3f",
+        ".superdesign/init/theme.md": "7ce391dfe8d4a60d9eccedf006cfd879b2ec52364fe5102947a84e5d0f6536e4"
+      },
+      "drafts": {
+        "e13c79fe-cc33-4795-b364-33377750e249": {
+          "title": "Father My children",
+          "visualDirection": "Father login \u2014 Kasun + Kavindu",
+          "parentDraftId": "8697ed68-33e7-4be4-9b6b-808becc7e1c5",
+          "currentVersion": 1
+        }
+      },
+      "updatedAt": "2026-12-01T18:24:29.000Z"
+    },
+    "/parent/aunt": {
+      "targetKind": "new-ui",
+      "projectId": "1e5bfb5a-4dbc-4e42-b759-8d503f7a5e66",
+      "activeDraftId": "6c414960-05b3-4c41-a871-00c11ac4ef1a",
+      "sourceTarget": "/parent",
+      "sourceDraftId": "8697ed68-33e7-4be4-9b6b-808becc7e1c5",
+      "canvasUrl": "https://superdesign.dev/teams/c5c180d2-7762-4bd4-925c-557ec432c967/projects/1e5bfb5a-4dbc-4e42-b759-8d503f7a5e66",
+      "previewUrl": "https://p.superdesign.dev/draft/6c414960-05b3-4c41-a871-00c11ac4ef1a",
+      "designSystemPath": ".superdesign/design-system.md",
+      "designDirection": "Guardian Aunt login \u2014 Kasun only",
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        "apps/web/src/features/portal-shell/portal-shell.tsx:58:218",
+        "apps/web/src/features/parent/family-overview-screen.tsx",
+        "apps/web/src/features/parent/child-card.tsx",
+        "apps/web/src/features/parent/screen.tsx",
+        ".superdesign/init/theme.md"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "39d4977f6144d49e83bb57d207023ad15b965f12931f83ce106bea48af4956e1",
+        "apps/web/src/features/portal-shell/portal-shell.tsx": "a5e5840ac23463d260f81f6c36bfbc420a299275361d86a1f162d5e07bc8cab9",
+        "apps/web/src/features/parent/family-overview-screen.tsx": "a7387a1a975ff868cd091a397120361eeca23d1f0913d8c85d3eaa167cd6d957",
+        "apps/web/src/features/parent/child-card.tsx": "b32ec2ca8c0daac0c856d3fb6271c27362f47e1cb10f1bfaaef5e1c9abf09907",
+        "apps/web/src/features/parent/screen.tsx": "558273bc6ff4b15826f69ba4db7484a25bd169a4035a1005c6b9336e7d5a5f3f",
+        ".superdesign/init/theme.md": "7ce391dfe8d4a60d9eccedf006cfd879b2ec52364fe5102947a84e5d0f6536e4"
+      },
+      "drafts": {
+        "6c414960-05b3-4c41-a871-00c11ac4ef1a": {
+          "title": "Aunt My children",
+          "visualDirection": "Guardian Aunt login \u2014 Kasun only",
+          "parentDraftId": "8697ed68-33e7-4be4-9b6b-808becc7e1c5",
+          "currentVersion": 1
+        }
+      },
+      "updatedAt": "2026-12-01T18:24:29.000Z"
+    },
+    "/create-account": {
+      "targetKind": "new-ui",
+      "projectId": "1e5bfb5a-4dbc-4e42-b759-8d503f7a5e66",
+      "activeDraftId": "b6e97027-56e6-4057-bf21-f6b7d6327ebb",
+      "canvasUrl": "https://superdesign.dev/teams/c5c180d2-7762-4bd4-925c-557ec432c967/projects/1e5bfb5a-4dbc-4e42-b759-8d503f7a5e66",
+      "previewUrl": "https://p.superdesign.dev/draft/b6e97027-56e6-4057-bf21-f6b7d6327ebb",
+      "designSystemPath": ".superdesign/design-system.md",
+      "designDirection": "Student vs Parent role choose",
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        ".superdesign/init/theme.md"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "39d4977f6144d49e83bb57d207023ad15b965f12931f83ce106bea48af4956e1",
+        ".superdesign/init/theme.md": "7ce391dfe8d4a60d9eccedf006cfd879b2ec52364fe5102947a84e5d0f6536e4"
+      },
+      "drafts": {
+        "b6e97027-56e6-4057-bf21-f6b7d6327ebb": {
+          "title": "SipNena Role Selection",
+          "visualDirection": "Student vs Parent role choose",
+          "currentVersion": 1
+        }
+      },
+      "updatedAt": "2026-12-01T18:40:48.000Z"
+    },
+    "/create-account/parent": {
+      "targetKind": "new-ui",
+      "projectId": "1e5bfb5a-4dbc-4e42-b759-8d503f7a5e66",
+      "activeDraftId": "b4607a69-6365-4588-b82f-0a2076d2b2ac",
+      "canvasUrl": "https://superdesign.dev/teams/c5c180d2-7762-4bd4-925c-557ec432c967/projects/1e5bfb5a-4dbc-4e42-b759-8d503f7a5e66",
+      "previewUrl": "https://p.superdesign.dev/draft/b4607a69-6365-4588-b82f-0a2076d2b2ac",
+      "designSystemPath": ".superdesign/design-system.md",
+      "designDirection": "Parent register form",
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        ".superdesign/init/theme.md"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "39d4977f6144d49e83bb57d207023ad15b965f12931f83ce106bea48af4956e1",
+        ".superdesign/init/theme.md": "7ce391dfe8d4a60d9eccedf006cfd879b2ec52364fe5102947a84e5d0f6536e4"
+      },
+      "drafts": {
+        "b4607a69-6365-4588-b82f-0a2076d2b2ac": {
+          "title": "SipNena Parent Registration",
+          "visualDirection": "Parent register form",
+          "currentVersion": 1
+        }
+      },
+      "updatedAt": "2026-12-01T18:40:48.000Z"
+    },
+    "/admin/links": {
+      "targetKind": "new-ui",
+      "projectId": "1e5bfb5a-4dbc-4e42-b759-8d503f7a5e66",
+      "activeDraftId": "9d613471-5603-4b8a-8bd6-3900bca68314",
+      "canvasUrl": "https://superdesign.dev/teams/c5c180d2-7762-4bd4-925c-557ec432c967/projects/1e5bfb5a-4dbc-4e42-b759-8d503f7a5e66",
+      "previewUrl": "https://p.superdesign.dev/draft/9d613471-5603-4b8a-8bd6-3900bca68314",
+      "designSystemPath": ".superdesign/design-system.md",
+      "designDirection": "Admin-only guardian linking",
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        ".superdesign/init/theme.md"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "39d4977f6144d49e83bb57d207023ad15b965f12931f83ce106bea48af4956e1",
+        ".superdesign/init/theme.md": "7ce391dfe8d4a60d9eccedf006cfd879b2ec52364fe5102947a84e5d0f6536e4"
+      },
+      "drafts": {
+        "9d613471-5603-4b8a-8bd6-3900bca68314": {
+          "title": "Admin Link Parent to Child",
+          "visualDirection": "Admin-only guardian linking",
+          "currentVersion": 1
+        }
+      },
+      "updatedAt": "2026-12-01T18:40:48.000Z"
+    },
+    "/parent/link-request": {
+      "targetKind": "new-ui",
+      "projectId": "1e5bfb5a-4dbc-4e42-b759-8d503f7a5e66",
+      "activeDraftId": "526cb80c-26a0-4714-b28c-7a48260d002e",
+      "canvasUrl": "https://superdesign.dev/teams/c5c180d2-7762-4bd4-925c-557ec432c967/projects/1e5bfb5a-4dbc-4e42-b759-8d503f7a5e66",
+      "previewUrl": "https://p.superdesign.dev/draft/526cb80c-26a0-4714-b28c-7a48260d002e",
+      "designSystemPath": ".superdesign/design-system.md",
+      "designDirection": "Ask school to link + status",
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        ".superdesign/init/theme.md"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "39d4977f6144d49e83bb57d207023ad15b965f12931f83ce106bea48af4956e1",
+        ".superdesign/init/theme.md": "7ce391dfe8d4a60d9eccedf006cfd879b2ec52364fe5102947a84e5d0f6536e4"
+      },
+      "drafts": {
+        "526cb80c-26a0-4714-b28c-7a48260d002e": {
+          "title": "Parent Ask School to Link",
+          "visualDirection": "Ask school to link + status",
+          "currentVersion": 1
+        }
+      },
+      "updatedAt": "2026-12-01T18:40:48.000Z"
     }
   },
   "schemaVersion": 1

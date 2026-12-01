@@ -1,3 +1,13 @@
+import type {
+  ParentGuardianAccount,
+  ParentGuardianLink,
+  ParentLinkRequest,
+} from "@/data/parent-link-types";
+import {
+  SEED_PARENT_GUARDIAN_LINKS,
+  SEED_PARENT_GUARDIANS,
+  SEED_PARENT_LINK_REQUESTS,
+} from "@/data/parent-guardian-seed";
 import type { StudyMedium } from "./language-types";
 import type {
   TeacherCourseDraft,
@@ -86,6 +96,11 @@ export interface PrototypeState {
   teacherQuizzes: TeacherQuizDraft[];
   teacherLiveSessions: TeacherLiveSession[];
   activeChildId: string;
+  /** Fixed demo guardian login — no in-app switcher. */
+  activeGuardianId: string;
+  parentGuardians: ParentGuardianAccount[];
+  parentGuardianLinks: ParentGuardianLink[];
+  parentLinkRequests: ParentLinkRequest[];
 }
 
 /** Empty defaults — no invented students, payments, doubts, or teacher drafts. */
@@ -107,6 +122,10 @@ export const INITIAL_PROTOTYPE_STATE: PrototypeState = {
   recentSearches: [],
   readNotificationIds: [],
   activeChildId: "",
+  activeGuardianId: "guard-mother",
+  parentGuardians: SEED_PARENT_GUARDIANS,
+  parentGuardianLinks: SEED_PARENT_GUARDIAN_LINKS,
+  parentLinkRequests: SEED_PARENT_LINK_REQUESTS,
   bankSlips: [],
   doubts: [],
   teacherCourses: [],

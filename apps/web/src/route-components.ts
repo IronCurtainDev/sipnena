@@ -92,6 +92,16 @@ export const CreateAccountPage = lazyRouteComponent(
   "CreateAccountPage",
 );
 
+export const CreateAccountStudentPage = lazyRouteComponent(
+  () => import("./routes/create-account"),
+  "CreateAccountStudentPage",
+);
+
+export const CreateAccountParentPage = lazyRouteComponent(
+  () => import("./routes/create-account"),
+  "CreateAccountParentPage",
+);
+
 export const PreparingCoursesPage = lazyRouteComponent(
   () => import("./routes/preparing-courses"),
   "PreparingCoursesPage",

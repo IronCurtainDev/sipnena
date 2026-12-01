@@ -43,7 +43,7 @@ export function CourseCard({
     course.unitLabel ?? t[course.unitKey as keyof CourseStrings] ?? "";
 
   return (
-    <article className="flex flex-col justify-between overflow-hidden rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] shadow-xs transition hover:border-[var(--sn-border-selected)]">
+    <article className="flex flex-col justify-between overflow-hidden rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] shadow-xs transition duration-200 hover:border-[var(--sn-border-selected)] active:scale-[0.99] motion-reduce:transition-none motion-reduce:active:scale-100">
       {/* MOBILE HORIZONTAL COURSE CARD (< 640px) */}
       <div className="flex sm:hidden">
         <div className="w-1.5 shrink-0 bg-[var(--sn-primary)]" />
