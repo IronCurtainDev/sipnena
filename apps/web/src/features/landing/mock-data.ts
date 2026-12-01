@@ -1,8 +1,6 @@
 import type {
-  LandingFeatureItem,
   LandingGradeItem,
   LandingParentCheckItem,
-  LandingSampleCourse,
   LandingStepItem,
   LandingSubjectItem,
 } from "./types";
@@ -143,80 +141,35 @@ export const LANDING_STEPS: LandingStepItem[] = [
   },
 ];
 
-export const LANDING_FEATURES: LandingFeatureItem[] = [
-  {
-    id: "f-lang",
-    iconName: "languages",
-    titleEn: "Lessons in 3 languages.",
-    titleSi: "භාෂා තුනින්ම ඉගෙන ගන්න.",
-    descEn: "Switch between Sinhala, Tamil, and English at any moment.",
-    descSi: "ඕනෑම මොහොතක සිංහල, දෙමළ හෝ ඉංග්‍රීසි භාෂාවට මාරු විය හැක.",
-  },
-  {
-    id: "f-phone",
-    iconName: "smartphone",
-    titleEn: "Learn on your phone any time.",
-    titleSi: "ඕනෑම වේලාවක දුරකථනයෙන්.",
-    descEn: "Optimized for small screens and slow 3G mobile Internet.",
-    descSi:
-      "අඩු වියදම් දුරකථන සහ අඩු අන්තර්ජාල වේගයකින්ද බාධාවකින් තොරව ක්‍රියා කරයි.",
-  },
-  {
-    id: "f-short",
-    iconName: "list-checks",
-    titleEn: "Short lessons and quizzes.",
-    titleSi: "කෙටි පාඩම් සහ ප්‍රශ්න.",
-    descEn: "Bite-size units prevent fatigue and build confidence.",
-    descSi: "මනස වෙහෙස නොවන කෙටි පාඩම් මගින් විභාග බිය නැති කරයි.",
-  },
-  {
-    id: "f-free",
-    iconName: "play",
-    titleEn: "100% free for class students.",
-    titleSi: "පන්ති සිසුන්ට 100% නොමිලේ.",
-    descEn:
-      "Access all video lessons, notes, and quizzes shared by your tuition teacher for free.",
-    descSi:
-      "ඔබේ ගුරුවරයා බෙදාගන්නා සියලුම වීඩියෝ පාඩම් සහ සටහන් නොමිලේම නරඹන්න.",
-  },
-];
-
 export const LANDING_PARENT_CHECKS: LandingParentCheckItem[] = [
   {
     id: "p-free",
-    titleEn: "Free access for tuition students.",
-    titleSi: "පන්ති සිසුන් සඳහා නොමිලේ ප්‍රවේශය.",
-    descEn:
-      "All courses created by your child's tuition teacher are completely free—no bank slips or online payments needed.",
-    descSi:
-      "ඔබේ දරුවාගේ ගුරුවරයා සාදන සියලුම පාඨමාලා නොමිලේ වන අතර අමතර ගෙවීම් අවශ්‍ය නොවේ.",
+    titleEn: "Free for tuition students.",
+    titleSi: "පන්ති සිසුන්ට නොමිලේ.",
+    descEn: "Teacher-shared courses stay free—no bank slips or online payments.",
+    descSi: "ගුරුවරයා බෙදාගන්නා පාඨමාලා නොමිලේ. අමතර ගෙවීම් අවශ්‍ය නොවේ.",
   },
   {
     id: "p-progress",
-    titleEn: "See your child's progress.",
-    titleSi: "දරුවාගේ ප්‍රගතිය නිරීක්ෂණය කරන්න.",
+    titleEn: "Live updates on the Parent Dashboard.",
+    titleSi: "Parent Dashboard එකේ සජීවී යාවත්කාලීන.",
     descEn:
-      "Direct notifications when quizzes are passed or chapters finished.",
+      "Open the dashboard anytime to see quiz scores and finished lessons. No WhatsApp, SMS, or email alerts.",
     descSi:
-      "ප්‍රශ්නාවලි සමත් වූ විට සහ පරිච්ඡේද අවසන් කළ විට ක්ෂණික දැනුම්දීම්.",
+      "ප්‍රශ්නාවලි ලකුණු සහ අවසන් පාඩම් ඕනෑම වේලාවක dashboard එකෙන් බලන්න. WhatsApp, SMS හෝ ඊමේල් ඇඟවීම් නැත.",
   },
   {
     id: "p-no-ads",
     titleEn: "No ads.",
-    titleSi: "වෙළඳ දැන්වීම් කිසිවක් නැත.",
-    descEn:
-      "Clean learning without distractions of advertisements or external sponsor banners.",
-    descSi: "දරුවාගේ අවධානය වෙනතකට නොයන පිරිසිදු පාසල් පරිසරයක්.",
+    titleSi: "වෙළඳ දැන්වීම් නැත.",
+    descEn: "Clean study space with no ads or sponsor banners.",
+    descSi: "වෙළඳ දැන්වීම් නැති පිරිසිදු ඉගෙනුම් ඉඩක්.",
   },
   {
     id: "p-no-chat",
-    titleEn: "No private messages.",
-    titleSi: "අනවශ්‍ය පුද්ගලික පණිවිඩ නැත.",
-    descEn:
-      "100% child-safe ecosystem. No open chats or contact between strangers.",
-    descSi:
-      "100% ළමා සුරක්ෂිත වේදිකාවකි. නාඳුනන පුද්ගලයන් සමඟ චැට් කිරීම් නැත.",
+    titleEn: "No private chats with strangers.",
+    titleSi: "නාඳුනන අය සමඟ චැට් නැත.",
+    descEn: "Child-safe by design—no open chats between strangers.",
+    descSi: "ළමා සුරක්ෂිතයි. නාඳුනන අය සමඟ විවෘත චැට් නැත.",
   },
 ];
-
-export const LANDING_SAMPLE_COURSES: LandingSampleCourse[] = [];

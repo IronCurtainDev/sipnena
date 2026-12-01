@@ -121,13 +121,6 @@ export function LandingNavBar({
           >
             {t.navParents}
           </button>
-          <button
-            type="button"
-            onClick={() => handleNavClick("why-easy")}
-            className="hover:text-[var(--sn-primary)]"
-          >
-            {t.navGuarantee}
-          </button>
         </nav>
 
         <div className="flex items-center gap-2.5">
@@ -176,7 +169,6 @@ export function LandingNavBar({
               { id: "grades", label: t.navGrades },
               { id: "subjects", label: t.navSubjects },
               { id: "parents", label: t.navParents },
-              { id: "why-easy", label: t.navGuarantee },
             ].map(({ id, label }) => (
               <button
                 key={id}

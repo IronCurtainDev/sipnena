@@ -6,7 +6,6 @@ export const LANDING_STRINGS_TA: LandingStrings = {
   navGrades: "தரங்கள்",
   navSubjects: "பாடங்கள்",
   navParents: "பெற்றோர்களுக்கு",
-  navGuarantee: "பாதுகாப்பு",
   navLogin: "உள்நுழைய",
   startFreeBtn: "இலவசமாக தொடங்குங்கள்",
   heroBadge: "பள்ளி பாடத்திட்டம் பாடத்திட்டத்துடன் இணைக்கப்பட்டது",
@@ -31,20 +30,10 @@ export const LANDING_STRINGS_TA: LandingStrings = {
   howItWorksTitle: "இது எவ்வாறு செயல்படுகிறது",
   howItWorksSubtitle:
     "ஒவ்வொரு மாணவரின் அன்றாட வழக்கத்திற்கும் எளிய, படிபடியான கற்றல்",
-  whyEasyTitle: "இது ஏன் எளிதானது?",
-  whyEasySubtitle:
-    "குறைந்த விலை ஆண்ட்ராய்டு போன்கள் மற்றும் அமைதியான வீட்டுப் படிப்புக்காக வடிவமைக்கப்பட்டது",
-  forParentsTitle: "பெற்றோர்களுக்கான பாதுகாப்பு",
+  forParentsTitle: "பெற்றோர்களுக்கு",
   forParentsDesc:
-    "கல்வியே உங்கள் முதன்மையான முன்னுரிமை என நம்புகிறோம். சிப்நென என்பது விளம்பரங்கள் அற்ற, விளையாட்டுகள் அற்ற, முழு பெற்றோர் ஒப்புதல் கொண்ட ஒரு பாதுகாப்பான டிஜிட்டல் பாடப்புத்தகம்.",
-  howItWorksForParentsBtn: "பெற்றோருக்கு எவ்வாறு செயல்படுகிறது",
-  freeLessonsTitle: "இலவச மாதிரி பாடங்கள்",
-  freeLessonsSubtitle:
-    "அரசாங்க பதிவுபெற்ற தகுதியான ஆசிரியர்களின் மாதிரிப் பாடங்களை இப்போதே பாருங்கள்",
-  noLoginNeededBadge: "உள்நுழைவு தேவையில்லை",
-  freePreviewBadge: "இலவச முன்னோட்டம்",
-  watchFreeLessonsBtn: "3 இலவச பாடங்களைப் பார்க்கவும் →",
-  seeAllCoursesBtn: "அனைத்துப் படிப்புகளையும் காண்க",
+    "அமைதியான, விளம்பரமற்ற கற்றல் இடம். முன்னேற்றம் Parent Dashboard-இல் நேரடியாகத் தெரியும்—WhatsApp, SMS அல்லது மின்னஞ்சல் அறிவிப்புகள் இல்லை.",
+  howItWorksForParentsBtn: "Parent Dashboard திறக்க",
   faqTitle: "அடிக்கடி கேட்கப்படும் கேள்விகள்",
   faqSubtitle: "மாணவர்கள் மற்றும் பெற்றோருக்கான எளிய, தெளிவான பதில்கள்",
   ctaBannerTitle: "தொடங்கத் தயாரா?",

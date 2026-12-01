@@ -4,7 +4,6 @@ export interface LandingStrings {
   navGrades: string;
   navSubjects: string;
   navParents: string;
-  navGuarantee: string;
   navLogin: string;
   startFreeBtn: string;
   heroBadge: string;
@@ -23,17 +22,9 @@ export interface LandingStrings {
   schoolSubjectsSubtitle: string;
   howItWorksTitle: string;
   howItWorksSubtitle: string;
-  whyEasyTitle: string;
-  whyEasySubtitle: string;
   forParentsTitle: string;
   forParentsDesc: string;
   howItWorksForParentsBtn: string;
-  freeLessonsTitle: string;
-  freeLessonsSubtitle: string;
-  noLoginNeededBadge: string;
-  freePreviewBadge: string;
-  watchFreeLessonsBtn: string;
-  seeAllCoursesBtn: string;
   faqTitle: string;
   faqSubtitle: string;
   ctaBannerTitle: string;

@@ -46,7 +46,7 @@ export const EN_PROFILE_STRINGS: ProfileStrings = {
   mediumSub: "Bilingual Sinhala/Tamil textbook terms toggle enabled",
   mediumValue: "English Medium + Vocabulary Notes",
   studyGoalTitle: "Daily Homework & Notebook Goal",
-  studyGoalSub: "Notification sent to student app and registered parent phone",
+  studyGoalSub: "Progress stays on your student app and the Parent Dashboard",
   studyGoalValue: "45 mins/day • Weekdays at 5:00 PM",
   accountSecurityTitle: "Account & Security",
   parentEmailLabel: "Parent / Student Email",

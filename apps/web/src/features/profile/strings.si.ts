@@ -48,7 +48,7 @@ export const SI_PROFILE_STRINGS: ProfileStrings = {
   mediumSub: "ද්විභාෂා සිංහල/දෙමළ පෙළපොත් වචන මාලාව සක්‍රියයි",
   mediumValue: "ඉංග්‍රීසි මාධ්‍යය + සිංහල පද සටහන්",
   studyGoalTitle: "දෛනික පැවරුම් සහ සටහන් ඉලක්කය",
-  studyGoalSub: "ශිෂ්‍ය යෙදුමට සහ මාපිය දුරකථනයට දැනුම්දීම් යැවේ",
+  studyGoalSub: "ප්‍රගතිය ශිෂ්‍ය යෙදුමේ සහ Parent Dashboard එකේ පෙනේ",
   studyGoalValue: "දිනකට මිනිත්තු 45 • සතියේ දිනවල සවස 5:00ට",
   accountSecurityTitle: "ගිණුම සහ ආරක්ෂාව",
   parentEmailLabel: "මාපිය / ශිෂ්‍ය විද්‍යුත් තැපෑල",

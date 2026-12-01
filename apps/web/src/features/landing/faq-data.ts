@@ -19,11 +19,11 @@ export const LANDING_FAQS: LandingFaqItem[] = [
     questionSi: "මගේ ප්‍රගතිය දෙමාපියන්ට දැකගත හැකිද?",
     questionTa: "எனது பெற்றோர் எனது முன்னேற்றத்தைக் பார்க்க முடியுமா?",
     answerEn:
-      "Yes, parents receive automatic WhatsApp/SMS updates and receipts when you pass checkpoint quizzes and finish course units.",
+      "Yes. Parents open the Parent Dashboard to see live progress—quiz scores, finished lessons, and course updates. We do not send WhatsApp, SMS, or email progress messages.",
     answerSi:
-      "ඔව්, ඔබ ප්‍රශ්නාවලි සමත් වන විට සහ පාඩම් අවසන් කරන විට දෙමාපියන්ගේ දුරකථනයට WhatsApp හෝ SMS මගින් ප්‍රගති වාර්තා ලැබේ.",
+      "ඔව්. දෙමාපියන් Parent Dashboard එකෙන් සජීවී ප්‍රගතිය දකී—ප්‍රශ්නාවලි ලකුණු, අවසන් පාඩම් සහ පාඨමාලා යාවත්කාලීන. WhatsApp, SMS හෝ ඊමේල් ප්‍රගති පණිවිඩ යවන්නේ නැත.",
     answerTa:
-      "ஆம், வினாடி வினாக்களில் தேர்ச்சி பெறும்போது பெற்றோருக்கு WhatsApp அறிவிப்புகள் செல்லும்.",
+      "ஆம். பெற்றோர் Parent Dashboard-இல் நேரடி முன்னேற்றத்தைப் பார்க்கலாம்—வினாடி வினா மதிப்பெண்கள், முடிந்த பாடங்கள். WhatsApp, SMS அல்லது மின்னஞ்சல் முன்னேற்ற அறிவிப்புகள் அனுப்பப்படுவதில்லை.",
   },
   {
     id: "faq-4",

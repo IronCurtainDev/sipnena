@@ -7,9 +7,7 @@ import {
 } from "@/lib/language";
 import { LandingCtaBanner } from "./landing-cta-banner";
 import { LandingFaqSection } from "./landing-faq-section";
-import { LandingFeaturesSection } from "./landing-features-section";
 import { LandingFooter } from "./landing-footer";
-import { LandingFreePreviewsSection } from "./landing-free-previews-section";
 import { LandingGradesSection } from "./landing-grades-section";
 import { LandingHero } from "./landing-hero";
 import { LandingNavBar } from "./landing-nav-bar";
@@ -92,16 +90,8 @@ export function SipNenaLandingScreen() {
 
         <LandingStepsSection t={t} />
 
-        <LandingFeaturesSection t={t} />
-
         <LandingParentsSection
-          onHowItWorksForParents={() => void navigate({ to: "/courses" })}
-          t={t}
-        />
-
-        <LandingFreePreviewsSection
-          onWatchCoursePreview={() => void navigate({ to: "/lesson" })}
-          onSeeAllCourses={() => void navigate({ to: "/courses" })}
+          onHowItWorksForParents={() => void navigate({ to: "/parent" })}
           t={t}
         />
 

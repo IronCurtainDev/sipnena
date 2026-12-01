@@ -6,7 +6,6 @@ export const LANDING_STRINGS_SI: LandingStrings = {
   navGrades: "ශ්‍රේණි",
   navSubjects: "විෂයයන්",
   navParents: "දෙමාපියන් සඳහා",
-  navGuarantee: "සුරක්ෂිතභාවය",
   navLogin: "ඇතුල් වන්න",
   startFreeBtn: "නොමිලේ අරඹන්න",
   heroBadge: "පාසල් විෂය නිර්දේශ අනුකූලයි",
@@ -30,20 +29,10 @@ export const LANDING_STRINGS_SI: LandingStrings = {
   howItWorksTitle: "ක්‍රියාකාරී වන ආකාරය",
   howItWorksSubtitle:
     "සෑම සිසුවෙකුගේම දෛනික අධ්‍යාපනය සඳහා පහසු, සරල පියවර 3ක්",
-  whyEasyTitle: "ඉතා පහසු ඇයි?",
-  whyEasySubtitle:
-    "අඩු වියදම් ඇන්ඩ්‍රොයිඩ් දුරකථන සහ නිවසේ නිස්කලංක අධ්‍යයනය සඳහාම නිමවා ඇත",
-  forParentsTitle: "දෙමාපියන් සඳහා වන විශේෂත්වය",
+  forParentsTitle: "දෙමාපියන් සඳහා",
   forParentsDesc:
-    "දරුවාගේ අධ්‍යාපනය ඔබගේ ප්‍රමුඛතාවයි. සිප්නැණ කිසිදු ක්‍රීඩා හෝ විනෝදාත්මක අවධානය වෙනතකට යොමු කිරීම්, වෙළඳ දැන්වීම් නැති, සම්පූර්ණ දෙමාපිය අනුමැතිය සහිත පිරිසිදු ඩිජිටල් පොතකි.",
-  howItWorksForParentsBtn: "දෙමාපියන් වෙනුවෙන් ක්‍රියා කරන අයුරු",
-  freeLessonsTitle: "නොමිලේ පාඩම් නරඹන්න",
-  freeLessonsSubtitle:
-    "රජයේ ලියාපදිංචි සුදුසුකම්ලත් ගුරුවරුන්ගේ ආදර්ශ පාඩම් දැන්ම නරඹන්න",
-  noLoginNeededBadge: "ලොග් වීම අවශ්‍ය නොවේ",
-  freePreviewBadge: "නොමිලේ පෙරදසුන",
-  watchFreeLessonsBtn: "නොමිලේ පාඩම් 3ක් නරඹන්න →",
-  seeAllCoursesBtn: "සියලු පාඨමාලා බලන්න",
+    "සන්සුන්, වෙළඳ දැන්වීම් නැති ඉගෙනුම් ඉඩක්. ප්‍රගතිය Parent Dashboard එකේ සජීවීව දකින්න—WhatsApp, SMS හෝ ඊමේල් ඇඟවීම් නැත.",
+  howItWorksForParentsBtn: "Parent Dashboard විවෘත කරන්න",
   faqTitle: "නිතර අසන ප්‍රශ්න",
   faqSubtitle: "ශිෂ්‍යයන් සහ දෙමාපියන් සඳහා පැහැදිලි, සරල පිළිතුරු",
   ctaBannerTitle: "දැන්ම ඉගෙනීම අරඹමුද?",

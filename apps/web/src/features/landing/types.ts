@@ -25,30 +25,12 @@ export interface LandingStepItem {
   badgeBg: string;
 }
 
-export interface LandingFeatureItem {
-  id: string;
-  iconName: "languages" | "smartphone" | "list-checks" | "play";
-  titleEn: string;
-  titleSi: string;
-  descEn: string;
-  descSi: string;
-}
-
 export interface LandingParentCheckItem {
   id: string;
   titleEn: string;
   titleSi: string;
   descEn: string;
   descSi: string;
-}
-
-export interface LandingSampleCourse {
-  id: string;
-  gradeBadge: string;
-  subjectBadge: string;
-  title: string;
-  teacher: string;
-  thumbnailType: "science" | "maths" | "english";
 }
 
 export interface LandingFaqItem {

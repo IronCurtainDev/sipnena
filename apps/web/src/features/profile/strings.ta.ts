@@ -48,7 +48,7 @@ export const TA_PROFILE_STRINGS: ProfileStrings = {
   mediumValue: "ஆங்கில மொழிமூலம் + சொல்லகராதி குறிப்புகள்",
   studyGoalTitle: "தினசரி வீட்டுப்பாடம் மற்றும் குறிப்பேடு இலக்கு",
   studyGoalSub:
-    "மாணவர் செயலி மற்றும் பெற்றோர் தொலைபேசிக்கு அறிவிப்பு அனுப்பப்படும்",
+    "முன்னேற்றம் மாணவர் செயலி மற்றும் Parent Dashboard-இல் காட்டப்படும்",
   studyGoalValue: "நாளைக்கு 45 நிமிடங்கள் • வார நாட்களில் மாலை 5:00 மணிக்கு",
   accountSecurityTitle: "கணக்கு மற்றும் பாதுகாப்பு",
   parentEmailLabel: "பெற்றோர் / மாணவர் மின்னஞ்சல்",

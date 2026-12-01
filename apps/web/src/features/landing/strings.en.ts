@@ -6,7 +6,6 @@ export const LANDING_STRINGS_EN: LandingStrings = {
   navGrades: "Grades",
   navSubjects: "Subjects",
   navParents: "For parents",
-  navGuarantee: "Guarantee",
   navLogin: "Log in",
   startFreeBtn: "Start free",
   heroBadge: "Official Sri Lanka Syllabus ",
@@ -30,20 +29,10 @@ export const LANDING_STRINGS_EN: LandingStrings = {
   howItWorksTitle: "How it works",
   howItWorksSubtitle:
     "Simple, step-by-step learning routine for every student's daily routine",
-  whyEasyTitle: "Why it is easy",
-  whyEasySubtitle:
-    "Carefully designed for low-cost Android phones and quiet home study",
-  forParentsTitle: "For parents (දෙමාපියන් සඳහා • பெற்றோர்களுக்கான பாதுகாப்பு)",
+  forParentsTitle: "For parents",
   forParentsDesc:
-    "We believe education is your highest priority. SipNena is built as a distraction-free digital learning platform with zero gaming elements, zero pop-up advertising, and complete parent approval over all fees.",
-  howItWorksForParentsBtn: "How it works for parents",
-  freeLessonsTitle: "Free lessons to try",
-  freeLessonsSubtitle:
-    "Start watching sample lessons now with real government-licensed teachers",
-  noLoginNeededBadge: "No login needed",
-  freePreviewBadge: "Free Preview",
-  watchFreeLessonsBtn: "Watch 3 free lessons →",
-  seeAllCoursesBtn: "See all courses",
+    "A calm, ad-free learning space. Parents see live progress on the Parent Dashboard—no WhatsApp, SMS, or email alerts.",
+  howItWorksForParentsBtn: "Open Parent Dashboard",
   faqTitle: "Questions",
   faqSubtitle: "Clear, plain-language answers for students and parents",
   ctaBannerTitle: "Ready to start?",
