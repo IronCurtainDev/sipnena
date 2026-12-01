@@ -45,7 +45,7 @@ export function SipNenaLandingScreen() {
   };
 
   return (
-    <div className="sipnena-onboarding relative min-h-svh bg-[var(--sn-page-bg)] font-sans text-[var(--sn-text-main)] antialiased">
+    <div className="sipnena-onboarding relative min-h-svh bg-[var(--sn-page-bg)] text-[var(--sn-text-main)] antialiased">
       <LandingNavBar
         lang={lang}
         onLanguageChange={handleLanguageChange}

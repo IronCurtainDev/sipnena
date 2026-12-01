@@ -5,12 +5,18 @@
 @import "@fontsource/noto-sans/400.css";
 @import "@fontsource/noto-sans/600.css";
 @import "@fontsource/noto-sans/700.css";
+@import "@fontsource/noto-sans/800.css";
+@import "@fontsource/noto-sans/900.css";
 @import "@fontsource/noto-sans-sinhala/400.css";
 @import "@fontsource/noto-sans-sinhala/600.css";
 @import "@fontsource/noto-sans-sinhala/700.css";
+@import "@fontsource/noto-sans-sinhala/800.css";
+@import "@fontsource/noto-sans-sinhala/900.css";
 @import "@fontsource/noto-sans-tamil/400.css";
 @import "@fontsource/noto-sans-tamil/600.css";
 @import "@fontsource/noto-sans-tamil/700.css";
+@import "@fontsource/noto-sans-tamil/800.css";
+@import "@fontsource/noto-sans-tamil/900.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -75,7 +81,10 @@
 }
 
 @theme inline {
-  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  /* Geist for Latin; Noto script faces cover Sinhala/Tamil via unicode-range */
+  --font-sans:
+    "Geist Variable", "Noto Sans Sinhala", "Noto Sans Tamil", "Noto Sans",
+    ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-sans);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -527,10 +536,25 @@
   --sn-border-selected: #01472e;
   /* Script fonts first so Sinhala/Tamil never hit Geist/Latin Noto gaps */
   font-family:
-    "Noto Sans Sinhala", "Noto Sans Tamil", "Noto Sans", ui-sans-serif,
-    system-ui, sans-serif !important;
+    "Noto Sans Sinhala", "Noto Sans Tamil", "Noto Sans", "Geist Variable",
+    ui-sans-serif, system-ui, sans-serif !important;
+  /* Faux bold/italic breaks conjuncts and vowel signs */
+  font-synthesis: none;
   letter-spacing: normal;
   line-height: 1.7;
+}
+
+/* Prefer Tamil faces when the UI language is Tamil */
+html[lang="ta"] .sipnena-onboarding {
+  font-family:
+    "Noto Sans Tamil", "Noto Sans Sinhala", "Noto Sans", "Geist Variable",
+    ui-sans-serif, system-ui, sans-serif !important;
+}
+
+/* Negative tracking tears Sinhala/Tamil shaping apart */
+.sipnena-onboarding .tracking-tight,
+.sipnena-onboarding .tracking-tighter {
+  letter-spacing: normal;
 }
 
 .sipnena-onboarding h1,
@@ -540,6 +564,13 @@
   letter-spacing: normal;
   line-height: 1.55;
   font-weight: 700;
+}
+
+html[lang="si"] .sipnena-onboarding h1,
+html[lang="si"] .sipnena-onboarding h2,
+html[lang="ta"] .sipnena-onboarding h1,
+html[lang="ta"] .sipnena-onboarding h2 {
+  line-height: 1.65;
 }
 
 .sn-progress {
