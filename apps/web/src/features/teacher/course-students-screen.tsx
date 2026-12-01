@@ -9,6 +9,7 @@ import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { useOptionalRouteParam } from "@/lib/route-params";
 import { AccessRequestsPanel } from "./access-requests-panel";
+import { CourseAnnounceForm } from "./course-announce-form";
 import { CourseStudentsMissing } from "./course-students-missing";
 import { StudentDetailDrawer } from "./student-detail-drawer";
 import {
@@ -126,6 +127,10 @@ export function CourseStudentsScreen() {
       </div>
 
       <div className="mt-4 space-y-4">
+        <CourseAnnounceForm
+          courseId={scopedCourse.id}
+          onToast={showToast}
+        />
         <AccessRequestsPanel
           lang={lang}
           requests={store.accessRequests ?? []}

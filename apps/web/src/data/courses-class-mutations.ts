@@ -239,17 +239,24 @@ export function addClassAnnouncement(
   message: string,
   courseId?: string,
 ) {
+  const trimmed = message.trim();
+  if (!trimmed) return;
   const item: ClassAnnouncement = {
     id: `ann-${Date.now()}`,
     classId,
     courseId,
-    message: makeLocalized(message.trim()),
+    message: makeLocalized(trimmed),
     createdAt: new Date().toISOString(),
   };
   updateCourseStore((prev) => ({
     ...prev,
     announcements: [item, ...prev.announcements],
   }));
+}
+
+/** Broadcast to everyone enrolled in a course (prototype). */
+export function postCourseAnnouncement(courseId: string, message: string) {
+  addClassAnnouncement(`course-broadcast-${courseId}`, message, courseId);
 }
 
 export function toggleStudentLeaderboardOptIn(studentId: string) {

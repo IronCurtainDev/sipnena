@@ -179,11 +179,14 @@ export function useExamPrepStore() {
 
   useEffect(() => {
     const sync = () => setState(loadExamPrepState());
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === STORAGE_KEY || e.key === null) sync();
+    };
     window.addEventListener(CHANGE_EVENT, sync);
-    window.addEventListener("storage", sync);
+    window.addEventListener("storage", onStorage);
     return () => {
       window.removeEventListener(CHANGE_EVENT, sync);
-      window.removeEventListener("storage", sync);
+      window.removeEventListener("storage", onStorage);
     };
   }, []);
 

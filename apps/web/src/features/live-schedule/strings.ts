@@ -32,6 +32,9 @@ export interface LiveScheduleCopy {
   dataSaverStreamNote: string;
   askDoubtLiveBtn: string;
   leaveRoomBtn: string;
+  emptySessionsTitle: string;
+  emptySessionsHint: string;
+  emptyRecordingsHint: string;
 }
 
 export const LIVE_SCHEDULE_COPY: Record<AppLanguage, LiveScheduleCopy> = {
@@ -65,6 +68,10 @@ export const LIVE_SCHEDULE_COPY: Record<AppLanguage, LiveScheduleCopy> = {
     dataSaverStreamNote: "Data Saver: 480p Smooth Stream",
     askDoubtLiveBtn: "Ask a Doubt Live",
     leaveRoomBtn: "Leave Room",
+    emptySessionsTitle: "No live classes scheduled yet",
+    emptySessionsHint:
+      "When your teacher schedules a live class, it will show up here.",
+    emptyRecordingsHint: "Recorded lessons will appear here after live classes.",
   },
   si: {
     timetablePageTitle: "සතිපතා පන්ති කාලසටහන",
@@ -96,6 +103,10 @@ export const LIVE_SCHEDULE_COPY: Record<AppLanguage, LiveScheduleCopy> = {
     dataSaverStreamNote: "දත්ත සුරැකුම: 480p සුමට විකාශනය",
     askDoubtLiveBtn: "සජීවීව ගැටළුවක් අසන්න",
     leaveRoomBtn: "පන්තියෙන් පිටවන්න",
+    emptySessionsTitle: "තවම සජීවී පන්ති නිර්දේශ කර නැත",
+    emptySessionsHint:
+      "ගුරුවරයා සජීවී පන්තියක් සැලසුම් කළ විට එය මෙහි පෙනේ.",
+    emptyRecordingsHint: "සජීවී පන්තිවලින් පසු පටිගත කළ පාඩම් මෙහි පෙනේ.",
   },
   ta: {
     timetablePageTitle: "வாராந்த வகுப்பு நேர அட்டவணை",
@@ -127,6 +138,11 @@ export const LIVE_SCHEDULE_COPY: Record<AppLanguage, LiveScheduleCopy> = {
     dataSaverStreamNote: "டேட்டா சேமிப்பு: 480p சீரான ஒளிபரப்பு",
     askDoubtLiveBtn: "நேரலையில் கேள்வி கேட்கவும்",
     leaveRoomBtn: "வகுப்பிலிருந்து வெளியேறுக",
+    emptySessionsTitle: "இன்னும் நேரலை வகுப்புகள் இல்லை",
+    emptySessionsHint:
+      "ஆசிரியர் நேரலை வகுப்பை அட்டவணைப்படுத்தும்போது இங்கே தோன்றும்.",
+    emptyRecordingsHint:
+      "நேரலை வகுப்புகளுக்குப் பிறகு பதிவுசெய்த பாடங்கள் இங்கே தோன்றும்.",
   },
 };
 

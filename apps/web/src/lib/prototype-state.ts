@@ -96,8 +96,17 @@ export function usePrototypeState() {
       const custom = e as CustomEvent<PrototypeState>;
       setState(custom.detail ?? readPrototypeState());
     };
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key === STORAGE_KEY || e.key === null) {
+        setState(readPrototypeState());
+      }
+    };
     window.addEventListener(SYNC_EVENT, handleSync);
-    return () => window.removeEventListener(SYNC_EVENT, handleSync);
+    window.addEventListener("storage", handleStorage);
+    return () => {
+      window.removeEventListener(SYNC_EVENT, handleSync);
+      window.removeEventListener("storage", handleStorage);
+    };
   }, []);
 
   const update = useCallback(

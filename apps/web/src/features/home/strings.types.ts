@@ -66,6 +66,7 @@ export interface HomeStrings {
   statusOfflineReady: string;
   emptyTitle: string;
   emptyDesc: string;
+  emptySubjects: string;
   errorTitle: string;
   errorDesc: string;
   retryBtn: string;

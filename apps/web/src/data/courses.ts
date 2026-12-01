@@ -6,6 +6,7 @@ export * from "./courses-assignment-mutations";
 export * from "./courses-mutations";
 export * from "./courses-quiz-mutations";
 export * from "./courses-class-mutations";
+export * from "./courses-announcements";
 export * from "./courses-permission-mutations";
 export * from "./courses-teacher-mutations";
 export * from "./courses-student-mutations";

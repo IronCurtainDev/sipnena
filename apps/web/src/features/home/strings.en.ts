@@ -72,6 +72,7 @@ export const EN_HOME_STRINGS: HomeStrings = {
     "Offline mode ready — your saved lessons can be read without internet.",
   emptyTitle: "No lessons available right now",
   emptyDesc: "Please check back soon while we add your Grade 8 Term 2 lessons.",
+  emptySubjects: "No subjects selected yet. Browse courses to get started.",
   errorTitle: "Could not load your home page",
   errorDesc: "Please check your internet connection and try again.",
   retryBtn: "Try again",

@@ -9,8 +9,9 @@ export interface TimetableSession {
   localizedTopic: LocalizedText;
   teacher: string;
   localizedMedium: LocalizedText;
-  channel: "Zoom Live" | "YouTube Live";
+  channel: "Zoom Live" | "YouTube Live" | "Microsoft Teams";
   isLiveNow?: boolean;
+  meetingUrl?: string;
 }
 
 export interface RecordedSession {

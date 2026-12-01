@@ -17,6 +17,9 @@ export interface ProgressCopy {
   selectOptionHint: string;
   retryGradedToast: string;
   checkRetryBtn: string;
+  emptyHistory: string;
+  emptyMistakes: string;
+  emptyOverview: string;
 }
 
 export const PROGRESS_COPY: Record<AppLanguage, ProgressCopy> = {
@@ -38,6 +41,9 @@ export const PROGRESS_COPY: Record<AppLanguage, ProgressCopy> = {
     selectOptionHint: "Select an option for each question above.",
     retryGradedToast: "Mistake Bank retry graded!",
     checkRetryBtn: "Check Retry Answers",
+    emptyHistory: "No quiz attempts yet. Finish a lesson quiz to see history.",
+    emptyMistakes: "No wrong answers saved yet. Keep practicing!",
+    emptyOverview: "Enroll in a course to track syllabus progress here.",
   },
   si: {
     pageTitle: "ප්‍රගති විශ්ලේෂණය සහ වැරදි පිළිතුරු බැංකුව",
@@ -57,6 +63,10 @@ export const PROGRESS_COPY: Record<AppLanguage, ProgressCopy> = {
     selectOptionHint: "ඉහත එක් එක් ප්‍රශ්නය සඳහා පිළිතුරක් තෝරන්න.",
     retryGradedToast: "වැරදි පිළිතුරු පුනරීක්ෂණය ලකුණු කෙරිණි!",
     checkRetryBtn: "නැවත පිළිතුරු පරීක්ෂා කරන්න",
+    emptyHistory:
+      "තවම ප්‍රශ්නාවලි උත්සාහ නැත. ඉතිහාසය බැලීමට පාඩම් ප්‍රශ්නාවලියක් අවසන් කරන්න.",
+    emptyMistakes: "තවම වැරදි පිළිතුරු නැත. අභ්‍යාස කරන්න!",
+    emptyOverview: "ප්‍රගතිය ලුහුබැඳීමට පාඨමාලාවකට එක්වන්න.",
   },
   ta: {
     pageTitle: "முன்னேற்றப் பகுப்பாய்வு & தவறுகள் வங்கி",
@@ -77,5 +87,9 @@ export const PROGRESS_COPY: Record<AppLanguage, ProgressCopy> = {
       "மேலுள்ள ஒவ்வொரு கேள்விக்கும் ஒரு விருப்பத்தைத் தேர்ந்தெடுக்கவும்.",
     retryGradedToast: "தவறுகள் வங்கி மறுமுயற்சி மதிப்பீடு செய்யப்பட்டது!",
     checkRetryBtn: "மறுமுயற்சி விடைகளைச் சரிபார்",
+    emptyHistory:
+      "வினாடி வினா முயற்சிகள் இல்லை. வரலாற்றைக் காண ஒரு பாட வினாடி வினாவை முடிக்கவும்.",
+    emptyMistakes: "தவறான பதில்கள் இன்னும் இல்லை. பயிற்சி செய்யுங்கள்!",
+    emptyOverview: "பாடத்திட்ட முன்னேற்றத்தைக் காண ஒரு பாடநெறியில் சேரவும்.",
   },
 };

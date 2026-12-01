@@ -7,12 +7,15 @@ import {
   TrendingUp,
 } from "lucide-react";
 import type { ReactNode } from "react";
+import { useMemo } from "react";
 import type { AssignmentSubmission, CourseStoreState } from "@/data/courses";
-import { WEEKLY_TIMETABLE } from "@/features/live-schedule/mock-data";
+import { useCoursesStore } from "@/data/courses";
+import { teacherSessionsToTimetable } from "@/features/live-schedule/sessions-from-store";
 import { DAY_LABELS } from "@/features/live-schedule/strings";
 import { ProgressBar } from "@/features/portal-shell/progress-bar";
 import { formatSubject } from "@/lib/i18n-common";
 import type { AppLanguage } from "@/lib/language";
+import { usePrototypeState } from "@/lib/prototype-state";
 import type { ParentChildStats } from "./child-stats";
 import { resolveLessonTitle } from "./child-stats";
 import type { ParentCopy } from "./strings";
@@ -118,6 +121,14 @@ export function ParentChildTimetablePanel({
   lang: AppLanguage;
   copy: ParentCopy;
 }) {
+  const { state } = usePrototypeState();
+  const { store } = useCoursesStore();
+  const upcoming = useMemo(
+    () =>
+      teacherSessionsToTimetable(state.teacherLiveSessions, store).slice(0, 3),
+    [state.teacherLiveSessions, store],
+  );
+
   return (
     <aside className="lg:col-span-4">
       <div className="rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-6 shadow-xs">
@@ -134,19 +145,25 @@ export function ParentChildTimetablePanel({
           </Link>
         </div>
         <div className="space-y-3">
-          {WEEKLY_TIMETABLE.slice(0, 2).map((slot) => (
-            <div
-              key={slot.id}
-              className="flex items-center justify-between gap-2 rounded-xl bg-[var(--sn-surface-muted)] p-3"
-            >
-              <span className="text-sm font-bold text-[var(--sn-text-main)]">
-                {DAY_LABELS[slot.day][lang]} · {slot.time}
-              </span>
-              <span className="truncate text-sm text-[var(--sn-text-secondary)]">
-                {formatSubject(lang, slot.subject)}
-              </span>
-            </div>
-          ))}
+          {upcoming.length === 0 ? (
+            <p className="rounded-xl border border-dashed border-[var(--sn-border)] bg-[var(--sn-surface-muted)] p-3 text-sm text-[var(--sn-text-secondary)]">
+              {copy.noUpcomingClasses}
+            </p>
+          ) : (
+            upcoming.map((slot) => (
+              <div
+                key={slot.id}
+                className="flex items-center justify-between gap-2 rounded-xl bg-[var(--sn-surface-muted)] p-3"
+              >
+                <span className="text-sm font-bold text-[var(--sn-text-main)]">
+                  {DAY_LABELS[slot.day][lang]} · {slot.time}
+                </span>
+                <span className="truncate text-sm text-[var(--sn-text-secondary)]">
+                  {formatSubject(lang, slot.subject)}
+                </span>
+              </div>
+            ))
+          )}
         </div>
       </div>
     </aside>

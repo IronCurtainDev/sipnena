@@ -5,6 +5,7 @@ import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { HeroBanner } from "./hero-card";
 import { ActiveLessonCard } from "./active-lesson-card";
 import { MySubjectsSection, NewCoursesSection } from "./courses-and-subjects";
+import { HomeAnnouncementsStrip } from "./announcements-strip";
 import { HomeShortcuts } from "./home-shortcuts";
 import {
   TimetableWidget,
@@ -56,6 +57,8 @@ export function SipNenaHomeScreen() {
 
       <HomeShortcuts lang={lang} />
 
+      <HomeAnnouncementsStrip lang={lang} />
+
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(380px,0.95fr)] xl:grid-cols-[minmax(0,1.4fr)_minmax(420px,1fr)]">
         <div className="min-w-0 space-y-5">
           <MySubjectsSection
@@ -88,7 +91,7 @@ export function SipNenaHomeScreen() {
         >
           <TimetableWidget
             lang={lang}
-            onJoinSession={() => void navigate({ to: "/lesson" })}
+            onJoinSession={() => void navigate({ to: "/live" })}
           />
           <StudyTipWidget lang={lang} />
         </aside>

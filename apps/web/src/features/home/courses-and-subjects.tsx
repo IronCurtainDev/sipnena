@@ -72,7 +72,7 @@ export function MySubjectsSection({
 
       {visibleSubjects.length === 0 ? (
         <p className="rounded-2xl border border-dashed border-[var(--sn-border)] bg-[var(--sn-surface)] p-4 text-sm text-[var(--sn-text-secondary)]">
-          No subjects selected yet. Browse courses to get started.
+          {t.emptySubjects}
         </p>
       ) : (
         <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-5 sm:gap-3">

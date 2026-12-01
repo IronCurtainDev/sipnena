@@ -1,6 +1,10 @@
+import { useMemo } from "react";
 import { Calendar, Lightbulb } from "lucide-react";
+import { useCoursesStore } from "@/data/courses";
+import { sessionsForToday } from "@/features/live-schedule/sessions-from-store";
 import type { AppLanguage } from "@/lib/language";
-import { TIMETABLE_ITEMS } from "./mock-data";
+import { usePrototypeState } from "@/lib/prototype-state";
+import { formatSubject } from "@/lib/i18n-common";
 import { HOME_STRINGS } from "./strings";
 
 interface TimetableProgressProps {
@@ -13,6 +17,12 @@ export function TimetableWidget({
   onJoinSession,
 }: TimetableProgressProps) {
   const t = HOME_STRINGS[lang];
+  const { state } = usePrototypeState();
+  const { store } = useCoursesStore();
+  const slots = useMemo(
+    () => sessionsForToday(state.teacherLiveSessions, store),
+    [state.teacherLiveSessions, store],
+  );
 
   return (
     <div className="space-y-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-4 sm:p-5">
@@ -31,15 +41,19 @@ export function TimetableWidget({
       </div>
 
       <div className="space-y-2">
-        {TIMETABLE_ITEMS.length === 0 ? (
+        {slots.length === 0 ? (
           <p className="rounded-xl border border-dashed border-[var(--sn-border)] bg-[var(--sn-surface-muted)] p-4 text-sm text-[var(--sn-text-secondary)]">
-            No live sessions scheduled yet.
+            {lang === "si"
+              ? "අද සජීවී පන්ති නැත."
+              : lang === "ta"
+                ? "இன்று நேரலை வகுப்புகள் இல்லை."
+                : "No live sessions scheduled yet."}
           </p>
         ) : null}
-        {TIMETABLE_ITEMS.map((slot, idx) => {
+        {slots.map((slot, idx) => {
           const isNext = idx === 0;
-          const title = isNext ? t.tt1_title : t.tt2_title;
-          const subtitle = isNext ? t.tt1_sub : t.tt2_sub;
+          const title = slot.localizedTopic[lang];
+          const subtitle = `${formatSubject(lang, slot.subject)} • ${slot.teacher}`;
 
           return (
             <button
@@ -109,7 +123,13 @@ export function MobileSupportStrip({
   onJoinSession,
 }: TimetableProgressProps) {
   const t = HOME_STRINGS[lang];
-  const next = TIMETABLE_ITEMS[0];
+  const { state } = usePrototypeState();
+  const { store } = useCoursesStore();
+  const slots = useMemo(
+    () => sessionsForToday(state.teacherLiveSessions, store),
+    [state.teacherLiveSessions, store],
+  );
+  const next = slots[0];
   if (!next) return null;
 
   return (
@@ -128,14 +148,14 @@ export function MobileSupportStrip({
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
             <span className="truncate text-xs font-bold text-[var(--sn-text-main)]">
-              {t.tt1_title}
+              {next.localizedTopic[lang]}
             </span>
             <span className="shrink-0 text-xs font-bold text-[var(--sn-primary)]">
               {t.nextSlotLabel}
             </span>
           </div>
           <p className="truncate text-xs text-[var(--sn-text-muted)]">
-            {t.tt1_sub}
+            {formatSubject(lang, next.subject)} • {next.teacher}
           </p>
         </div>
       </button>

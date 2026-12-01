@@ -1,20 +1,67 @@
-import { useCallback, useState } from "react";
-import { useNavigate } from "@tanstack/react-router";
+import { useCallback, useMemo, useState } from "react";
+import { useNavigate, useSearch } from "@tanstack/react-router";
+import { resolveActiveStudentId, useCoursesStore } from "@/data/courses";
 import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { DesktopQuizResultView } from "./desktop-quiz-result-view";
 import { MobileQuizResultView } from "./mobile-quiz-result-view";
 import { getQuizResultMock } from "./result-mock-data";
+import {
+  buildQuizResultFromAttempt,
+  findLatestQuizAttempt,
+  nextLessonAfter,
+} from "./quiz-result-from-store";
+import type { QuizRouteSearch } from "./quiz-search";
 import { QUIZ_RESULT_STRINGS } from "./result-strings";
 
 export function SipNenaQuizResultScreen() {
   const navigate = useNavigate();
+  const search = useSearch({ strict: false }) as QuizRouteSearch;
+  const { store } = useCoursesStore();
   const [lang, handleLanguageChange] = useSipNenaLanguage();
   const [activeNav, setActiveNav] = useState("courses");
-  const [isPassedState, setIsPassedState] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   const t = QUIZ_RESULT_STRINGS[lang];
-  const result = getQuizResultMock(lang, isPassedState);
+  const studentId = resolveActiveStudentId(store.activeStudentId);
+
+  const resolved = useMemo(() => {
+    const quizId =
+      search.quizId ??
+      store.quizzes.find((q) => q.status === "published")?.id ??
+      "";
+    if (!quizId) return null;
+    const quiz = store.quizzes.find((q) => q.id === quizId);
+    if (!quiz) return null;
+    const latest = findLatestQuizAttempt(store, studentId, quizId);
+    if (!latest) return { quiz, attempt: null, courseId: "", lessonId: "" };
+    return {
+      quiz,
+      attempt: latest.attempt,
+      courseId: search.courseId ?? latest.courseId,
+      lessonId: search.lessonId ?? latest.lessonId,
+    };
+  }, [search.courseId, search.lessonId, search.quizId, store, studentId]);
+
+  const result = useMemo(() => {
+    if (resolved?.quiz && resolved.attempt) {
+      return buildQuizResultFromAttempt(
+        store,
+        resolved.quiz,
+        resolved.attempt,
+        lang,
+      );
+    }
+    return getQuizResultMock(lang, false);
+  }, [lang, resolved, store]);
+
+  const courseId = resolved?.courseId || search.courseId || "";
+  const lessonId = resolved?.lessonId || search.lessonId || "";
+  const quizId = resolved?.quiz?.id || search.quizId;
+  const quizSearch = {
+    courseId: courseId || undefined,
+    lessonId: lessonId || undefined,
+    quizId,
+  };
 
   const showToast = useCallback((msg: string) => {
     setToastMsg(msg);
@@ -28,26 +75,47 @@ export function SipNenaQuizResultScreen() {
     else if (tab === "courses" || tab === "saved")
       void navigate({ to: "/courses" });
     else if (tab === "me" || tab === "profile") void navigate({ to: "/me" });
-    else showToast(tab.toUpperCase());
+  };
+
+  const goLesson = (targetLessonId?: string) => {
+    if (!courseId) {
+      void navigate({ to: "/courses" });
+      return;
+    }
+    void navigate({
+      to: "/courses/$courseId/lesson",
+      params: { courseId },
+      search: targetLessonId ? { lessonId: targetLessonId } : undefined,
+    });
   };
 
   const handleTryAgain = () => {
-    setIsPassedState(!isPassedState);
-    void navigate({ to: "/quiz" });
+    void navigate({ to: "/quiz", search: quizSearch });
   };
 
   const handleNextLesson = () => {
-    if (isPassedState) {
-      void navigate({ to: "/course-completed" });
-    } else {
+    if (!result.isPassed) {
       showToast(t.nextSectionToast);
-      void navigate({ to: "/lesson" });
+      goLesson(lessonId || undefined);
+      return;
     }
+    const nextId = courseId && lessonId
+      ? nextLessonAfter(store, courseId, lessonId)
+      : null;
+    if (nextId) {
+      goLesson(nextId);
+      return;
+    }
+    void navigate({ to: "/course-completed" });
+  };
+
+  const handleReviewLesson = (ref: string) => {
+    showToast(`${t.reviewLessonToastPrefix} ${ref}`);
+    goLesson(lessonId || undefined);
   };
 
   return (
     <div className="sipnena-onboarding flex min-h-svh flex-col bg-slate-50 font-sans text-slate-900 antialiased">
-      {/* Mobile Screen (< 1024px) */}
       <div className="block lg:hidden">
         <MobileQuizResultView
           t={t}
@@ -56,16 +124,12 @@ export function SipNenaQuizResultScreen() {
           result={result}
           onTryAgain={handleTryAgain}
           onNextLesson={handleNextLesson}
-          onReviewLesson={(ref) => {
-            showToast(`${t.reviewLessonToastPrefix} ${ref}`);
-            void navigate({ to: "/lesson" });
-          }}
-          onBack={() => void navigate({ to: "/quiz" })}
+          onReviewLesson={handleReviewLesson}
+          onBack={() => void navigate({ to: "/quiz", search: quizSearch })}
           onNavTab={handleNavTab}
         />
       </div>
 
-      {/* Desktop Screen (>= 1024px) */}
       <DesktopQuizResultView
         t={t}
         lang={lang}
@@ -75,15 +139,20 @@ export function SipNenaQuizResultScreen() {
         result={result}
         onTryAgain={handleTryAgain}
         onNextLesson={handleNextLesson}
-        onReviewLesson={(ref) => {
-          showToast(`${t.reviewLessonToastPrefix} ${ref}`);
-          void navigate({ to: "/lesson" });
+        onReviewLesson={handleReviewLesson}
+        onBackToCourse={() => {
+          if (courseId) {
+            void navigate({
+              to: "/courses/$courseId",
+              params: { courseId },
+            });
+            return;
+          }
+          void navigate({ to: "/courses" });
         }}
-        onBackToCourse={() => void navigate({ to: "/course" })}
         onToast={showToast}
       />
 
-      {/* Toast Feedback */}
       {toastMsg && (
         <aside
           role="status"

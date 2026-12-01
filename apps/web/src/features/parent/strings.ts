@@ -21,6 +21,7 @@ export interface ParentCopy {
   noQuizzes: string;
   timetableHeading: string;
   fullTimetableLink: string;
+  noUpcomingClasses: string;
   backToChildren: string;
   olBadge: string;
   alsoLinkedHeading: string;
@@ -49,6 +50,7 @@ export const PARENT_COPY: Record<AppLanguage, ParentCopy> = {
     noQuizzes: "No quiz scores yet for this child.",
     timetableHeading: "Upcoming Classes",
     fullTimetableLink: "Full Schedule →",
+    noUpcomingClasses: "No upcoming classes scheduled yet.",
     backToChildren: "Back to My children",
     olBadge: " (G.C.E. O/L)",
     alsoLinkedHeading: "Also linked",
@@ -79,6 +81,7 @@ export const PARENT_COPY: Record<AppLanguage, ParentCopy> = {
     noQuizzes: "මෙම දරුවාට තවම ප්‍රශ්නාවලි ලකුණු නැත.",
     timetableHeading: "ඉදිරි පන්ති",
     fullTimetableLink: "සම්පූර්ණ කාලසටහන →",
+    noUpcomingClasses: "ඉදිරි පන්ති තවම සැලසුම් කර නැත.",
     backToChildren: "මගේ දරුවන් වෙත",
     olBadge: " (අ.පො.ස. සා/පෙළ)",
     alsoLinkedHeading: "අනෙකුත් සම්බන්ධතා",
@@ -109,6 +112,7 @@ export const PARENT_COPY: Record<AppLanguage, ParentCopy> = {
     noQuizzes: "இந்தப் பிள்ளைக்கு இன்னும் வினாடி வினா மதிப்பெண்கள் இல்லை.",
     timetableHeading: "வரவிருக்கும் வகுப்புகள்",
     fullTimetableLink: "முழு அட்டவணை →",
+    noUpcomingClasses: "வரவிருக்கும் வகுப்புகள் இன்னும் அட்டவணையில் இல்லை.",
     backToChildren: "என் பிள்ளைகளுக்குத் திரும்பு",
     olBadge: " (க.பொ.த. சா/த)",
     alsoLinkedHeading: "மேலும் இணைக்கப்பட்டோர்",
