@@ -134,7 +134,7 @@ export function SelectGradeScreen() {
       brandSubtitle={copy.brandSubtitle}
       topBadge={copy.topBadge}
       footer={copy.footer}
-      onBack={() => void navigate({ to: "/welcome-language" })}
+      onBack={() => void navigate({ to: "/create-account" })}
     >
       <div className="w-full max-w-3xl rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 animate-page-enter">
         <div className="flex flex-wrap items-center justify-between gap-2">

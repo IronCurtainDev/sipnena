@@ -16,6 +16,8 @@ export interface ParentCreateStrings {
   successMsg: string;
   genericErr: string;
   backToRoles: string;
+  loginPrompt: string;
+  loginLink: string;
 }
 
 export const PARENT_CREATE_STRINGS: Record<AppLanguage, ParentCreateStrings> = {
@@ -36,6 +38,8 @@ export const PARENT_CREATE_STRINGS: Record<AppLanguage, ParentCreateStrings> = {
     successMsg: "Parent account created.",
     genericErr: "Could not create account.",
     backToRoles: "Choose a different role",
+    loginPrompt: "Already have a parent account?",
+    loginLink: "Sign in",
   },
   si: {
     langSwitcherAria: "භාෂාව",
@@ -53,6 +57,8 @@ export const PARENT_CREATE_STRINGS: Record<AppLanguage, ParentCreateStrings> = {
     successMsg: "දෙමාපිය ගිණුම සාදන ලදී.",
     genericErr: "ගිණුම සෑදීමට නොහැකි විය.",
     backToRoles: "වෙනත් භූමිකාවක් තෝරන්න",
+    loginPrompt: "දැනටමත් දෙමාපිය ගිණුමක් තිබේද?",
+    loginLink: "පුරන්න",
   },
   ta: {
     langSwitcherAria: "மொழி",
@@ -71,5 +77,7 @@ export const PARENT_CREATE_STRINGS: Record<AppLanguage, ParentCreateStrings> = {
     successMsg: "பெற்றோர் கணக்கு உருவாக்கப்பட்டது.",
     genericErr: "கணக்கை உருவாக்க முடியவில்லை.",
     backToRoles: "வேறு பாத்திரத்தைத் தேர்ந்தெடு",
+    loginPrompt: "ஏற்கனவே பெற்றோர் கணக்கு உள்ளதா?",
+    loginLink: "உள்நுழை",
   },
 };

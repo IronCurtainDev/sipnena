@@ -59,7 +59,7 @@ export function CreateAccountScreen() {
         <CreateAccountForm
           t={t}
           selectedLang={selectedLang}
-          onLoginClick={() => void navigate({ to: "/login" })}
+          onLoginClick={() => void navigate({ to: "/login/student" })}
           formFeedback={formFeedback}
           setFormFeedback={setFormFeedback}
         />

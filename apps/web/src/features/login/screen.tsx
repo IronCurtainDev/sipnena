@@ -36,11 +36,7 @@ export function SipNenaLoginScreen() {
   };
 
   const handleBack = () => {
-    if (window.history.length > 1) {
-      window.history.back();
-    } else {
-      void navigate({ to: "/welcome-language" });
-    }
+    void navigate({ to: "/login" });
   };
 
   return (

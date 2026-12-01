@@ -15,7 +15,7 @@ test("register, verify, sign in, update profile, and sign out", async ({
   await page.getByTestId("signup-submit").click();
   await expect(page).toHaveURL(/\/verify-email/);
   await page.goto(await emailLink(email, "Verify"));
-  await page.goto("/login");
+  await page.goto("/login/student");
   await expect(page.getByTestId("login-heading")).toBeVisible();
   await page.getByTestId("login-email").fill(email);
   await page.getByTestId("login-password").fill(password);
@@ -38,6 +38,8 @@ test("register, verify, sign in, update profile, and sign out", async ({
   await page.getByRole("menuitem", { name: "Sign out" }).click();
   await expect(page).toHaveURL(/\/login/);
   await page.goto("/account");
+  await expect(page.getByTestId("login-role-student")).toBeVisible();
+  await page.getByTestId("login-role-student").click();
   await expect(page.getByTestId("login-heading")).toBeVisible();
   expect(errors).toEqual([]);
 });
@@ -98,6 +100,8 @@ test("small screens, protected navigation, and generated CSS", async ({
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/files");
+  await expect(page.getByTestId("login-role-student")).toBeVisible();
+  await page.getByTestId("login-role-student").click();
   await expect(page.getByTestId("login-heading")).toBeVisible();
   const layout = await page.evaluate(() => {
     const label = document.createElement("span");

@@ -54,7 +54,7 @@ export const LOGIN_STRINGS: Record<"en" | "si" | "ta", LoginStrings> = {
     googleBtn: "Continue with Google",
     dividerText: "or log in with email",
     emailLabel: "Email address",
-    emailPlaceholder: "e.g. parent or student email",
+    emailPlaceholder: "e.g. student@sipnena.test",
     passwordLabel: "Password",
     passwordPlaceholder: "Enter your password",
     forgotPasswordBtn: "Forgot password?",

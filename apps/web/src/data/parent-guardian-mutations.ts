@@ -47,6 +47,7 @@ export function registerParentGuardianAccount(input: {
     email,
     shortName: shortNameFromFull(name),
     initials: initialsFromName(name),
+    password: input.password,
   };
 
   updatePrototypeState((prev) => ({
@@ -54,6 +55,35 @@ export function registerParentGuardianAccount(input: {
     role: "parent",
     activeGuardianId: id,
     parentGuardians: [guardian, ...prev.parentGuardians],
+  }));
+
+  return guardian;
+}
+
+export function loginParentGuardianAccount(
+  email: string,
+  password: string,
+): ParentGuardianAccount {
+  const normalized = email.trim().toLowerCase();
+  if (!normalized.includes("@")) {
+    throw new ParentGuardianMutationError("Valid email is required");
+  }
+  if (!password) {
+    throw new ParentGuardianMutationError("Password is required");
+  }
+
+  const state = readPrototypeState();
+  const guardian = state.parentGuardians.find(
+    (g) => g.email.toLowerCase() === normalized,
+  );
+  if (!guardian || guardian.password !== password) {
+    throw new ParentGuardianMutationError("Invalid email or password");
+  }
+
+  updatePrototypeState((prev) => ({
+    ...prev,
+    role: "parent",
+    activeGuardianId: guardian.id,
   }));
 
   return guardian;

@@ -96,10 +96,23 @@ export function shortNameFromFull(name: string): string {
 export function mergeSeedGuardians(
   stored: ParentGuardianAccount[] | undefined,
 ): ParentGuardianAccount[] {
-  const list = Array.isArray(stored) ? [...stored] : [];
-  const ids = new Set(list.map((g) => g.id));
+  const list: ParentGuardianAccount[] = Array.isArray(stored)
+    ? stored.map((g) => ({
+        ...g,
+        password: typeof g.password === "string" ? g.password : undefined,
+      }))
+    : [];
+  const byId = new Map(list.map((g) => [g.id, g] as const));
   for (const seed of SEED_PARENT_GUARDIANS) {
-    if (!ids.has(seed.id)) list.push(seed);
+    const existing = byId.get(seed.id);
+    if (!existing) {
+      list.push(seed);
+      byId.set(seed.id, seed);
+      continue;
+    }
+    if (!existing.password && seed.password) {
+      existing.password = seed.password;
+    }
   }
   return list;
 }

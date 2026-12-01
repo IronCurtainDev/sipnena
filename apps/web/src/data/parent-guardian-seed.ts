@@ -13,6 +13,7 @@ export const SEED_PARENT_GUARDIANS: ParentGuardianAccount[] = [
     email: "priyani@sipnena.test",
     shortName: "Mrs. Perera",
     initials: "PP",
+    password: "password123",
   },
   {
     id: "guard-father",
@@ -20,6 +21,7 @@ export const SEED_PARENT_GUARDIANS: ParentGuardianAccount[] = [
     email: "sunil@sipnena.test",
     shortName: "Mr. Perera",
     initials: "SP",
+    password: "password123",
   },
   {
     id: "guard-aunt",
@@ -27,6 +29,7 @@ export const SEED_PARENT_GUARDIANS: ParentGuardianAccount[] = [
     email: "malini@sipnena.test",
     shortName: "Aunt Malini",
     initials: "MF",
+    password: "password123",
   },
 ];
 

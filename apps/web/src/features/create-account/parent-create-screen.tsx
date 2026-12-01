@@ -139,6 +139,15 @@ export function ParentCreateAccountScreen() {
         </button>
 
         <p className="text-center text-sm text-[var(--sn-text-muted)]">
+          {t.loginPrompt}{" "}
+          <Link
+            to="/login/parent"
+            className="font-bold text-[var(--sn-primary)] hover:underline"
+          >
+            {t.loginLink}
+          </Link>
+        </p>
+        <p className="text-center text-sm text-[var(--sn-text-muted)]">
           <Link
             to="/create-account"
             className="font-bold text-[var(--sn-primary)] hover:underline"

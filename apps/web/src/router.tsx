@@ -166,6 +166,18 @@ const loginRoute = createRoute({
   }),
 });
 
+const loginStudentRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/login/student",
+  component: Pages.LoginStudentPage,
+  validateSearch: (search: Record<string, unknown>): { redirect?: string } => ({
+    redirect:
+      typeof search.redirect === "string"
+        ? safeRedirect(search.redirect)
+        : undefined,
+  }),
+});
+
 const routeTree = rootRoute.addChildren([
   publicPage("/", Pages.HomePage),
   publicPage("/landing", Pages.LandingPage),
@@ -187,6 +199,8 @@ const routeTree = rootRoute.addChildren([
   ) as AnyRoute[]),
   ...createAiyoquizRoutes(rootRoute, requireSession),
   loginRoute,
+  loginStudentRoute,
+  publicPage("/login/parent", Pages.LoginParentPage),
   publicPage("/signup", Pages.SignupPage),
   authLayout.addChildren([authPage("/verify-email", Pages.VerifyEmailPage)]),
   appLayout.addChildren([

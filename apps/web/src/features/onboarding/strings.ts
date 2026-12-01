@@ -71,7 +71,7 @@ export const ONBOARDING_STRINGS: Record<"en" | "si" | "ta", OnboardingStrings> =
       languageGroupLabel: "Learning language",
       quickLangLabel: "Change language",
       selectedFeedback: "Selected language:",
-      continueFeedback: "Moving to Grade selection in",
+      continueFeedback: "Moving to account options in",
       emptyTitle: "No languages available right now",
       emptyDesc:
         "Please check back in a few minutes while we update the lessons.",

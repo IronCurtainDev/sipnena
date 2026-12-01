@@ -10,6 +10,8 @@ export interface ParentGuardianAccount {
   email: string;
   shortName: string;
   initials: string;
+  /** Prototype local login only — not Better Auth. */
+  password?: string;
 }
 
 export interface ParentGuardianLink {
