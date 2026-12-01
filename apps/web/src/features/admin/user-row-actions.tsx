@@ -58,11 +58,13 @@ export function UserRowActions({
       <DropdownMenu modal={false}>
         <DropdownMenuTrigger asChild>
           <Button
-            variant="ghost"
-            size="icon"
+            variant="outline"
+            size="sm"
             aria-label={`Actions for ${user.email}`}
+            title={`Manage ${user.email}`}
           >
             <MoreHorizontal />
+            <span className="hidden sm:inline">Manage</span>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-52">

@@ -4,7 +4,6 @@ import {
   ExternalLink,
   FileJson,
   Files,
-  FolderTree,
   GraduationCap,
   LogIn,
   ShieldAlert,
@@ -21,10 +20,9 @@ import { useAccess } from "@/features/access/use-access";
 import { FileManagement } from "@/features/admin/file-management";
 import { UserManagement } from "@/features/admin/user-management";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
-import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { authClient } from "@/lib/auth/client";
-import { usePrototypeState } from "@/lib/prototype-state";
 import { ADMIN_HUB_COPY } from "./admin-hub-strings";
+import { ADMIN_STUDENTS_COPY } from "./students-strings";
 
 const apiTools = [
   { href: "/api/docs", label: "Swagger API docs", icon: BookOpen },
@@ -39,16 +37,16 @@ const apiTools = [
 ];
 
 export function AdminHubScreen() {
-  const [lang, setLang] = useSipNenaLanguage();
-  const { state } = usePrototypeState();
+  // The admin area is English-only, regardless of the portal language.
+  const lang = "en" as const;
+  const setLang = () => {};
   const { store } = useCoursesStore();
   const session = authClient.useSession();
   const access = useAccess();
   const copy = ADMIN_HUB_COPY[lang];
-  const pendingSlips = state.bankSlips.filter(
-    (s) => s.status === "pending",
-  ).length;
+  const studentCopy = ADMIN_STUDENTS_COPY[lang];
   const teacherCount = store.teachers.length;
+  const studentCount = store.students.length;
 
   const isSignedIn = Boolean(session.data?.user);
   const accessReady = isSignedIn && !access.pending && !access.error;
@@ -100,51 +98,6 @@ export function AdminHubScreen() {
 
       <section className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         <Link
-          to="/admin/payments"
-          className="group flex flex-col justify-between rounded-3xl border border-slate-300 bg-white p-6 shadow-xs transition hover:border-amber-500"
-        >
-          <div>
-            <div className="flex items-center justify-between gap-2">
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-100 text-amber-900">
-                <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-extrabold text-amber-900">
-                {pendingSlips} {copy.pendingCountLabel}
-              </span>
-            </div>
-            <h3 className="mt-4 text-lg font-extrabold text-[var(--sn-text-main)]">
-              {copy.paymentsTitle}
-            </h3>
-            <p className="mt-1 text-sm text-[var(--sn-text-secondary)]">
-              {copy.paymentsDesc}
-            </p>
-          </div>
-          <span className="mt-5 inline-flex min-h-[44px] items-center text-sm font-bold text-amber-900 group-hover:underline">
-            {copy.paymentsCta} →
-          </span>
-        </Link>
-
-        <Link
-          to="/admin/syllabus"
-          className="group flex flex-col justify-between rounded-3xl border border-slate-300 bg-white p-6 shadow-xs transition hover:border-amber-500"
-        >
-          <div>
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-900 text-amber-300">
-              <FolderTree className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <h3 className="mt-4 text-lg font-extrabold text-[var(--sn-text-main)]">
-              {copy.syllabusTitle}
-            </h3>
-            <p className="mt-1 text-sm text-[var(--sn-text-secondary)]">
-              {copy.syllabusDesc}
-            </p>
-          </div>
-          <span className="mt-5 inline-flex min-h-[44px] items-center text-sm font-bold text-[var(--sn-primary)] group-hover:underline">
-            {copy.syllabusCta} →
-          </span>
-        </Link>
-
-        <Link
           to="/admin/teachers"
           className="group flex flex-col justify-between rounded-3xl border border-slate-300 bg-white p-6 shadow-xs transition hover:border-amber-500"
           data-testid="admin-hub-teachers"
@@ -167,6 +120,31 @@ export function AdminHubScreen() {
           </div>
           <span className="mt-5 inline-flex min-h-[44px] items-center text-sm font-bold text-emerald-900 group-hover:underline">
             {copy.teachersCta} →
+          </span>
+        </Link>
+        <Link
+          to="/admin/students"
+          className="group flex flex-col justify-between rounded-3xl border border-slate-300 bg-white p-6 shadow-xs transition hover:border-sky-500"
+          data-testid="admin-hub-students"
+        >
+          <div>
+            <div className="flex items-center justify-between gap-2">
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sky-100 text-sky-900">
+                <Users className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <span className="rounded-full bg-sky-100 px-3 py-1 text-xs font-extrabold text-sky-900">
+                {studentCount} {studentCopy.studentCountLabel}
+              </span>
+            </div>
+            <h3 className="mt-4 text-lg font-extrabold text-[var(--sn-text-main)]">
+              {studentCopy.hubTitle}
+            </h3>
+            <p className="mt-1 text-sm text-[var(--sn-text-secondary)]">
+              {studentCopy.hubDesc}
+            </p>
+          </div>
+          <span className="mt-5 inline-flex min-h-[44px] items-center text-sm font-bold text-sky-900 group-hover:underline">
+            {studentCopy.hubCta} →
           </span>
         </Link>
       </section>

@@ -3,7 +3,6 @@ import {
   ClipboardList,
   CreditCard,
   FileCheck2,
-  FolderTree,
   GraduationCap,
   HelpCircle,
   LayoutDashboard,
@@ -39,7 +38,7 @@ export const ROLE_ENTRY_ROUTE: Record<DemoRole, string> = {
   student: "/home",
   parent: "/parent",
   teacher: "/teacher",
-  admin: "/admin/payments",
+  admin: "/admin",
 };
 
 export const ROLE_LABELS: Record<DemoRole, Record<AppLanguage, string>> = {
@@ -250,24 +249,6 @@ export const PORTAL_NAV_GROUPS: Record<DemoRole, PortalNavGroup[]> = {
           },
         },
         {
-          to: "/admin/payments",
-          icon: ShieldCheck,
-          label: {
-            en: "Bank Slip Approval Queue",
-            si: "බැංකු රිසිට් පෝලිම",
-            ta: "வங்கி ரசீது வரிசை",
-          },
-        },
-        {
-          to: "/admin/syllabus",
-          icon: FolderTree,
-          label: {
-            en: "NIE Syllabus Manager",
-            si: "විෂය නිර්දේශ කළමනාකරු",
-            ta: "NIE பாடத்திட்ட நிர்வாகி",
-          },
-        },
-        {
           to: "/admin/teachers",
           icon: GraduationCap,
           label: {
@@ -277,21 +258,12 @@ export const PORTAL_NAV_GROUPS: Record<DemoRole, PortalNavGroup[]> = {
           },
         },
         {
-          to: "/payment-status",
-          icon: FileCheck2,
+          to: "/admin/students",
+          icon: Users,
           label: {
-            en: "Verification Status View",
-            si: "තහවුරු තත්ත්ව පෙරදසුන",
-            ta: "சரிபார்ப்பு நிலைப் பார்வை",
-          },
-        },
-        {
-          to: "/help",
-          icon: HelpCircle,
-          label: {
-            en: "Policies & Compliance",
-            si: "ප්‍රතිපත්ති සහ උදව්",
-            ta: "கொள்கைகள் & உதவி",
+            en: "Students",
+            si: "සිසුන්",
+            ta: "மாணவர்கள்",
           },
         },
       ],

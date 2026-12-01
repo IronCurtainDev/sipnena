@@ -7,12 +7,16 @@ const DEFAULT_PASSWORD = "Password1234!";
 const TEACHER_EMAIL = "alokadevapriya7@gmail.com";
 const TEACHER_PASSWORD = "12345678";
 
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL?.trim();
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || DEFAULT_PASSWORD;
+
 const USERS = [
   {
     id: "00000000-0000-4000-8000-000000000001",
     name: "Admin User",
-    email: "admin@example.com",
+    email: ADMIN_EMAIL ?? "",
     role: "admin",
+    password: ADMIN_PASSWORD,
   },
   {
     id: "00000000-0000-4000-8000-000000000002",
@@ -62,9 +66,10 @@ function sqlString(value: string) {
 async function generateSeedSql() {
   const now = Date.now();
   const emails = REMOVE_EMAILS.map((email) => sqlString(email)).join(", ");
+  const userIds = USERS.map((user) => sqlString(user.id)).join(", ");
   const statements = [
-    `DELETE FROM files WHERE user_id IN (SELECT id FROM user WHERE email IN (${emails}));`,
-    `DELETE FROM user WHERE email IN (${emails});`,
+    `DELETE FROM files WHERE user_id IN (SELECT id FROM user WHERE email IN (${emails}) OR id IN (${userIds}));`,
+    `DELETE FROM user WHERE email IN (${emails}) OR id IN (${userIds});`,
     `DELETE FROM organization WHERE slug = ${sqlString(ORG.slug)};`,
   ];
 
@@ -96,6 +101,12 @@ async function main() {
     console.error("db:seed only runs against the local D1 database.");
     process.exit(1);
   }
+  if (!ADMIN_EMAIL) {
+    console.error(
+      "Set ADMIN_EMAIL (and optionally ADMIN_PASSWORD) in apps/api/.dev.vars before seeding.",
+    );
+    process.exit(1);
+  }
 
   console.log("Seeding the local D1 database...");
   const apiDir = resolve(import.meta.dirname, "..");
@@ -123,7 +134,7 @@ async function main() {
 
     console.log("Local database seeded.");
     console.log("Accounts use password Password1234! unless noted:");
-    console.log("  admin@example.com   (admin)");
+    console.log(`  ${ADMIN_EMAIL} (admin) — password from ADMIN_PASSWORD`);
     console.log("  support@example.com (support)");
     console.log("  member@example.com  (user)");
     console.log(

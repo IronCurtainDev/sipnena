@@ -6,11 +6,11 @@ Standalone live quizzes for school Grades 1–13 and adult learning (common adul
 
 AiyoQuiz owns its own grade/subject model. Keep it separate from SipNena’s Grades 6–11 course, syllabus, and onboarding subject pickers.
 
-| Concern | AiyoQuiz (this module) | SipNena main product |
-| --- | --- | --- |
-| Grades | `AIYO_GRADES` 1–13 + `learnerGroup` `school` \| `adult` in `packages/contracts/src/aiyoquiz/` | Client `Grade` 6–11 in `apps/web/src/data/course-types.ts` and related UI |
-| Subjects | `AIYO_SUBJECTS` + banded lists in `apps/web/src/features/aiyoquiz/catalogue.ts` (school bands vs adult common subjects) | Course/syllabus/pick-subjects configs under `apps/web/src/data` and `features/pick-subjects` |
-| Persistence | Columns on `aiyo_quiz` (`grade`, `learner_group`, `subject`) — free text/int validated by AiyoQuiz contracts only | No shared D1 curriculum tables; syllabus lives in client storage |
+| Concern     | AiyoQuiz (this module)                                                                                                  | SipNena main product                                                                         |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Grades      | `AIYO_GRADES` 1–13 + `learnerGroup` `school` \| `adult` in `packages/contracts/src/aiyoquiz/`                           | Client `Grade` 6–11 in `apps/web/src/data/course-types.ts` and related UI                    |
+| Subjects    | `AIYO_SUBJECTS` + banded lists in `apps/web/src/features/aiyoquiz/catalogue.ts` (school bands vs adult common subjects) | Course/syllabus/pick-subjects configs under `apps/web/src/data` and `features/pick-subjects` |
+| Persistence | Columns on `aiyo_quiz` (`grade`, `learner_group`, `subject`) — free text/int validated by AiyoQuiz contracts only       | No shared D1 curriculum tables; syllabus lives in client storage                             |
 
 Same Worker and same D1 binding as the rest of the MVP (`DB`), but only `aiyo_*` tables and `/api/v1/aiyoquiz/*`. Do not import course-types, syllabus-store, or pick-subjects into AiyoQuiz. Do not reuse `AIYO_GRADES` / `AIYO_SUBJECTS` for SipNena course or NIE syllabus UI.
 
@@ -45,7 +45,7 @@ pnpm dev
 
 1. Apply migrations and seed: `pnpm --filter @repo/api db:migrate:local && pnpm db:seed`
 2. Sign in at `/login` with a seeded Better Auth account:
-   - Host: `alokadevapriya7@gmail.com` (password `12345678`) or `admin@example.com` (password `Password1234!`)
+   - Host: `alokadevapriya7@gmail.com` (password `12345678`) or the local administrator configured by `ADMIN_EMAIL`
 3. Open `/teacher/aiyoquiz`. It enters the AiyoQuiz studio. The teacher nav item AiyoQuiz opens that studio in a new tab.
 4. Create a ready quiz with one multiple-choice item and one word cloud (manual editor or **Import from JSON**), then **Host live**.
 5. On the lobby, **Copy link** and open that URL (`/aiyoquiz/join?code=XXXXXX`) in a second window. Pick an emoji and join. The server assigns the name. Ending the quiz and presenting again keeps the same code. No student sign-in.

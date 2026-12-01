@@ -20,7 +20,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "db:migrate:remote": "wrangler d1 migrations apply DB --remote",
     "auth:generate": "auth generate --config src/auth/cli.ts --adapter drizzle --dialect sqlite --output src/db/schema/auth.generated.ts --yes",
-    "db:seed": "tsx scripts/seed.ts",
+    "db:seed": "tsx --env-file-if-exists=.dev.vars scripts/seed.ts",
     "openapi:generate": "tsx scripts/openapi.ts",
     "openapi:check": "tsx scripts/openapi.ts --check",
     "types:watch": "tsc -p tsconfig.json --watch"

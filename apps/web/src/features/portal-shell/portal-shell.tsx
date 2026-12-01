@@ -6,7 +6,6 @@ import {
   Menu,
   MessageCircleQuestion,
   Search,
-  ShieldCheck,
   User,
 } from "lucide-react";
 import { CompactLanguageSwitcher } from "@/components/app/compact-language-switcher";
@@ -44,6 +43,7 @@ export function SipNenaPortalShell({
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   const activeRole = roleOverride ?? state.role;
+  const shellLang: AppLanguage = activeRole === "admin" ? "en" : lang;
   const theme = ROLE_VISUAL_CONFIG[activeRole];
   const navGroups = PORTAL_NAV_GROUPS[activeRole];
   const mobileTabs = MOBILE_TABS_BY_ROLE[activeRole].slice(0, 4);
@@ -51,9 +51,6 @@ export function SipNenaPortalShell({
     0,
     TOTAL_NOTIFICATIONS - state.readNotificationIds.length,
   );
-  const pendingSlipsCount = state.bankSlips.filter(
-    (s) => s.status === "pending",
-  ).length;
   const pendingDoubtsCount = state.doubts.filter(
     (d) => d.status === "pending",
   ).length;
@@ -73,15 +70,15 @@ export function SipNenaPortalShell({
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-[var(--sn-primary)] focus:px-4 focus:py-3 focus:text-sm focus:font-bold focus:text-white"
       >
-        {lang === "si"
+        {shellLang === "si"
           ? "ප්‍රධාන අන්තර්ගතයට යන්න"
-          : lang === "ta"
+          : shellLang === "ta"
             ? "முதன்மை உள்ளடக்கத்திற்குச் செல்"
             : "Skip to content"}
       </a>
       <PortalDesktopNav
         activeRole={activeRole}
-        lang={lang}
+        lang={shellLang}
         grade={state.grade}
         medium={state.medium}
         pathname={pathname}
@@ -97,9 +94,9 @@ export function SipNenaPortalShell({
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
                 aria-label={
-                  lang === "si"
+                  shellLang === "si"
                     ? "මෙනුව විවෘත කරන්න"
-                    : lang === "ta"
+                    : shellLang === "ta"
                       ? "பட்டியலைத் திற"
                       : "Open navigation menu"
                 }
@@ -110,7 +107,7 @@ export function SipNenaPortalShell({
               <span
                 className={`hidden shrink-0 rounded-full px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wide sm:inline-flex ${theme.badgePillCls}`}
               >
-                {theme.portalBadge[lang]}
+                {theme.portalBadge[shellLang]}
               </span>
               <h1 className="truncate text-base font-extrabold text-[var(--sn-text-main)] sm:text-lg">
                 {title}
@@ -120,7 +117,7 @@ export function SipNenaPortalShell({
             {demo ? (
               <div className="hidden xl:block">
                 <PrototypeRoleSwitcher
-                  lang={lang}
+                  lang={shellLang}
                   activeRoleOverride={activeRole}
                 />
               </div>
@@ -133,9 +130,9 @@ export function SipNenaPortalShell({
                     to="/search"
                     onClick={lockRole}
                     aria-label={
-                      lang === "si"
+                      shellLang === "si"
                         ? "පාඩම් සහ ප්‍රශ්න පත්‍ර සොයන්න"
-                        : lang === "ta"
+                        : shellLang === "ta"
                           ? "பாடங்கள் மற்றும் வினாத்தாள்களைத் தேடு"
                           : "Search lessons and past papers"
                     }
@@ -147,9 +144,9 @@ export function SipNenaPortalShell({
                     to="/notifications"
                     onClick={lockRole}
                     aria-label={
-                      lang === "si"
+                      shellLang === "si"
                         ? "දැනුම්දීම්"
-                        : lang === "ta"
+                        : shellLang === "ta"
                           ? "அறிவிப்புகள்"
                           : "Notifications"
                     }
@@ -173,9 +170,9 @@ export function SipNenaPortalShell({
                 >
                   <FileCheck2 className="h-3.5 w-3.5" />
                   <span className="hidden sm:inline">
-                    {lang === "si"
+                    {shellLang === "si"
                       ? "ගෙවීම් තත්ත්වය"
-                      : lang === "ta"
+                      : shellLang === "ta"
                         ? "கட்டண நிலை"
                         : "Slip Status"}
                   </span>
@@ -184,7 +181,7 @@ export function SipNenaPortalShell({
 
               {activeRole === "teacher" && (
                 <>
-                  <ActiveTeacherChip lang={lang} />
+                  <ActiveTeacherChip lang={shellLang} />
                   <Link
                     to="/teacher/doubts"
                     onClick={lockRole}
@@ -196,20 +193,9 @@ export function SipNenaPortalShell({
                 </>
               )}
 
-              {activeRole === "admin" && (
-                <Link
-                  to="/admin/payments"
-                  onClick={lockRole}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-amber-300 bg-amber-50 px-3 text-xs font-bold text-amber-950"
-                >
-                  <ShieldCheck className="h-3.5 w-3.5" />
-                  <span>{pendingSlipsCount}</span>
-                </Link>
-              )}
-
-              {activeRole !== "teacher" && (
+              {activeRole !== "teacher" && activeRole !== "admin" && (
                 <CompactLanguageSwitcher
-                  selectedLang={lang}
+                  selectedLang={shellLang}
                   onLanguageChange={onLanguageChange}
                   size="sm"
                   showLabel={false}
@@ -220,7 +206,7 @@ export function SipNenaPortalShell({
                 <Link
                   to="/me"
                   onClick={lockRole}
-                  aria-label={theme.personaName[lang]}
+                  aria-label={theme.personaName[shellLang]}
                   className={`flex h-11 w-11 items-center justify-center rounded-full text-xs font-bold ${theme.avatarBtnCls}`}
                 >
                   <User className="h-4 w-4" />
@@ -229,7 +215,7 @@ export function SipNenaPortalShell({
                 <span
                   className={`hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold sm:inline-flex ${theme.avatarBtnCls}`}
                 >
-                  {theme.personaShort[lang]}
+                  {theme.personaShort[shellLang]}
                 </span>
               )}
             </div>
@@ -240,7 +226,7 @@ export function SipNenaPortalShell({
               className={`border-t px-4 py-1.5 xl:hidden ${theme.topStripCls}`}
             >
               <PrototypeRoleSwitcher
-                lang={lang}
+                lang={shellLang}
                 activeRoleOverride={activeRole}
                 compact
               />
@@ -257,7 +243,7 @@ export function SipNenaPortalShell({
       </div>
 
       <PortalMobileBottomBar
-        lang={lang}
+        lang={shellLang}
         pathname={pathname}
         mobileTabs={mobileTabs}
         theme={theme}
@@ -268,7 +254,7 @@ export function SipNenaPortalShell({
       <PortalMobileDrawer
         activeRole={activeRole}
         isOpen={mobileMenuOpen}
-        lang={lang}
+        lang={shellLang}
         grade={state.grade}
         medium={state.medium}
         pathname={pathname}

@@ -16,12 +16,7 @@ test("SipNena renders full Sinhala and Tamil UI without English bleed", async ({
     ["/payment-status", "තහවුරු කිරීමට නියමිතයි", "Pending Verification"],
     ["/parent", "දෙමාපිය / භාරකරු පාලක පුවරුව", "Weekly Watch Time"],
     ["/teacher", "ගුරු මැදිරිය", "Active Students"],
-    ["/admin/payments", "බැංකු රිසිට්පත් පෝලිම", "Open Demo Verification Desk"],
-    [
-      "/admin/syllabus",
-      "ශ්‍රී ලංකා ජාතික විෂය නිර්දේශ පද්ධතිය",
-      "Curriculum Tree",
-    ],
+    ["/admin", "පරිපාලක සහ මෙහෙයුම් මධ්‍යස්ථානය", "Admin & Operations Desk"],
     ["/search", "මෑත සෙවුම්", "Recent Searches"],
     ["/progress", "වැරදි පිළිතුරු බැංකුව", "Syllabus Completion"],
     ["/saved", "පුනරීක්ෂණ සුරැකි දෑ", "Revision Bookmarks"],
@@ -53,8 +48,7 @@ test("SipNena renders full Sinhala and Tamil UI without English bleed", async ({
     ["/payment-status", "சரிபார்ப்பு நிலுவையில்", "Pending Verification"],
     ["/parent", "வாராந்த கற்றல் நேரம்", "Weekly Watch Time"],
     ["/teacher", "ஆசிரியர் ஸ்டுடியோ", "MCQ Quiz Builder"],
-    ["/admin/payments", "வங்கி ரசீது அங்கீகார வரிசை", "Approve & Unlock"],
-    ["/admin/syllabus", "இலங்கை தேசியப் பாடத்திட்டக் கிளை", "Curriculum Tree"],
+    ["/admin", "நிர்வாகம் & செயற்பாட்டு மையம்", "Admin & Operations Desk"],
     ["/search", "சமீபத்திய தேடல்கள்", "Recent Searches"],
     ["/progress", "தவறுகள் வங்கி", "Mistake Bank (3)"],
     ["/saved", "மீள்பார்வை சேமிப்புகள்", "Revision Bookmarks"],
@@ -105,7 +99,10 @@ test("SipNena Grade 6-11 onboarding, O/L baskets, and curriculum flows", async (
   await expect(page.getByText(/Your score/i)).toBeVisible();
   await page.goto("/past-papers");
   await page.getByTestId("past-paper-grade-11").click();
-  await page.getByRole("link", { name: /Start practice/i }).nth(1).click();
+  await page
+    .getByRole("link", { name: /Start practice/i })
+    .nth(1)
+    .click();
   await expect(page).toHaveURL(/\/past-papers\//);
   await page
     .getByRole("button", { name: /Show marking points/i })
@@ -150,7 +147,7 @@ test("SipNena Grade 6-11 onboarding, O/L baskets, and curriculum flows", async (
   expect(errors).toEqual([]);
 });
 
-test("SipNena checkout bank slip, admin approval, parent/teacher portals & utilities", async ({
+test("SipNena checkout bank slip, parent/teacher portals & utilities", async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -173,12 +170,13 @@ test("SipNena checkout bank slip, admin approval, parent/teacher portals & utili
   ).toBeVisible();
 
   await page.getByTestId("role-switch-admin").first().click();
-  await expect(page).toHaveURL(/\/admin\/payments/);
-  await page
-    .getByRole("button", { name: /^Approve$/i })
-    .first()
-    .click();
+  await expect(page).toHaveURL(/\/admin$/);
+  await expect(
+    page.getByRole("heading", { name: /Admin & Operations Desk/i }),
+  ).toBeVisible();
+  await expect(page.getByTestId("admin-hub-teachers")).toBeVisible();
   await page.goto("/payment-status");
+  await page.getByRole("button", { name: /^Approved$/i }).click();
   await expect(
     page.getByRole("heading", { name: /Approved — Class Card Activated!/i }),
   ).toBeVisible();
@@ -245,13 +243,11 @@ test("SipNena checkout bank slip, admin approval, parent/teacher portals & utili
     page.getByRole("heading", { name: /Student Doubts Queue/i }),
   ).toBeVisible();
 
-  await page.goto("/admin/payments");
-  await expect(page.getByText(/Admin Operations Desk/i).first()).toBeVisible();
-  await expect(page.getByText(/Kamal Jayasinghe/i).first()).toBeVisible();
-  await page.goto("/admin/syllabus");
+  await page.goto("/admin");
   await expect(
-    page.getByRole("heading", { name: /National Syllabus Curriculum Tree/i }),
+    page.getByRole("heading", { name: /Admin & Operations Desk/i }),
   ).toBeVisible();
+  await expect(page.getByTestId("admin-hub-teachers")).toBeVisible();
 
   await page.goto("/");
   await expect(page.getByTestId("landing-portal-parent")).toBeVisible();

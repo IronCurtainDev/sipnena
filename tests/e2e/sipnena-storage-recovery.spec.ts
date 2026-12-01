@@ -113,7 +113,8 @@ test("all primary routes recover cleanly from legacy & malformed localStorage st
     "/teacher/students",
     "/teacher/classes",
     "/parent",
-    "/admin/syllabus",
+    "/admin",
+    "/admin/teachers",
   ];
   for (const r of routes) {
     await page.goto(r);

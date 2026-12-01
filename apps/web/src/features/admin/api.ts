@@ -15,13 +15,62 @@ export type AdminUser = {
 
 export const ADMIN_USER_PAGE_SIZE = 25;
 
-export async function listAdminUsers(offset = 0) {
+export type AdminUserFilter = "all" | "verified" | "unverified" | "banned";
+export type AdminUserSearchField = "email" | "name";
+
+export async function listAdminUsers({
+  offset = 0,
+  search = "",
+  searchField = "email",
+  filter = "all",
+}: {
+  offset?: number;
+  search?: string;
+  searchField?: AdminUserSearchField;
+  filter?: AdminUserFilter;
+} = {}) {
   const query = new URLSearchParams({
     limit: String(ADMIN_USER_PAGE_SIZE),
     offset: String(offset),
     sortBy: "createdAt",
     sortDirection: "desc",
   });
+  const term = search.trim();
+  const hasStatusFilter = filter !== "all";
+  // Better Auth allows one filter field per request, and long email search
+  // terms fail with the name/email search operators. Use an exact email filter
+  // when searching email without a status filter, otherwise search the local
+  // part so the status filter can still be applied.
+  const exactEmail =
+    !hasStatusFilter && searchField === "email" && term.includes("@")
+      ? term
+      : null;
+  if (exactEmail) {
+    query.set("filterField", "email");
+    query.set("filterValue", exactEmail);
+    query.set("filterOperator", "eq");
+  } else {
+    if (term) {
+      const value =
+        searchField === "email" && term.includes("@")
+          ? term.split("@")[0] || term
+          : term;
+      query.set("searchValue", value);
+      query.set("searchField", searchField);
+      query.set("searchOperator", "contains");
+    }
+    if (hasStatusFilter) {
+      const isBanned = filter === "banned";
+      query.set("filterField", isBanned ? "banned" : "emailVerified");
+      // The admin endpoint only honours boolean filters as "true"/"false";
+      // numeric strings like "1" are ignored and return every user.
+      query.set(
+        "filterValue",
+        isBanned ? "true" : filter === "verified" ? "1" : "0",
+      );
+      query.set("filterOperator", "eq");
+    }
+  }
   return request<{ users: AdminUser[]; total: number }>(
     `/api/auth/admin/list-users?${query}`,
   );

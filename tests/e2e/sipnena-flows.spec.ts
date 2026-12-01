@@ -89,12 +89,7 @@ test("P0 & P3 nav gating, language sync, Admin Hub, Signup hygiene, and layout a
   expect(signupText).not.toMatch(/API key|team owner/i);
 
   await page.goto("/admin");
-  await expect(
-    page.getByRole("main").locator('a[href="/admin/payments"]'),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("main").locator('a[href="/admin/syllabus"]'),
-  ).toBeVisible();
+  await expect(page.getByTestId("admin-hub-teachers")).toBeVisible();
 
   await page.goto("/home");
   await expect(page.getByTestId("role-switch-student")).toHaveCount(0);

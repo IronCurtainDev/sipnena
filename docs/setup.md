@@ -5,7 +5,7 @@
 1. Create a repository from this template and run `pnpm init:project <project-name> [domain]` (for example `pnpm init:project acme-notes acme.dev`). It renames the root package, Worker, D1 databases, and R2 buckets in `apps/api/wrangler.jsonc`, replaces `example.com`, and picks unused rate-limit namespace IDs. Use separate resources for each MVP and production/staging environment. Record the template version from `TEMPLATE_VERSION` so [upgrading](upgrading.md) knows where you started.
 2. Install the Node version from `.nvmrc` and enable Corepack. Run `pnpm install --frozen-lockfile`, then `pnpm setup:local`.
 3. The setup command creates ignored `apps/api/.dev.vars` from its example with a random auth secret, then applies local D1 migrations. Existing local configuration is preserved. Run `pnpm dev` and open `http://localhost:5173`.
-4. Run `pnpm db:seed` to populate the local database only. It creates `admin@example.com` (admin), `support@example.com` (support), `member@example.com` (user), `alokadevapriya7@gmail.com` (teacher+user for AiyoQuiz host), and `student@example.com` (user for AiyoQuiz join), plus the Acme Corporation organization. Accounts use password `Password1234!` except the seeded teacher account, which uses `12345678`. The command refuses `--remote`.
+4. Run `pnpm db:seed` to populate the local database only. It creates an administrator from your `ADMIN_EMAIL` and `ADMIN_PASSWORD` values in `apps/api/.dev.vars`, plus `support@example.com` (support), `member@example.com` (user), `alokadevapriya7@gmail.com` (teacher+user for AiyoQuiz host), and `student@example.com` (user for AiyoQuiz join), plus the Acme Corporation organization. Non-admin accounts use password `Password1234!` except the seeded teacher account, which uses `12345678`. The command refuses `--remote`.
 5. Register, follow the verification link printed in the API terminal, or log into one of the seeded accounts. Local email preview requires no external email service. Configure real Google credentials only when testing Google sign-in.
 6. Choose optional features using [customization](customizing.md). Run `pnpm check` and browser tests before your first release.
 
@@ -31,8 +31,8 @@ Use `.dev.vars` locally. In production, put public configuration under `vars` in
 | `GOOGLE_CLIENT_SECRET`     | Google web OAuth secret; server only                                                                                         |
 | `GOOGLE_MOBILE_CLIENT_IDS` | Optional comma-separated extra audiences for native ID tokens                                                                |
 | `ENABLE_ORGANIZATIONS`     | `true` by default; `false` disables the plugin and organization UI                                                           |
-| `ADMIN_EMAIL`              | Optional local-only email for the first development administrator                                                            |
-| `ADMIN_PASSWORD`           | Optional local-only password for the first development administrator                                                         |
+| `ADMIN_EMAIL`              | Local-only email for the development administrator and seeded admin account                                                  |
+| `ADMIN_PASSWORD`           | Local-only password for the development administrator and seeded admin account                                               |
 | `TURNSTILE_SECRET_KEY`     | Optional secret for routes that mount `turnstileMiddleware`. Empty skips the check in development and fails closed elsewhere |
 
 Deployed Workers reject requests with a `CONFIGURATION_INVALID` error (and log the variable names) when a variable has an invalid format; `/api/health` keeps answering so the problem is visible.

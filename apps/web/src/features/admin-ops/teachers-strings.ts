@@ -7,10 +7,21 @@ export interface AdminTeachersCopy {
   createBtn: string;
   emptyTitle: string;
   emptyDesc: string;
+  noMatchesTitle: string;
+  noMatchesDesc: string;
+  clearFiltersBtn: string;
+  clearSearch: string;
+  searchPlaceholder: string;
+  allBtn: string;
+  statTotal: string;
+  statActive: string;
+  statDisabled: string;
+  statSubjects: string;
   colName: string;
   colEmail: string;
   colSubjects: string;
   colStatus: string;
+  colCourses: string;
   colActions: string;
   statusActive: string;
   statusDisabled: string;
@@ -50,10 +61,21 @@ export const ADMIN_TEACHERS_COPY: Record<AppLanguage, AdminTeachersCopy> = {
     createBtn: "Add teacher",
     emptyTitle: "No teachers yet",
     emptyDesc: "Add a teacher so they can create courses for students.",
+    noMatchesTitle: "No teachers match your filters",
+    noMatchesDesc: "Try another name, subject, or status.",
+    clearFiltersBtn: "Clear filters",
+    clearSearch: "Clear search",
+    searchPlaceholder: "Search by name, email, or subject…",
+    allBtn: "All",
+    statTotal: "Total teachers",
+    statActive: "Active",
+    statDisabled: "Disabled",
+    statSubjects: "Subjects covered",
     colName: "Name",
     colEmail: "Email",
     colSubjects: "Subjects",
     colStatus: "Status",
+    colCourses: "Courses",
     colActions: "Actions",
     statusActive: "Active",
     statusDisabled: "Disabled",
@@ -91,10 +113,21 @@ export const ADMIN_TEACHERS_COPY: Record<AppLanguage, AdminTeachersCopy> = {
     createBtn: "ගුරුවරයා එකතු කරන්න",
     emptyTitle: "තවම ගුරුවරුන් නැත",
     emptyDesc: "පාඨමාලා සෑදීමට ගුරුවරයෙකු එකතු කරන්න.",
+    noMatchesTitle: "පෙරහන්වලට ගැළපෙන ගුරුවරු නැත",
+    noMatchesDesc: "වෙනත් නමක්, විෂයක් හෝ තත්ත්වයක් උත්සාහ කරන්න.",
+    clearFiltersBtn: "පෙරහන් ඉවත් කරන්න",
+    clearSearch: "සෙවීම ඉවත් කරන්න",
+    searchPlaceholder: "නම, විද්‍යුත් තැපෑල හෝ විෂය අනුව සොයන්න…",
+    allBtn: "සියල්ල",
+    statTotal: "මුළු ගුරුවරු",
+    statActive: "සක්‍රිය",
+    statDisabled: "අක්‍රිය",
+    statSubjects: "ආවරණය වන විෂයයන්",
     colName: "නම",
     colEmail: "විද්‍යුත් තැපෑල",
     colSubjects: "විෂයයන්",
     colStatus: "තත්ත්වය",
+    colCourses: "පාඨමාලා",
     colActions: "ක්‍රියා",
     statusActive: "සක්‍රිය",
     statusDisabled: "අක්‍රිය",
@@ -132,10 +165,21 @@ export const ADMIN_TEACHERS_COPY: Record<AppLanguage, AdminTeachersCopy> = {
     createBtn: "ஆசிரியரைச் சேர்",
     emptyTitle: "இன்னும் ஆசிரியர்கள் இல்லை",
     emptyDesc: "பாடநெறிகள் உருவாக்க ஒரு ஆசிரியரைச் சேர்க்கவும்.",
+    noMatchesTitle: "வடிகட்டிகளுக்குப் பொருந்தும் ஆசிரியர்கள் இல்லை",
+    noMatchesDesc: "வேறு பெயர், பாடம் அல்லது நிலையை முயற்சிக்கவும்.",
+    clearFiltersBtn: "வடிகட்டிகளை அழி",
+    clearSearch: "தேடலை அழி",
+    searchPlaceholder: "பெயர், மின்னஞ்சல் அல்லது பாடம் மூலம் தேடுங்கள்…",
+    allBtn: "அனைத்தும்",
+    statTotal: "மொத்த ஆசிரியர்கள்",
+    statActive: "செயலில்",
+    statDisabled: "முடக்கப்பட்டது",
+    statSubjects: "உள்ளடங்கிய பாடங்கள்",
     colName: "பெயர்",
     colEmail: "மின்னஞ்சல்",
     colSubjects: "பாடங்கள்",
     colStatus: "நிலை",
+    colCourses: "பாடநெறிகள்",
     colActions: "செயல்கள்",
     statusActive: "செயலில்",
     statusDisabled: "முடக்கப்பட்டது",
@@ -147,7 +191,8 @@ export const ADMIN_TEACHERS_COPY: Record<AppLanguage, AdminTeachersCopy> = {
     nameLabel: "முழுப் பெயர்",
     emailLabel: "மின்னஞ்சல்",
     passwordLabel: "கடவுச்சொல்",
-    passwordHint: "குறைந்தது 8 எழுத்துகள். ஆசிரியர் /login இல் இதைப் பயன்படுத்துவார்.",
+    passwordHint:
+      "குறைந்தது 8 எழுத்துகள். ஆசிரியர் /login இல் இதைப் பயன்படுத்துவார்.",
     passwordEditHint: "தற்போதைய கடவுச்சொல்லை வைத்திருக்க காலியாக விடவும்.",
     subjectsLabel: "பாடங்கள்",
     subjectsHint: "காற்புள்ளியால் பிரிக்கவும், எ.கா. Science, Mathematics",
@@ -162,7 +207,8 @@ export const ADMIN_TEACHERS_COPY: Record<AppLanguage, AdminTeachersCopy> = {
     enabledToast: "ஆசிரியர் செயல்படுத்தப்பட்டார்",
     errorGeneric: "ஆசிரியரைச் சேமிக்க முடியவில்லை",
     hubTitle: "ஆசிரியர் பதிவேடு",
-    hubDesc: "பாடநெறி ஸ்டுடியோவுக்கான ஆசிரியர் கணக்குகளை உருவாக்கி நிர்வகிக்கவும்.",
+    hubDesc:
+      "பாடநெறி ஸ்டுடியோவுக்கான ஆசிரியர் கணக்குகளை உருவாக்கி நிர்வகிக்கவும்.",
     hubCta: "ஆசிரியர்களைத் திற",
     teacherCountLabel: "ஆசிரியர்கள்",
   },

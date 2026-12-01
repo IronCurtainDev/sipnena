@@ -2,9 +2,8 @@ import {
   ClipboardList,
   CreditCard,
   FileCheck2,
-  FolderTree,
   GraduationCap,
-  HelpCircle,
+  LayoutDashboard,
   MessageCircleQuestion,
   Library,
   ShieldCheck,
@@ -69,14 +68,9 @@ export const MOBILE_TABS_BY_ROLE: Record<DemoRole, PortalNavLink[]> = {
   ],
   admin: [
     {
-      to: "/admin/payments",
-      icon: ShieldCheck,
-      label: { en: "Slips", si: "රිසිට්", ta: "சீட்டு" },
-    },
-    {
-      to: "/admin/syllabus",
-      icon: FolderTree,
-      label: { en: "Syllabus", si: "නිර්දේශය", ta: "பாடத்திட்டம்" },
+      to: "/admin",
+      icon: LayoutDashboard,
+      label: { en: "Admin", si: "පරිපාලක", ta: "நிர்வாகம்" },
     },
     {
       to: "/admin/teachers",
@@ -84,9 +78,9 @@ export const MOBILE_TABS_BY_ROLE: Record<DemoRole, PortalNavLink[]> = {
       label: { en: "Teachers", si: "ගුරු", ta: "ஆசிரியர்" },
     },
     {
-      to: "/help",
-      icon: HelpCircle,
-      label: { en: "Policies", si: "නීති", ta: "கொள்கை" },
+      to: "/admin/students",
+      icon: Users,
+      label: { en: "Students", si: "සිසුන්", ta: "மாணவர்" },
     },
   ],
 };

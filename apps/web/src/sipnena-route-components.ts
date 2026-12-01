@@ -140,19 +140,14 @@ export const AiyoQuizPlayPage = lazyRouteComponent(
   "AiyoQuizPlayPage",
 );
 
-export const AdminPaymentsPage = lazyRouteComponent(
-  () => import("./routes/portals"),
-  "AdminPaymentsPage",
-);
-
-export const AdminSyllabusPage = lazyRouteComponent(
-  () => import("./routes/portals"),
-  "AdminSyllabusPage",
-);
-
 export const AdminTeachersPage = lazyRouteComponent(
   () => import("./routes/portals"),
   "AdminTeachersPage",
+);
+
+export const AdminStudentsPage = lazyRouteComponent(
+  () => import("./routes/portals"),
+  "AdminStudentsPage",
 );
 
 export const SearchPage = lazyRouteComponent(

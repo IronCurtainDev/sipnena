@@ -126,7 +126,7 @@ export function LandingFooter({
             </Link>
             <span>•</span>
             <Link
-              to="/admin/payments"
+              to="/admin"
               className="hover:text-[var(--sn-primary)] hover:underline"
             >
               {t.brandName === "සිප්නැණ"

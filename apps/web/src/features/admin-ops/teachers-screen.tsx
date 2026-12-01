@@ -1,5 +1,13 @@
 import { useState } from "react";
-import { Plus, UserPlus } from "lucide-react";
+import {
+  Ban,
+  BookOpen,
+  CheckCircle2,
+  GraduationCap,
+  Plus,
+  SearchX,
+  UserPlus,
+} from "lucide-react";
 import {
   createTeacher,
   setTeacherStatus,
@@ -9,47 +17,64 @@ import {
   TeacherMutationError,
 } from "@/data/courses";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
-import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import {
   parseSubjects,
   TeachersDialog,
   type TeacherFormValues,
 } from "./teachers-dialog";
+import { TeachersTable } from "./teachers-table";
+import { TeachersToolbar, type TeacherFilter } from "./teachers-toolbar";
 import { ADMIN_TEACHERS_COPY } from "./teachers-strings";
+import { AdminStatCard } from "./admin-stat-card";
 
 export function AdminTeachersScreen() {
-  const [lang, setLang] = useSipNenaLanguage();
+  // The admin area is English-only, regardless of the portal language.
+  const lang = "en" as const;
+  const setLang = () => {};
   const { store } = useCoursesStore();
   const { toast, showToast } = useToastMessage();
   const copy = ADMIN_TEACHERS_COPY[lang];
   const [dialog, setDialog] = useState<"create" | TeacherAccount | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [search, setSearch] = useState("");
+  const [filter, setFilter] = useState<TeacherFilter>("all");
+
+  const query = search.trim().toLowerCase();
+  const visible = store.teachers.filter((teacher) => {
+    if (filter !== "all" && teacher.status !== filter) return false;
+    if (!query) return true;
+    return (
+      teacher.name.toLowerCase().includes(query) ||
+      teacher.email.toLowerCase().includes(query) ||
+      teacher.subjects.some((subject) => subject.toLowerCase().includes(query))
+    );
+  });
+  const activeCount = store.teachers.filter(
+    (t) => t.status === "active",
+  ).length;
+  const subjectCount = new Set(store.teachers.flatMap((t) => t.subjects)).size;
+  const courseCounts = new Map<string, number>();
+  for (const course of store.courses) {
+    courseCounts.set(
+      course.teacherId,
+      (courseCounts.get(course.teacherId) ?? 0) + 1,
+    );
+  }
+  const filtering = query.length > 0 || filter !== "all";
 
   const handleSave = (values: TeacherFormValues) => {
     setError(null);
     try {
       const subjects = parseSubjects(values.subjects);
       if (dialog === "create") {
-        createTeacher({
-          name: values.name,
-          email: values.email,
-          password: values.password,
-          subjects,
-          bio: values.bio,
-          phone: values.phone,
-          avatarInitials: values.avatarInitials,
-        });
+        createTeacher({ ...values, subjects });
         showToast(copy.createdToast);
       } else if (dialog) {
         updateTeacher(dialog.id, {
-          name: values.name,
-          email: values.email,
-          password: values.password || undefined,
+          ...values,
           subjects,
-          bio: values.bio,
-          phone: values.phone,
-          avatarInitials: values.avatarInitials,
+          password: values.password || undefined,
         });
         showToast(copy.updatedToast);
       }
@@ -80,7 +105,7 @@ export function AdminTeachersScreen() {
           <h2 className="text-xl font-extrabold text-[var(--sn-text-main)]">
             {copy.heading}
           </h2>
-          <p className="mt-1 text-sm text-[var(--sn-text-secondary)]">
+          <p className="mt-1 max-w-2xl text-sm text-[var(--sn-text-secondary)]">
             {copy.sub}
           </p>
         </div>
@@ -98,84 +123,88 @@ export function AdminTeachersScreen() {
         </button>
       </section>
 
+      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <AdminStatCard
+          icon={GraduationCap}
+          label={copy.statTotal}
+          value={store.teachers.length}
+          tone="bg-[#0B3B3C] text-amber-300"
+        />
+        <AdminStatCard
+          icon={CheckCircle2}
+          label={copy.statActive}
+          value={activeCount}
+          tone="bg-emerald-100 text-emerald-800"
+        />
+        <AdminStatCard
+          icon={Ban}
+          label={copy.statDisabled}
+          value={store.teachers.length - activeCount}
+          tone="bg-slate-200 text-slate-700"
+        />
+        <AdminStatCard
+          icon={BookOpen}
+          label={copy.statSubjects}
+          value={subjectCount}
+          tone="bg-sky-100 text-sky-800"
+        />
+      </section>
+
+      <TeachersToolbar
+        copy={copy}
+        search={search}
+        filter={filter}
+        onSearch={setSearch}
+        onFilter={setFilter}
+        onReset={() => {
+          setSearch("");
+          setFilter("all");
+        }}
+      />
+
       {store.teachers.length === 0 ? (
-        <section className="rounded-3xl border border-dashed border-slate-300 bg-white p-8 text-center">
-          <UserPlus className="mx-auto h-10 w-10 text-slate-400" />
-          <h3 className="mt-3 text-lg font-extrabold">{copy.emptyTitle}</h3>
+        <section className="rounded-3xl border border-dashed border-[var(--sn-border)] bg-[var(--sn-surface)] p-8 text-center">
+          <UserPlus className="mx-auto h-10 w-10 text-[var(--sn-text-muted)]" />
+          <h3 className="mt-3 text-lg font-extrabold text-[var(--sn-text-main)]">
+            {copy.emptyTitle}
+          </h3>
           <p className="mt-1 text-sm text-[var(--sn-text-secondary)]">
             {copy.emptyDesc}
           </p>
         </section>
-      ) : (
-        <section className="overflow-x-auto rounded-3xl border border-slate-300 bg-white shadow-xs">
-          <table className="min-w-full text-left text-sm">
-            <thead className="border-b border-slate-200 bg-slate-50 text-xs font-bold uppercase tracking-wide text-slate-600">
-              <tr>
-                <th className="px-4 py-3">{copy.colName}</th>
-                <th className="px-4 py-3">{copy.colEmail}</th>
-                <th className="px-4 py-3">{copy.colSubjects}</th>
-                <th className="px-4 py-3">{copy.colStatus}</th>
-                <th className="px-4 py-3">{copy.colActions}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {store.teachers.map((teacher) => (
-                <tr
-                  key={teacher.id}
-                  className="border-b border-slate-100 last:border-0"
-                  data-testid={`admin-teacher-row-${teacher.id}`}
-                >
-                  <td className="px-4 py-3 font-semibold">
-                    <span className="mr-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-900 text-xs font-bold text-amber-300">
-                      {teacher.avatarInitials}
-                    </span>
-                    {teacher.name}
-                  </td>
-                  <td className="px-4 py-3">{teacher.email}</td>
-                  <td className="px-4 py-3">
-                    {teacher.subjects.join(", ") || "—"}
-                  </td>
-                  <td className="px-4 py-3">
-                    <span
-                      className={`rounded-full px-2.5 py-1 text-xs font-bold ${
-                        teacher.status === "active"
-                          ? "bg-emerald-100 text-emerald-900"
-                          : "bg-slate-200 text-slate-700"
-                      }`}
-                    >
-                      {teacher.status === "active"
-                        ? copy.statusActive
-                        : copy.statusDisabled}
-                    </span>
-                  </td>
-                  <td className="px-4 py-3">
-                    <div className="flex flex-wrap gap-2">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setError(null);
-                          setDialog(teacher);
-                        }}
-                        className="min-h-10 rounded-xl border border-slate-300 px-3 text-xs font-bold"
-                      >
-                        {copy.editBtn}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => toggleStatus(teacher)}
-                        className="min-h-10 rounded-xl border border-slate-300 px-3 text-xs font-bold"
-                      >
-                        {teacher.status === "active"
-                          ? copy.disableBtn
-                          : copy.enableBtn}
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+      ) : visible.length === 0 ? (
+        <section className="rounded-3xl border border-dashed border-[var(--sn-border)] bg-[var(--sn-surface)] p-8 text-center">
+          <SearchX className="mx-auto h-10 w-10 text-[var(--sn-text-muted)]" />
+          <h3 className="mt-3 text-lg font-extrabold text-[var(--sn-text-main)]">
+            {copy.noMatchesTitle}
+          </h3>
+          <p className="mt-1 text-sm text-[var(--sn-text-secondary)]">
+            {copy.noMatchesDesc}
+          </p>
+          {filtering ? (
+            <button
+              type="button"
+              onClick={() => {
+                setSearch("");
+                setFilter("all");
+              }}
+              className="mt-4 inline-flex min-h-11 items-center rounded-xl border border-[var(--sn-border)] px-4 text-sm font-bold"
+            >
+              {copy.clearFiltersBtn}
+            </button>
+          ) : null}
         </section>
+      ) : (
+        <TeachersTable
+          copy={copy}
+          teachers={visible}
+          courseCounts={courseCounts}
+          onEdit={(teacher) => {
+            setError(null);
+            setDialog(teacher);
+          }}
+          onToggleStatus={toggleStatus}
+        />
       )}
 
       {dialog ? (

@@ -12,9 +12,8 @@ import { TeacherDoubtsScreen } from "@/features/teacher/doubts-screen";
 import { TeacherQuizzesScreen } from "@/features/teacher/quizzes-screen";
 import { TeacherExamPrepScreen } from "@/features/exam-prep/teacher-screen";
 import { TeacherScheduleScreen } from "@/features/teacher/schedule-screen";
-import { AdminPaymentsScreen } from "@/features/admin-ops/payments-screen";
-import { AdminSyllabusScreen } from "@/features/admin-ops/syllabus-screen";
 import { AdminTeachersScreen } from "@/features/admin-ops/teachers-screen";
+import { AdminStudentsScreen } from "@/features/admin-ops/students-screen";
 import { TeacherProfileScreen } from "@/features/teacher/profile-screen";
 
 export function PaymentStatusPage() {
@@ -77,16 +76,12 @@ export function TeacherSchedulePage() {
   return <TeacherScheduleScreen />;
 }
 
-export function AdminPaymentsPage() {
-  return <AdminPaymentsScreen />;
-}
-
-export function AdminSyllabusPage() {
-  return <AdminSyllabusScreen />;
-}
-
 export function AdminTeachersPage() {
   return <AdminTeachersScreen />;
+}
+
+export function AdminStudentsPage() {
+  return <AdminStudentsScreen />;
 }
 
 export function TeacherProfilePage() {
