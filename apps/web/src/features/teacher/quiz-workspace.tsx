@@ -127,7 +127,11 @@ export function QuizWorkspace({
 
   const handleImportJson = (
     quizzes: ParsedQuizPayload[],
-    placement: { courseId: string; sectionId: string; statusOverride?: PublishStatus },
+    placement: {
+      courseId: string;
+      sectionId: string;
+      statusOverride?: PublishStatus;
+    },
   ) => {
     const baseTime = Date.now();
     quizzes.forEach((item, qi) => {
@@ -168,7 +172,9 @@ export function QuizWorkspace({
       }
     });
     backToList();
-    showToast(`Imported ${quizzes.length} quiz${quizzes.length > 1 ? "zes" : ""} from JSON`);
+    showToast(
+      `Imported ${quizzes.length} quiz${quizzes.length > 1 ? "zes" : ""} from JSON`,
+    );
   };
 
   const exportQuiz = (quiz: Quiz) => {

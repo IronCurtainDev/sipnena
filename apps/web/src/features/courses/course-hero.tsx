@@ -1,47 +1,75 @@
-import { useNavigate } from "@tanstack/react-router";
-import { BookOpen, ChevronRight } from "lucide-react";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { BookOpen, ChevronRight, LogIn } from "lucide-react";
+import type { AppLanguage } from "@/lib/language";
+import { CATALOG_EXTRA_COPY } from "./catalog-copy";
 import type { CourseStrings } from "./strings.types";
 
 interface CourseHeroProps {
+  lang: AppLanguage;
   t: CourseStrings;
   courseCount: number;
+  unlockedCount: number;
+  pendingCount: number;
+  studentSignedIn: boolean;
 }
 
-export function CourseHero({ t, courseCount }: CourseHeroProps) {
+export function CourseHero({
+  lang,
+  t,
+  courseCount,
+  unlockedCount,
+  pendingCount,
+  studentSignedIn,
+}: CourseHeroProps) {
+  const extra = CATALOG_EXTRA_COPY[lang];
   return (
     <section
       aria-label={t.breadcrumbCurrent}
-      className="flex items-center gap-4 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-4 py-4 sm:px-5"
+      className="flex flex-col gap-4 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-cream)] px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5"
     >
-      <span
-        aria-hidden="true"
-        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--sn-olive)] text-[var(--sn-primary)]"
-      >
-        <BookOpen className="h-6 w-6" />
-      </span>
-      <div className="min-w-0 space-y-0.5">
-        <h1 className="text-xl font-bold leading-normal text-[var(--sn-text-main)] sm:text-2xl">
-          {t.breadcrumbCurrent}
-        </h1>
-        <p className="text-base text-[var(--sn-text-secondary)]">
-          {courseCount}{" "}
-          {courseCount === 1 ? t.courseSingularWord : t.coursesWord}
-        </p>
+      <div className="flex items-start gap-4">
+        <span
+          aria-hidden="true"
+          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--sn-olive)] text-[var(--sn-primary)]"
+        >
+          <BookOpen className="h-6 w-6" />
+        </span>
+        <div className="min-w-0 space-y-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="text-xl font-extrabold leading-normal text-[var(--sn-text-main)] sm:text-2xl">
+              {t.breadcrumbCurrent}
+            </h1>
+            <span className="rounded-full border border-[var(--sn-border)] bg-[var(--sn-surface)] px-2.5 py-0.5 text-xs font-bold text-[var(--sn-primary)]">
+              {courseCount}{" "}
+              {courseCount === 1 ? t.courseSingularWord : t.coursesWord}
+            </span>
+          </div>
+          <p className="text-sm text-[var(--sn-text-secondary)] sm:text-base">
+            {studentSignedIn
+              ? extra.heroSummarySignedIn(unlockedCount, pendingCount)
+              : extra.heroSummarySignedOut}
+          </p>
+        </div>
       </div>
+
+      {!studentSignedIn ? (
+        <Link
+          to="/login"
+          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--sn-primary)] px-4 text-sm font-bold text-white hover:bg-[var(--sn-primary-hover)]"
+        >
+          <LogIn className="h-4 w-4" />
+          <span>{extra.signInToAskBtn}</span>
+        </Link>
+      ) : null}
     </section>
   );
 }
 
 interface BreadcrumbTrustRowProps {
   t: CourseStrings;
-  isZeroResults: boolean;
-  onResetFilters: () => void;
 }
 
-export function BreadcrumbTrustRow({
-  t,
-  onResetFilters,
-}: BreadcrumbTrustRowProps) {
+export function BreadcrumbTrustRow({ t }: BreadcrumbTrustRowProps) {
   const navigate = useNavigate();
 
   return (
@@ -51,10 +79,7 @@ export function BreadcrumbTrustRow({
     >
       <button
         type="button"
-        onClick={() => {
-          onResetFilters();
-          void navigate({ to: "/home" });
-        }}
+        onClick={() => void navigate({ to: "/home" })}
         className="min-h-[44px] rounded-lg px-2 font-medium text-[var(--sn-text-secondary)] transition hover:text-[var(--sn-text-main)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)]"
       >
         {t.breadcrumbRoot}

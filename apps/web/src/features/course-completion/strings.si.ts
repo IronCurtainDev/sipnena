@@ -11,7 +11,7 @@ export const SI_COMPLETION_STRINGS: CompletionStrings = {
     "ඔබ පාඩම් 12 ම, කිරණ සටහන් ප්‍රායෝගික ක්‍රියාකාරකම් සහ සියලු පරීක්ෂණ සාර්ථකව නිම කළා. විශිෂ්ට ජයග්‍රහණයක්!",
   statCompletedNum: "12/12",
   statCompletedLabel: "සම්පූර්ණයි",
-  statNieBadge: "ජාතික අධ්‍යාපන ආයතන (NIE)",
+  statNieBadge: "පාසල් විෂය නිර්දේශ",
   statNieLabel: "විෂය නිර්දේශය",
   statCertReady: "සූදානම්",
   statCertLabel: "සහතිකය",
@@ -25,7 +25,7 @@ export const SI_COMPLETION_STRINGS: CompletionStrings = {
   certificateIssuedTo: "මෙයින් සහතික කරනුයේ,",
   studentName: "කසුන් දේවප්‍රිය (8 ශ්‍රේණිය)",
   certificateSubtitle:
-    "ජාතික අධ්‍යාපන ආයතන (NIE) නිර්දේශිත 8 ශ්‍රේණියේ විද්‍යාව: ආලෝකය, පරාවර්තනය සහ ගෝලීය දර්පණ සියලු මොඩියුල සාර්ථකව නිම කර ඇති බවයි.",
+    "පාසල් විෂය නිර්දේශ නිර්දේශිත 8 ශ්‍රේණියේ විද්‍යාව: ආලෝකය, පරාවර්තනය සහ ගෝලීය දර්පණ සියලු මොඩියුල සාර්ථකව නිම කර ඇති බවයි.",
   certDownloadPdf: "සහතිකය PDF ලෙස බාගත කරන්න",
   certClose: "වසන්න",
   ratingModalTitle: "පාඨමාලාව ගැන ඔබේ අදහස",

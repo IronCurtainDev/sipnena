@@ -1,9 +1,6 @@
 import { AIYO_GRADES, type AiyoGrade } from "@repo/contracts";
 import { Search, X } from "lucide-react";
-import {
-  type AudienceFilter,
-  subjectsForFilter,
-} from "./catalogue";
+import { type AudienceFilter, subjectsForFilter } from "./catalogue";
 import type { AiyoCopy } from "./strings";
 import type { AiyoStudioCopy } from "./studio-strings";
 import type { AiyoSubject } from "./types";

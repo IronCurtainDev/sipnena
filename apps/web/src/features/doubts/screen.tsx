@@ -8,6 +8,11 @@ import {
   MessageCirclePlus,
   ThumbsUp,
 } from "lucide-react";
+import {
+  resolveActiveStudentId,
+  studentHasCourseAccess,
+  useCoursesStore,
+} from "@/data/courses";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
@@ -25,10 +30,16 @@ export function DoubtsAndQaScreen({
   courseScoped?: boolean;
 }) {
   const { courseId } = useParams({ strict: false });
+  const { store } = useCoursesStore();
   const [lang, setLang] = useSipNenaLanguage();
   const { state, addDoubt, upvoteDoubt } = usePrototypeState();
   const { toast, showToast } = useToastMessage();
   const copy = DOUBTS_COPY[lang];
+  const studentId = resolveActiveStudentId(store.activeStudentId);
+  const courseAccessDenied =
+    courseScoped &&
+    Boolean(courseId) &&
+    !studentHasCourseAccess(store, String(courseId), studentId);
 
   const [subject, setSubject] = useState("All");
   const [statusFilter, setStatusFilter] = useState<
@@ -45,6 +56,33 @@ export function DoubtsAndQaScreen({
       }),
     [state.doubts, statusFilter, subject],
   );
+
+  if (courseAccessDenied) {
+    return (
+      <SipNenaPortalShell
+        lang={lang}
+        onLanguageChange={setLang}
+        title={copy.courseQaTitle}
+        roleOverride="student"
+      >
+        <div className="rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-8 text-center">
+          <h2 className="text-lg font-extrabold text-[var(--sn-text-main)]">
+            Course Access Required
+          </h2>
+          <p className="mt-2 text-sm text-[var(--sn-text-secondary)]">
+            Only students granted permission by their teacher can view course
+            Q&amp;A.
+          </p>
+          <Link
+            to="/courses"
+            className="mt-4 inline-flex min-h-[44px] items-center rounded-xl bg-[var(--sn-primary)] px-5 text-sm font-bold text-white"
+          >
+            Back to My Courses
+          </Link>
+        </div>
+      </SipNenaPortalShell>
+    );
+  }
 
   return (
     <SipNenaPortalShell
@@ -139,6 +177,7 @@ export function DoubtsAndQaScreen({
       <div className="space-y-4">
         {filteredDoubts.map((d) => {
           const text = localizeDoubt(d, lang);
+
           return (
             <article
               key={d.id}

@@ -17,7 +17,6 @@ interface SettingsListProps {
   currentGrade: string;
   onOpenGradeDialog: () => void;
   onOpenPasswordDialog: () => void;
-  onOpenReceiptsDialog: () => void;
   onOpenHelpDialog: () => void;
 }
 
@@ -28,7 +27,6 @@ export function SettingsList({
   currentGrade,
   onOpenGradeDialog,
   onOpenPasswordDialog,
-  onOpenReceiptsDialog,
   onOpenHelpDialog,
 }: SettingsListProps) {
   return (
@@ -106,33 +104,6 @@ export function SettingsList({
           </div>
         </div>
         <ChevronRight className="h-4 w-4 text-slate-400" />
-      </button>
-
-      {/* Setting 4: My Receipts */}
-      <button
-        type="button"
-        onClick={onOpenReceiptsDialog}
-        className="flex w-full items-center justify-between p-4 text-left transition hover:bg-[var(--sn-surface-muted)] active:bg-slate-100"
-      >
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
-            <Receipt className="h-5 w-5" />
-          </div>
-          <div>
-            <h4 className="text-xs font-bold text-[var(--sn-text-main)] sm:text-sm">
-              {strings.settingReceiptsTitle}
-            </h4>
-            <p className="text-xs text-[var(--sn-text-muted)]">
-              {strings.settingReceiptsSub}
-            </p>
-          </div>
-        </div>
-        <div className="flex items-center gap-1">
-          <span className="rounded-full bg-[var(--sn-surface-selected)] px-2 py-0.5 text-xs font-bold text-[var(--sn-primary)]">
-            {strings.receiptsPaidBadge}
-          </span>
-          <ChevronRight className="h-4 w-4 text-slate-400" />
-        </div>
       </button>
 
       {/* Setting 5: Help & Support */}

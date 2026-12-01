@@ -3,9 +3,7 @@ import {
   BarChart3,
   Bell,
   Bookmark,
-  CreditCard,
   Download,
-  FileCheck2,
   FileText,
   GraduationCap,
   HelpCircle,
@@ -32,24 +30,6 @@ const PROFILE_LINKS: Array<{
     to: "/select-medium",
     label: { en: "Study Medium", si: "අධ්‍යයන මාධ්‍යය", ta: "கற்கும் ஊடகம்" },
     icon: Languages,
-  },
-  {
-    to: "/billing",
-    label: {
-      en: "Class Cards & Billing",
-      si: "පන්ති කාඩ්පත් සහ බිල්පත්",
-      ta: "வகுப்பு அட்டைகள்",
-    },
-    icon: CreditCard,
-  },
-  {
-    to: "/payment-status",
-    label: {
-      en: "Bank Slip Status",
-      si: "බැංකු රිසිට් තත්ත්වය",
-      ta: "வங்கிச் சீட்டு நிலை",
-    },
-    icon: FileCheck2,
   },
   {
     to: "/progress",
@@ -161,16 +141,6 @@ export function ProfileQuickLinks({ lang }: { lang: AppLanguage }) {
             : lang === "ta"
               ? "தனியுரிமைக் கொள்கை"
               : "Privacy Policy"}
-        </Link>
-        <Link
-          to="/refund-policy"
-          className="hover:text-[var(--sn-primary)] hover:underline"
-        >
-          {lang === "si"
-            ? "මුදල් ආපසු ගෙවීමේ ප්‍රතිපත්තිය"
-            : lang === "ta"
-              ? "பணம் திரும்பப் பெறும் கொள்கை"
-              : "Refund Policy"}
         </Link>
       </div>
     </section>

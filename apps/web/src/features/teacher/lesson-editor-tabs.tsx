@@ -129,16 +129,6 @@ export function LessonEditorTabs({
           </label>
         ) : null}
 
-        <label className="flex min-h-12 cursor-pointer items-center gap-2 text-sm font-bold">
-          <input
-            type="checkbox"
-            checked={Boolean(draft.isFreePreview)}
-            onChange={(e) => onPatch({ isFreePreview: e.target.checked })}
-            className="h-4 w-4"
-          />
-          <span>Free preview lesson</span>
-        </label>
-
         {draft.kind === "assignment" ? (
           <div className="space-y-3 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] p-4">
             <label className="block space-y-1 text-sm font-bold">

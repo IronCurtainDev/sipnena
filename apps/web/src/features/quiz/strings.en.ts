@@ -68,7 +68,7 @@ export const EN_QUIZ_STRINGS: QuizStrings = {
   expect4Title: "Stress-free learning format",
   expect4Desc:
     "Mistakes are treated as learning checkpoints. No countdown clocks or penalty deductions.",
-  syllabusSyncTitle: "NIE Sri Lanka Syllabus Sync",
+  syllabusSyncTitle: "School Sri Lanka Syllabus Sync",
   syllabusSyncDesc:
     "National Institute of Education Grade 8 General Science Competency Standards 14.1 & 14.2",
   readyPrompt: "Ready to begin?",

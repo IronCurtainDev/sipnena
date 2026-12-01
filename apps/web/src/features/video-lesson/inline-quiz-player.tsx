@@ -6,7 +6,7 @@ import type { QuizQuestion } from "../quiz/types";
 import { scorePlayableQuiz } from "./course-lesson-model";
 import { QuestionBreakdown } from "../quiz/question-breakdown";
 import { QuestionCard } from "../quiz/question-card";
-import { MOCK_FAIL_RESULT, MOCK_PASS_RESULT } from "../quiz/result-mock-data";
+import { MOCK_FAIL_RESULT } from "../quiz/result-mock-data";
 import { QUIZ_RESULT_STRINGS } from "../quiz/result-strings";
 import type { QuizResultSummary } from "../quiz/result-types";
 import { ScoreMeter } from "../quiz/score-meter";
@@ -41,7 +41,6 @@ export function InlineQuizPlayer({
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [isChecked, setIsChecked] = useState(false);
-  const [isPassed, setIsPassed] = useState(false);
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [scoredResult, setScoredResult] = useState<QuizResultSummary | null>(
     null,
@@ -56,8 +55,7 @@ export function InlineQuizPlayer({
       <p className="text-base text-[var(--sn-text-secondary)]">{introTitle}</p>
     );
   }
-  const result: QuizResultSummary =
-    scoredResult ?? (isPassed ? MOCK_PASS_RESULT : MOCK_FAIL_RESULT);
+  const result: QuizResultSummary = scoredResult ?? MOCK_FAIL_RESULT;
 
   const handleSelectOption = (id: string) => {
     if (!isChecked) setSelectedOption(id);
@@ -86,17 +84,14 @@ export function InlineQuizPlayer({
       setIsChecked(false);
       return;
     }
-    if (questions) {
-      const scored = scorePlayableQuiz(bank, nextAnswers);
-      setScoredResult(scored);
-      onQuizCompleted?.(scored, nextAnswers);
-    }
+    const scored = scorePlayableQuiz(bank, nextAnswers);
+    setScoredResult(scored);
+    onQuizCompleted?.(scored, nextAnswers);
     setStep("result");
     onToast("Quiz finished.");
   };
 
   const handleTryAgain = () => {
-    if (!questions) setIsPassed(!isPassed);
     setScoredResult(null);
     setAnswers({});
     setStep("questions");
@@ -110,22 +105,11 @@ export function InlineQuizPlayer({
       <div className="space-y-5 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-6 sm:p-8">
         <div className="space-y-2">
           <p className="text-sm font-semibold text-[var(--sn-primary)]">
-            {questions
-              ? `${bank.length}`
-              : "Short section quiz · 10 questions · about 15 minutes"}
+            {`${bank.length} questions`}
           </p>
           <h2 className="text-2xl font-bold text-[var(--sn-text-main)]">
-            {introTitle ??
-              (quizId === "quiz-sec1"
-                ? "Section 1: Plane mirrors & rays"
-                : "Section 2: Curved mirrors & focus")}
+            {introTitle ?? "Section Quiz"}
           </h2>
-          {questions ? null : (
-            <p className="text-base leading-relaxed text-[var(--sn-text-secondary)]">
-              Check what you learned before the next videos. Pass with 6 out of
-              10. You can try again anytime.
-            </p>
-          )}
         </div>
 
         <button

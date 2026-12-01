@@ -79,11 +79,17 @@ export function TeacherPaperForm({
           onChange={(e) => setForm({ subject: e.target.value })}
           className={fieldClass}
         >
-          {["Mathematics", "Science", "English", "ICT", "History", "Sinhala", "Tamil"].map(
-            (s) => (
-              <option key={s}>{s}</option>
-            ),
-          )}
+          {[
+            "Mathematics",
+            "Science",
+            "English",
+            "ICT",
+            "History",
+            "Sinhala",
+            "Tamil",
+          ].map((s) => (
+            <option key={s}>{s}</option>
+          ))}
         </select>
         <select
           value={form.medium}

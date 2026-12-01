@@ -24,7 +24,7 @@ export const COURSES_STRINGS_TA: CourseStrings = {
   mobileSubjectSub: "Science • பொது விஞ்ஞானம்",
   mobileUnitsBadge: "4 அலகுகள்",
   subjectHeroDesc:
-    "சிங்களம், தமிழ் மற்றும் ஆங்கில மொழி மூல மாணவர்களுக்கான தேசிய கல்வி நிறுவக (NIE) பாடத்திட்டப் பாடங்கள், ஆய்வுகூடப் பரிசோதனைகள் மற்றும் தவணைப் பரீட்சை மீள்பார்வை.",
+    "சிங்களம், தமிழ் மற்றும் ஆங்கில மொழி மூல மாணவர்களுக்கான பள்ளி பாடத்திட்டப் பாடங்கள், ஆய்வுகூடப் பரிசோதனைகள் மற்றும் தவணைப் பரீட்சை மீள்பார்வை.",
   totalAvailableLabel: "மொத்த அலகுகள்",
   totalAvailableValue: "28 அலகுகள்",
   termExamFocusLabel: "தவணைப் பரீட்சை நோக்கு",
@@ -89,7 +89,7 @@ export const COURSES_STRINGS_TA: CourseStrings = {
   govAlignedMobileDesc:
     "அனைத்துப் பாடங்களும் 1, 2 மற்றும் 3ஆம் தவணைகளுக்கான இலங்கை பாடசாலைப் பாடத்திட்டத்திற்கு அமைவாக உள்ளன.",
   sidebarGovTitle: "அரச பாடத்திட்டத்திற்கு ஏற்றது",
-  sidebarGovSub: "தேசிய கல்வி நிறுவகம் (NIE)",
+  sidebarGovSub: "தேசிய கல்வி நிறுவகம் (School)",
   sidebarGovDesc:
     "அனைத்துப் பாடங்களும் தரம் {grade} பாடசாலைப் பாடத்திட்டத்திற்கு ஏற்ப தவணைப் பரீட்சைகளுக்குத் தயாராக வடிவமைக்கப்பட்டுள்ளன.",
   curriculumYearLabel: "பாடத்திட்ட ஆண்டு:",

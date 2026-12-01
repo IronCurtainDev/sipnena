@@ -203,7 +203,8 @@ export const TEACHER_COPY: Record<AppLanguage, TeacherCopy> = {
     promptPlaceholder: "முதல் வினாவை எழுதுக...",
     optionPrefix: "தெரிவு",
     markCorrectPrefix: "சரியான விடை:",
-    explanationPlaceholder: "மாணவர் பதிலளித்த பின் காட்டப்படும் சுருக்கக் குறிப்பு...",
+    explanationPlaceholder:
+      "மாணவர் பதிலளித்த பின் காட்டப்படும் சுருக்கக் குறிப்பு...",
     publishQuizBtn: "சேமித்து வெளியிடு",
     saveDraftBtn: "வரைவைச் சேமி",
     createQuizBtn: "புதிய வினாடி",
@@ -236,5 +237,3 @@ export const TEACHER_COPY: Record<AppLanguage, TeacherCopy> = {
     replySentToast: "ஆசிரியர் பதில் அனுப்பப்பட்டது! /doubts இல் காணலாம்.",
   },
 };
-
-export { SEEDED_QUIZ_PROMPTS } from "./seeded-quiz-prompts";

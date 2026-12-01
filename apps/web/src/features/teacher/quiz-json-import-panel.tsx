@@ -1,5 +1,11 @@
 import { useMemo, useRef, useState } from "react";
-import { CheckCircle2, Copy, FileJson, Upload, AlertTriangle } from "lucide-react";
+import {
+  CheckCircle2,
+  Copy,
+  FileJson,
+  Upload,
+  AlertTriangle,
+} from "lucide-react";
 import {
   pickLocalized,
   type Course,
@@ -19,7 +25,11 @@ interface QuizJsonImportPanelProps {
   sections: Unit[];
   onImport: (
     quizzes: ParsedQuizPayload[],
-    placement: { courseId: string; sectionId: string; statusOverride?: PublishStatus },
+    placement: {
+      courseId: string;
+      sectionId: string;
+      statusOverride?: PublishStatus;
+    },
   ) => void;
   onCancel: () => void;
 }
@@ -34,7 +44,9 @@ export function QuizJsonImportPanel({
   const [rawJson, setRawJson] = useState(SAMPLE_QUIZ_JSON);
   const [courseId, setCourseId] = useState(courses[0]?.id ?? "");
   const [sectionId, setSectionId] = useState("");
-  const [statusOverride, setStatusOverride] = useState<"json" | PublishStatus>("json");
+  const [statusOverride, setStatusOverride] = useState<"json" | PublishStatus>(
+    "json",
+  );
   const [copied, setCopied] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -79,12 +91,15 @@ export function QuizJsonImportPanel({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="flex items-center gap-2 text-lg font-extrabold text-[var(--sn-text-main)]">
-            <FileJson className="h-5 w-5 text-[var(--sn-primary)]" aria-hidden="true" />
+            <FileJson
+              className="h-5 w-5 text-[var(--sn-primary)]"
+              aria-hidden="true"
+            />
             Import Quiz from JSON
           </h2>
           <p className="mt-1 text-sm text-[var(--sn-text-secondary)]">
-            Paste JSON or upload a <code>.json</code> file to auto-generate a full quiz with all
-            questions in local storage.
+            Paste JSON or upload a <code>.json</code> file to auto-generate a
+            full quiz with all questions in local storage.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -161,7 +176,9 @@ export function QuizJsonImportPanel({
           <span className="mb-1 block">Publish status</span>
           <select
             value={statusOverride}
-            onChange={(e) => setStatusOverride(e.target.value as "json" | PublishStatus)}
+            onChange={(e) =>
+              setStatusOverride(e.target.value as "json" | PublishStatus)
+            }
             className="min-h-11 w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 text-sm font-semibold text-[var(--sn-text-main)]"
           >
             <option value="json">Use status from JSON</option>
@@ -187,13 +204,15 @@ export function QuizJsonImportPanel({
             <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
             Ready to import {parsed.quizzes.length} quiz
             {parsed.quizzes.length > 1 ? "zes" : ""} (
-            {parsed.quizzes.reduce((sum, q) => sum + q.questions.length, 0)} questions total)
+            {parsed.quizzes.reduce((sum, q) => sum + q.questions.length, 0)}{" "}
+            questions total)
           </p>
           <ul className="mt-2 space-y-1 text-xs text-[var(--sn-text-secondary)]">
             {parsed.quizzes.map((q, idx) => (
               <li key={idx}>
-                • <strong>{pickLocalized(q.title, lang)}</strong> — {q.subject}, Grade {q.grade} (
-                {q.questions.length} questions, pass mark {q.passMark})
+                • <strong>{pickLocalized(q.title, lang)}</strong> — {q.subject},
+                Grade {q.grade} ({q.questions.length} questions, pass mark{" "}
+                {q.passMark})
               </li>
             ))}
           </ul>

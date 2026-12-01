@@ -33,16 +33,16 @@ export function AssignmentCreateForm({
   onCancel,
 }: AssignmentCreateFormProps) {
   const t = CREATE_ASSIGNMENT_COPY[lang];
-  const paidCourses = courses.filter((c) => !c.isFree && Boolean(c.grade));
+  const gradeEligibleCourses = courses.filter((c) => Boolean(c.grade));
   const defaultGrade: Grade | "all" =
     initialGrade !== "all"
       ? initialGrade
-      : (paidCourses[0]?.grade ?? ASSIGNMENT_GRADES[2]!);
+      : (gradeEligibleCourses[0]?.grade ?? ASSIGNMENT_GRADES[2]!);
   const [grade, setGrade] = useState<Grade | "all">(defaultGrade);
   const gradeCourses =
     grade === "all"
-      ? paidCourses
-      : paidCourses.filter((c) => c.grade === grade);
+      ? gradeEligibleCourses
+      : gradeEligibleCourses.filter((c) => c.grade === grade);
   const [courseId, setCourseId] = useState(gradeCourses[0]?.id ?? "");
   const courseUnits = units
     .filter((u) => u.courseId === courseId)
@@ -62,8 +62,8 @@ export function AssignmentCreateForm({
     setGrade(nextGrade);
     const nextCourses =
       nextGrade === "all"
-        ? paidCourses
-        : paidCourses.filter((c) => c.grade === nextGrade);
+        ? gradeEligibleCourses
+        : gradeEligibleCourses.filter((c) => c.grade === nextGrade);
     const nextCourseId = nextCourses[0]?.id ?? "";
     setCourseId(nextCourseId);
     const firstUnit = units
@@ -72,7 +72,7 @@ export function AssignmentCreateForm({
     setUnitId(firstUnit?.id ?? "");
   };
 
-  if (paidCourses.length === 0) {
+  if (gradeEligibleCourses.length === 0) {
     return (
       <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm font-semibold text-amber-950">
         {t.noCourses}

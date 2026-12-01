@@ -11,13 +11,9 @@ interface NewCourseDetailsFieldsProps {
   subject: string;
   titleText: string;
   descText: string;
-  isFree: boolean;
-  priceLkr: string;
   coverImageUrl?: string;
   onTitleChange: (value: string) => void;
   onDescChange: (value: string) => void;
-  onFreeChange: (isFree: boolean) => void;
-  onPriceChange: (value: string) => void;
   onCoverChange: (value: string | undefined) => void;
 }
 
@@ -28,13 +24,9 @@ export function NewCourseDetailsFields({
   subject,
   titleText,
   descText,
-  isFree,
-  priceLkr,
   coverImageUrl,
   onTitleChange,
   onDescChange,
-  onFreeChange,
-  onPriceChange,
   onCoverChange,
 }: NewCourseDetailsFieldsProps) {
   return (
@@ -58,35 +50,6 @@ export function NewCourseDetailsFields({
           className="w-full rounded-xl border border-[var(--sn-border)] p-3 text-base"
         />
       </label>
-      <div className="grid grid-cols-2 gap-3">
-        <label className="flex min-h-12 cursor-pointer items-center gap-2 rounded-xl border border-[var(--sn-border)] px-3 text-sm font-bold">
-          <input
-            type="radio"
-            checked={isFree}
-            onChange={() => onFreeChange(true)}
-          />
-          <span>{copy.freeLabel}</span>
-        </label>
-        <label className="flex min-h-12 cursor-pointer items-center gap-2 rounded-xl border border-[var(--sn-border)] px-3 text-sm font-bold">
-          <input
-            type="radio"
-            checked={!isFree}
-            onChange={() => onFreeChange(false)}
-          />
-          <span>{copy.paidLabel}</span>
-        </label>
-      </div>
-      {!isFree ? (
-        <label className="block space-y-1 text-sm font-bold">
-          <span>{copy.priceField} (Rs.)</span>
-          <input
-            type="number"
-            value={priceLkr}
-            onChange={(e) => onPriceChange(e.target.value)}
-            className="min-h-12 w-full rounded-xl border border-[var(--sn-border)] px-3 text-base"
-          />
-        </label>
-      ) : null}
       <CourseCoverField
         label={copy.coverImageField}
         hint={copy.coverImageHint}

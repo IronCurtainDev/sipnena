@@ -48,16 +48,6 @@ export function LegalDocumentScreen({ kind }: { kind: LegalDocKind }) {
         >
           {copy.tabPrivacy}
         </Link>
-        <Link
-          to="/refund-policy"
-          className={`rounded-xl px-3.5 py-2 text-xs font-bold ${
-            kind === "refund"
-              ? "bg-[var(--sn-primary)] text-white"
-              : "bg-white text-[var(--sn-text-secondary)]"
-          }`}
-        >
-          {copy.tabRefund}
-        </Link>
       </div>
 
       <article className="space-y-5 rounded-3xl border border-[var(--sn-border)] bg-white p-6 shadow-xs">

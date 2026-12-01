@@ -1,16 +1,26 @@
+import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
+import type { CourseAccessRequestStatus } from "@/data/courses";
 import type { CourseDetailData } from "./mock-data";
 import type { CourseDetailStrings } from "./strings.types";
 
 interface CourseMobileEnrollBarProps {
   course: CourseDetailData;
   t: CourseDetailStrings;
+  hasAccess: boolean;
+  studentSignedIn: boolean;
+  requestStatus: CourseAccessRequestStatus | null;
+  onRequestAccess: () => void;
   onEnroll: () => void;
 }
 
 export function CourseMobileEnrollBar({
   course,
   t,
+  hasAccess,
+  studentSignedIn,
+  requestStatus,
+  onRequestAccess,
   onEnroll,
 }: CourseMobileEnrollBarProps) {
   return (
@@ -20,25 +30,46 @@ export function CourseMobileEnrollBar({
           <span className="text-xl font-bold text-[var(--sn-text-main)]">
             {course.priceCurrent}
           </span>
-          {course.priceOriginal ? (
-            <span className="text-sm text-[var(--sn-text-muted)] line-through">
-              {course.priceOriginal}
-            </span>
-          ) : null}
         </div>
         <div className="truncate text-xs font-semibold text-emerald-800">
           {t.accessSubtitleMobile}
         </div>
       </div>
 
-      <button
-        type="button"
-        onClick={onEnroll}
-        className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--sn-primary)] px-5 text-base font-bold text-white transition hover:bg-[var(--sn-primary-hover)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] focus-visible:ring-offset-2"
-      >
-        <span>{t.enrollNowBtn}</span>
-        <ArrowRight className="h-5 w-5" aria-hidden="true" />
-      </button>
+      {hasAccess ? (
+        <button
+          type="button"
+          onClick={onEnroll}
+          className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--sn-primary)] px-5 text-base font-bold text-white"
+        >
+          <span>{t.enrollNowBtn}</span>
+          <ArrowRight className="h-5 w-5" aria-hidden="true" />
+        </button>
+      ) : !studentSignedIn ? (
+        <Link
+          to="/login"
+          className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-xl bg-[var(--sn-primary)] px-5 text-sm font-bold text-white"
+        >
+          Student Sign In
+        </Link>
+      ) : requestStatus === "pending" ? (
+        <span className="inline-flex min-h-[44px] shrink-0 items-center rounded-xl bg-amber-100 px-4 text-xs font-bold text-amber-900">
+          Pending Approval
+        </span>
+      ) : requestStatus === "rejected" ? (
+        <span className="inline-flex min-h-[44px] shrink-0 items-center rounded-xl bg-red-100 px-4 text-xs font-bold text-red-800">
+          Rejected
+        </span>
+      ) : (
+        <button
+          type="button"
+          onClick={onRequestAccess}
+          className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[var(--sn-primary)] px-4 text-sm font-bold text-white"
+        >
+          <span>Ask Access</span>
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </button>
+      )}
     </div>
   );
 }

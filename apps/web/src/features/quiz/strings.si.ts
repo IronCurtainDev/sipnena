@@ -66,7 +66,7 @@ export const SI_QUIZ_STRINGS: QuizStrings = {
   expect4Title: "සන්සුන්, නිදහස් ඉගෙනුම",
   expect4Desc:
     "වරදින දේවලින් ඉගෙන ගන්න. කාලය අවසන් වීමේ හෝ ලකුණු කැපීමේ බියක් නැත.",
-  syllabusSyncTitle: "ජාතික අධ්‍යාපන ආයතන (NIE) අනුකූලතාව",
+  syllabusSyncTitle: "පාසල් විෂය නිර්දේශ අනුකූලතාව",
   syllabusSyncDesc: "8 ශ්‍රේණිය විද්‍යාව නිපුණතා 14.1 හා 14.2 ප්‍රමිති",
   readyPrompt: "පටන් ගැනීමට සූදානම්ද?",
   readySub: "සාමාන්‍යයෙන් විනාඩි 8-10 ක් ගතවේ.",

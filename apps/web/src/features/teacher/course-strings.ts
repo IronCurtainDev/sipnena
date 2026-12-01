@@ -216,7 +216,8 @@ export const TEACHER_COURSE_COPY: Record<AppLanguage, TeacherCourseCopy> = {
     priceField: "விலை",
     pricePlaceholder: "ரூ. 1,200",
     coverImageField: "முன்னோட்டப் படம்",
-    coverImageHint: "மாணவர் பட்டியலுக்கு JPG அல்லது PNG அட்டையைத் தேர்ந்தெடுக்க",
+    coverImageHint:
+      "மாணவர் பட்டியலுக்கு JPG அல்லது PNG அட்டையைத் தேர்ந்தெடுக்க",
     coverImageClear: "முன்னோட்டப் படத்தை நீக்கு",
     saveCourseInfoBtn: "தகவலைச் சேமி",
     publishToggleHint:

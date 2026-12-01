@@ -9,7 +9,7 @@ export const LANDING_STRINGS_SI: LandingStrings = {
   navGuarantee: "සුරක්ෂිතභාවය",
   navLogin: "ඇතුල් වන්න",
   startFreeBtn: "නොමිලේ අරඹන්න",
-  heroBadge: "ජාතික අධ්‍යාපන ආයතන (NIE) අනුකූලයි",
+  heroBadge: "පාසල් විෂය නිර්දේශ අනුකූලයි",
   heroTitle: "සිංහල, දෙමළ හෝ English මාධ්‍යයෙන් ඉගෙන ගන්න",
   heroSubBilingual:
     "Learn in Sinhala, Tamil or English. පාසල් විෂය නිර්දේශයට අනුව පියවරෙන් පියවර.",
@@ -58,5 +58,5 @@ export const LANDING_STRINGS_SI: LandingStrings = {
   termsOfService: "සේවා කොන්දේසි",
   forTeachers: "ගුරුභවතුන් සඳහා",
   curriculumAccreditation:
-    "ශ්‍රී ලංකා ජාතික අධ්‍යාපන ආයතන (NIE) විෂය නිර්දේශයට අනුකූලයි (6–11 ශ්‍රේණි)",
+    "ශ්‍රී ලංකා පාසල් විෂය නිර්දේශ විෂය නිර්දේශයට අනුකූලයි (6–11 ශ්‍රේණි)",
 };

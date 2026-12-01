@@ -86,8 +86,7 @@ export function CourseOverviewSection({
         <span className="inline-flex items-center gap-1 text-[var(--sn-text-muted)]">
           <Clock className="h-4 w-4" aria-hidden="true" />
           <span>
-            {course.duration} · {course.lessonsTotal}{" "}
-            {t.lessonsTotalWord}
+            {course.duration} · {course.lessonsTotal} {t.lessonsTotalWord}
           </span>
         </span>
       </div>

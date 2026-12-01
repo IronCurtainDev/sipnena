@@ -1,5 +1,6 @@
 import type {
   Course,
+  CourseAccessRequestStatus,
   CourseStoreState,
   Lesson,
   Progress,
@@ -104,16 +105,35 @@ export function getStudentEnrollments(
   state: CourseStoreState,
   studentId: string,
 ) {
-  const studentClasses = new Set(
-    state.classes
-      .filter((c) => c.studentIds.includes(studentId))
-      .map((c) => c.id),
-  );
-  return state.enrollments.filter(
+  if (!studentId) return [];
+  return state.enrollments.filter((e) => e.studentId === studentId);
+}
+
+export function studentHasCourseAccess(
+  state: CourseStoreState,
+  courseId: string,
+  studentId: string,
+): boolean {
+  if (!courseId || !studentId) return false;
+  return state.enrollments.some(
     (e) =>
-      e.studentId === studentId ||
-      (e.classId !== undefined && studentClasses.has(e.classId)),
+      e.courseId === courseId &&
+      e.studentId === studentId &&
+      (e.source === "teacher-grant" || e.source === "class-assignment"),
   );
+}
+
+export function getStudentCourseRequestStatus(
+  state: CourseStoreState,
+  courseId: string,
+  studentId: string,
+): CourseAccessRequestStatus | null {
+  if (!courseId || !studentId) return null;
+  if (studentHasCourseAccess(state, courseId, studentId)) return "approved";
+  const req = (state.accessRequests ?? []).find(
+    (r) => r.courseId === courseId && r.studentId === studentId,
+  );
+  return req?.status ?? null;
 }
 
 export function isCourseAssignedToStudent(
@@ -121,9 +141,7 @@ export function isCourseAssignedToStudent(
   courseId: string,
   studentId: string,
 ): boolean {
-  return getStudentEnrollments(state, studentId).some(
-    (e) => e.courseId === courseId && e.source === "class-assignment",
-  );
+  return studentHasCourseAccess(state, courseId, studentId);
 }
 
 export function getStudentProgressEntries(
@@ -203,9 +221,7 @@ export function getQuizWithQuestions(
   state: CourseStoreState,
   quizId: string | undefined,
 ): { quiz: Quiz | undefined; questions: Question[] } {
-  const quiz = quizId
-    ? state.quizzes.find((q) => q.id === quizId)
-    : undefined;
+  const quiz = quizId ? state.quizzes.find((q) => q.id === quizId) : undefined;
   if (!quiz) return { quiz: undefined, questions: [] };
   const byId = new Map(state.questions.map((q) => [q.id, q]));
   const questions = quiz.questionIds

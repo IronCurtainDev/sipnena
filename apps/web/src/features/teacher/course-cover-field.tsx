@@ -41,11 +41,7 @@ export function CourseCoverField({
       <div className="overflow-hidden rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)]">
         {value ? (
           <div className="relative aspect-[16/9] w-full">
-            <img
-              src={value}
-              alt=""
-              className="h-full w-full object-cover"
-            />
+            <img src={value} alt="" className="h-full w-full object-cover" />
             <button
               type="button"
               onClick={() => onChange(undefined)}

@@ -27,9 +27,7 @@ export function CourseEnrollStepSuccess({
   onStartFirstLesson,
   onGoToCourses,
 }: StepSuccessProps) {
-  const firstLesson = course.modules
-    .flatMap((m) => m.lessons)
-    .find(Boolean);
+  const firstLesson = course.modules.flatMap((m) => m.lessons).find(Boolean);
   return (
     <>
       <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-100 p-4 sm:p-5">

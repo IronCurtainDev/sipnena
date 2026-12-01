@@ -5,19 +5,30 @@ import { DesktopProfileView } from "./desktop-profile-view";
 import { GradeDialog } from "./grade-dialog";
 import { MobileProfileView } from "./mobile-profile-view";
 import { PasswordDialog } from "./password-dialog";
-import { ReceiptsDialog } from "./receipts-dialog";
 import { PROFILE_STRINGS } from "./strings";
+
+function getSavedStorageItem(key: string, fallback: string): string {
+  if (typeof window === "undefined") return fallback;
+  try {
+    return window.localStorage.getItem(key) || fallback;
+  } catch {
+    return fallback;
+  }
+}
 
 export function SipNenaProfileScreen() {
   const navigate = useNavigate();
   const [lang, handleLanguageChange] = useSipNenaLanguage();
-  const [avatarId, setAvatarId] = useState<string>("student");
-  const [currentGrade, setCurrentGrade] = useState<string>("8");
+  const [avatarId, setAvatarId] = useState<string>(() =>
+    getSavedStorageItem("sipnena_avatar_id", "student"),
+  );
+  const [currentGrade, setCurrentGrade] = useState<string>(() =>
+    getSavedStorageItem("sipnena_student_grade", "8"),
+  );
   const [activeNavTab, setActiveNavTab] = useState<string>("me");
 
   const [isGradeOpen, setIsGradeOpen] = useState(false);
   const [isPasswordOpen, setIsPasswordOpen] = useState(false);
-  const [isReceiptsOpen, setIsReceiptsOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   const t = PROFILE_STRINGS[lang];
@@ -29,6 +40,11 @@ export function SipNenaProfileScreen() {
 
   const handleSelectAvatar = (id: string) => {
     setAvatarId(id);
+    try {
+      window.localStorage.setItem("sipnena_avatar_id", id);
+    } catch {
+      // ignore storage errors
+    }
     showToast(`Avatar updated! 🌟`);
   };
 
@@ -46,10 +62,6 @@ export function SipNenaProfileScreen() {
     setTimeout(() => {
       void navigate({ to: "/home" });
     }, 1000);
-  };
-
-  const handleDownloadReceipt = (courseTitle: string) => {
-    showToast(`Downloaded receipt for: ${courseTitle}`);
   };
 
   const handleOpenWhatsApp = () => {
@@ -80,7 +92,6 @@ export function SipNenaProfileScreen() {
           currentGrade={currentGrade}
           onOpenGradeDialog={() => setIsGradeOpen(true)}
           onOpenPasswordDialog={() => setIsPasswordOpen(true)}
-          onOpenReceiptsDialog={() => setIsReceiptsOpen(true)}
           onOpenHelpDialog={handleOpenWhatsApp}
           onLogout={handleLogout}
           activeNavTab={activeNavTab}
@@ -99,8 +110,6 @@ export function SipNenaProfileScreen() {
           currentGrade={currentGrade}
           onOpenGradeDialog={() => setIsGradeOpen(true)}
           onOpenPasswordDialog={() => setIsPasswordOpen(true)}
-          onOpenReceiptsDialog={() => setIsReceiptsOpen(true)}
-          onDownloadReceipt={handleDownloadReceipt}
           onOpenWhatsApp={handleOpenWhatsApp}
           onLogout={handleLogout}
           activeNavTab={activeNavTab}
@@ -115,6 +124,11 @@ export function SipNenaProfileScreen() {
         currentGrade={currentGrade}
         onSelectGrade={(g) => {
           setCurrentGrade(g);
+          try {
+            window.localStorage.setItem("sipnena_student_grade", g);
+          } catch {
+            // ignore storage errors
+          }
           showToast(`Grade updated to Grade ${g}`);
         }}
         strings={t}
@@ -125,13 +139,6 @@ export function SipNenaProfileScreen() {
         onClose={() => setIsPasswordOpen(false)}
         strings={t}
         onSuccessToast={showToast}
-      />
-
-      <ReceiptsDialog
-        isOpen={isReceiptsOpen}
-        onClose={() => setIsReceiptsOpen(false)}
-        strings={t}
-        onDownloadReceipt={handleDownloadReceipt}
       />
     </div>
   );

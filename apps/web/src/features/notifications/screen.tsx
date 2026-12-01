@@ -46,7 +46,6 @@ export function NotificationsScreen() {
             [
               { id: "all", label: copy.catAll },
               { id: "live", label: copy.catLive },
-              { id: "payment", label: copy.catPayment },
               { id: "doubt", label: copy.catDoubt },
               { id: "exam", label: copy.catExam },
             ] as const
@@ -82,11 +81,9 @@ export function NotificationsScreen() {
           const Icon =
             n.category === "live"
               ? Radio
-              : n.category === "payment"
-                ? CheckCircle2
-                : n.category === "doubt"
-                  ? MessageSquareReply
-                  : CalendarClock;
+              : n.category === "doubt"
+                ? MessageSquareReply
+                : CalendarClock;
 
           return (
             <Link

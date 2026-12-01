@@ -114,7 +114,9 @@ export function StudentAssignmentsScreen() {
                   {status === "graded" && submission?.score !== undefined
                     ? ` · ${submission.score}/${item.maxScore ?? 10}`
                     : ""}
-                  {item.dueAt ? ` · ${t.dueLabel} ${item.dueAt.slice(0, 10)}` : ""}
+                  {item.dueAt
+                    ? ` · ${t.dueLabel} ${item.dueAt.slice(0, 10)}`
+                    : ""}
                 </span>
               </div>
               <AssignmentLessonPanel

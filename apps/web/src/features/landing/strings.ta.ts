@@ -9,7 +9,7 @@ export const LANDING_STRINGS_TA: LandingStrings = {
   navGuarantee: "பாதுகாப்பு",
   navLogin: "உள்நுழைய",
   startFreeBtn: "இலவசமாக தொடங்குங்கள்",
-  heroBadge: "தேசிய கல்வி நிறுவனம் (NIE) பாடத்திட்டத்துடன் இணைக்கப்பட்டது",
+  heroBadge: "பள்ளி பாடத்திட்டம் பாடத்திட்டத்துடன் இணைக்கப்பட்டது",
   heroTitle: "சிங்களம், தமிழ் அல்லது ஆங்கிலத்தில் கற்கவும்",
   heroSubBilingual:
     "Learn in Sinhala, Tamil or English. ஒவ்வொரு வகுப்பிற்கும் உரிய பாடத்திட்டத்தின்படி.",

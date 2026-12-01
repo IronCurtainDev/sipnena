@@ -23,7 +23,7 @@ export const EN_PROFILE_STRINGS: ProfileStrings = {
   avatarSubtitleMobile: "Preset avatars only • No photo upload needed",
   childSafePolicyTitle: "Child Safe Policy",
   childSafePolicyDesc:
-    "In line with Sri Lanka National Institute of Education (NIE) safeguarding guidelines, personal photo uploads are turned off. Pick any friendly character badge below to represent you in discussions and homework.",
+    "In line with Sri Lanka Sri Lanka School Curriculum safeguarding guidelines, personal photo uploads are turned off. Pick any friendly character badge below to represent you in discussions and homework.",
   settingsSectionTitle: "ACADEMIC & APP SETTINGS",
   settingLanguageTitle: "Language / භාෂාව / மொழி",
   settingLanguageSub: "Current: English",

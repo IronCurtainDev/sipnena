@@ -72,8 +72,7 @@ export function AiyoPodium({
                     </div>
                   </div>
                   <span className="w-24 shrink-0 text-right text-sm text-[var(--as-muted)]">
-                    {row.score}p{" "}
-                    <span className="ml-1">+{row.delta ?? 0}</span>
+                    {row.score}p <span className="ml-1">+{row.delta ?? 0}</span>
                   </span>
                 </li>
               );

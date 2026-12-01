@@ -1,21 +1,24 @@
 import { useCallback, useMemo, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { DesktopSidebar } from "@/features/home/nav-sidebar";
+import {
+  requestCourseAccess,
+  resolveActiveStudentId,
+  TeacherMutationError,
+  useCoursesStore,
+} from "@/data/courses";
 import { MobileBottomNav, TabletRail } from "@/features/home/nav-bars";
+import { DesktopSidebar } from "@/features/home/nav-sidebar";
 import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
-import { useCoursesStore } from "@/data/courses";
+import { CATALOG_EXTRA_COPY } from "./catalog-copy";
+import { filterAndSortCatalogCourses } from "./catalog-filtering";
 import { CourseCatalogGrid } from "./course-catalog-grid";
 import { CourseFilterBar } from "./course-filter-bar";
 import { BreadcrumbTrustRow, CourseHero } from "./course-hero";
 import { CourseModal } from "./course-modal";
+import { buildCatalogCourses } from "./courses-adapter";
 import { CoursesTopBar } from "./courses-top-bar";
 import { EmptyCatalogView } from "./empty-catalog-view";
-import { buildCatalogCourses } from "./courses-adapter";
-import {
-  type CourseItem,
-  type PriceFilter,
-  type SortOption,
-} from "./mock-data";
+import type { AccessFilter, CourseItem, SortOption } from "./mock-data";
 import { COURSES_STRINGS } from "./strings";
 
 function getInitialGradeFilter(): string {
@@ -37,7 +40,7 @@ export function SipNenaCoursesScreen() {
   const [activeTab, setActiveTab] = useState("courses");
   const [selectedGrade, setSelectedGrade] = useState(getInitialGradeFilter);
   const [selectedMedium, setSelectedMedium] = useState("all");
-  const [priceFilter, setPriceFilter] = useState<PriceFilter>("all");
+  const [accessFilter, setAccessFilter] = useState<AccessFilter>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState<SortOption>("popular");
   const [savedIds, setSavedIds] = useState<string[]>([]);
@@ -47,6 +50,8 @@ export function SipNenaCoursesScreen() {
   const [statusToast, setStatusToast] = useState<string | null>(null);
 
   const t = COURSES_STRINGS[lang];
+  const extra = CATALOG_EXTRA_COPY[lang];
+  const studentId = resolveActiveStudentId(store.activeStudentId);
 
   const showToast = useCallback((msg: string) => {
     setStatusToast(msg);
@@ -67,42 +72,70 @@ export function SipNenaCoursesScreen() {
     () => buildCatalogCourses(store, lang),
     [store, lang],
   );
+  const unlockedCount = useMemo(
+    () => catalogCourses.filter((c) => c.hasAccess).length,
+    [catalogCourses],
+  );
+  const pendingCount = useMemo(
+    () =>
+      catalogCourses.filter(
+        (c) => !c.hasAccess && c.requestStatus === "pending",
+      ).length,
+    [catalogCourses],
+  );
 
-  const filteredCourses = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    const list = catalogCourses.filter((course) => {
-      if (selectedGrade !== "all" && course.grade !== selectedGrade)
-        return false;
-      if (selectedMedium !== "all" && course.medium !== selectedMedium)
-        return false;
-      if (priceFilter === "free" && !course.isFree) return false;
-      if (priceFilter === "paid" && course.isFree) return false;
-      if (!q) return true;
-      const textToSearch = [
-        course.title,
-        course.desc,
-        course.unitLabel,
-        course.teacher,
-        course.searchBlob,
-      ]
-        .filter(Boolean)
-        .join(" ")
-        .toLowerCase();
-      return textToSearch.includes(q);
-    });
+  const filteredCourses = useMemo(
+    () =>
+      filterAndSortCatalogCourses(catalogCourses, {
+        searchQuery,
+        selectedGrade,
+        selectedMedium,
+        accessFilter,
+        sortBy,
+      }),
+    [
+      catalogCourses,
+      searchQuery,
+      selectedGrade,
+      selectedMedium,
+      accessFilter,
+      sortBy,
+    ],
+  );
 
-    return [...list].sort((a, b) => {
-      if (sortBy === "lessons") return b.lessonsCount - a.lessonsCount;
-      return a.popularRank - b.popularRank;
+  const handleRequestAccess = (course: CourseItem) => {
+    if (!studentId) {
+      setActiveCourseModal(null);
+      void navigate({ to: "/login", search: { redirect: "/courses" } });
+      return;
+    }
+    try {
+      requestCourseAccess(course.id);
+      setActiveCourseModal(null);
+      showToast(`${extra.requestSentToast} ${course.title ?? ""}`.trim());
+    } catch (err) {
+      showToast(
+        err instanceof TeacherMutationError
+          ? err.message
+          : "Sign in as a student to request course access.",
+      );
+    }
+  };
+
+  const handlePrimaryAction = (course: CourseItem) => {
+    if (
+      !course.hasAccess &&
+      course.requestStatus !== "pending" &&
+      course.requestStatus !== "rejected"
+    ) {
+      handleRequestAccess(course);
+      return;
+    }
+    void navigate({
+      to: "/courses/$courseId",
+      params: { courseId: course.id },
     });
-  }, [
-    catalogCourses,
-    searchQuery,
-    selectedGrade,
-    selectedMedium,
-    priceFilter,
-    sortBy,
-  ]);
+  };
 
   const toggleSaveCourse = (courseId: string, courseTitle: string) => {
     setSavedIds((prev) => {
@@ -119,7 +152,7 @@ export function SipNenaCoursesScreen() {
   const resetAllFilters = () => {
     setSelectedGrade("all");
     setSelectedMedium("all");
-    setPriceFilter("all");
+    setAccessFilter("all");
     setSearchQuery("");
     showToast(t.filtersResetBanner);
   };
@@ -152,17 +185,20 @@ export function SipNenaCoursesScreen() {
           id="main-content"
           className="w-full flex-1 space-y-4 px-4 py-4 sm:px-6 sm:py-5 xl:px-8"
         >
-          <BreadcrumbTrustRow
-            t={t}
-            isZeroResults={isZeroResults}
-            onResetFilters={resetAllFilters}
-          />
+          <BreadcrumbTrustRow t={t} />
 
           {!hasPublished ? (
-            <EmptyCatalogView t={t} kind="none" />
+            <EmptyCatalogView lang={lang} t={t} kind="none" />
           ) : (
             <div className="space-y-4">
-              <CourseHero t={t} courseCount={filteredCourses.length} />
+              <CourseHero
+                lang={lang}
+                t={t}
+                courseCount={filteredCourses.length}
+                unlockedCount={unlockedCount}
+                pendingCount={pendingCount}
+                studentSignedIn={Boolean(studentId)}
+              />
 
               <CourseFilterBar
                 searchQuery={searchQuery}
@@ -171,8 +207,8 @@ export function SipNenaCoursesScreen() {
                 onGradeChange={setSelectedGrade}
                 selectedMedium={selectedMedium}
                 onMediumChange={setSelectedMedium}
-                priceFilter={priceFilter}
-                onPriceFilterChange={setPriceFilter}
+                accessFilter={accessFilter}
+                onAccessFilterChange={setAccessFilter}
                 sortBy={sortBy}
                 onSortToggle={() =>
                   setSortBy((prev) =>
@@ -186,6 +222,7 @@ export function SipNenaCoursesScreen() {
 
               {isZeroResults ? (
                 <EmptyCatalogView
+                  lang={lang}
                   t={t}
                   kind="filtered"
                   onResetFilters={resetAllFilters}
@@ -197,6 +234,7 @@ export function SipNenaCoursesScreen() {
                   savedIds={savedIds}
                   onToggleSave={toggleSaveCourse}
                   onOpenModal={setActiveCourseModal}
+                  onPrimaryAction={handlePrimaryAction}
                   t={t}
                 />
               )}
@@ -213,7 +251,9 @@ export function SipNenaCoursesScreen() {
 
       <CourseModal
         course={activeCourseModal}
+        lang={lang}
         onClose={() => setActiveCourseModal(null)}
+        onRequestAccess={handleRequestAccess}
         onBeginLesson={(course) => {
           setActiveCourseModal(null);
           void navigate({

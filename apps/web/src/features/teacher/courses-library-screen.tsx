@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { useNavigate } from "@tanstack/react-router";
-import { Plus, Search } from "lucide-react";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { Clock, Plus, Search } from "lucide-react";
 import {
   duplicateCourse,
+  enrolledStudentIdsForCourse,
   pickLocalized,
   updateCourseStore,
   useCoursesStore,
@@ -11,11 +12,11 @@ import {
   type PublishStatus,
 } from "@/data/courses";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
-import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { BUILDER_EXTRA_COPY } from "./course-builder-strings";
 import { CoursesLibraryEmpty } from "./courses-library-empty";
 import { TEACHER_COURSE_COPY } from "./course-strings";
+import { LibraryStatsStrip } from "./library-stats-strip";
 import { NewCourseDialog } from "./new-course-dialog";
 import { TeacherCourseCard } from "./teacher-course-card";
 
@@ -36,14 +37,30 @@ export function TeacherCoursesLibraryScreen() {
   const activeTeacherId = store.activeTeacherId;
   const hasActiveTeacher = Boolean(
     activeTeacherId &&
-      store.teachers.some(
-        (t) => t.id === activeTeacherId && t.status === "active",
-      ),
+    store.teachers.some(
+      (t) => t.id === activeTeacherId && t.status === "active",
+    ),
   );
   const ownedCourses = store.courses.filter(
     (course) =>
       Boolean(activeTeacherId) && course.teacherId === activeTeacherId,
   );
+  const ownedCourseIds = new Set(ownedCourses.map((c) => c.id));
+  const pendingRequests = (store.accessRequests ?? []).filter(
+    (r) => ownedCourseIds.has(r.courseId) && r.status === "pending",
+  );
+  const totalApprovedAccesses = ownedCourses.reduce(
+    (sum, course) => sum + enrolledStudentIdsForCourse(store, course.id).length,
+    0,
+  );
+  const publishedCount = ownedCourses.filter(
+    (c) => c.status === "published",
+  ).length;
+  const draftCount = ownedCourses.filter((c) => c.status === "draft").length;
+  const scheduledCount = ownedCourses.filter(
+    (c) => c.status === "scheduled",
+  ).length;
+
   const filtered = ownedCourses.filter((course) => {
     if (status !== "all" && course.status !== status) return false;
     const q = query.trim().toLowerCase();
@@ -84,11 +101,11 @@ export function TeacherCoursesLibraryScreen() {
     showToast(copy.courseDeletedToast);
   };
 
-  const filters: { id: StatusFilter; label: string }[] = [
-    { id: "all", label: copy.filterAll },
-    { id: "draft", label: extra.statusDraft },
-    { id: "scheduled", label: extra.statusScheduled },
-    { id: "published", label: extra.statusPublished },
+  const filters: { id: StatusFilter; label: string; count: number }[] = [
+    { id: "all", label: copy.filterAll, count: ownedCourses.length },
+    { id: "published", label: extra.statusPublished, count: publishedCount },
+    { id: "draft", label: extra.statusDraft, count: draftCount },
+    { id: "scheduled", label: extra.statusScheduled, count: scheduledCount },
   ];
 
   return (
@@ -99,31 +116,63 @@ export function TeacherCoursesLibraryScreen() {
       roleOverride="teacher"
       toastMessage={toast}
     >
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-base text-[var(--sn-text-secondary)]">
-          {copy.librarySubtitle}
-        </p>
-        <button
-          type="button"
-          onClick={() => setDialogOpen(true)}
-          disabled={!hasActiveTeacher}
-          data-testid="teacher-new-course"
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-[var(--sn-primary)] px-5 text-base font-extrabold text-white shadow-sm disabled:opacity-50"
-        >
-          <Plus className="h-4 w-4" />
-          <span>{copy.newCourseBtn}</span>
-        </button>
-      </div>
+      <section className="flex flex-col gap-4 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-cream)] p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="text-2xl font-extrabold text-[var(--sn-primary)]">
+            {copy.libraryTitle}
+          </h1>
+          <p className="mt-1 text-sm text-[var(--sn-text-secondary)] sm:text-base">
+            Create free tuition courses, publish lessons, and approve student
+            access per course.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2.5">
+          {pendingRequests.length > 0 ? (
+            <Link
+              to="/teacher/students"
+              className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-4 text-sm font-bold text-amber-950 hover:bg-amber-100"
+            >
+              <Clock className="h-4 w-4 text-amber-700" />
+              <span>{pendingRequests.length} pending requests</span>
+            </Link>
+          ) : null}
+          <button
+            type="button"
+            onClick={() => setDialogOpen(true)}
+            disabled={!hasActiveTeacher}
+            data-testid="teacher-new-course"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[var(--sn-primary)] px-5 text-sm font-extrabold text-white shadow-xs hover:bg-[var(--sn-primary-hover)] disabled:opacity-50"
+          >
+            <Plus className="h-4 w-4" />
+            <span>{copy.newCourseBtn}</span>
+          </button>
+        </div>
+      </section>
 
       {!hasActiveTeacher ? (
-        <p
-          className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-950"
+        <div
+          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-950"
           data-testid="teacher-no-account-banner"
         >
-          Ask an admin to create a teacher account, then pick it from the
-          Teacher role switcher.
-        </p>
+          <span>
+            Sign in with your teacher account to create courses and approve
+            student access.
+          </span>
+          <Link
+            to="/login"
+            className="inline-flex min-h-10 items-center rounded-xl bg-amber-900 px-3.5 text-xs font-bold text-white"
+          >
+            Teacher Sign In
+          </Link>
+        </div>
       ) : null}
+
+      <LibraryStatsStrip
+        totalCourses={ownedCourses.length}
+        publishedCount={publishedCount}
+        pendingCount={pendingRequests.length}
+        totalApprovedAccesses={totalApprovedAccesses}
+      />
 
       <div className="flex flex-col gap-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap gap-2">
@@ -132,17 +181,17 @@ export function TeacherCoursesLibraryScreen() {
               key={item.id}
               type="button"
               onClick={() => setStatus(item.id)}
-              className={`min-h-11 rounded-full px-4 text-sm font-bold ${
+              className={`min-h-11 rounded-full px-4 text-sm font-bold transition ${
                 status === item.id
                   ? "bg-[var(--sn-primary)] text-white"
-                  : "border border-[var(--sn-border)] text-[var(--sn-text-main)]"
+                  : "border border-[var(--sn-border)] bg-[var(--sn-surface)] text-[var(--sn-text-main)] hover:bg-[var(--sn-olive)]"
               }`}
             >
-              {item.label}
+              {item.label} ({item.count})
             </button>
           ))}
         </div>
-        <div className="relative sm:w-64">
+        <div className="relative sm:w-72">
           <Search className="pointer-events-none absolute top-3.5 left-3 h-4 w-4 text-[var(--sn-text-muted)]" />
           <input
             type="search"
@@ -150,7 +199,7 @@ export function TeacherCoursesLibraryScreen() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder={copy.searchPlaceholder}
             aria-label={copy.searchPlaceholder}
-            className="min-h-11 w-full rounded-xl border border-[var(--sn-border)] py-2 pr-3 pl-9 text-base"
+            className="min-h-11 w-full rounded-xl border border-[var(--sn-border)] py-2 pr-3 pl-9 text-sm"
           />
         </div>
       </div>
@@ -176,6 +225,9 @@ export function TeacherCoursesLibraryScreen() {
               lang={lang}
               copy={copy}
               course={course}
+              pendingCount={
+                pendingRequests.filter((r) => r.courseId === course.id).length
+              }
               onDuplicate={handleDuplicate}
               onDelete={handleDelete}
             />

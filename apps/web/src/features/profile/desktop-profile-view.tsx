@@ -30,8 +30,6 @@ interface DesktopProfileViewProps {
   currentGrade: string;
   onOpenGradeDialog: () => void;
   onOpenPasswordDialog: () => void;
-  onOpenReceiptsDialog: () => void;
-  onDownloadReceipt: (title: string) => void;
   onOpenWhatsApp: () => void;
   onLogout: () => void;
   activeNavTab: string;
@@ -47,8 +45,6 @@ export function DesktopProfileView({
   currentGrade,
   onOpenGradeDialog,
   onOpenPasswordDialog,
-  onOpenReceiptsDialog,
-  onDownloadReceipt,
   onOpenWhatsApp,
   onLogout,
   activeNavTab,
@@ -216,8 +212,6 @@ export function DesktopProfileView({
               <DesktopSidebarWidgets
                 strings={strings}
                 onOpenPasswordDialog={onOpenPasswordDialog}
-                onOpenReceiptsDialog={onOpenReceiptsDialog}
-                onDownloadReceipt={onDownloadReceipt}
                 onOpenWhatsApp={onOpenWhatsApp}
                 onLogout={onLogout}
               />

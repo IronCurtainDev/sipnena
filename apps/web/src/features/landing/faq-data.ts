@@ -7,23 +7,11 @@ export const LANDING_FAQS: LandingFaqItem[] = [
     questionSi: "මෙය නොමිලේද?",
     questionTa: "இது இலவசமா?",
     answerEn:
-      "Yes! Every single course has free preview lessons and revision notes that any student can watch without paying or registering.",
+      "Yes! All courses created by your tuition teacher are 100% free for students attending their classes.",
     answerSi:
-      "ඔව්! සෑම පාඨමාලාවකම නොමිලේ නැරඹිය හැකි පූර්ණ පාඩම් සහ කෙටි සටහන් අඩංගු වන අතර කිසිදු මුදලක් නොගෙවා ඒවා ඉගෙනගත හැක.",
+      "ඔව්! ඔබේ පන්ති ගුරුවරයා විසින් සාදනු ලබන සියලුම පාඨමාලා සහ සටහන් පන්ති සිසුන් සඳහා 100% නොමිලේ වේ.",
     answerTa:
-      "ஆம்! ஒவ்வொரு பாடத்திலும் இலவச முன்னோட்ட பாடங்கள் மற்றும் குறிப்புகள் உள்ளன.",
-  },
-  {
-    id: "faq-2",
-    questionEn: "How do I pay?",
-    questionSi: "ගෙවීම් කරන්නේ කෙසේද?",
-    questionTa: "நான் எவ்வாறு பணம் செலுத்துவது?",
-    answerEn:
-      "Students can tap 'Send to parent' on WhatsApp. Parents can easily pay via Debit/Credit Card, FriMi, Genie, or a direct bank deposit slip.",
-    answerSi:
-      "ශිෂ්‍යයාට 'දෙමාපියන්ට යවන්න' ක්ලික් කර WhatsApp සබැඳිය යැවිය හැක. දෙමාපියන්ට කාඩ්පත්, FriMi, Genie හෝ බැංකු රිසිට්පත මගින් පහසුවෙන් ගෙවිය හැක.",
-    answerTa:
-      "மாணவர்கள் WhatsApp மூலம் இணைப்பை அனுப்பலாம். பெற்றோர் கார்டு அல்லது வங்கி மூலம் செலுத்தலாம்.",
+      "ஆம்! உங்கள் வகுப்பு ஆசிரியர் உருவாக்கும் அனைத்துப் பாடங்களும் மாணவர்களுக்கு 100% இலவசம்.",
   },
   {
     id: "faq-3",

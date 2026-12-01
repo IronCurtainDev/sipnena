@@ -49,25 +49,46 @@ export function addStudentToClass(
       ? `${parts[0]![0] ?? ""}${parts[1]![0] ?? ""}`.toUpperCase()
       : studentInput.name.slice(0, 2).toUpperCase();
 
-  updateCourseStore((prev) => ({
-    ...prev,
-    students: [
-      ...prev.students,
-      {
-        id: studentId,
-        name: studentInput.name.trim(),
-        email: `${studentId}@local.class`,
-        password: "",
-        grade: studentInput.grade,
-        medium: studentInput.medium,
-        avatarInitials: avatarInitials || "ST",
-        xp: 0,
-      },
-    ],
-    classes: prev.classes.map((c) =>
-      c.id === classId ? { ...c, studentIds: [...c.studentIds, studentId] } : c,
-    ),
-  }));
+  const now = new Date().toISOString();
+  updateCourseStore((prev) => {
+    const classCourseIds = Array.from(
+      new Set(
+        prev.assignments
+          .filter((a) => a.classId === classId)
+          .map((a) => a.courseId),
+      ),
+    );
+    const autoEnrollments: Enrollment[] = classCourseIds.map((courseId) => ({
+      id: `enr-${Date.now()}-${classId}-${studentId}-${courseId}`,
+      studentId,
+      courseId,
+      classId,
+      source: "class-assignment",
+      enrolledAt: now,
+    }));
+    return {
+      ...prev,
+      students: [
+        ...prev.students,
+        {
+          id: studentId,
+          name: studentInput.name.trim(),
+          email: `${studentId}@local.class`,
+          password: "",
+          grade: studentInput.grade,
+          medium: studentInput.medium,
+          avatarInitials: avatarInitials || "ST",
+          xp: 0,
+        },
+      ],
+      classes: prev.classes.map((c) =>
+        c.id === classId
+          ? { ...c, studentIds: [...c.studentIds, studentId] }
+          : c,
+      ),
+      enrollments: [...prev.enrollments, ...autoEnrollments],
+    };
+  });
   return studentId;
 }
 

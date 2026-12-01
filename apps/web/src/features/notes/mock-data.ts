@@ -6,7 +6,7 @@ export type MaterialCategory =
   | "Short Notes"
   | "Formula Sheets"
   | "Mind Maps"
-  | "NIE Textbooks";
+  | "School Textbooks";
 
 export interface StudyMaterialItem {
   id: string;
@@ -28,7 +28,7 @@ export const MATERIAL_CATEGORIES: Array<"All" | MaterialCategory> = [
   "Short Notes",
   "Formula Sheets",
   "Mind Maps",
-  "NIE Textbooks",
+  "School Textbooks",
 ];
 
 export const STUDY_MATERIALS: StudyMaterialItem[] = [];

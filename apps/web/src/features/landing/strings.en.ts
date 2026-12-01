@@ -9,7 +9,7 @@ export const LANDING_STRINGS_EN: LandingStrings = {
   navGuarantee: "Guarantee",
   navLogin: "Log in",
   startFreeBtn: "Start free",
-  heroBadge: "Official Sri Lanka Syllabus (NIE Aligned)",
+  heroBadge: "Official Sri Lanka Syllabus ",
   heroTitle: "Learn in Sinhala, Tamil or English",
   heroSubBilingual:
     "සිංහල, දෙමළ හෝ English මාධ්‍යයෙන් පහසුවෙන් ඉගෙන ගන්න. සෑම ශ්‍රේණියකම විෂය නිර්දේශයට අනුවයි.",

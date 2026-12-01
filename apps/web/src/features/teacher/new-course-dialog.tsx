@@ -5,13 +5,8 @@ import {
   makeLocalized,
   TeacherMutationError,
   type Grade,
-  type Localized,
   type Medium,
 } from "@/data/courses";
-import {
-  getPublishedSyllabusUnits,
-  useSyllabusStore,
-} from "@/data/syllabus-store";
 import {
   formatGrade,
   formatMedium,
@@ -45,23 +40,16 @@ export function NewCourseDialog({
 }: NewCourseDialogProps) {
   const extra = BUILDER_EXTRA_COPY[lang];
   const shared = TEACHER_COPY[lang];
-  const { tree } = useSyllabusStore();
-  const [step, setStep] = useState<0 | 1 | 2>(0);
+  const [step, setStep] = useState<0 | 1>(0);
   const [grade, setGrade] = useState<Grade>(8);
   const [subject, setSubject] = useState("Science");
   const [medium, setMedium] = useState<Medium>(lang);
   const [term, setTerm] = useState<1 | 2 | 3>(2);
   const [titleText, setTitleText] = useState("");
   const [descText, setDescText] = useState("");
-  const [isFree, setIsFree] = useState(true);
-  const [priceLkr, setPriceLkr] = useState("1200");
   const [coverImageUrl, setCoverImageUrl] = useState<string | undefined>();
-  const [useSyllabus, setUseSyllabus] = useState(true);
 
   if (!open) return null;
-
-  const syllabusUnits = getPublishedSyllabusUnits(tree, grade, subject, term);
-  const previewUnits: Localized[] = syllabusUnits.map((u) => u.localizedTitle);
 
   const handleSubmit = () => {
     const cleanTitle =
@@ -75,12 +63,10 @@ export function NewCourseDialog({
         term,
         title: { ...makeLocalized(cleanTitle), [lang]: cleanTitle },
         description: makeLocalized(descText.trim()),
-        isFree,
-        priceLkr: isFree ? null : Math.max(0, Number(priceLkr) || 1200),
+        isFree: true,
+        priceLkr: null,
         coverImageUrl,
-        initialUnitTitles:
-          useSyllabus && previewUnits.length > 0 ? previewUnits : [],
-        syllabusRef: `g${grade}-${subject.toLowerCase()}-t${term}`,
+        initialUnitTitles: [],
       });
       setStep(0);
       setTitleText("");
@@ -109,7 +95,7 @@ export function NewCourseDialog({
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="text-xs font-bold uppercase tracking-wide text-[var(--sn-primary)]">
-              {step + 1} / 3 · {extra.newCourseSteps[step]}
+              {step + 1} / 2 · {extra.newCourseSteps[step]}
             </p>
             <h2
               id="new-course-dialog-title"
@@ -185,7 +171,7 @@ export function NewCourseDialog({
               </select>
             </label>
           </div>
-        ) : step === 1 ? (
+        ) : (
           <NewCourseDetailsFields
             lang={lang}
             copy={copy}
@@ -193,59 +179,25 @@ export function NewCourseDialog({
             subject={subject}
             titleText={titleText}
             descText={descText}
-            isFree={isFree}
-            priceLkr={priceLkr}
             coverImageUrl={coverImageUrl}
             onTitleChange={setTitleText}
             onDescChange={setDescText}
-            onFreeChange={setIsFree}
-            onPriceChange={setPriceLkr}
             onCoverChange={setCoverImageUrl}
           />
-        ) : (
-          <div className="space-y-3">
-            <label className="flex min-h-12 cursor-pointer items-center gap-2.5 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] px-3 text-sm font-bold">
-              <input
-                type="checkbox"
-                checked={useSyllabus}
-                onChange={(e) => setUseSyllabus(e.target.checked)}
-                className="h-4 w-4"
-              />
-              <span>{extra.useNieSyllabus}</span>
-            </label>
-            {useSyllabus ? (
-              <div className="space-y-2 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-cream)] p-3 text-sm">
-                <p className="font-semibold text-[var(--sn-text-secondary)]">
-                  {previewUnits.length > 0
-                    ? extra.syllabusPreviewHint
-                    : extra.noSyllabusHint}
-                </p>
-                {previewUnits.length > 0 ? (
-                  <ul className="list-disc space-y-1 pl-5 font-semibold text-[var(--sn-primary)]">
-                    {previewUnits.map((u, i) => (
-                      <li key={i}>{u[lang] ?? u.en ?? ""}</li>
-                    ))}
-                  </ul>
-                ) : null}
-              </div>
-            ) : null}
-          </div>
         )}
 
         <div className="flex items-center justify-between gap-3 pt-2">
           <button
             type="button"
-            onClick={
-              step === 0 ? onClose : () => setStep((s) => (s === 2 ? 1 : 0))
-            }
+            onClick={step === 0 ? onClose : () => setStep(0)}
             className="min-h-12 rounded-xl border border-[var(--sn-border)] px-4 text-sm font-bold text-[var(--sn-text-main)]"
           >
             {step === 0 ? "Cancel" : extra.stepBack}
           </button>
-          {step < 2 ? (
+          {step === 0 ? (
             <button
               type="button"
-              onClick={() => setStep((s) => (s === 0 ? 1 : 2))}
+              onClick={() => setStep(1)}
               className="min-h-12 rounded-xl bg-[var(--sn-primary)] px-5 text-sm font-bold text-white"
             >
               {extra.stepNext}

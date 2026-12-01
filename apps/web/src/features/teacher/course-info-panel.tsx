@@ -42,10 +42,6 @@ export function CourseInfoPanel({
   const [grade, setGrade] = useState<Grade>(course.grade);
   const [medium, setMedium] = useState<Medium>(course.medium);
   const [term, setTerm] = useState<1 | 2 | 3>(course.term);
-  const [isFree, setIsFree] = useState(course.isFree);
-  const [priceLkr, setPriceLkr] = useState(
-    course.priceLkr ? String(course.priceLkr) : "1200",
-  );
   const [coverImageUrl, setCoverImageUrl] = useState(course.coverImageUrl);
 
   const switchLang = (next: AppLanguage) => {
@@ -63,8 +59,8 @@ export function CourseInfoPanel({
       grade,
       medium,
       term,
-      isFree,
-      priceLkr: isFree ? null : Number(priceLkr) || 1200,
+      isFree: true,
+      priceLkr: null,
       coverImageUrl,
     });
   };
@@ -187,34 +183,6 @@ export function CourseInfoPanel({
         value={coverImageUrl}
         onChange={setCoverImageUrl}
       />
-
-      <div className="flex flex-wrap items-center gap-3">
-        <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm font-bold">
-          <input
-            type="radio"
-            checked={isFree}
-            onChange={() => setIsFree(true)}
-          />
-          <span>{copy.freeLabel}</span>
-        </label>
-        <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm font-bold">
-          <input
-            type="radio"
-            checked={!isFree}
-            onChange={() => setIsFree(false)}
-          />
-          <span>{copy.paidLabel}</span>
-        </label>
-        {!isFree ? (
-          <input
-            type="number"
-            value={priceLkr}
-            onChange={(e) => setPriceLkr(e.target.value)}
-            aria-label={copy.priceField}
-            className="min-h-11 w-36 rounded-xl border border-[var(--sn-border)] px-3 text-base"
-          />
-        ) : null}
-      </div>
 
       <button
         type="submit"

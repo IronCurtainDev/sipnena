@@ -19,7 +19,6 @@ interface MobileProfileViewProps {
   currentGrade: string;
   onOpenGradeDialog: () => void;
   onOpenPasswordDialog: () => void;
-  onOpenReceiptsDialog: () => void;
   onOpenHelpDialog: () => void;
   onLogout: () => void;
   activeNavTab: string;
@@ -35,7 +34,6 @@ export function MobileProfileView({
   currentGrade,
   onOpenGradeDialog,
   onOpenPasswordDialog,
-  onOpenReceiptsDialog,
   onOpenHelpDialog,
   onLogout,
   activeNavTab,
@@ -81,7 +79,10 @@ export function MobileProfileView({
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
                 <h2 className="text-xl font-bold text-[var(--sn-text-main)] truncate">
-                  Kasun
+                  {typeof window !== "undefined"
+                    ? window.localStorage.getItem("sipnena_student_name") ||
+                      "Student"
+                    : "Student"}
                 </h2>
                 <span className="rounded-full bg-[var(--sn-surface-selected)] px-2 py-0.5 text-xs font-bold text-[var(--sn-primary)]">
                   {strings.activeStatus}
@@ -146,7 +147,6 @@ export function MobileProfileView({
             currentGrade={currentGrade}
             onOpenGradeDialog={onOpenGradeDialog}
             onOpenPasswordDialog={onOpenPasswordDialog}
-            onOpenReceiptsDialog={onOpenReceiptsDialog}
             onOpenHelpDialog={onOpenHelpDialog}
           />
         </div>

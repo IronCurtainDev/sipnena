@@ -6,8 +6,8 @@ import {
   MessageCircle,
   MessageCircleQuestion,
   Play,
-  Share2,
 } from "lucide-react";
+import type { CourseAccessRequestStatus } from "@/data/courses";
 import type { AppLanguage } from "@/lib/language";
 import type { CourseDetailData } from "./mock-data";
 import type { CourseDetailStrings } from "./strings.types";
@@ -16,9 +16,12 @@ interface CoursePurchaseSidebarProps {
   course: CourseDetailData;
   lang: AppLanguage;
   t: CourseDetailStrings;
+  hasAccess: boolean;
+  studentSignedIn: boolean;
+  requestStatus: CourseAccessRequestStatus | null;
+  onRequestAccess: () => void;
   onWatchPreview: () => void;
   onEnroll: () => void;
-  onSendToParent: () => void;
   onContactDesk: () => void;
 }
 
@@ -26,9 +29,12 @@ export function CoursePurchaseSidebar({
   course,
   lang,
   t,
+  hasAccess,
+  studentSignedIn,
+  requestStatus,
+  onRequestAccess,
   onWatchPreview,
   onEnroll,
-  onSendToParent,
   onContactDesk,
 }: CoursePurchaseSidebarProps) {
   return (
@@ -79,39 +85,81 @@ export function CoursePurchaseSidebar({
           </p>
 
           <div className="space-y-2.5">
-            <button
-              type="button"
-              onClick={onEnroll}
-              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--sn-primary)] px-5 text-base font-bold text-[var(--sn-cream)] transition hover:bg-[var(--sn-primary-hover)] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)]"
-            >
-              <span>{t.enrollNowBtn}</span>
-              <ArrowRight className="h-5 w-5" aria-hidden="true" />
-            </button>
+            {hasAccess ? (
+              <>
+                <button
+                  type="button"
+                  onClick={onEnroll}
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--sn-primary)] px-5 text-base font-bold text-[var(--sn-cream)] transition hover:bg-[var(--sn-primary-hover)] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)]"
+                >
+                  <span>{t.enrollNowBtn}</span>
+                  <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                </button>
 
-            {course.modules.some((m) =>
-              m.lessons.some((l) => l.isFreePreview),
-            ) ? (
-              <button
-                type="button"
-                onClick={onWatchPreview}
-                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-4 text-sm font-bold text-[var(--sn-text-main)] transition hover:bg-[var(--sn-olive)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)]"
-              >
-                <Play
-                  className="h-4 w-4 text-[var(--sn-primary)]"
-                  aria-hidden="true"
-                />
-                <span>{t.watch2FreeBtn}</span>
-              </button>
-            ) : null}
-
-            <button
-              type="button"
-              onClick={onSendToParent}
-              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-olive)] px-4 text-sm font-bold text-[var(--sn-primary)] transition hover:bg-[var(--sn-sage)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)]"
-            >
-              <Share2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>{t.sendToParentBtn}</span>
-            </button>
+                {course.modules.some((m) =>
+                  m.lessons.some((l) => l.isFreePreview),
+                ) ? (
+                  <button
+                    type="button"
+                    onClick={onWatchPreview}
+                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-4 text-sm font-bold text-[var(--sn-text-main)] transition hover:bg-[var(--sn-olive)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)]"
+                  >
+                    <Play
+                      className="h-4 w-4 text-[var(--sn-primary)]"
+                      aria-hidden="true"
+                    />
+                    <span>{t.watch2FreeBtn}</span>
+                  </button>
+                ) : null}
+              </>
+            ) : !studentSignedIn ? (
+              <div className="space-y-2 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-950">
+                <p className="font-bold">Student Sign In Required</p>
+                <p className="leading-relaxed text-amber-900">
+                  Log in as a student to request access from{" "}
+                  {course.instructor.name || "the course teacher"}.
+                </p>
+                <Link
+                  to="/login"
+                  className="inline-flex min-h-[40px] w-full items-center justify-center rounded-xl bg-[var(--sn-primary)] px-4 text-xs font-bold text-white"
+                >
+                  Student Sign In
+                </Link>
+              </div>
+            ) : requestStatus === "pending" ? (
+              <div className="space-y-1 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-950">
+                <p className="font-bold">
+                  Access Requested · Pending Teacher Approval
+                </p>
+                <p className="leading-relaxed text-amber-900">
+                  Waiting for {course.instructor.name || "the teacher"} to grant
+                  you permission to access and watch this course.
+                </p>
+              </div>
+            ) : requestStatus === "rejected" ? (
+              <div className="space-y-1 rounded-xl border border-red-200 bg-red-50 p-3.5 text-xs text-red-900">
+                <p className="font-bold">Access Request Rejected</p>
+                <p className="leading-relaxed text-red-800">
+                  The course teacher declined your access request, so you cannot
+                  enroll in or watch this course.
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-2.5">
+                <button
+                  type="button"
+                  onClick={onRequestAccess}
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--sn-primary)] px-5 text-sm font-bold text-[var(--sn-cream)] transition hover:bg-[var(--sn-primary-hover)]"
+                >
+                  <span>Ask Teacher for Access</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+                <p className="text-xs text-[var(--sn-text-muted)]">
+                  Once {course.instructor.name || "the teacher"} approves your
+                  request, you can open and watch all lessons.
+                </p>
+              </div>
+            )}
 
             <div className="grid grid-cols-2 gap-2 pt-1">
               <Link

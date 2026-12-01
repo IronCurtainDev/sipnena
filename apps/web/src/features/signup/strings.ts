@@ -46,7 +46,7 @@ export const SIGNUP_STRINGS: Record<AppLanguage, SignupStrings> = {
     backBtn: "Back",
     leftTitle: "Create your SipNena account",
     leftSubline: "Join Sri Lanka's Grade 6–11 O/L learning space",
-    ben_curriculum_title: "Full NIE school syllabus",
+    ben_curriculum_title: "Full school syllabus",
     ben_curriculum_desc:
       "Video lessons, short notes, past papers, and unit quizzes for Grades 6–11.",
     ben_safe_title: "Safe & calm study space",
@@ -89,7 +89,7 @@ export const SIGNUP_STRINGS: Record<AppLanguage, SignupStrings> = {
     backBtn: "ආපසු",
     leftTitle: "ඔබේ සිප්නැණ ගිණුම සාදන්න",
     leftSubline: "6–11 ශ්‍රේණි සා/පෙළ පාසල් ඉගෙනුම් අවකාශයට එක්වන්න",
-    ben_curriculum_title: "සම්පූර්ණ NIE විෂය නිර්දේශය",
+    ben_curriculum_title: "සම්පූර්ණ පාසල් විෂය නිර්දේශය",
     ben_curriculum_desc:
       "6–11 ශ්‍රේණි සඳහා වීඩියෝ පාඩම්, කෙටි සටහන්, පසුගිය ප්‍රශ්න පත්‍ර සහ ප්‍රශ්නාවලි.",
     ben_safe_title: "දරුවන්ට ආරක්ෂිත පරිසරයක්",
@@ -133,7 +133,7 @@ export const SIGNUP_STRINGS: Record<AppLanguage, SignupStrings> = {
     backBtn: "பின்செல்ல",
     leftTitle: "உங்கள் சிப்நென கணக்கை உருவாக்குங்கள்",
     leftSubline: "இலங்கை தரம் 6–11 சா/த கற்றல் தளத்தில் இணையுங்கள்",
-    ben_curriculum_title: "முழுமையான NIE பாடத்திட்டம்",
+    ben_curriculum_title: "முழுமையான பள்ளி பாடத்திட்டம்",
     ben_curriculum_desc:
       "தரம் 6–11 க்கான வீடியோ பாடங்கள், சுருக்கக் குறிப்புகள், கடந்த வினாத்தாள்கள் & வினாடிகள்.",
     ben_safe_title: "பாதுகாப்பான கற்றல் தளம்",

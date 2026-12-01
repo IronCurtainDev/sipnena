@@ -9,6 +9,7 @@ interface CourseCatalogGridProps {
   savedIds: string[];
   onToggleSave: (id: string, title: string) => void;
   onOpenModal: (course: CourseItem) => void;
+  onPrimaryAction: (course: CourseItem) => void;
   t: CourseStrings;
 }
 
@@ -18,6 +19,7 @@ export function CourseCatalogGrid({
   savedIds,
   onToggleSave,
   onOpenModal,
+  onPrimaryAction,
   t,
 }: CourseCatalogGridProps) {
   return (
@@ -30,6 +32,7 @@ export function CourseCatalogGrid({
           isSaved={savedIds.includes(course.id)}
           onToggleSave={onToggleSave}
           onOpenModal={onOpenModal}
+          onPrimaryAction={onPrimaryAction}
           t={t}
         />
       ))}

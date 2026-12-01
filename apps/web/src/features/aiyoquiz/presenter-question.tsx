@@ -125,7 +125,9 @@ export function AiyoPresenterQuestion({
               Answered: {progress.answered} / {progress.players} students
             </p>
           </div>
-          <p className="text-3xl font-semibold text-[var(--as-muted)]">{seconds}</p>
+          <p className="text-3xl font-semibold text-[var(--as-muted)]">
+            {seconds}
+          </p>
         </div>
         <div className="mt-6 w-full flex-1">
           <AiyoWordCloud words={words} />

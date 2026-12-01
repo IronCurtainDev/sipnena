@@ -57,9 +57,7 @@ export function CoursePreviewModal({
               />
             </div>
             <div className="text-base font-bold">{previewLesson.title}</div>
-            <div className="text-sm text-slate-300">
-              {previewLesson.meta}
-            </div>
+            <div className="text-sm text-slate-300">{previewLesson.meta}</div>
           </div>
 
           <p className="text-base leading-relaxed text-[var(--sn-text-secondary)]">

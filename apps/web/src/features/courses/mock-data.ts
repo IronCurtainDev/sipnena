@@ -1,5 +1,8 @@
+import type { CourseAccessRequestStatus } from "@/data/course-types";
+
 export type CourseMedium = "si" | "ta" | "en";
 export type PriceFilter = "all" | "free" | "paid";
+export type AccessFilter = "all" | "unlocked" | "pending" | "locked";
 export type SortOption = "popular" | "lessons";
 
 export interface CourseItem {
@@ -36,6 +39,9 @@ export interface CourseItem {
   mediumLabel?: string;
   mediumDesktopLabel?: string;
   isAssigned?: boolean;
+  hasAccess?: boolean;
+  requestStatus?: CourseAccessRequestStatus | null;
+  studentSignedIn?: boolean;
   progressPercent?: number;
   searchBlob?: string;
   coverImageUrl?: string;

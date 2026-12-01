@@ -1,7 +1,11 @@
-import { Bookmark, Clock, Play, Star } from "lucide-react";
+import { Bookmark, Clock, Play, Send, Star } from "lucide-react";
 import type { AppLanguage } from "@/lib/language";
+import { CATALOG_EXTRA_COPY } from "./catalog-copy";
+import {
+  CourseAccessIcon,
+  getAccessPresentation,
+} from "./course-access-status";
 import { CourseCoverIllustration } from "./course-illustrations";
-import { CATALOG_EXTRA_COPY } from "./courses-adapter";
 import type { CourseItem } from "./mock-data";
 import type { CourseStrings } from "./strings.types";
 
@@ -11,6 +15,7 @@ interface CourseCardProps {
   isSaved: boolean;
   onToggleSave: (id: string, title: string) => void;
   onOpenModal: (course: CourseItem) => void;
+  onPrimaryAction: (course: CourseItem) => void;
   t: CourseStrings;
 }
 
@@ -20,25 +25,14 @@ export function CourseCard({
   isSaved,
   onToggleSave,
   onOpenModal,
+  onPrimaryAction,
   t,
 }: CourseCardProps) {
   const extra = CATALOG_EXTRA_COPY[lang];
-  const fallbackMobile =
-    course.key !== "dynamic"
-      ? t[`course_${course.key}_title` as keyof CourseStrings] || ""
-      : "";
-  const fallbackDesktop =
-    course.key !== "dynamic"
-      ? t[`course_${course.key}_titleDesktop` as keyof CourseStrings] ||
-        fallbackMobile
-      : "";
-  const mobileTitle = course.title ?? fallbackMobile;
-  const desktopTitle = course.title ?? fallbackDesktop;
-  const courseDesc =
-    course.desc ??
-    (course.key !== "dynamic"
-      ? t[`course_${course.key}_desc` as keyof CourseStrings] || ""
-      : "");
+  const access = getAccessPresentation(course, extra);
+  const mobileTitle = course.title ?? "";
+  const desktopTitle = course.title ?? mobileTitle;
+  const courseDesc = course.desc ?? "";
   const mediumText =
     course.mediumLabel ?? t[course.mediumBadgeKey as keyof CourseStrings] ?? "";
   const mediumDesktopText =
@@ -59,7 +53,7 @@ export function CourseCard({
             <button
               type="button"
               onClick={() => onOpenModal(course)}
-              className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-[var(--sn-border)] text-left cursor-pointer focus:outline-none"
+              className="relative h-24 w-24 shrink-0 cursor-pointer overflow-hidden rounded-xl border border-[var(--sn-border)] text-left focus:outline-none"
             >
               <CourseCoverIllustration
                 courseId={course.id}
@@ -75,7 +69,7 @@ export function CourseCard({
                 <button
                   type="button"
                   onClick={() => onOpenModal(course)}
-                  className="line-clamp-2 text-base font-bold leading-snug text-[var(--sn-text-main)] text-left cursor-pointer hover:text-[var(--sn-primary)] focus:outline-none"
+                  className="line-clamp-2 cursor-pointer text-left text-base font-bold leading-snug text-[var(--sn-text-main)] hover:text-[var(--sn-primary)] focus:outline-none"
                 >
                   {mobileTitle}
                 </button>
@@ -95,49 +89,33 @@ export function CourseCard({
               </div>
 
               <p className="truncate text-sm text-[var(--sn-text-muted)]">
-                {t.byPrefix} {course.teacher}
+                {course.teacher ? `${t.byPrefix} ${course.teacher} · ` : ""}
+                {course.lessonsCount} {t.lessonsWord}
               </p>
 
-              <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-sm text-[var(--sn-text-secondary)]">
-                {course.rating ? (
-                  <>
-                    <span className="inline-flex items-center gap-1 font-bold text-amber-800">
-                      <Star
-                        className="h-4 w-4 fill-amber-400 text-amber-600"
-                        aria-hidden="true"
-                      />
-                      {course.rating}
-                    </span>
-                    {course.reviews > 0 ? (
-                      <span className="text-[var(--sn-text-muted)]">
-                        ({course.reviews})
-                      </span>
-                    ) : null}
-                    <span>•</span>
-                  </>
-                ) : null}
-                <span>
-                  {course.lessonsCount} {t.lessonsWord}
-                </span>
-              </div>
+              <span
+                className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-bold ${access.badgeCls}`}
+              >
+                <CourseAccessIcon kind={access.kind} />
+                <span>{access.badge}</span>
+              </span>
             </div>
           </div>
 
           <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
-            <span className="rounded-lg bg-[var(--sn-surface-muted)] px-3 py-1 text-sm font-medium text-[var(--sn-text-secondary)]">
-              {mediumText}
+            <span className="rounded-lg bg-[var(--sn-surface-muted)] px-3 py-1 text-xs font-bold text-[var(--sn-text-secondary)]">
+              {t.gradePrefix} {course.grade} · {mediumText}
             </span>
 
             <button
               type="button"
-              onClick={() => onOpenModal(course)}
-              className={`min-h-[44px] rounded-xl px-4 text-base font-semibold transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] ${
-                course.isFree
-                  ? "border border-emerald-200 bg-emerald-50 text-emerald-800"
-                  : "bg-[var(--sn-primary)] text-white hover:bg-[var(--sn-primary-hover)]"
-              }`}
+              onClick={() => onPrimaryAction(course)}
+              className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-4 text-sm font-bold transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] ${access.ctaCls}`}
             >
-              {course.isFree ? t.freeOption : course.price}
+              {access.kind === "locked" && course.studentSignedIn ? (
+                <Send className="h-3.5 w-3.5" />
+              ) : null}
+              <span>{access.cta}</span>
             </button>
           </div>
         </div>
@@ -159,11 +137,12 @@ export function CourseCard({
               <span className="rounded-md border border-[var(--sn-border)] bg-[var(--sn-surface)] px-2.5 py-1 text-xs font-semibold text-[var(--sn-text-main)]">
                 {mediumDesktopText}
               </span>
-              {course.isAssigned ? (
-                <span className="rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-800">
-                  {extra.fromTeacher}
-                </span>
-              ) : null}
+              <span
+                className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-xs font-bold ${access.badgeCls}`}
+              >
+                <CourseAccessIcon kind={access.kind} />
+                <span>{access.badge}</span>
+              </span>
             </div>
 
             <button
@@ -196,9 +175,11 @@ export function CourseCard({
           </div>
 
           <div className="space-y-2 p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-sm font-bold text-[var(--sn-primary)]">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[var(--sn-primary)]">
               <span>{unitText}</span>
-              {course.progressPercent && course.progressPercent > 0 ? (
+              {course.hasAccess &&
+              course.progressPercent &&
+              course.progressPercent > 0 ? (
                 <span className="rounded-full bg-[var(--sn-olive)] px-2.5 py-0.5 text-xs font-bold text-[var(--sn-primary)]">
                   {course.progressPercent}% {extra.completedWord}
                 </span>
@@ -208,70 +189,64 @@ export function CourseCard({
             <button
               type="button"
               onClick={() => onOpenModal(course)}
-              className="line-clamp-2 cursor-pointer text-left text-lg font-bold leading-normal text-[var(--sn-text-main)] hover:text-[var(--sn-primary)] focus:outline-none"
+              className="line-clamp-2 cursor-pointer text-left text-lg font-bold leading-snug text-[var(--sn-text-main)] hover:text-[var(--sn-primary)] focus:outline-none"
             >
               {desktopTitle}
             </button>
 
-            <p className="line-clamp-2 text-base leading-normal text-[var(--sn-text-secondary)]">
+            <p className="line-clamp-2 text-sm leading-normal text-[var(--sn-text-secondary)]">
               {courseDesc}
             </p>
 
-            <div className="flex items-center justify-between gap-2 pt-1">
-              <div className="flex min-w-0 items-center gap-2">
-                <span
-                  aria-hidden="true"
-                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold ${course.avatarClass}`}
-                >
-                  {course.teacherInitials}
-                </span>
-                <span className="truncate text-sm font-medium text-[var(--sn-text-secondary)]">
-                  {course.teacher}
-                </span>
-              </div>
-
-              {course.rating ? (
-                <div className="inline-flex shrink-0 items-center gap-1 text-sm">
-                  <Star
-                    className="h-4 w-4 fill-amber-400 text-amber-600"
+            {course.teacher ? (
+              <div className="flex items-center justify-between gap-2 pt-1">
+                <div className="flex min-w-0 items-center gap-2">
+                  <span
                     aria-hidden="true"
-                  />
-                  <span className="font-bold text-[var(--sn-text-main)]">
-                    {course.rating}
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold ${course.avatarClass}`}
+                  >
+                    {course.teacherInitials}
                   </span>
-                  {course.reviews > 0 ? (
-                    <span className="text-[var(--sn-text-muted)]">
-                      ({course.reviews})
-                    </span>
-                  ) : null}
+                  <span className="truncate text-sm font-medium text-[var(--sn-text-secondary)]">
+                    {course.teacher}
+                  </span>
                 </div>
-              ) : null}
-            </div>
+
+                {course.rating ? (
+                  <div className="inline-flex shrink-0 items-center gap-1 text-sm">
+                    <Star
+                      className="h-4 w-4 fill-amber-400 text-amber-600"
+                      aria-hidden="true"
+                    />
+                    <span className="font-bold text-[var(--sn-text-main)]">
+                      {course.rating}
+                    </span>
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
           </div>
         </div>
 
         <div className="flex items-center justify-between gap-3 border-t border-[var(--sn-border)] px-4 py-3">
-          <div>
+          <div className="min-w-0">
             <div className="text-xs font-medium text-[var(--sn-text-muted)]">
-              {course.isFree ? t.courseAccessLabel : t.totalPriceLabel}
+              {extra.permissionStatusLabel}
             </div>
-            <div
-              className={`text-base font-bold ${
-                course.isFree
-                  ? "text-[var(--sn-primary)]"
-                  : "text-[var(--sn-text-main)]"
-              }`}
-            >
-              {course.isFree ? t.freeOption : course.price}
+            <div className="truncate text-sm font-bold text-[var(--sn-primary)]">
+              {access.summary}
             </div>
           </div>
 
           <button
             type="button"
-            onClick={() => onOpenModal(course)}
-            className="min-h-[48px] rounded-xl bg-[var(--sn-primary)] px-5 text-base font-semibold text-[var(--sn-cream)] transition hover:bg-[var(--sn-primary-hover)] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)]"
+            onClick={() => onPrimaryAction(course)}
+            className={`inline-flex min-h-[46px] shrink-0 items-center gap-1.5 rounded-xl px-4 text-sm font-bold transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] ${access.ctaCls}`}
           >
-            {course.isFree ? t.startCourseBtn : t.enrollNowBtn}
+            {access.kind === "locked" && course.studentSignedIn ? (
+              <Send className="h-4 w-4" />
+            ) : null}
+            <span>{access.cta}</span>
           </button>
         </div>
       </div>

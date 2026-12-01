@@ -1,7 +1,7 @@
 import type { LocalizedText } from "@/lib/i18n-common";
 import type { AppLanguage } from "@/lib/language";
 
-export type NotifCategory = "all" | "live" | "payment" | "doubt" | "exam";
+export type NotifCategory = "all" | "live" | "doubt" | "exam";
 
 export interface NotificationItem {
   id: string;
@@ -18,7 +18,6 @@ export const NOTIF_COPY: Record<
     pageTitle: string;
     catAll: string;
     catLive: string;
-    catPayment: string;
     catDoubt: string;
     catExam: string;
     markAllBtn: string;
@@ -29,7 +28,6 @@ export const NOTIF_COPY: Record<
     pageTitle: "Notifications Center",
     catAll: "All",
     catLive: "Live Classes",
-    catPayment: "Bank Slips",
     catDoubt: "Doubt Replies",
     catExam: "Exam Countdowns",
     markAllBtn: "Mark all as read",
@@ -39,7 +37,6 @@ export const NOTIF_COPY: Record<
     pageTitle: "දැනුම්දීම් මධ්‍යස්ථානය",
     catAll: "සියල්ල",
     catLive: "සජීවී පන්ති",
-    catPayment: "බැංකු රිසිට්පත්",
     catDoubt: "ගැටළු පිළිතුරු",
     catExam: "විභාග දින ගණන්",
     markAllBtn: "සියල්ල කියවූ ලෙස ලකුණු කරන්න",
@@ -49,7 +46,6 @@ export const NOTIF_COPY: Record<
     pageTitle: "அறிவிப்புகள் மையம்",
     catAll: "அனைத்தும்",
     catLive: "நேரலை வகுப்புகள்",
-    catPayment: "வங்கி ரசீதுகள்",
     catDoubt: "சந்தேகப் பதில்கள்",
     catExam: "பரீட்சை நாட்கள்",
     markAllBtn: "அனைத்தையும் படித்ததாகக் குறிக்கவும்",

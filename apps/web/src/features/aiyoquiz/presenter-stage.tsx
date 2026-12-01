@@ -130,10 +130,7 @@ export function AiyoPresenterStage({
           <p className="px-6 pt-4 text-sm text-red-700">{error}</p>
         ) : null}
         {message?.type === "lobby" || !message ? (
-          <AiyoPresenterLobby
-            joinCode={joinCode}
-            players={lobbyPlayers}
-          />
+          <AiyoPresenterLobby joinCode={joinCode} players={lobbyPlayers} />
         ) : null}
         {message?.type === "question" ? (
           <AiyoQuestionPhase

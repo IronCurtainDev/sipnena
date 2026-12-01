@@ -1,7 +1,6 @@
 import {
   Calendar,
   ClipboardList,
-  CreditCard,
   FileCheck2,
   GraduationCap,
   HelpCircle,
@@ -9,7 +8,6 @@ import {
   Library,
   MessageCircleQuestion,
   Radio,
-  ShieldCheck,
   Presentation,
   UserRound,
   Users,
@@ -76,42 +74,6 @@ export const PORTAL_NAV_GROUPS: Record<DemoRole, PortalNavGroup[]> = {
             ta: "வகுப்பு அட்டவணை",
           },
         },
-      ],
-    },
-    {
-      title: {
-        en: "Payments & Class Cards",
-        si: "ගෙවීම් සහ කාඩ්පත්",
-        ta: "கட்டணம் & அட்டைகள்",
-      },
-      items: [
-        {
-          to: "/billing",
-          icon: CreditCard,
-          label: {
-            en: "Class Cards & Receipts",
-            si: "පන්ති කාඩ්පත්",
-            ta: "வகுப்பு அட்டைகள்",
-          },
-        },
-        {
-          to: "/checkout",
-          icon: ShieldCheck,
-          label: {
-            en: "Pay / Upload Slip",
-            si: "ගෙවීම් / රිසිට්",
-            ta: "கட்டணம் / ரசீது",
-          },
-        },
-        {
-          to: "/payment-status",
-          icon: FileCheck2,
-          label: {
-            en: "Bank Slip Status",
-            si: "ගෙවීම් තත්ත්වය",
-            ta: "ரசீது நிலை",
-          },
-        },
         {
           to: "/help",
           icon: HelpCircle,
@@ -150,18 +112,18 @@ export const PORTAL_NAV_GROUPS: Record<DemoRole, PortalNavGroup[]> = {
           to: "/teacher/classes",
           icon: Users,
           label: {
-            en: "My Classes",
-            si: "මගේ පන්ති",
-            ta: "என் வகுப்புகள்",
+            en: "Classes & Notices",
+            si: "පන්ති සහ දැන්වීම්",
+            ta: "வகுப்பு & அறிவிப்புகள்",
           },
         },
         {
           to: "/teacher/students",
           icon: GraduationCap,
           label: {
-            en: "Students",
-            si: "සිසුන්",
-            ta: "மாணவர்கள்",
+            en: "Students & Access",
+            si: "සිසුන් සහ ප්‍රවේශය",
+            ta: "மாணவர் & அனுமதி",
           },
         },
         {

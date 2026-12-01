@@ -113,7 +113,9 @@ function normalizePaper(raw: Partial<ManagedPaper>): ManagedPaper | null {
     term: raw.term,
     province: raw.province,
     medium:
-      raw.medium === "Sinhala" || raw.medium === "Tamil" || raw.medium === "English"
+      raw.medium === "Sinhala" ||
+      raw.medium === "Tamil" ||
+      raw.medium === "English"
         ? raw.medium
         : "English",
     paperType:
@@ -153,7 +155,9 @@ export function loadExamPrepState(): ExamPrepState {
     return {
       papers,
       quizReports: Array.isArray(parsed.quizReports) ? parsed.quizReports : [],
-      wrongAnswers: Array.isArray(parsed.wrongAnswers) ? parsed.wrongAnswers : [],
+      wrongAnswers: Array.isArray(parsed.wrongAnswers)
+        ? parsed.wrongAnswers
+        : [],
     };
   } catch {
     return EMPTY_STATE;

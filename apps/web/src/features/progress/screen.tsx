@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import {
   AlertTriangle,
   BarChart3,
@@ -7,16 +7,19 @@ import {
   RotateCcw,
   TrendingUp,
 } from "lucide-react";
+import {
+  getCompletedLessonIds,
+  getLessonsForCourse,
+  resolveActiveStudentId,
+  studentHasCourseAccess,
+  useCoursesStore,
+} from "@/data/courses";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
 import { ProgressBar } from "@/features/portal-shell/progress-bar";
 import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { formatSubject } from "@/lib/i18n-common";
-import {
-  MISTAKE_BANK_ITEMS,
-  QUIZ_HISTORY_ITEMS,
-  SUBJECT_PROGRESS,
-} from "./mock-data";
+import { MISTAKE_BANK_ITEMS, QUIZ_HISTORY_ITEMS } from "./mock-data";
 import { PROGRESS_COPY } from "./strings";
 
 export function ProgressAndMistakesScreen({
@@ -25,8 +28,38 @@ export function ProgressAndMistakesScreen({
   defaultTab?: "overview" | "history" | "mistakes";
 }) {
   const [lang, setLang] = useSipNenaLanguage();
+  const { store } = useCoursesStore();
   const { toast, showToast } = useToastMessage();
   const copy = PROGRESS_COPY[lang];
+
+  const subjectProgress = useMemo(() => {
+    const studentId = resolveActiveStudentId(store.activeStudentId);
+    const bySubject = new Map<string, { completed: number; total: number }>();
+    for (const c of store.courses.filter(
+      (course) =>
+        course.status === "published" &&
+        studentHasCourseAccess(store, course.id, studentId),
+    )) {
+      const lessons = getLessonsForCourse(store, c.id, {
+        includeDrafts: false,
+      });
+      const completed = getCompletedLessonIds(store, studentId, c.id).length;
+      const cur = bySubject.get(c.subject) ?? { completed: 0, total: 0 };
+      bySubject.set(c.subject, {
+        completed: cur.completed + completed,
+        total: cur.total + lessons.length,
+      });
+    }
+    return [...bySubject.entries()].map(([subject, counts]) => ({
+      subject,
+      completedUnits: counts.completed,
+      totalUnits: counts.total,
+      pct:
+        counts.total > 0
+          ? Math.round((counts.completed / counts.total) * 100)
+          : 0,
+    }));
+  }, [store]);
 
   const [tab, setTab] = useState<"overview" | "history" | "mistakes">(
     defaultTab,
@@ -80,7 +113,7 @@ export function ProgressAndMistakesScreen({
             {copy.overviewHeading}
           </h2>
           <div className="space-y-4">
-            {SUBJECT_PROGRESS.map((item) => {
+            {subjectProgress.map((item) => {
               const subName = formatSubject(lang, item.subject);
               return (
                 <div key={item.subject} className="space-y-1.5">

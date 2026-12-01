@@ -24,7 +24,7 @@ export const COURSES_STRINGS_SI: CourseStrings = {
   mobileSubjectSub: "Science • සාමාන්‍ය විද්‍යාව",
   mobileUnitsBadge: "ඒකක 4",
   subjectHeroDesc:
-    "සිංහල, දෙමළ සහ ඉංග්‍රීසි මාධ්‍ය සිසුන් සඳහා ජාතික අධ්‍යාපන ආයතනයේ (NIE) පාසල් විෂය නිර්දේශයට අනුකූල පාඩම්, විද්‍යාගාර පරීක්ෂණ සහ වාර විභාග පුනරීක්ෂණ.",
+    "සිංහල, දෙමළ සහ ඉංග්‍රීසි මාධ්‍ය සිසුන් සඳහා පාසල් විෂය නිර්දේශයේ පාසල් විෂය නිර්දේශයට අනුකූල පාඩම්, විද්‍යාගාර පරීක්ෂණ සහ වාර විභාග පුනරීක්ෂණ.",
   totalAvailableLabel: "මුළු පාඩම් ඒකක",
   totalAvailableValue: "ඒකක 28ක්",
   termExamFocusLabel: "වාර විභාග සූදානම",
@@ -89,7 +89,7 @@ export const COURSES_STRINGS_SI: CourseStrings = {
   govAlignedMobileDesc:
     "සියලුම පාඩම් 1, 2 සහ 3 වාර සඳහා ශ්‍රී ලංකා පාසල් විෂය නිර්දේශයට අනුව සකස් කර ඇත.",
   sidebarGovTitle: "රජයේ විෂය නිර්දේශයට අනුකූලයි",
-  sidebarGovSub: "ජාතික අධ්‍යාපන ආයතනය (NIE)",
+  sidebarGovSub: "ජාතික අධ්‍යාපන ආයතනය (School)",
   sidebarGovDesc:
     "සියලුම පාඩම් {grade} ශ්‍රේණියේ පාසල් විෂය නිර්දේශයට අනුකූලව වාර විභාග සඳහා සකස් කර ඇත.",
   curriculumYearLabel: "විෂය නිර්දේශ වර්ෂය:",

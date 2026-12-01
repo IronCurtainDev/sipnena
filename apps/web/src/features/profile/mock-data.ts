@@ -71,8 +71,8 @@ export interface GradeOption {
 }
 
 export const GRADE_OPTIONS: GradeOption[] = [
-  { value: "6", label: "Grade 6", sub: "Junior Secondary (NIE Foundation)" },
-  { value: "7", label: "Grade 7", sub: "Junior Secondary (NIE Foundation)" },
+  { value: "6", label: "Grade 6", sub: "Junior Secondary (Foundation)" },
+  { value: "7", label: "Grade 7", sub: "Junior Secondary (Foundation)" },
   {
     value: "8",
     label: "Grade 8",

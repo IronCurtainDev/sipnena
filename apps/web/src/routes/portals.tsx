@@ -1,5 +1,3 @@
-import { BillingScreen } from "@/features/billing/billing-screen";
-import { PaymentStatusScreen } from "@/features/billing/payment-status-screen";
 import { ParentDashboardScreen } from "@/features/parent/screen";
 import { TeacherStudioHomeScreen } from "@/features/teacher/home-screen";
 import { TeacherCoursesLibraryScreen } from "@/features/teacher/courses-library-screen";
@@ -15,14 +13,6 @@ import { TeacherScheduleScreen } from "@/features/teacher/schedule-screen";
 import { AdminTeachersScreen } from "@/features/admin-ops/teachers-screen";
 import { AdminStudentsScreen } from "@/features/admin-ops/students-screen";
 import { TeacherProfileScreen } from "@/features/teacher/profile-screen";
-
-export function PaymentStatusPage() {
-  return <PaymentStatusScreen />;
-}
-
-export function BillingPage() {
-  return <BillingScreen />;
-}
 
 export function ParentDashboardPage() {
   return <ParentDashboardScreen />;

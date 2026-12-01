@@ -12,11 +12,9 @@ export const HELP_COPY: Record<
     faqHeading: string;
     termsLink: string;
     privacyLink: string;
-    refundLink: string;
     backHelpBtn: string;
     tabTerms: string;
     tabPrivacy: string;
-    tabRefund: string;
     platformBadge: string;
     lastUpdatedPrefix: string;
     chatWhatsappBtn: string;
@@ -26,7 +24,7 @@ export const HELP_COPY: Record<
   en: {
     pageTitle: "Help, Support & FAQ",
     deskBadge: "SipNena Student & Parent Desk (8 AM – 9 PM)",
-    heroHeading: "Need quick help with Bank Slips, Mediums, or Class Cards?",
+    heroHeading: "Need quick help with Courses, Mediums, or Tuition Classes?",
     heroSub:
       "Message our trilingual Sri Lankan support desk on WhatsApp anytime.",
     whatsappToast: "Opening WhatsApp Support (+94 77 123 4567)...",
@@ -34,22 +32,20 @@ export const HELP_COPY: Record<
     faqHeading: "Frequently Asked Questions",
     termsLink: "Terms of Service →",
     privacyLink: "Child-Safe Privacy Policy →",
-    refundLink: "Refund & Class Card Policy →",
     backHelpBtn: "← Help & FAQ",
     tabTerms: "Terms",
     tabPrivacy: "Privacy",
-    tabRefund: "Refund Policy",
     platformBadge: "Sri Lanka General Education Platform",
     lastUpdatedPrefix: "Last updated:",
     chatWhatsappBtn: "Questions? Chat on WhatsApp",
     faqs: [
       {
-        q: "How do I pay by Bank Deposit and upload my bank slip?",
-        a: "Go to Checkout (/checkout), open the 'Bank Deposit / Slip Upload' tab, copy our BOC, Commercial Bank, or Sampath Bank account number, make your transfer or CDM deposit, and drop your slip photo. Verification takes 15–30 minutes.",
+        q: "Are the tuition courses free for class students?",
+        a: "Yes! All courses created by your tuition teacher are 100% free for students attending their classes.",
       },
       {
         q: "How do I switch between Sinhala, Tamil, and English medium?",
-        a: "Use the top language toggle (සි / த / En) anywhere in SipNena, or open /select-medium to update your classroom medium for videos, past papers, and NIE tutes.",
+        a: "Use the top language toggle (සි / த / En) anywhere in SipNena, or open /select-medium to update your classroom medium for videos, past papers, and tutes.",
       },
       {
         q: "How do G.C.E. O/L Basket 1, 2, and 3 subjects work?",
@@ -57,15 +53,14 @@ export const HELP_COPY: Record<
       },
       {
         q: "Can I watch lessons on low mobile data or offline?",
-        a: "Yes! Open /downloads to select Low (240p) or Medium (480p) Data Saver video quality and save PDF tutes & NIE textbooks for offline study.",
+        a: "Yes! Open /downloads to select Low (240p) or Medium (480p) Data Saver video quality and save PDF tutes & School textbooks for offline study.",
       },
     ],
   },
   si: {
     pageTitle: "උදව්, සහාය සහ නිතර අසන ප්‍රශ්න (FAQ)",
     deskBadge: "සිප්නැණ ශිෂ්‍ය සහ දෙමාපිය සහාය (පෙ.ව. 8 – ප.ව. 9)",
-    heroHeading:
-      "බැංකු රිසිට්පත්, මාධ්‍ය මාරු හෝ පන්ති කාඩ්පත් ගැන උදව් අවශ්‍යද?",
+    heroHeading: "පාඨමාලා, මාධ්‍ය මාරු හෝ පන්ති ගැන උදව් අවශ්‍යද?",
     heroSub:
       "සිංහල, දෙමළ සහ ඉංග්‍රීසි භාෂා ත්‍රිත්වයෙන්ම WhatsApp ඔස්සේ අප හා සම්බන්ධ වන්න.",
     whatsappToast: "WhatsApp සහාය සේවාව විවෘත වේ (+94 77 123 4567)...",
@@ -73,18 +68,16 @@ export const HELP_COPY: Record<
     faqHeading: "නිතර අසන ප්‍රශ්න",
     termsLink: "සේවා කොන්දේසි →",
     privacyLink: "දරුවන්ට ආරක්ෂිත රහස්‍යතා ප්‍රතිපත්තිය →",
-    refundLink: "මුදල් ආපසු ගෙවීමේ ප්‍රතිපත්තිය →",
     backHelpBtn: "← උදව් සහ FAQ",
     tabTerms: "කොන්දේසි",
     tabPrivacy: "රහස්‍යතාව",
-    tabRefund: "මුදල් ආපසු ප්‍රතිපත්තිය",
     platformBadge: "ශ්‍රී ලංකා පාසල් අධ්‍යාපන වේදිකාව",
     lastUpdatedPrefix: "අවසන් යාවත්කාලීනය:",
     chatWhatsappBtn: "ගැටළු තිබේද? WhatsApp ඔස්සේ අසන්න",
     faqs: [
       {
-        q: "බැංකු තැන්පතුවකින් ගෙවා රිසිට්පත උඩුගත කරන්නේ කෙසේද?",
-        a: "ගෙවීම් පිටුවට (/checkout) ගොස් 'බැංකු තැන්පතු / රිසිට්පත' පටිත්ත තෝරා BOC, කොමර්ෂල් හෝ සම්පත් බැංකු ගිණුම් අංකය පිටපත් කර ගෙවා රිසිට්පතේ ඡායාරූපය එවන්න. මිනි. 15–30 කින් තහවුරු කෙරේ.",
+        q: "පන්ති ගුරුවරයාගේ පාඨමාලා සිසුන්ට නොමිලේද?",
+        a: "ඔව්! ඔබේ පන්ති ගුරුවරයා විසින් සාදනු ලබන සියලුම පාඨමාලා සහ සටහන් පන්ති සිසුන් සඳහා 100% නොමිලේ වේ.",
       },
       {
         q: "සිංහල, දෙමළ සහ ඉංග්‍රීසි මාධ්‍ය අතර මාරු වන්නේ කෙසේද?",
@@ -103,8 +96,7 @@ export const HELP_COPY: Record<
   ta: {
     pageTitle: "உதவி, ஆதரவு & அடிக்கடி கேட்கப்படும் கேள்விகள்",
     deskBadge: "சிப்நென மாணவர் & பெற்றோர் உதவி மையம் (காலை 8 – இரவு 9)",
-    heroHeading:
-      "வங்கி ரசீதுகள், மொழி மூலம் அல்லது வகுப்பு அட்டைகளுக்கு விரைவான உதவி தேவையா?",
+    heroHeading: "பாடங்கள், மொழி மூலம் அல்லது வகுப்புகள் குறித்து உதவி தேவையா?",
     heroSub:
       "தமிழ், சிங்களம், ஆங்கிலம் ஆகிய மும்மொழிகளிலும் WhatsApp மூலம் தொடர்பு கொள்ளுங்கள்.",
     whatsappToast: "WhatsApp உதவி மையம் திறக்கப்படுகிறது (+94 77 123 4567)...",
@@ -112,18 +104,16 @@ export const HELP_COPY: Record<
     faqHeading: "அடிக்கடி கேட்கப்படும் கேள்விகள்",
     termsLink: "சேவை விதிமுறைகள் →",
     privacyLink: "குழந்தை பாதுகாப்புத் தனியுரிமைக் கொள்கை →",
-    refundLink: "பணம் திரும்பப் பெறும் கொள்கை →",
     backHelpBtn: "← உதவி & FAQ",
     tabTerms: "விதிமுறைகள்",
     tabPrivacy: "தனியுரிமை",
-    tabRefund: "திருப்பிக் கொள்கை",
     platformBadge: "இலங்கைப் பொதுக் கல்வித் தளம்",
     lastUpdatedPrefix: "கடைசியாகப் புதுப்பிக்கப்பட்டது:",
     chatWhatsappBtn: "கேள்விகள் உள்ளனவா? WhatsApp இல் உரையாடுக",
     faqs: [
       {
-        q: "வங்கி வைப்பு மூலம் செலுத்தி ரசீதை எவ்வாறு பதிவேற்றுவது?",
-        a: "கட்டணப் பக்கத்தில் (/checkout) 'வங்கி வைப்பு / ரசீது' தாவலைத் திறந்து BOC, கொமர்ஷல் அல்லது சம்பத் வங்கி கணக்கு எண்ணை நகலெடுத்துப் பணம் செலுத்தி ரசீதுப் படத்தைச் சமர்ப்பிக்கவும். 15–30 நிமிடங்களில் சரிபார்க்கப்படும்.",
+        q: "வகுப்பு ஆசிரியரின் பாடங்கள் மாணவர்களுக்கு இலவசமா?",
+        a: "ஆம்! உங்கள் வகுப்பு ஆசிரியர் உருவாக்கும் அனைத்துப் பாடங்களும் மாணவர்களுக்கு 100% இலவசம்.",
       },
       {
         q: "தமிழ், சிங்களம் மற்றும் ஆங்கில ஊடகங்களுக்கு இடையில் மாறுவது எப்படி?",

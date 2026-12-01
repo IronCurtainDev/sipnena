@@ -86,17 +86,6 @@ export function LandingFooter({
             </Link>
             <span>•</span>
             <Link
-              to="/refund-policy"
-              className="hover:text-[var(--sn-primary)] hover:underline"
-            >
-              {t.brandName === "සිප්නැණ"
-                ? "මුදල් ආපසු ප්‍රතිපත්තිය"
-                : t.brandName === "சிப்நென"
-                  ? "பணம் திரும்பப் பெறும் கொள்கை"
-                  : "Refund Policy"}
-            </Link>
-            <span>•</span>
-            <Link
               to="/help"
               className="hover:text-[var(--sn-primary)] hover:underline"
             >

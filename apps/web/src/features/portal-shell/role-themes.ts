@@ -47,7 +47,7 @@ export const ROLE_VISUAL_CONFIG: Record<DemoRole, RoleVisualConfig> = {
       si: "ශිෂ්‍ය ගිණුම",
       ta: "மாணவர் கணக்கு",
     },
-    footerTitle: { en: "NIE 2026", si: "NIE 2026", ta: "NIE 2026" },
+    footerTitle: { en: "SipNena 2026", si: "SipNena 2026", ta: "SipNena 2026" },
     footerBadge: { en: "Term 2", si: "2 වන වාරය", ta: "2ஆம் தவணை" },
     pageBgCls: "bg-[var(--sn-page-bg)]",
     sidebarBgCls: "bg-[var(--sn-surface)]",

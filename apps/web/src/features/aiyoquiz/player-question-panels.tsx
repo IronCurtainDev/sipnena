@@ -113,7 +113,9 @@ export function WordPlay({
   const trimmed = word.trim();
   const duplicate =
     trimmed.length > 0 &&
-    sentWords.some((item) => item.toLocaleLowerCase() === trimmed.toLocaleLowerCase());
+    sentWords.some(
+      (item) => item.toLocaleLowerCase() === trimmed.toLocaleLowerCase(),
+    );
   return (
     <div className="aiyo-phase-in space-y-4">
       <h1 className="text-2xl font-extrabold">{prompt}</h1>

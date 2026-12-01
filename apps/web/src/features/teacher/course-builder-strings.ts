@@ -45,13 +45,10 @@ export interface BuilderExtraCopy {
   tabVideo: string;
   tabNotes: string;
   tabFiles: string;
-  newCourseSteps: [string, string, string];
+  newCourseSteps: [string, string];
   stepNext: string;
   stepBack: string;
   createCourseSubmit: string;
-  useNieSyllabus: string;
-  syllabusPreviewHint: string;
-  noSyllabusHint: string;
   mobileBackToTree: string;
   classesPageTitle: string;
   classesSubtitle: string;
@@ -100,14 +97,15 @@ export const BUILDER_EXTRA_COPY: Record<AppLanguage, BuilderExtraCopy> = {
     restoredToast: "Restored.",
     movedAnnouncement: (name) => `Moved "${name}".`,
     dragHandleLabel: "Drag to reorder",
-    assignBtn: "Assign",
-    assignDialogTitle: "Assign course to classes",
-    noClassesYet: "No classes yet. Create a class first.",
+    assignBtn: "Student Access",
+    assignDialogTitle: "Manage course access & classes",
+    noClassesYet:
+      "No classes yet. You can still grant access to individual students below.",
     manageClassesLink: "Manage classes",
     startDateLabel: "Start date",
     unitDueDatesLabel: "Optional unit due dates",
-    assignSaveBtn: "Assign to selected classes",
-    assignedToast: "Course assigned to selected classes",
+    assignSaveBtn: "Save course permissions",
+    assignedToast: "Course access permissions updated",
     savedJustNow: "Saved · just now",
     savingNow: "Saving…",
     unsavedChanges: "Unsaved changes",
@@ -116,28 +114,20 @@ export const BUILDER_EXTRA_COPY: Record<AppLanguage, BuilderExtraCopy> = {
     tabVideo: "Video",
     tabNotes: "Notes",
     tabFiles: "Files",
-    newCourseSteps: [
-      "Grade & Subject",
-      "Title & Pricing",
-      "NIE Syllabus Units",
-    ],
+    newCourseSteps: ["Grade & Subject", "Course Details"],
     stepNext: "Next",
     stepBack: "Back",
     createCourseSubmit: "Create course",
-    useNieSyllabus: "Create units from NIE syllabus",
-    syllabusPreviewHint: "These published NIE syllabus units will be created:",
-    noSyllabusHint:
-      "No published NIE units for this selection. Create the course, then add your own units.",
     mobileBackToTree: "Curriculum list",
-    classesPageTitle: "My Classes & Students",
+    classesPageTitle: "Classes & Notices",
     classesSubtitle:
-      "Organize student cohorts, assign courses, and post class nudges.",
+      "Organize tuition batches, share invite codes, and post WhatsApp reminders. Manage per-course student access in Students & Access.",
     createClassTitle: "Create a class",
     classNameLabel: "Class name (e.g. 8A Sinhala 2026)",
     classYearLabel: "Year",
     createClassBtn: "Create class",
     inviteCodeLabel: "Invite code",
-    addStudentBtn: "Add demo student",
+    addStudentBtn: "Add student",
     studentNamePlaceholder: "Student full name",
     postAnnouncementLabel: "Class announcement / WhatsApp nudge",
     announcementPlaceholder:
@@ -192,21 +182,14 @@ export const BUILDER_EXTRA_COPY: Record<AppLanguage, BuilderExtraCopy> = {
     tabVideo: "වීඩියෝ",
     tabNotes: "සටහන්",
     tabFiles: "ගොනු",
-    newCourseSteps: [
-      "ශ්‍රේණිය සහ විෂය",
-      "නම සහ ගාස්තු",
-      "NIE විෂය නිර්දේශ ඒකක",
-    ],
+    newCourseSteps: ["ශ්‍රේණිය සහ විෂය", "පාඨමාලා විස්තර"],
     stepNext: "ඊළඟ",
     stepBack: "ආපසු",
     createCourseSubmit: "පාඨමාලාව සාදන්න",
-    useNieSyllabus: "NIE විෂය නිර්දේශයෙන් ඒකක සාදන්න",
-    syllabusPreviewHint: "පහත ප්‍රකාශිත NIE ඒකක ස්වයංක්‍රීයව සැකසේ:",
-    noSyllabusHint:
-      "මෙම තේරීමට ප්‍රකාශිත NIE ඒකක නැත. පාඨමාලාව සාදා ඔබේ ඒකක එක් කරන්න.",
     mobileBackToTree: "විෂය මාලාවට",
-    classesPageTitle: "මගේ පන්ති සහ සිසුන්",
-    classesSubtitle: "සිසු කණ්ඩායම් සංවිධානය කර පාඨමාලා පවරන්න.",
+    classesPageTitle: "පන්ති සහ දැන්වීම්",
+    classesSubtitle:
+      "පන්ති කණ්ඩායම් සාදා දැන්වීම් හා WhatsApp මතක් කිරීම් බෙදාගන්න.",
     createClassTitle: "නව පන්තියක් සාදන්න",
     classNameLabel: "පන්තියේ නම (උදා: 8A සිංහල 2026)",
     classYearLabel: "වර්ෂය",
@@ -267,21 +250,14 @@ export const BUILDER_EXTRA_COPY: Record<AppLanguage, BuilderExtraCopy> = {
     tabVideo: "வீடியோ",
     tabNotes: "குறிப்புகள்",
     tabFiles: "கோப்புகள்",
-    newCourseSteps: [
-      "தரம் & பாடம்",
-      "தலைப்பு & கட்டணம்",
-      "NIE பாடத்திட்ட அலகுகள்",
-    ],
+    newCourseSteps: ["தரம் & பாடம்", "பாடநெறி விவரங்கள்"],
     stepNext: "அடுத்தது",
     stepBack: "பின்",
     createCourseSubmit: "பாடநெறியை உருவாக்கு",
-    useNieSyllabus: "NIE பாடத்திட்டத்திலிருந்து அலகுகளை உருவாக்கு",
-    syllabusPreviewHint: "வெளியிடப்பட்ட NIE அலகுகள் உருவாக்கப்படும்:",
-    noSyllabusHint:
-      "இந்தத் தேர்வுக்கு வெளியிடப்பட்ட NIE அலகுகள் இல்லை. பாடநெறியை உருவாக்கி உங்கள் அலகுகளைச் சேர்க்கவும்.",
     mobileBackToTree: "பாடத்திட்டப் பட்டியல்",
-    classesPageTitle: "என் வகுப்புகள் & மாணவர்கள்",
-    classesSubtitle: "மாணவர் குழுக்களை நிர்வகித்து பாடநெறிகளை வழங்கவும்.",
+    classesPageTitle: "வகுப்புகள் & அறிவிப்புகள்",
+    classesSubtitle:
+      "வகுப்புக் குழுக்களை உருவாக்கி அறிவிப்புகள் மற்றும் WhatsApp நினைவூட்டல்களைப் பகிருங்கள்.",
     createClassTitle: "புதிய வகுப்பு உருவாக்கு",
     classNameLabel: "வகுப்பு பெயர் (எ.கா. 8A தமிழ் 2026)",
     classYearLabel: "ஆண்டு",

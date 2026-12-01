@@ -89,7 +89,7 @@ export function DesktopCompletionView({
                 onClick={() => onNavTab("courses")}
                 className="text-slate-600 hover:text-[var(--sn-primary)] hover:underline transition"
               >
-                Science (Grades 6–11)
+                {strings.pillSubjectGrade}
               </button>
               <span>&gt;</span>
               <button
@@ -97,15 +97,7 @@ export function DesktopCompletionView({
                 onClick={onBack}
                 className="text-slate-600 hover:text-[var(--sn-primary)] hover:underline transition"
               >
-                Light, Reflection & Spherical Mirrors
-              </button>
-              <span>&gt;</span>
-              <button
-                type="button"
-                onClick={onBack}
-                className="text-slate-600 hover:text-[var(--sn-primary)] hover:underline transition"
-              >
-                Unit 1: Fundamentals
+                {strings.courseTitle}
               </button>
               <span>&gt;</span>
               <span className="font-bold text-slate-900">Course Completed</span>

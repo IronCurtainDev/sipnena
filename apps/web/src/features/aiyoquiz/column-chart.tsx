@@ -43,7 +43,10 @@ export function AiyoColumnChart({
         const letter = LETTERS[index] ?? String(index + 1);
         const text = label.trim() || `Option ${index + 1}`;
         return (
-          <li key={`${label}-${index}`} className="flex items-center gap-3 sm:gap-4">
+          <li
+            key={`${label}-${index}`}
+            className="flex items-center gap-3 sm:gap-4"
+          >
             <span
               className={`flex size-12 shrink-0 items-center justify-center rounded-xl text-xl font-black sm:size-14 sm:text-2xl ${
                 correct
@@ -56,9 +59,7 @@ export function AiyoColumnChart({
             <div className="relative min-h-14 min-w-0 flex-1 overflow-hidden rounded-2xl bg-[var(--as-track)] sm:min-h-16">
               <div
                 className={`aiyo-bar-fill absolute inset-y-0 left-0 rounded-2xl ${
-                  correct
-                    ? "bg-[var(--as-pink)]/45"
-                    : "bg-[var(--as-black)]/15"
+                  correct ? "bg-[var(--as-pink)]/45" : "bg-[var(--as-black)]/15"
                 }`}
                 style={{ width: ready ? `${width}%` : "0%" }}
               />

@@ -4,6 +4,7 @@ import {
   enrollActiveStudentInCourse,
   getActiveStudent,
   isStudentEnrolled,
+  requestCourseAccess,
   StudentMutationError,
 } from "@/data/courses";
 
@@ -53,5 +54,19 @@ export function useCourseEnroll(
     }
   }, [courseId, navigate, setSuccess, showToast]);
 
-  return { beginEnroll, confirmEnroll };
+  const handleRequestAccess = useCallback(() => {
+    if (!courseId) return;
+    try {
+      requestCourseAccess(courseId);
+      showToast("Access request sent to the teacher.");
+    } catch (err) {
+      showToast(
+        err instanceof StudentMutationError
+          ? err.message
+          : "Could not send access request.",
+      );
+    }
+  }, [courseId, showToast]);
+
+  return { beginEnroll, confirmEnroll, handleRequestAccess };
 }

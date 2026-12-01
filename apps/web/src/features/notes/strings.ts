@@ -30,13 +30,14 @@ export interface NotesCopy {
 
 export const NOTES_COPY: Record<AppLanguage, NotesCopy> = {
   en: {
-    pageTitle: "Tutes, Short Notes & NIE Textbooks",
+    pageTitle: "Tutes, Short Notes & School Textbooks",
     courseMaterialsTitle: "Course Materials",
     backToCourse: "Back to Course Details",
     courseQa: "Course Q&A",
     openVideoLesson: "Open Video Lesson",
     libraryBadge: "Categorized Revision Library",
-    libraryHeading: "Lesson Tutes, Short Notes, Formula Sheets & NIE Textbooks",
+    libraryHeading:
+      "Lesson Tutes, Short Notes, Formula Sheets & School Textbooks",
     filterSubjectAria: "Filter materials by subject",
     pagesWord: "pages",
     previewPdfBtn: "Preview PDF",
@@ -55,13 +56,13 @@ export const NOTES_COPY: Record<AppLanguage, NotesCopy> = {
     saveOfflineModalBtn: "Save for Offline / Download",
   },
   si: {
-    pageTitle: "ටියුට්, කෙටි සටහන් සහ NIE පෙළපොත්",
+    pageTitle: "ටියුට්, කෙටි සටහන් සහ School පෙළපොත්",
     courseMaterialsTitle: "පාඨමාලා අධ්‍යයන ද්‍රව්‍ය",
     backToCourse: "පාඨමාලා විස්තර වෙත ආපසු",
     courseQa: "පාඨමාලා ප්‍රශ්න හා පිළිතුරු",
     openVideoLesson: "වීඩියෝ පාඩම විවෘත කරන්න",
     libraryBadge: "වර්ගීකරණය කළ පුනරීක්ෂණ පුස්තකාලය",
-    libraryHeading: "පාඩම් ටියුට්, කෙටි සටහන්, සූත්‍ර පත්‍ර සහ NIE පෙළපොත්",
+    libraryHeading: "පාඩම් ටියුට්, කෙටි සටහන්, සූත්‍ර පත්‍ර සහ School පෙළපොත්",
     filterSubjectAria: "විෂය අනුව අධ්‍යයන ද්‍රව්‍ය පෙරන්න",
     pagesWord: "පිටු",
     previewPdfBtn: "PDF පෙරදසුන",
@@ -80,14 +81,14 @@ export const NOTES_COPY: Record<AppLanguage, NotesCopy> = {
     saveOfflineModalBtn: "නොබැඳිව සුරකින්න / බාගන්න",
   },
   ta: {
-    pageTitle: "டியூட்கள், சுருக்கக் குறிப்புகள் & NIE பாடநூல்கள்",
+    pageTitle: "டியூட்கள், சுருக்கக் குறிப்புகள் & School பாடநூல்கள்",
     courseMaterialsTitle: "பாடநெறி வளங்கள்",
     backToCourse: "பாடநெறி விவரங்களுக்குத் திரும்பு",
     courseQa: "பாடநெறி கேள்வி-பதில்",
     openVideoLesson: "வீடியோ பாடத்தைத் திறக்கவும்",
     libraryBadge: "வகைப்படுத்தப்பட்ட மீள்பார்வை நூலகம்",
     libraryHeading:
-      "பாட டியூட்கள், சுருக்கக் குறிப்புகள், சூத்திரத் தாள்கள் & NIE பாடநூல்கள்",
+      "பாட டியூட்கள், சுருக்கக் குறிப்புகள், சூத்திரத் தாள்கள் & School பாடநூல்கள்",
     filterSubjectAria: "பாடம் வாரியாக வளங்களை வடிகட்டுக",
     pagesWord: "பக்கங்கள்",
     previewPdfBtn: "PDF முன்னோட்டம்",
@@ -130,9 +131,9 @@ export const CATEGORY_LABELS: Record<"All" | MaterialCategory, LocalizedText> =
       si: "මනෝ සිතියම්",
       ta: "மன வரைபடங்கள்",
     },
-    "NIE Textbooks": {
-      en: "NIE Textbooks",
-      si: "NIE පෙළපොත්",
-      ta: "NIE பாடநூல்கள்",
+    "School Textbooks": {
+      en: "School Textbooks",
+      si: "School පෙළපොත්",
+      ta: "School பாடநூல்கள்",
     },
   };

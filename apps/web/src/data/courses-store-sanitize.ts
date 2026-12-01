@@ -7,7 +7,11 @@ import {
   type Quiz,
   type Unit,
 } from "./course-types";
-import { INITIAL_COURSE_STORE } from "./courses-seed-extra";
+import {
+  DEFAULT_TEST_STUDENT,
+  DEFAULT_TEST_TEACHER,
+  INITIAL_COURSE_STORE,
+} from "./courses-seed-extra";
 import {
   ensureLocalized,
   isRecord,
@@ -33,8 +37,8 @@ function normalizeCourse(raw: Record<string, unknown>, idx: number): Course {
     medium: toMedium(raw.medium),
     term: raw.term === 1 || raw.term === 3 ? raw.term : 2,
     description: ensureLocalized(raw.description, ""),
-    isFree: typeof raw.isFree === "boolean" ? raw.isFree : raw.priceLkr == null,
-    priceLkr: typeof raw.priceLkr === "number" ? raw.priceLkr : null,
+    isFree: true,
+    priceLkr: null,
     status: toStatus(raw.status),
     releaseAt: typeof raw.releaseAt === "string" ? raw.releaseAt : undefined,
     teacherId:
@@ -175,16 +179,44 @@ export function normalizeCourseStore(raw: CourseStoreState): CourseStoreState {
   const rawQuizzes = toRecords(raw.quizzes);
   const rawQuestions = toRecords(raw.questions);
   const rawStudents = toRecords(raw.students);
+  const parsedStudents = Array.isArray(raw.students)
+    ? rawStudents.map(normalizeStudent)
+    : [];
+  const normalizedStudents = parsedStudents.map((s) =>
+    (s.id === DEFAULT_TEST_STUDENT.id ||
+      s.email.toLowerCase() === DEFAULT_TEST_STUDENT.email) &&
+    !s.password
+      ? { ...s, password: DEFAULT_TEST_STUDENT.password }
+      : s,
+  );
+  const hasTestStudent = normalizedStudents.some(
+    (s) =>
+      s.id === DEFAULT_TEST_STUDENT.id ||
+      s.email.toLowerCase() === DEFAULT_TEST_STUDENT.email,
+  );
+  const students = hasTestStudent
+    ? normalizedStudents
+    : [...normalizedStudents, DEFAULT_TEST_STUDENT];
   const rawClasses = toRecords(raw.classes);
   const rawTeachers = toRecords(raw.teachers);
-  const teachers = Array.isArray(raw.teachers)
+  const parsedTeachers = Array.isArray(raw.teachers)
     ? rawTeachers.map(normalizeTeacher)
-    : INITIAL_COURSE_STORE.teachers;
+    : [];
+  const hasTestTeacher = parsedTeachers.some(
+    (t) =>
+      t.id === DEFAULT_TEST_TEACHER.id ||
+      t.email.toLowerCase() === DEFAULT_TEST_TEACHER.email,
+  );
+  const teachers = hasTestTeacher
+    ? parsedTeachers
+    : [...parsedTeachers, DEFAULT_TEST_TEACHER];
   const activeTeacherId =
-    typeof raw.activeTeacherId === "string" &&
-    teachers.some((t) => t.id === raw.activeTeacherId)
-      ? raw.activeTeacherId
-      : null;
+    parsedTeachers.length === 0
+      ? DEFAULT_TEST_TEACHER.id
+      : typeof raw.activeTeacherId === "string" &&
+          teachers.some((t) => t.id === raw.activeTeacherId)
+        ? raw.activeTeacherId
+        : null;
 
   return {
     ...INITIAL_COURSE_STORE,
@@ -207,20 +239,36 @@ export function normalizeCourseStore(raw: CourseStoreState): CourseStoreState {
     questions: Array.isArray(raw.questions)
       ? rawQuestions.map(normalizeQuestion)
       : INITIAL_COURSE_STORE.questions,
-    students: Array.isArray(raw.students)
-      ? rawStudents.map(normalizeStudent)
-      : INITIAL_COURSE_STORE.students,
+    students,
     classes: Array.isArray(raw.classes)
       ? rawClasses.map(normalizeClass)
       : INITIAL_COURSE_STORE.classes,
     activeStudentId:
       typeof raw.activeStudentId === "string" &&
-      rawStudents.some((s) => s.id === raw.activeStudentId)
+      students.some((s) => s.id === raw.activeStudentId)
         ? raw.activeStudentId
         : null,
     enrollments: Array.isArray(raw.enrollments)
       ? raw.enrollments.filter(isRecord)
       : INITIAL_COURSE_STORE.enrollments,
+    accessRequests: Array.isArray(raw.accessRequests)
+      ? (raw.accessRequests as unknown[]).filter(isRecord).map((r) => ({
+          id: typeof r.id === "string" ? r.id : `req-${Date.now()}`,
+          courseId: typeof r.courseId === "string" ? r.courseId : "",
+          studentId: typeof r.studentId === "string" ? r.studentId : "",
+          studentName:
+            typeof r.studentName === "string" ? r.studentName : "Student",
+          status:
+            r.status === "approved" || r.status === "rejected"
+              ? r.status
+              : ("pending" as const),
+          requestedAt:
+            typeof r.requestedAt === "string"
+              ? r.requestedAt
+              : new Date().toISOString(),
+          decidedAt: typeof r.decidedAt === "string" ? r.decidedAt : undefined,
+        }))
+      : INITIAL_COURSE_STORE.accessRequests,
     progress: normalizeProgressRows(raw.progress),
     assignments: Array.isArray(raw.assignments)
       ? raw.assignments.filter(isRecord)

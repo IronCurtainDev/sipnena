@@ -121,11 +121,13 @@ export function TeacherCoursePreviewScreen() {
           <SipNenaCourseDetailScreen
             courseIdOverride={courseId}
             includeDrafts={includeDrafts}
+            teacherPreview
           />
         ) : (
           <SipNenaVideoLessonScreen
             courseIdOverride={courseId}
             includeDrafts={includeDrafts}
+            teacherPreview
           />
         )}
       </div>

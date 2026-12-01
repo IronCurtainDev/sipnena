@@ -1,13 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import {
-  Bell,
-  FileCheck2,
-  Menu,
-  MessageCircleQuestion,
-  Search,
-  User,
-} from "lucide-react";
+import { Bell, Menu, MessageCircleQuestion, Search, User } from "lucide-react";
 import { CompactLanguageSwitcher } from "@/components/app/compact-language-switcher";
 import type { AppLanguage } from "@/lib/language";
 import { usePrototypeState, type DemoRole } from "@/lib/prototype-state";
@@ -160,23 +153,6 @@ export function SipNenaPortalShell({
                     )}
                   </Link>
                 </>
-              )}
-
-              {activeRole === "parent" && (
-                <Link
-                  to="/payment-status"
-                  onClick={lockRole}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-sky-200 bg-sky-50 px-3 text-xs font-bold text-[#0F2744]"
-                >
-                  <FileCheck2 className="h-3.5 w-3.5" />
-                  <span className="hidden sm:inline">
-                    {shellLang === "si"
-                      ? "ගෙවීම් තත්ත්වය"
-                      : shellLang === "ta"
-                        ? "கட்டண நிலை"
-                        : "Slip Status"}
-                  </span>
-                </Link>
               )}
 
               {activeRole === "teacher" && (

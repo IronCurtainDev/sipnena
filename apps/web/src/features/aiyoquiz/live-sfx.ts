@@ -1,11 +1,5 @@
 export type AiyoSfx =
-  | "join"
-  | "tick"
-  | "reveal"
-  | "correct"
-  | "wrong"
-  | "podium"
-  | "cheer";
+  "join" | "tick" | "reveal" | "correct" | "wrong" | "podium" | "cheer";
 
 const MUTE_KEY = "aiyoquiz-sfx-muted";
 const BASE = "/aiyoquiz";
@@ -91,8 +85,7 @@ export function playAiyoSfx(name: AiyoSfx) {
   if (muted || typeof window === "undefined") return;
   try {
     const audio = clip(name).cloneNode(true) as HTMLAudioElement;
-    audio.volume =
-      name === "tick" ? 0.45 : name === "cheer" ? 0.85 : 0.7;
+    audio.volume = name === "tick" ? 0.45 : name === "cheer" ? 0.85 : 0.7;
     void audio.play();
     if (name === "podium" || name === "cheer") playCelebrateChime();
   } catch {

@@ -48,9 +48,7 @@ export function AiyoPresenterLobby({
             onClick={copyLink}
             className="underline underline-offset-2 hover:text-[var(--as-ink)]"
           >
-            {copied
-              ? "Link copied!"
-              : joinUrl.replace(/^https?:\/\//, "")}
+            {copied ? "Link copied!" : joinUrl.replace(/^https?:\/\//, "")}
           </button>
         </p>
 

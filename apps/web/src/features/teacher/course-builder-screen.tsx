@@ -250,14 +250,16 @@ export function TeacherCourseBuilderScreen() {
         </div>
       )}
 
-      <AssignCourseDialog
-        lang={lang}
-        courseId={course.id}
-        units={builder.units}
-        open={assignOpen}
-        onClose={() => setAssignOpen(false)}
-        onAssigned={showToast}
-      />
+      {assignOpen ? (
+        <AssignCourseDialog
+          lang={lang}
+          courseId={course.id}
+          units={builder.units}
+          open={assignOpen}
+          onClose={() => setAssignOpen(false)}
+          onAssigned={showToast}
+        />
+      ) : null}
     </SipNenaPortalShell>
   );
 }

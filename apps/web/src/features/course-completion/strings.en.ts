@@ -11,7 +11,7 @@ export const EN_COMPLETION_STRINGS: CompletionStrings = {
     "You've completed all 12 lessons, practical ray diagram activities, and checkpoint quizzes. Well done!",
   statCompletedNum: "12/12",
   statCompletedLabel: "Completed",
-  statNieBadge: "NIE Aligned",
+  statNieBadge: "School Aligned",
   statNieLabel: "Syllabus",
   statCertReady: "Ready",
   statCertLabel: "Certificate",
@@ -25,7 +25,7 @@ export const EN_COMPLETION_STRINGS: CompletionStrings = {
   certificateIssuedTo: "This certifies that",
   studentName: "Kasun Devapriya (Grade 8)",
   certificateSubtitle:
-    "has successfully completed all curricular modules in General Science: Fundamentals of Light & Spherical Mirrors aligned with the National Institute of Education (NIE) standards.",
+    "has successfully completed all curricular modules in General Science: Fundamentals of Light & Spherical Mirrors aligned with the Sri Lanka School Curriculum standards.",
   certDownloadPdf: "Download PDF Certificate",
   certClose: "Close",
   ratingModalTitle: "Rate this Course",

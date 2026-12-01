@@ -1,13 +1,23 @@
-import { useCallback, useState } from "react";
-import { useNavigate } from "@tanstack/react-router";
+import { useCallback, useMemo, useState } from "react";
+import { Link, useNavigate } from "@tanstack/react-router";
+import {
+  pickLocalized,
+  resolveActiveStudentId,
+  studentHasCourseAccess,
+  useCoursesStore,
+} from "@/data/courses";
 import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
+import { formatGrade, formatSubject } from "@/lib/i18n-common";
 import { DesktopQuizView } from "./desktop-quiz-view";
 import { MobileQuizView } from "./mobile-quiz-view";
-import { getSampleQuizQuestions } from "./mock-data";
 import { QUIZ_STRINGS } from "./strings";
+import type { QuizQuestion } from "./types";
+
+const LETTERS = ["A", "B", "C", "D"] as const;
 
 export function SipNenaQuizScreen() {
   const navigate = useNavigate();
+  const { store } = useCoursesStore();
   const [lang, handleLanguageChange] = useSipNenaLanguage();
   const [activeNav, setActiveNav] = useState("courses");
   const [isStarted, setIsStarted] = useState(false);
@@ -17,8 +27,41 @@ export function SipNenaQuizScreen() {
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   const t = QUIZ_STRINGS[lang];
-  const questions = getSampleQuizQuestions(lang);
-  const question = questions[currentQuestionIndex] ?? questions[0]!;
+  const studentId = resolveActiveStudentId(store.activeStudentId);
+  const questions: QuizQuestion[] = useMemo(() => {
+    const publishedQuiz = store.quizzes.find(
+      (q) =>
+        q.status === "published" &&
+        q.courseId &&
+        studentHasCourseAccess(store, q.courseId, studentId),
+    );
+    const sourceQuestions = publishedQuiz
+      ? publishedQuiz.questionIds
+          .map((id) => store.questions.find((q) => q.id === id))
+          .filter((q): q is NonNullable<typeof q> => Boolean(q))
+      : [];
+    return sourceQuestions.map((q, idx) => ({
+      id: idx + 1,
+      questionNumber: idx + 1,
+      totalQuestions: sourceQuestions.length,
+      gradeBadge: formatGrade(lang, q.grade),
+      subjectBadge: formatSubject(lang, q.subject),
+      title: pickLocalized(q.prompt, lang),
+      diagramType: "plane_reflection" as const,
+      showDiagram: false,
+      options: q.options.slice(0, 4).map((opt, oIdx) => ({
+        id: LETTERS[oIdx] ?? "A",
+        text: pickLocalized(opt, lang),
+        isCorrect: oIdx === q.correctIndex,
+      })),
+      explanation: {
+        title: "Explanation",
+        body: pickLocalized(q.explanation, lang),
+      },
+    }));
+  }, [lang, store.questions, store.quizzes]);
+
+  const question = questions[currentQuestionIndex] ?? questions[0];
 
   const showToast = useCallback((msg: string) => {
     setToastMsg(msg);
@@ -42,7 +85,7 @@ export function SipNenaQuizScreen() {
   };
 
   const handleCheck = () => {
-    if (!selectedOption) return;
+    if (!selectedOption || !question) return;
     setIsChecked(true);
     const correct = question.options.find((o) => o.isCorrect)?.id;
     if (selectedOption === correct) {
@@ -69,6 +112,33 @@ export function SipNenaQuizScreen() {
     setSelectedOption(null);
     setIsChecked(false);
   };
+
+  if (!question) {
+    return (
+      <div className="sipnena-onboarding flex min-h-svh flex-col items-center justify-center bg-[var(--sn-page-bg)] p-6 text-center text-[var(--sn-text-main)]">
+        <div className="max-w-md space-y-4 rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-6 shadow-xs">
+          <h1 className="text-xl font-extrabold">{t.quizHeaderTitle}</h1>
+          <p className="text-sm text-[var(--sn-text-secondary)]">
+            {lang === "si"
+              ? "තවමත් ප්‍රශ්නාවලි එක් කර නැත. ගුරුවරයා විසින් සාදන ලද පාඨමාලා බලන්න."
+              : lang === "ta"
+                ? "வினாடி வினா கேள்விகள் இன்னும் இல்லை. ஆசிரியரின் பாடங்களைப் பாருங்கள்."
+                : "No quiz questions yet. Open a published course from your teacher."}
+          </p>
+          <Link
+            to="/courses"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-2xl bg-[var(--sn-primary)] px-5 text-sm font-bold text-white"
+          >
+            {lang === "si"
+              ? "පාඨමාලා වෙත යන්න"
+              : lang === "ta"
+                ? "பாடங்களுக்குச் செல்லவும்"
+                : "Browse Courses"}
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="sipnena-onboarding flex min-h-svh flex-col bg-slate-50 font-sans text-slate-900 antialiased">

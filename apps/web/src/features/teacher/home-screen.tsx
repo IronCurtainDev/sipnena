@@ -14,14 +14,11 @@ import {
 } from "@/data/courses";
 import { DAY_LABELS } from "@/features/live-schedule/strings";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
-import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { formatGrade, formatSubject } from "@/lib/i18n-common";
 import { localizeDoubt } from "@/lib/prototype-i18n";
 import { usePrototypeState } from "@/lib/prototype-state";
-import {
-  TeacherHomeHero,
-  TeacherHomeNoAccountBanner,
-} from "./home-hero";
+import { TeacherHomeAlerts } from "./home-alerts";
+import { TeacherHomeHero, TeacherHomeNoAccountBanner } from "./home-hero";
 import { TEACHER_EXTRA_COPY } from "./schedule-strings";
 import { TEACHER_COPY } from "./strings";
 
@@ -57,6 +54,16 @@ export function TeacherStudioHomeScreen() {
 
   const activeTeacher = store.teachers.find(
     (t) => t.id === store.activeTeacherId && t.status === "active",
+  );
+  const ownedCourseIds = new Set(
+    activeTeacher
+      ? store.courses
+          .filter((c) => c.teacherId === activeTeacher.id)
+          .map((c) => c.id)
+      : [],
+  );
+  const pendingAccessRequests = (store.accessRequests ?? []).filter(
+    (r) => r.status === "pending" && ownedCourseIds.has(r.courseId),
   );
 
   return (
@@ -115,7 +122,10 @@ export function TeacherStudioHomeScreen() {
             <span>{copy.uploadedLessonsLabel}</span>
           </div>
           <p className="mt-2 text-3xl font-black text-[var(--sn-text-main)]">
-            {store.courses.length}
+            {activeTeacher
+              ? store.courses.filter((c) => c.teacherId === activeTeacher.id)
+                  .length
+              : 0}
           </p>
           <Link
             to="/teacher/courses"
@@ -126,40 +136,11 @@ export function TeacherStudioHomeScreen() {
         </div>
       </section>
 
-      {atRiskStudents.length > 0 ? (
-        <section className="rounded-3xl border border-amber-200 bg-amber-50/70 p-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-sm font-extrabold text-amber-950">
-              {lang === "si"
-                ? `උදව් අවශ්‍ය සිසුන් (${atRiskStudents.length})`
-                : lang === "ta"
-                  ? `உதவி தேவைப்படும் மாணவர்கள் (${atRiskStudents.length})`
-                  : `Needs help (${atRiskStudents.length})`}
-            </h3>
-            <Link
-              to="/teacher/students"
-              className="text-xs font-bold text-[#0B3B3C] hover:underline"
-            >
-              {lang === "si"
-                ? "සියලු සිසුන් බලන්න"
-                : lang === "ta"
-                  ? "அனைத்து மாணவர்களையும் காண்க"
-                  : "View students"}
-            </Link>
-          </div>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {atRiskStudents.map((stu) => (
-              <Link
-                key={stu.id}
-                to="/teacher/students"
-                className="rounded-full border border-amber-300 bg-white px-3 py-1.5 text-xs font-bold text-amber-950 hover:bg-amber-100"
-              >
-                {stu.name} (G{stu.grade})
-              </Link>
-            ))}
-          </div>
-        </section>
-      ) : null}
+      <TeacherHomeAlerts
+        lang={lang}
+        pendingAccessRequests={pendingAccessRequests}
+        atRiskStudents={atRiskStudents}
+      />
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <section className="rounded-3xl border border-teal-200 bg-white p-5 shadow-xs">
@@ -176,25 +157,31 @@ export function TeacherStudioHomeScreen() {
             </Link>
           </div>
           <div className="mt-3 space-y-2.5">
-            {tutorSessions.map((slot) => (
-              <div
-                key={slot.id}
-                className="flex items-center justify-between gap-2 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-olive)]/40 p-3 text-xs"
-              >
-                <div className="min-w-0">
-                  <p className="font-extrabold text-[var(--sn-primary)]">
-                    {(DAY_LABELS[slot.day]?.[lang] ?? slot.day) || "Mon"} •{" "}
-                    {slot.time} • {formatGrade(lang, slot.grade)}
-                  </p>
-                  <p className="truncate font-semibold text-[var(--sn-text-main)]">
-                    {slot.topic}
-                  </p>
+            {tutorSessions.length === 0 ? (
+              <p className="text-xs text-[var(--sn-text-muted)]">
+                {extra.emptyHeading}
+              </p>
+            ) : (
+              tutorSessions.map((slot) => (
+                <div
+                  key={slot.id}
+                  className="flex items-center justify-between gap-2 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-olive)]/40 p-3 text-xs"
+                >
+                  <div className="min-w-0">
+                    <p className="font-extrabold text-[var(--sn-primary)]">
+                      {(DAY_LABELS[slot.day]?.[lang] ?? slot.day) || "Mon"} •{" "}
+                      {slot.time} • {formatGrade(lang, slot.grade)}
+                    </p>
+                    <p className="truncate font-semibold text-[var(--sn-text-main)]">
+                      {slot.topic}
+                    </p>
+                  </div>
+                  <span className="shrink-0 rounded-full bg-[var(--sn-surface)] px-2.5 py-0.5 text-xs font-bold text-[var(--sn-primary)]">
+                    {slot.channel}
+                  </span>
                 </div>
-                <span className="shrink-0 rounded-full bg-[var(--sn-surface)] px-2.5 py-0.5 text-xs font-bold text-[var(--sn-primary)]">
-                  {slot.channel}
-                </span>
-              </div>
-            ))}
+              ))
+            )}
           </div>
         </section>
 

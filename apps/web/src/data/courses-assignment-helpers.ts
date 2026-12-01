@@ -6,15 +6,12 @@ import type {
   Lesson,
   StudentAccount,
 } from "./course-types";
-import { getStudentEnrollments } from "./courses-selectors";
+import { studentHasCourseAccess } from "./courses-selectors";
 
 export const ASSIGNMENT_GRADES: Grade[] = [6, 7, 8, 9, 10, 11];
 
 export type StudentAssignmentStatus =
-  | "todo"
-  | "submitted"
-  | "graded"
-  | "overdue";
+  "todo" | "submitted" | "graded" | "overdue";
 
 export function getAssignmentItem(lesson: Lesson) {
   const item = lesson.items.find((it) => it.type === "assignment");
@@ -31,7 +28,10 @@ export function getLatestSubmission(
     .sort((a, b) => b.submittedAt.localeCompare(a.submittedAt))[0];
 }
 
-export function isAssignmentOverdue(dueAt: string | undefined, nowMs = Date.now()) {
+export function isAssignmentOverdue(
+  dueAt: string | undefined,
+  nowMs = Date.now(),
+) {
   if (!dueAt) return false;
   return new Date(dueAt).getTime() < nowMs;
 }
@@ -52,10 +52,13 @@ export function assignmentStatusForStudent(
 
 export function listPublishedAssignmentLessons(
   state: CourseStoreState,
-  options?: { grade?: Grade | "all"; paidOnly?: boolean },
-): { lesson: Lesson; course: Course; item: NonNullable<ReturnType<typeof getAssignmentItem>> }[] {
+  options?: { grade?: Grade | "all" },
+): {
+  lesson: Lesson;
+  course: Course;
+  item: NonNullable<ReturnType<typeof getAssignmentItem>>;
+}[] {
   const grade = options?.grade ?? "all";
-  const paidOnly = options?.paidOnly ?? false;
   const rows: {
     lesson: Lesson;
     course: Course;
@@ -68,7 +71,6 @@ export function listPublishedAssignmentLessons(
     const course = state.courses.find((c) => c.id === lesson.courseId);
     if (!course || course.status !== "published") continue;
     if (!course.grade) continue;
-    if (paidOnly && course.isFree) continue;
     if (grade !== "all" && course.grade !== grade) continue;
     rows.push({ lesson, course, item });
   }
@@ -138,16 +140,9 @@ export function studentAssignmentEntries(
   studentId: string,
   nowMs = Date.now(),
 ) {
-  const student = state.students.find((s) => s.id === studentId);
-  const enrolledIds = new Set(
-    getStudentEnrollments(state, studentId).map((e) => e.courseId),
+  const rows = listPublishedAssignmentLessons(state).filter(({ course }) =>
+    studentHasCourseAccess(state, course.id, studentId),
   );
-  const preferEnrolled = enrolledIds.size > 0;
-  const rows = listPublishedAssignmentLessons(state).filter(({ course }) => {
-    if (preferEnrolled) return enrolledIds.has(course.id);
-    if (!student?.grade) return true;
-    return course.grade === student.grade;
-  });
   return rows
     .map((row) => ({
       ...row,

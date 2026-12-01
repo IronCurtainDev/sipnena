@@ -53,10 +53,6 @@ export function PrivacyPage() {
   return <LegalDocumentScreen kind="privacy" />;
 }
 
-export function RefundPolicyPage() {
-  return <LegalDocumentScreen kind="refund" />;
-}
-
 export function StudentAssignmentsPage() {
   return <StudentAssignmentsScreen />;
 }

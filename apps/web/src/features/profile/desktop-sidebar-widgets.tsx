@@ -13,8 +13,6 @@ import type { ProfileStrings } from "./strings.types";
 interface DesktopSidebarWidgetsProps {
   strings: ProfileStrings;
   onOpenPasswordDialog: () => void;
-  onOpenReceiptsDialog: () => void;
-  onDownloadReceipt: (title: string) => void;
   onOpenWhatsApp: () => void;
   onLogout: () => void;
 }
@@ -22,8 +20,6 @@ interface DesktopSidebarWidgetsProps {
 export function DesktopSidebarWidgets({
   strings,
   onOpenPasswordDialog,
-  onOpenReceiptsDialog,
-  onDownloadReceipt,
   onOpenWhatsApp,
   onLogout,
 }: DesktopSidebarWidgetsProps) {
@@ -68,58 +64,6 @@ export function DesktopSidebarWidgets({
             <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--sn-primary)]" />
           </div>
         </div>
-      </div>
-
-      <div className="space-y-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-4">
-        <div className="flex items-center justify-between gap-2">
-          <button
-            type="button"
-            onClick={onOpenReceiptsDialog}
-            className="flex items-center gap-2 transition hover:opacity-80"
-          >
-            <Receipt className="h-5 w-5 text-[var(--sn-primary)]" />
-            <h3 className="text-sm font-bold leading-normal text-[var(--sn-text-main)] sm:text-base">
-              {strings.receiptsCardTitle}
-            </h3>
-          </button>
-          <button
-            type="button"
-            onClick={onOpenReceiptsDialog}
-            className="rounded-full bg-[var(--sn-surface-selected)] px-2 py-0.5 text-xs font-bold text-[var(--sn-primary)]"
-          >
-            {strings.receiptsPaidBadge}
-          </button>
-        </div>
-
-        <div className="space-y-2">
-          {STUDENT_RECEIPTS.map((r) => (
-            <div
-              key={r.id}
-              className="flex items-center justify-between gap-2 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] p-3"
-            >
-              <div className="min-w-0">
-                <p className="truncate text-sm font-bold text-[var(--sn-text-main)]">
-                  {r.courseTitle}
-                </p>
-                <p className="text-xs text-[var(--sn-text-muted)]">
-                  {r.amount} · {r.packName}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => onDownloadReceipt(r.courseTitle)}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--sn-border)] bg-[var(--sn-surface)] text-[var(--sn-text-main)] hover:bg-[var(--sn-olive)]"
-                aria-label={strings.receiptsCardTitle}
-              >
-                <Download className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          ))}
-        </div>
-
-        <p className="text-xs text-[var(--sn-text-muted)]">
-          {strings.receiptPaidParentNote}
-        </p>
       </div>
 
       <div className="space-y-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-4">

@@ -1,8 +1,5 @@
 import type { TeacherAccount, TeacherStatus } from "./course-types";
-import {
-  loadCourseStoreState,
-  updateCourseStore,
-} from "./courses-store-core";
+import { loadCourseStoreState, updateCourseStore } from "./courses-store-core";
 import { initialsFromName } from "./courses-store-helpers";
 
 export class TeacherMutationError extends Error {
@@ -14,7 +11,10 @@ export class TeacherMutationError extends Error {
 
 const MIN_PASSWORD_LEN = 8;
 
-function requirePassword(password: string | undefined, required: boolean): string {
+function requirePassword(
+  password: string | undefined,
+  required: boolean,
+): string {
   const value = password?.trim() ?? "";
   if (!value) {
     if (required) throw new TeacherMutationError("Password is required.");
@@ -90,19 +90,18 @@ export function createTeacher(input: {
     subjects: (input.subjects ?? []).map((s) => s.trim()).filter(Boolean),
     bio: input.bio?.trim() || undefined,
     phone: input.phone?.trim() || undefined,
-    avatarInitials:
-      input.avatarInitials?.trim() || initialsFromName(name),
+    avatarInitials: input.avatarInitials?.trim() || initialsFromName(name),
     status: "active",
     createdAt: now,
     updatedAt: now,
   };
 
   updateCourseStore((prev) => {
-    const clash = prev.teachers.some(
-      (t) => t.email.toLowerCase() === email,
-    );
+    const clash = prev.teachers.some((t) => t.email.toLowerCase() === email);
     if (clash) {
-      throw new TeacherMutationError("A teacher with this email already exists.");
+      throw new TeacherMutationError(
+        "A teacher with this email already exists.",
+      );
     }
     return {
       ...prev,
@@ -138,7 +137,9 @@ export function updateTeacher(
       (t) => t.id !== teacherId && t.email.toLowerCase() === email,
     );
     if (emailTaken) {
-      throw new TeacherMutationError("A teacher with this email already exists.");
+      throw new TeacherMutationError(
+        "A teacher with this email already exists.",
+      );
     }
 
     const password =
@@ -156,9 +157,7 @@ export function updateTeacher(
           ? patch.subjects.map((s) => s.trim()).filter(Boolean)
           : existing.subjects,
       bio:
-        patch.bio !== undefined
-          ? patch.bio.trim() || undefined
-          : existing.bio,
+        patch.bio !== undefined ? patch.bio.trim() || undefined : existing.bio,
       phone:
         patch.phone !== undefined
           ? patch.phone.trim() || undefined

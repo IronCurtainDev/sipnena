@@ -1,10 +1,12 @@
 import { useCallback, useMemo, useState } from "react";
-import { Navigate, useNavigate, useParams } from "@tanstack/react-router";
+import { Link, Navigate, useNavigate, useParams } from "@tanstack/react-router";
+import { Lock } from "lucide-react";
 import {
   getCompletedLessonIds,
   markLessonCompleted,
   recordStudentQuizAttempt,
   resolveActiveStudentId,
+  studentHasCourseAccess,
   useCoursesStore,
 } from "@/data/courses";
 import { MobileBottomNav } from "@/features/home/nav-bars";
@@ -25,14 +27,16 @@ export function SipNenaVideoLessonScreen(props?: {
   courseIdOverride?: string;
   initialLessonId?: string;
   includeDrafts?: boolean;
+  teacherPreview?: boolean;
 }) {
   const navigate = useNavigate();
   const { courseId: paramCourseId } = useParams({ strict: false });
   const { store } = useCoursesStore();
   const [lang, handleLanguageChange] = useSipNenaLanguage();
 
-  const includeDrafts =
-    props?.includeDrafts ?? readSearchParam("preview") === "1";
+  const includeDrafts = props?.teacherPreview
+    ? (props.includeDrafts ?? true)
+    : false;
   const targetCourseId = props?.courseIdOverride ?? paramCourseId ?? "";
 
   const bundle = useMemo(
@@ -87,6 +91,40 @@ export function SipNenaVideoLessonScreen(props?: {
   }, []);
 
   if (paramCourseId && !bundle) return <Navigate to="/courses" />;
+  const hasAccess =
+    Boolean(props?.teacherPreview) ||
+    (Boolean(resolvedCourseId) &&
+      studentHasCourseAccess(store, resolvedCourseId, studentId));
+  if (!hasAccess) {
+    return (
+      <div className="sipnena-onboarding flex min-h-svh items-center justify-center bg-[var(--sn-page-bg)] p-6 text-center text-[var(--sn-text-main)]">
+        <div className="max-w-md space-y-4 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-8">
+          <Lock className="mx-auto h-8 w-8 text-[var(--sn-primary)]" />
+          <h1 className="text-xl font-bold">Course Access Required</h1>
+          <p className="text-sm text-[var(--sn-text-secondary)]">
+            Only students granted permission by their teacher can view and work
+            on lessons in this course.
+          </p>
+          <div className="flex flex-wrap justify-center gap-2 pt-2">
+            <Link
+              to="/courses"
+              className="inline-flex min-h-[44px] items-center rounded-xl bg-[var(--sn-primary)] px-5 text-sm font-bold text-white"
+            >
+              Back to My Courses
+            </Link>
+            {!studentId ? (
+              <Link
+                to="/login"
+                className="inline-flex min-h-[44px] items-center rounded-xl border border-[var(--sn-border)] px-5 text-sm font-bold"
+              >
+                Student Sign In
+              </Link>
+            ) : null}
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   const handleNavTab = (tab: string) => {
     setActiveNav(tab);
@@ -137,17 +175,12 @@ export function SipNenaVideoLessonScreen(props?: {
         const letter = answers[idx + 1] ?? "A";
         return Math.max(0, letter.charCodeAt(0) - 65);
       });
-      recordStudentQuizAttempt(
-        studentId,
-        resolvedCourseId,
-        resolvedLessonId,
-        {
-          quizId: authored.quizId,
-          score,
-          total,
-          answers: answerList,
-        },
-      );
+      recordStudentQuizAttempt(studentId, resolvedCourseId, resolvedLessonId, {
+        quizId: authored.quizId,
+        score,
+        total,
+        answers: answerList,
+      });
     }
     markLessonCompleted(studentId, resolvedCourseId, resolvedLessonId);
   };

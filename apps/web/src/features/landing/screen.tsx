@@ -95,9 +95,7 @@ export function SipNenaLandingScreen() {
         <LandingFeaturesSection t={t} />
 
         <LandingParentsSection
-          onHowItWorksForParents={() =>
-            void navigate({ to: "/checkout", search: { mode: "parent_pay" } })
-          }
+          onHowItWorksForParents={() => void navigate({ to: "/courses" })}
           t={t}
         />
 

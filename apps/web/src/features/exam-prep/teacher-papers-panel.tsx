@@ -1,19 +1,12 @@
 import { useMemo, useState } from "react";
-import {
-  pickLocalized,
-  useCoursesStore,
-  type Quiz,
-} from "@/data/courses";
+import { pickLocalized, useCoursesStore, type Quiz } from "@/data/courses";
 import type { AppLanguage } from "@/lib/language";
 import {
   buildPaperCoverHtml,
   buildQuizPaperHtml,
   printHtmlDocument,
 } from "./print-paper";
-import {
-  TeacherPaperForm,
-  type PaperFormState,
-} from "./teacher-paper-form";
+import { TeacherPaperForm, type PaperFormState } from "./teacher-paper-form";
 import { PaperKindFilters, PaperRow } from "./teacher-paper-list";
 import type { ManagedPaper, PaperKind } from "./store";
 

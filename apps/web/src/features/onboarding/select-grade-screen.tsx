@@ -71,14 +71,14 @@ const GRADES: GradeCardInfo[] = [
 const GRADE_COPY = {
   en: {
     brandSubtitle: "School Learning App",
-    topBadge: "NIE Curriculum • Grades 6–11",
+    topBadge: "School Curriculum • Grades 6–11",
     footer: "Made for Sri Lankan School Students (Grades 6–11)",
     stepPill: "Step 2 of 4 • School Grade",
-    nieAligned: "NIE 2026 Aligned",
+    nieAligned: "SipNena 2026 Aligned",
     olBadge: "G.C.E. O/L",
     title: "Select your school grade",
     subtitle:
-      "We tailor your lessons, tutes, and past papers to the NIE school syllabus.",
+      "We tailor your lessons, tutes, and past papers to the school syllabus.",
     olHint: "Grades 10–11 unlock Core + Basket 1, 2 & 3 O/L subjects.",
     regularHint: "Includes Sinhala, Tamil, and English medium school units.",
     continueBtn: "Continue to Medium",
@@ -89,11 +89,11 @@ const GRADE_COPY = {
     topBadge: "ජාතික විෂය නිර්දේශය • 6–11 ශ්‍රේණි",
     footer: "ශ්‍රී ලාංකික පාසල් සිසුන් වෙනුවෙන් (6–11 ශ්‍රේණි)",
     stepPill: "පියවර 2 / 4 • ශ්‍රේණිය",
-    nieAligned: "NIE 2026 අනුකූලයි",
+    nieAligned: "SipNena 2026 අනුකූලයි",
     olBadge: "අ.පො.ස. සා/පෙළ",
     title: "ඔබ ඉගෙන ගන්නා ශ්‍රේණිය තෝරන්න",
     subtitle:
-      "ජාතික අධ්‍යාපන ආයතනයේ (NIE) විෂය නිර්දේශයට අනුව පාඩම්, ටියුට් සහ ප්‍රශ්න පත්‍ර සැකසේ.",
+      "පාසල් විෂය නිර්දේශයේ විෂය නිර්දේශයට අනුව පාඩම්, ටියුට් සහ ප්‍රශ්න පත්‍ර සැකසේ.",
     olHint:
       "10–11 ශ්‍රේණි සඳහා ප්‍රධාන විෂයයන් සහ 1, 2, 3 කාණ්ඩ (Baskets) විවෘත වේ.",
     regularHint:
@@ -103,14 +103,14 @@ const GRADE_COPY = {
   },
   ta: {
     brandSubtitle: "பாடசாலை கற்றல் தளம்",
-    topBadge: "NIE பாடத்திட்டம் • தரம் 6–11",
+    topBadge: "பள்ளி பாடத்திட்டம் • தரம் 6–11",
     footer: "இலங்கைப் பாடசாலை மாணவர்களுக்காக (தரம் 6–11)",
     stepPill: "படி 2 / 4 • தரம்",
-    nieAligned: "NIE 2026 இணைந்தது",
+    nieAligned: "2026 பாடத்திட்டம்",
     olBadge: "க.பொ.த. சா/த",
     title: "நீங்கள் படிக்கும் தரத்தைத் தேர்ந்தெடுக்கவும்",
     subtitle:
-      "தேசிய கல்வி நிறுவக (NIE) பாடத்திட்டத்திற்கு ஏற்ப பாடங்கள், குறிப்புகள் மற்றும் வினாத்தாள்கள் தயாராகும்.",
+      "பள்ளி பாடத்திட்டத்திற்கு ஏற்ப பாடங்கள், குறிப்புகள் மற்றும் வினாத்தாள்கள் தயாராகும்.",
     olHint:
       "தரம் 10–11 க்கு கட்டாயப் பாடங்களுடன் 1, 2, 3 பிரிவுப் பாடங்களும் திறக்கப்படும்.",
     regularHint:

@@ -76,7 +76,8 @@ export function QuizCreateForm({
       setPlacementError(content.placementMissing);
       return null;
     }
-    if (!prompt.trim() || !options[0]?.trim() || !options[1]?.trim()) return null;
+    if (!prompt.trim() || !options[0]?.trim() || !options[1]?.trim())
+      return null;
     setPlacementError("");
     const titleStr = quizTitle.trim() || copy.defaultQuizFallbackTitle;
     const resolvedSubject = selectedCourse?.subject ?? subject;

@@ -49,7 +49,7 @@ async function requireTeacherSession({
     });
   }
   if (!hasRole(data.user.role, "teacher", "admin")) {
-    throw redirect({ to: "/account", replace: true });
+    throw redirect({ to: "/courses", replace: true });
   }
 }
 
@@ -181,10 +181,6 @@ const routeTree = rootRoute.addChildren([
   publicPage("/course-completed", Pages.CourseCompletedPage),
   publicPage("/me", Pages.SipNenaProfilePage),
   publicPage("/profile", Pages.SipNenaProfilePage),
-  publicPage("/checkout", Pages.CheckoutPage),
-  publicPage("/enroll", Pages.EnrollPage),
-  publicPage("/payment-status", Pages.PaymentStatusPage),
-  publicPage("/billing", Pages.BillingPage),
   publicPage("/past-papers", Pages.PastPapersPage),
   publicPage("/past-papers/$paperId", Pages.PastPaperDetailPage),
   publicPage("/term-tests", Pages.TermTestsPage),
@@ -256,7 +252,6 @@ const routeTree = rootRoute.addChildren([
   publicPage("/help", Pages.HelpPage),
   publicPage("/terms", Pages.TermsPage),
   publicPage("/privacy", Pages.PrivacyPage),
-  publicPage("/refund-policy", Pages.RefundPolicyPage),
   loginRoute,
   publicPage("/signup", Pages.SignupPage),
   authLayout.addChildren([authPage("/verify-email", Pages.VerifyEmailPage)]),

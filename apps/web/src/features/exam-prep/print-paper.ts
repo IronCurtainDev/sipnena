@@ -1,8 +1,4 @@
-import {
-  pickLocalized,
-  type Question,
-  type Quiz,
-} from "@/data/courses";
+import { pickLocalized, type Question, type Quiz } from "@/data/courses";
 import type { AppLanguage } from "@/lib/language";
 import type { ManagedPaper } from "./store";
 import { PAPER_KIND_LABELS } from "./store";
@@ -61,10 +57,9 @@ export function buildQuizPaperHtml(input: {
     })
     .join("");
 
-  const scheme =
-    paper?.markingSchemeNote
-      ? `<p class="scheme"><strong>Marking scheme:</strong> ${escapeHtml(paper.markingSchemeNote)}</p>`
-      : "";
+  const scheme = paper?.markingSchemeNote
+    ? `<p class="scheme"><strong>Marking scheme:</strong> ${escapeHtml(paper.markingSchemeNote)}</p>`
+    : "";
 
   return `<!DOCTYPE html>
 <html lang="${lang}">

@@ -30,9 +30,9 @@ const MEDIUMS: MediumCard[] = [
       ta: "தேசிய பாடத்திட்டம்",
     },
     desc: {
-      en: "Video lessons, NIE tutes, and past papers in Sinhala.",
-      si: "වීඩියෝ පාඩම්, NIE ටියුට් සහ පසුගිය විභාග ප්‍රශ්න පත්‍ර සිංහලෙන්.",
-      ta: "சிங்களத்தில் வீடியோ பாடங்கள், NIE குறிப்புகள் மற்றும் கடந்த வினாத்தாள்கள்.",
+      en: "Video lessons, tutes, and past papers in Sinhala.",
+      si: "වීඩියෝ පාඩම්, ටියුට් සහ පසුගිය විභාග ප්‍රශ්න පත්‍ර සිංහලෙන්.",
+      ta: "சிங்களத்தில் வீடியோ பாடங்கள், குறிப்புகள் மற்றும் கடந்த வினாத்தாள்கள்.",
     },
     sampleSubjects: {
       en: "Mathematics • Science • History",
@@ -54,9 +54,9 @@ const MEDIUMS: MediumCard[] = [
       ta: "தேசிய பாடத்திட்டம்",
     },
     desc: {
-      en: "Video lessons, NIE tutes, and past papers in Tamil.",
-      si: "වීඩියෝ පාඩම්, NIE ටියුට් සහ පසුගිය විභාග ප්‍රශ්න පත්‍ර දෙමළෙන්.",
-      ta: "தமிழில் வீடியோ பாடங்கள், NIE குறிப்புகள் மற்றும் கடந்த வினாத்தாள்கள்.",
+      en: "Video lessons, tutes, and past papers in Tamil.",
+      si: "වීඩියෝ පාඩම්, ටියුට් සහ පසුගිය විභාග ප්‍රශ්න පත්‍ර දෙමළෙන්.",
+      ta: "தமிழில் வீடியோ பாடங்கள், குறிப்புகள் மற்றும் கடந்த வினாத்தாள்கள்.",
     },
     sampleSubjects: {
       en: "Mathematics • Science • History",

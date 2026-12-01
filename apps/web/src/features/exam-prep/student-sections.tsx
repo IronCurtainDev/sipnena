@@ -36,8 +36,7 @@ export function StudentExamSections({
 
   if (tab === "papers") {
     const items = papers.filter(
-      (p) =>
-        p.published && (kindFilter === "all" || p.category === kindFilter),
+      (p) => p.published && (kindFilter === "all" || p.category === kindFilter),
     );
     if (items.length === 0) {
       return (
@@ -69,8 +68,8 @@ export function StudentExamSections({
             <p className="text-xs text-[var(--sn-text-secondary)]">
               {paper.subject} · {paper.medium} · {paper.year}
               {paper.term ? ` · ${paper.term}` : ""}
-              {paper.province ? ` · ${paper.province}` : ""} · {paper.paperType} ·{" "}
-              {paper.durationMinutes} min · {paper.totalMarks} marks
+              {paper.province ? ` · ${paper.province}` : ""} · {paper.paperType}{" "}
+              · {paper.durationMinutes} min · {paper.totalMarks} marks
             </p>
             {paper.markingSchemeNote ? (
               <p className="rounded-xl bg-[var(--sn-bg)] p-2.5 text-xs text-[var(--sn-text-secondary)]">

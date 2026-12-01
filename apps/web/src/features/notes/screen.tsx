@@ -9,6 +9,11 @@ import {
   Eye,
   FileText,
 } from "lucide-react";
+import {
+  resolveActiveStudentId,
+  studentHasCourseAccess,
+  useCoursesStore,
+} from "@/data/courses";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
@@ -31,10 +36,16 @@ export function NotesAndMaterialsScreen({
   courseScoped?: boolean;
 }) {
   const { courseId } = useParams({ strict: false });
+  const { store } = useCoursesStore();
   const [lang, setLang] = useSipNenaLanguage();
   const { state, toggleBookmark, toggleDownload } = usePrototypeState();
   const { toast, showToast } = useToastMessage();
   const copy = NOTES_COPY[lang];
+  const studentId = resolveActiveStudentId(store.activeStudentId);
+  const courseAccessDenied =
+    courseScoped &&
+    Boolean(courseId) &&
+    !studentHasCourseAccess(store, String(courseId), studentId);
 
   const [category, setCategory] = useState<"All" | MaterialCategory>("All");
   const [subject, setSubject] = useState("All");
@@ -68,6 +79,33 @@ export function NotesAndMaterialsScreen({
     toggleBookmark(item.id);
     showToast(exists ? copy.removedBookmarkToast : copy.addedBookmarkToast);
   };
+
+  if (courseAccessDenied) {
+    return (
+      <SipNenaPortalShell
+        lang={lang}
+        onLanguageChange={setLang}
+        title={copy.courseMaterialsTitle}
+        roleOverride="student"
+      >
+        <div className="rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-8 text-center">
+          <h2 className="text-lg font-extrabold text-[var(--sn-text-main)]">
+            Course Access Required
+          </h2>
+          <p className="mt-2 text-sm text-[var(--sn-text-secondary)]">
+            Only students granted permission by their teacher can access course
+            materials.
+          </p>
+          <Link
+            to="/courses"
+            className="mt-4 inline-flex min-h-[44px] items-center rounded-xl bg-[var(--sn-primary)] px-5 text-sm font-bold text-white"
+          >
+            Back to My Courses
+          </Link>
+        </div>
+      </SipNenaPortalShell>
+    );
+  }
 
   return (
     <SipNenaPortalShell
@@ -153,6 +191,7 @@ export function NotesAndMaterialsScreen({
           const downloaded = state.downloadedIds.includes(item.id);
           const bookmarked = state.bookmarkedIds.includes(item.id);
           const title = item.localizedTitle[lang];
+
           return (
             <article
               key={item.id}

@@ -36,13 +36,13 @@ export function CertificateModal({
         <div className="relative overflow-hidden rounded-2xl border-4 border-amber-300 bg-amber-50/30 p-6 text-center sm:p-8">
           <div className="absolute inset-2 rounded-xl border border-dashed border-amber-200 pointer-events-none" />
 
-          {/* Sri Lanka NIE Badge / Emblem */}
+          {/* Sri Lanka School Badge / Emblem */}
           <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-amber-100 text-amber-600 shadow-inner">
             <Award className="h-8 w-8 text-amber-600" />
           </div>
 
           <p className="text-xs font-bold uppercase tracking-widest text-amber-800">
-            SipNena • National Institute of Education (NIE)
+            SipNena • Sri Lanka School Curriculum
           </p>
           <h2 className="mt-1 font-serif text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
             {strings.certificateModalTitle}
@@ -66,24 +66,26 @@ export function CertificateModal({
           {/* Verification Badge */}
           <div className="mt-4 flex items-center justify-center gap-2 text-xs font-medium text-emerald-700">
             <CheckCircle2 className="h-4 w-4" />
-            <span>Score: 100% Modules Verified • Grade 8 Science</span>
+            <span>{strings.pillSubjectGrade}</span>
           </div>
 
           {/* Signatures */}
           <div className="mt-8 flex items-end justify-between border-t border-amber-200/80 pt-4 text-left">
             <div>
               <p className="font-serif text-sm font-bold text-slate-800">
-                Ms. Menaka Jayawardena
+                SipNena Class Mentor
               </p>
               <p className="text-xs text-slate-500">
-                Science Specialist, Colombo Zone
+                {strings.pillSubjectGrade}
               </p>
             </div>
             <div className="text-right">
               <p className="font-mono text-xs font-bold text-slate-700">
-                SN-SCI8-2026-9481
+                {strings.statCompletedNum}
               </p>
-              <p className="text-xs text-slate-500">Certificate ID</p>
+              <p className="text-xs text-slate-500">
+                {strings.statCompletedLabel}
+              </p>
             </div>
           </div>
         </div>

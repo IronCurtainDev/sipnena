@@ -1,12 +1,12 @@
 import {
+  BarChart3,
+  Calendar,
   ClipboardList,
-  CreditCard,
-  FileCheck2,
   GraduationCap,
+  HelpCircle,
   LayoutDashboard,
   MessageCircleQuestion,
   Library,
-  ShieldCheck,
   Users,
 } from "lucide-react";
 import type { DemoRole } from "@/lib/prototype-state";
@@ -29,19 +29,19 @@ export const MOBILE_TABS_BY_ROLE: Record<DemoRole, PortalNavLink[]> = {
       label: { en: "Child", si: "දරුවා", ta: "பிள்ளை" },
     },
     {
-      to: "/billing",
-      icon: CreditCard,
-      label: { en: "Cards", si: "කාඩ්පත්", ta: "அட்டை" },
+      to: "/progress",
+      icon: BarChart3,
+      label: { en: "Progress", si: "ප්‍රගතිය", ta: "முன்னேற்றம்" },
     },
     {
-      to: "/checkout",
-      icon: ShieldCheck,
-      label: { en: "Pay", si: "ගෙවන්න", ta: "செலுத்து" },
+      to: "/schedule",
+      icon: Calendar,
+      label: { en: "Schedule", si: "කාලසටහන", ta: "அட்டவணை" },
     },
     {
-      to: "/payment-status",
-      icon: FileCheck2,
-      label: { en: "Status", si: "තත්ත්වය", ta: "நிலை" },
+      to: "/help",
+      icon: HelpCircle,
+      label: { en: "Help", si: "උදව්", ta: "உதவி" },
     },
   ],
   teacher: [

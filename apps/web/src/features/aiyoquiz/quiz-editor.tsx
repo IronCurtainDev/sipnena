@@ -1,5 +1,9 @@
 import { useState } from "react";
-import type { AiyoGrade, AiyoLearnerGroup, AiyoQuizDetail } from "@repo/contracts";
+import type {
+  AiyoGrade,
+  AiyoLearnerGroup,
+  AiyoQuizDetail,
+} from "@repo/contracts";
 import { ConfirmDialog } from "@/components/app/confirm-dialog";
 import { AiyoBuilderCanvas } from "./builder-canvas";
 import { AiyoBuilderContentPanel } from "./builder-content-panel";
@@ -16,10 +20,7 @@ import { AiyoEditorChrome } from "./editor-chrome";
 import type { AiyoCopy } from "./strings";
 import type { AiyoStudioCopy } from "./studio-strings";
 import type { AiyoSubject } from "./types";
-import {
-  DEFAULT_SCHOOL_GRADE,
-  defaultSubjectFor,
-} from "./catalogue";
+import { DEFAULT_SCHOOL_GRADE, defaultSubjectFor } from "./catalogue";
 
 export type { QuizDraft };
 
@@ -53,7 +54,10 @@ export function AiyoQuizEditor({
   );
   const [subject, setSubject] = useState<AiyoSubject>(
     initial?.subject ??
-      defaultSubjectFor(initial?.learnerGroup ?? "school", DEFAULT_SCHOOL_GRADE),
+      defaultSubjectFor(
+        initial?.learnerGroup ?? "school",
+        DEFAULT_SCHOOL_GRADE,
+      ),
   );
   const [status, setStatus] = useState<"draft" | "ready">(
     initial?.status ?? "draft",
@@ -157,7 +161,9 @@ export function AiyoQuizEditor({
         onLearnerGroup={(next) => {
           setLearnerGroup(next);
           const nextGrade =
-            next === "adult" ? DEFAULT_SCHOOL_GRADE : grade || DEFAULT_SCHOOL_GRADE;
+            next === "adult"
+              ? DEFAULT_SCHOOL_GRADE
+              : grade || DEFAULT_SCHOOL_GRADE;
           if (next === "adult") setGrade(DEFAULT_SCHOOL_GRADE);
           setSubject(defaultSubjectFor(next, nextGrade));
           setDirty(true);

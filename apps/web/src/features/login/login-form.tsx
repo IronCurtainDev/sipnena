@@ -7,13 +7,14 @@ import {
   EyeOff,
   ShieldCheck,
 } from "lucide-react";
-import { GoogleIcon } from "@/components/ui/google-icon";
 import { useAction } from "@/hooks/use-action";
 import { queryClient } from "@/lib/api/query-client";
 import { authClient, checkAuth } from "@/lib/auth/client";
 import { safeRedirect, searchParam } from "@/lib/auth/redirect";
 import { tryLocalPortalLogin } from "@/lib/portal-local-auth";
 import type { LoginStrings } from "./strings";
+import { LoginGoogleDivider } from "./login-google-divider";
+import { TestTeacherHint } from "./test-teacher-hint";
 
 interface Props {
   t: LoginStrings;
@@ -32,7 +33,9 @@ export function LoginForm({ t, selectedLang, onCreateAccountClick }: Props) {
     text: string;
   } | null>(null);
 
-  const destination = safeRedirect(searchParam("redirect"));
+  const rawRedirect = searchParam("redirect");
+  const explicitRedirect = rawRedirect ? safeRedirect(rawRedirect, "") : "";
+  const destination = safeRedirect(rawRedirect);
   const callbackURL = `${window.location.origin}${destination}`;
 
   const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
@@ -51,7 +54,11 @@ export function LoginForm({ t, selectedLang, onCreateAccountClick }: Props) {
 
     void action.run(async () => {
       try {
-        const local = tryLocalPortalLogin(email, password, destination);
+        const local = tryLocalPortalLogin(
+          email,
+          password,
+          explicitRedirect || undefined,
+        );
         if (local) {
           setStatusMsg({ type: "success", text: t.loginSuccessMsg });
           setTimeout(() => {
@@ -118,24 +125,11 @@ export function LoginForm({ t, selectedLang, onCreateAccountClick }: Props) {
           </p>
         </div>
 
-        <div className="mt-5">
-          <button
-            type="button"
-            onClick={handleGoogle}
-            className="w-full min-h-[48px] px-4 rounded-xl bg-white border border-slate-200 flex items-center justify-center gap-3 text-sm sm:text-base font-semibold text-slate-800 hover:bg-slate-50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--sn-primary)] shadow-xs"
-          >
-            <GoogleIcon />
-            <span>{t.googleBtn}</span>
-          </button>
-        </div>
-
-        <div className="relative my-4 flex items-center">
-          <div className="flex-1 border-t border-slate-200" />
-          <span className="px-3 text-xs font-medium text-slate-500">
-            {t.dividerText}
-          </span>
-          <div className="flex-1 border-t border-slate-200" />
-        </div>
+        <LoginGoogleDivider
+          googleLabel={t.googleBtn}
+          dividerLabel={t.dividerText}
+          onGoogleClick={handleGoogle}
+        />
 
         <form onSubmit={handleSubmit} noValidate className="space-y-4">
           <div>
@@ -251,6 +245,19 @@ export function LoginForm({ t, selectedLang, onCreateAccountClick }: Props) {
               {statusMsg.text}
             </div>
           )}
+
+          <TestTeacherHint
+            onFill={() => {
+              setEmail("teacher@sipnena.test");
+              setPassword("password123");
+              if (statusMsg) setStatusMsg(null);
+            }}
+            onFillStudent={() => {
+              setEmail("student@sipnena.test");
+              setPassword("password123");
+              if (statusMsg) setStatusMsg(null);
+            }}
+          />
 
           <button
             type="submit"

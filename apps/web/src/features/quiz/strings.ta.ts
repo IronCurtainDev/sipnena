@@ -64,7 +64,7 @@ export const TA_QUIZ_STRINGS: QuizStrings = {
   expect3Desc: "60% புள்ளிகள் எடுத்தவுடன் அலகு 2 திறக்கப்படும்.",
   expect4Title: "அழுத்தமில்லாத கற்றல்",
   expect4Desc: "தவறுகளில் இருந்து கற்றுக்கொள்ளுங்கள்.",
-  syllabusSyncTitle: "NIE இலங்கை பாடத்திட்டம்",
+  syllabusSyncTitle: "School இலங்கை பாடத்திட்டம்",
   syllabusSyncDesc: "தரம் 8 பொது விஞ்ஞான தேர்ச்சி நியமங்கள் 14.1 & 14.2",
   readyPrompt: "தொடங்க தயாரா?",
   readySub: "சராசரியாக 8-10 நிமிடங்கள் எடுக்கும்.",

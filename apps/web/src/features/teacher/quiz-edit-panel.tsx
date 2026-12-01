@@ -205,7 +205,9 @@ export function QuizEditPanel({
           aria-expanded={bankOpen}
         >
           <Library className="h-4 w-4" />
-          <span>{bankOpen ? "Hide question bank" : "Add from question bank"}</span>
+          <span>
+            {bankOpen ? "Hide question bank" : "Add from question bank"}
+          </span>
         </button>
         {bankOpen ? (
           <QuizBankAttachPanel

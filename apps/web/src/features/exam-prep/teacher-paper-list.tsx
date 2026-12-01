@@ -80,7 +80,9 @@ export function PaperRow({
           <span className="rounded-full bg-[var(--sn-olive)] px-2.5 py-0.5 text-xs font-semibold text-[var(--sn-primary)]">
             {PAPER_KIND_LABELS[paper.category]}
           </span>
-          <span className="font-bold text-[var(--sn-text-main)]">{paper.title}</span>
+          <span className="font-bold text-[var(--sn-text-main)]">
+            {paper.title}
+          </span>
           <span
             className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
               paper.published

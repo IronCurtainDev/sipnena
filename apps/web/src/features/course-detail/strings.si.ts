@@ -94,8 +94,7 @@ export const STRINGS_SI: CourseDetailStrings = {
   inc4: "ජංගම දුරකථනයෙන් හෝ පරිගණකයෙන් ඉගෙන ගන්න",
   inc5: "අවශ්‍ය විට ගුරුවරයාගෙන් අසන්න",
   helpTitle: "මෙම පාඨමාලාව ගැන ප්‍රශ්න තිබේද?",
-  helpDesc:
-    "ගුරුවරයාගෙන් අසන්න, නැතහොත් SipNena ශිෂ්‍ය සහාය අංශය අමතන්න.",
+  helpDesc: "ගුරුවරයාගෙන් අසන්න, නැතහොත් SipNena ශිෂ්‍ය සහාය අංශය අමතන්න.",
   contactDeskBtn: "ශිෂ්‍ය සහාය අංශය අමතන්න",
   previewModalEyebrow: "නොමිලේ පෙරදසුන් පාඩම",
   previewModalNote:

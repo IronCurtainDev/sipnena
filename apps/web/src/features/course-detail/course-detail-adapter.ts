@@ -131,7 +131,7 @@ export function buildCourseDetailFromStore(
           id: lesson.id,
           type: mapKindToLessonType(lesson.kind),
           isFreePreview,
-          accessible: course.isFree || isAssigned || isFreePreview,
+          accessible: isAssigned,
           mins: lesson.durationMin ?? 0,
           title: pickLocalized(lesson.title, lang),
           meta: `${KIND_LABELS[lang][lesson.kind]} · ${lesson.durationMin ?? 0} ${minWord}`,
@@ -143,10 +143,7 @@ export function buildCourseDetailFromStore(
   });
 
   const teacherName = course.teacherName?.trim() || "";
-  const priceCurrent =
-    course.isFree || !course.priceLkr
-      ? freeLabel
-      : `Rs. ${course.priceLkr.toLocaleString("en-LK")}`;
+  const priceCurrent = freeLabel;
 
   return {
     id: course.id,
@@ -159,7 +156,7 @@ export function buildCourseDetailFromStore(
     trailerLength: "",
     priceCurrent,
     priceOriginal: "",
-    discountLabel: course.isFree ? freeLabel : "",
+    discountLabel: freeLabel,
     outcomes: [],
     modules,
     instructor: {
@@ -181,7 +178,7 @@ export function buildCourseDetailFromStore(
           : `Grade ${course.grade}`
     }`,
     mediumPill: mediumLabel(lang, course.medium),
-    isFree: course.isFree,
+    isFree: true,
     isAssigned,
     coverImageUrl: course.coverImageUrl,
   };

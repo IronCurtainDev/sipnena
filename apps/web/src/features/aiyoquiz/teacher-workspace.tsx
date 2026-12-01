@@ -13,10 +13,7 @@ import { AiyoPresenterStage } from "./presenter-stage";
 import { AiyoQuizEditor, type QuizDraft } from "./quiz-editor";
 import { AiyoQuizLibrary } from "./quiz-library";
 import { syncQuizUrl, toDuplicateQuizRequest } from "./workspace-helpers";
-import type {
-  TeacherWorkspaceProps,
-  WorkspaceMode,
-} from "./workspace-types";
+import type { TeacherWorkspaceProps, WorkspaceMode } from "./workspace-types";
 
 export function AiyoTeacherWorkspace({
   copy,

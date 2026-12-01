@@ -1,8 +1,6 @@
 import type { Grade, Medium, StudentAccount } from "./course-types";
-import {
-  loadCourseStoreState,
-  updateCourseStore,
-} from "./courses-store-core";
+import { studentHasCourseAccess } from "./courses-selectors";
+import { loadCourseStoreState, updateCourseStore } from "./courses-store-core";
 import { initialsFromName } from "./courses-store-helpers";
 
 export class StudentMutationError extends Error {
@@ -35,6 +33,7 @@ export function createStudentAccount(input: {
   password: string;
   grade: Grade;
   medium?: Medium;
+  setActive?: boolean;
 }): string {
   const name = input.name.trim();
   const email = input.email.trim().toLowerCase();
@@ -63,15 +62,19 @@ export function createStudentAccount(input: {
 
   updateCourseStore((prev) => {
     if (prev.students.some((s) => s.email.toLowerCase() === email)) {
-      throw new StudentMutationError("An account with this email already exists.");
+      throw new StudentMutationError(
+        "An account with this email already exists.",
+      );
     }
     if (prev.teachers.some((t) => t.email.toLowerCase() === email)) {
-      throw new StudentMutationError("This email is already used by a teacher.");
+      throw new StudentMutationError(
+        "This email is already used by a teacher.",
+      );
     }
     return {
       ...prev,
       students: [student, ...prev.students],
-      activeStudentId: id,
+      activeStudentId: input.setActive === false ? prev.activeStudentId : id,
     };
   });
   return id;
@@ -104,6 +107,11 @@ export function enrollActiveStudentInCourse(courseId: string): void {
   if (!course || course.status !== "published") {
     throw new StudentMutationError("Course is not available for enrollment.");
   }
+  if (!studentHasCourseAccess(store, courseId, studentId)) {
+    throw new StudentMutationError(
+      "Your teacher has not granted you access to this course yet.",
+    );
+  }
   const already = store.enrollments.some(
     (e) => e.studentId === studentId && e.courseId === courseId,
   );
@@ -118,14 +126,17 @@ export function enrollActiveStudentInCourse(courseId: string): void {
         id: `enr-${Date.now()}`,
         studentId,
         courseId,
-        source: course.isFree ? "free" : "purchase",
+        source: "free",
         enrolledAt: now,
       },
     ],
   }));
 }
 
-export function isStudentEnrolled(studentId: string, courseId: string): boolean {
+export function isStudentEnrolled(
+  studentId: string,
+  courseId: string,
+): boolean {
   return loadCourseStoreState().enrollments.some(
     (e) => e.studentId === studentId && e.courseId === courseId,
   );

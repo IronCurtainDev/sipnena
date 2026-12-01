@@ -15,7 +15,7 @@ export const COURSES_STRINGS_EN: CourseStrings = {
   examFocusTitle: "EXAM FOCUS",
   examFocusDesc:
     "School syllabus lessons to help you get ready for G.C.E. O/L exams.",
-  nieAlignedBadge: "National NIE Syllabus Aligned",
+  nieAlignedBadge: "National school syllabus Aligned",
   verifiedTeachersBadge: "School Teachers",
   gradesRangeTag: "Grades 6–11",
   generalScienceLabs: "General Science & Labs",
@@ -24,7 +24,7 @@ export const COURSES_STRINGS_EN: CourseStrings = {
   mobileSubjectSub: "විද්‍යාව • அறிவியல் • General Science",
   mobileUnitsBadge: "4 Units",
   subjectHeroDesc:
-    "Official Sri Lankan National Institute of Education (NIE) syllabus lessons, practical experiments, and term exam revision for Sinhala, Tamil, and English mediums.",
+    "Official Sri Lankan Sri Lanka School Curriculum syllabus lessons, practical experiments, and term exam revision for Sinhala, Tamil, and English mediums.",
   totalAvailableLabel: "Total Available",
   totalAvailableValue: "28 Modules",
   termExamFocusLabel: "Term Exam Focus",
@@ -92,7 +92,7 @@ export const COURSES_STRINGS_EN: CourseStrings = {
   govAlignedMobileDesc:
     "All courses follow the Sri Lanka school syllabus guidelines for Term 1, 2 & 3.",
   sidebarGovTitle: "Government Syllabus Aligned",
-  sidebarGovSub: "National Institute of Education (NIE)",
+  sidebarGovSub: "Sri Lanka School Curriculum",
   sidebarGovDesc:
     "All lessons strictly follow the Sri Lankan school syllabus for Grade {grade} and help prepare for term exams.",
   curriculumYearLabel: "Syllabus Year:",

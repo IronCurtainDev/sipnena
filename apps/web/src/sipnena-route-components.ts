@@ -45,16 +45,6 @@ export const CourseQaPage = lazyRouteComponent(
   "CourseQaPage",
 );
 
-export const PaymentStatusPage = lazyRouteComponent(
-  () => import("./routes/portals"),
-  "PaymentStatusPage",
-);
-
-export const BillingPage = lazyRouteComponent(
-  () => import("./routes/portals"),
-  "BillingPage",
-);
-
 export const ParentDashboardPage = lazyRouteComponent(
   () => import("./routes/portals"),
   "ParentDashboardPage",
@@ -203,11 +193,6 @@ export const TermsPage = lazyRouteComponent(
 export const PrivacyPage = lazyRouteComponent(
   () => import("./routes/utilities"),
   "PrivacyPage",
-);
-
-export const RefundPolicyPage = lazyRouteComponent(
-  () => import("./routes/utilities"),
-  "RefundPolicyPage",
 );
 
 export const StudentAssignmentsPage = lazyRouteComponent(

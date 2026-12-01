@@ -1,33 +1,33 @@
 import { useState } from "react";
-import { useParams } from "@tanstack/react-router";
-import { AlertTriangle, Search, Users } from "lucide-react";
 import {
-  getCourseProgressPercent,
-  getStudentLastActiveAt,
-  getStudentQuizAttempts,
-  pickLocalized,
+  enrolledStudentIdsForCourse,
+  studentHasCourseAccess,
   useCoursesStore,
 } from "@/data/courses";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
-import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
-import { formatGrade, formatMedium } from "@/lib/i18n-common";
+import { useToastMessage } from "@/features/portal-shell/use-toast";
+import { useOptionalRouteParam } from "@/lib/route-params";
+import { AccessRequestsPanel } from "./access-requests-panel";
 import { StudentDetailDrawer } from "./student-detail-drawer";
+import {
+  StudentDirectorySection,
+  type StudentAccessFilter,
+} from "./student-directory-section";
 import { StudentHeatmap } from "./student-heatmap";
-
-function daysSince(iso: string | undefined): number {
-  if (!iso) return 999;
-  return Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
-}
+import { StudentsHeader } from "./students-header";
 
 export function TeacherStudentsScreen() {
-  const { courseId: routeCourseId } = useParams({ strict: false });
-  const lang = "en" as "en" | "si" | "ta";
+  const routeCourseId = useOptionalRouteParam("courseId");
+  const lang = "en" as const;
   const setLang = () => {};
   const { store } = useCoursesStore();
-  const [courseFilter, setCourseFilter] = useState(
-    routeCourseId ?? store.courses[0]?.id ?? "",
+  const { toast, showToast } = useToastMessage();
+  const ownedCourses = store.courses.filter(
+    (c) =>
+      Boolean(store.activeTeacherId) && c.teacherId === store.activeTeacherId,
   );
-  const [classFilter, setClassFilter] = useState("all");
+  const [courseFilter, setCourseFilter] = useState(routeCourseId ?? "all");
+  const [accessFilter, setAccessFilter] = useState<StudentAccessFilter>("all");
   const [gradeFilter, setGradeFilter] = useState("all");
   const [mediumFilter, setMediumFilter] = useState("all");
   const [query, setQuery] = useState("");
@@ -35,202 +35,131 @@ export function TeacherStudentsScreen() {
     null,
   );
 
+  const requestedCourseId = routeCourseId ?? courseFilter;
+  const scopedCourse =
+    requestedCourseId && requestedCourseId !== "all"
+      ? (ownedCourses.find((c) => c.id === requestedCourseId) ?? null)
+      : null;
+  const activeCourseId = scopedCourse ? scopedCourse.id : "all";
+  const panelCourses = scopedCourse ? [scopedCourse] : ownedCourses;
+
+  const ownedIds = new Set(ownedCourses.map((c) => c.id));
+  const pendingRequests = (store.accessRequests ?? []).filter((r) =>
+    scopedCourse
+      ? r.courseId === scopedCourse.id && r.status === "pending"
+      : ownedIds.has(r.courseId) && r.status === "pending",
+  );
+  const pendingByStudent = new Map<string, Set<string>>();
+  for (const req of store.accessRequests ?? []) {
+    if (!ownedIds.has(req.courseId) || req.status !== "pending") continue;
+    const set = pendingByStudent.get(req.studentId) ?? new Set<string>();
+    set.add(req.courseId);
+    pendingByStudent.set(req.studentId, set);
+  }
+
+  const totalApprovedSeats = ownedCourses.reduce(
+    (sum, c) => sum + enrolledStudentIdsForCourse(store, c.id).length,
+    0,
+  );
+
   const visibleStudents = store.students.filter((stu) => {
     if (gradeFilter !== "all" && String(stu.grade) !== gradeFilter)
       return false;
     if (mediumFilter !== "all" && stu.medium !== mediumFilter) return false;
-    if (classFilter !== "all") {
-      const cls = store.classes.find((c) => c.id === classFilter);
-      if (!cls?.studentIds.includes(stu.id)) return false;
-    }
     const q = query.trim().toLowerCase();
-    if (q && !stu.name.toLowerCase().includes(q)) return false;
+    if (
+      q &&
+      !stu.name.toLowerCase().includes(q) &&
+      !stu.email.toLowerCase().includes(q)
+    ) {
+      return false;
+    }
+    const targetCourses = scopedCourse ? [scopedCourse] : ownedCourses;
+    const hasAnyAccess = targetCourses.some((c) =>
+      studentHasCourseAccess(store, c.id, stu.id),
+    );
+    const hasPending = (pendingByStudent.get(stu.id)?.size ?? 0) > 0;
+    if (accessFilter === "permitted" && !hasAnyAccess) return false;
+    if (accessFilter === "locked" && hasAnyAccess) return false;
+    if (accessFilter === "pending" && !hasPending) return false;
     return true;
   });
 
-  const units = store.units
-    .filter((u) => u.courseId === courseFilter)
-    .sort((a, b) => a.order - b.order);
-
+  const heatmapCourseId = scopedCourse?.id ?? "";
+  const units = heatmapCourseId
+    ? store.units
+        .filter((u) => u.courseId === heatmapCourseId)
+        .sort((a, b) => a.order - b.order)
+    : [];
+  const heatmapStudents = heatmapCourseId
+    ? visibleStudents.filter((s) =>
+        studentHasCourseAccess(store, heatmapCourseId, s.id),
+      )
+    : [];
   const selectedStudent =
     store.students.find((s) => s.id === selectedStudentId) ?? null;
-
-  const title =
-    lang === "si"
-      ? "සිසුන් සහ ප්‍රගතිය"
-      : lang === "ta"
-        ? "மாணவர்கள் & முன்னேற்றம்"
-        : "Students & Progress Analytics";
 
   return (
     <SipNenaPortalShell
       lang={lang}
       onLanguageChange={setLang}
-      title={title}
+      title="Students & Course Access"
       roleOverride="teacher"
+      toastMessage={toast}
     >
-      <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-cream)] p-5">
-        <div>
-          <h1 className="text-2xl font-extrabold text-[var(--sn-primary)]">
-            {title}
-          </h1>
-          <p className="mt-1 text-sm text-[var(--sn-text-secondary)]">
-            Click a student to view completed lessons, quiz scores, and doubts.
-          </p>
-        </div>
-        <span className="inline-flex items-center gap-2 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 py-2 text-sm font-bold text-[var(--sn-primary)]">
-          <Users className="h-4 w-4" />
-          {visibleStudents.length} students
-        </span>
-      </section>
+      <StudentsHeader
+        lang={lang}
+        store={store}
+        scopedCourse={scopedCourse}
+        ownedCourses={ownedCourses}
+        studentCount={store.students.length}
+        pendingCount={pendingRequests.length}
+        totalApprovedSeats={totalApprovedSeats}
+        routeCourseId={routeCourseId}
+      />
 
-      <div className="grid grid-cols-2 gap-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-4 sm:grid-cols-5">
-        <label className="relative col-span-2 flex items-center sm:col-span-1">
-          <Search className="pointer-events-none absolute left-3 h-4 w-4 text-[var(--sn-text-muted)]" />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search student..."
-            className="min-h-11 w-full rounded-xl border border-[var(--sn-border)] pl-9 pr-3 text-sm"
-          />
-        </label>
-        <select
-          value={courseFilter}
-          onChange={(e) => setCourseFilter(e.target.value)}
-          className="min-h-11 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-2 text-sm"
-        >
-          {store.courses.map((c) => (
-            <option key={c.id} value={c.id}>
-              {pickLocalized(c.title, lang)}
-            </option>
-          ))}
-        </select>
-        <select
-          value={classFilter}
-          onChange={(e) => setClassFilter(e.target.value)}
-          className="min-h-11 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-2 text-sm"
-        >
-          <option value="all">All classes</option>
-          {store.classes.map((cls) => (
-            <option key={cls.id} value={cls.id}>
-              {cls.name}
-            </option>
-          ))}
-        </select>
-        <select
-          value={gradeFilter}
-          onChange={(e) => setGradeFilter(e.target.value)}
-          className="min-h-11 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-2 text-sm"
-        >
-          <option value="all">All grades</option>
-          {[6, 7, 8, 9, 10, 11].map((g) => (
-            <option key={g} value={g}>
-              {formatGrade(lang, g)}
-            </option>
-          ))}
-        </select>
-        <select
-          value={mediumFilter}
-          onChange={(e) => setMediumFilter(e.target.value)}
-          className="min-h-11 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-2 text-sm"
-        >
-          <option value="all">All mediums</option>
-          {(["si", "ta", "en"] as const).map((m) => (
-            <option key={m} value={m}>
-              {formatMedium(lang, m)}
-            </option>
-          ))}
-        </select>
-      </div>
+      <AccessRequestsPanel
+        lang={lang}
+        requests={store.accessRequests ?? []}
+        ownedCourses={panelCourses}
+        students={store.students}
+        onSelectCourse={routeCourseId ? undefined : setCourseFilter}
+        onToast={showToast}
+      />
 
-      <section className="overflow-x-auto rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-4">
-        <table className="min-w-full text-left text-sm">
-          <thead>
-            <tr className="border-b border-[var(--sn-border)] text-xs uppercase text-[var(--sn-text-muted)]">
-              <th className="py-2 pr-4">Student</th>
-              <th className="py-2 pr-4">Grade / Medium</th>
-              <th className="py-2 pr-4">Completed</th>
-              <th className="py-2 pr-4">Avg Quiz</th>
-              <th className="py-2">Status</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-[var(--sn-border)]">
-            {visibleStudents.map((stu) => {
-              const prog = getCourseProgressPercent(
-                store,
-                stu.id,
-                courseFilter,
-              );
-              const attempts = getStudentQuizAttempts(store, stu.id);
-              const avgQuiz =
-                attempts.length > 0
-                  ? Math.round(
-                      (attempts.reduce(
-                        (s, a) => s + a.score / Math.max(1, a.total),
-                        0,
-                      ) /
-                        attempts.length) *
-                        100,
-                    )
-                  : null;
-              const lastActive = getStudentLastActiveAt(store, stu.id);
-              const inactiveDays = daysSince(lastActive);
-              const atRisk =
-                inactiveDays >= 7 || (avgQuiz !== null && avgQuiz < 50);
-
-              return (
-                <tr key={stu.id} className="hover:bg-[var(--sn-olive)]/30">
-                  <td className="py-3 pr-4">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedStudentId(stu.id)}
-                      className="min-h-11 font-bold text-[var(--sn-primary)] hover:underline"
-                    >
-                      {stu.name}
-                    </button>
-                  </td>
-                  <td className="py-3 pr-4 text-[var(--sn-text-secondary)]">
-                    {formatGrade(lang, stu.grade)} ·{" "}
-                    {formatMedium(lang, stu.medium)}
-                  </td>
-                  <td className="py-3 pr-4 font-bold">{prog.percent}%</td>
-                  <td className="py-3 pr-4 font-bold">
-                    {avgQuiz !== null ? `${avgQuiz}%` : "—"}
-                  </td>
-                  <td className="py-3">
-                    {atRisk ? (
-                      <span
-                        title={
-                          inactiveDays >= 7
-                            ? "Inactive for 7+ days"
-                            : "Average quiz score below pass mark"
-                        }
-                        className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-950"
-                      >
-                        <AlertTriangle className="h-3.5 w-3.5" />
-                        <span>At-risk</span>
-                      </span>
-                    ) : (
-                      <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-900">
-                        On track
-                      </span>
-                    )}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </section>
-
-      <StudentHeatmap
+      <StudentDirectorySection
         lang={lang}
         store={store}
         students={visibleStudents}
-        units={units}
+        totalStudentCount={store.students.length}
+        ownedCourses={ownedCourses}
+        scopedCourse={scopedCourse}
+        activeCourseId={activeCourseId}
+        routeCourseId={routeCourseId}
+        courseFilter={courseFilter}
+        onCourseFilterChange={setCourseFilter}
+        accessFilter={accessFilter}
+        onAccessFilterChange={setAccessFilter}
+        gradeFilter={gradeFilter}
+        onGradeFilterChange={setGradeFilter}
+        mediumFilter={mediumFilter}
+        onMediumFilterChange={setMediumFilter}
+        query={query}
+        onQueryChange={setQuery}
+        pendingByStudent={pendingByStudent}
         onSelectStudent={setSelectedStudentId}
+        onToast={showToast}
       />
+
+      {scopedCourse ? (
+        <StudentHeatmap
+          lang={lang}
+          store={store}
+          students={heatmapStudents}
+          units={units}
+          onSelectStudent={setSelectedStudentId}
+        />
+      ) : null}
 
       <StudentDetailDrawer
         lang={lang}

@@ -20,11 +20,16 @@ export function ExamPrepHubScreen() {
   const { state, update } = useExamPrepStore();
 
   const title =
-    lang === "si" ? "විභාග සූදානම" : lang === "ta" ? "பரீட்சை ஆயத்தம்" : "Exam Prep";
+    lang === "si"
+      ? "විභාග සූදානම"
+      : lang === "ta"
+        ? "பரீட்சை ஆயத்தம்"
+        : "Exam Prep";
 
   const paperCount = state.papers.filter((p) => p.published).length;
-  const wrongCount = state.wrongAnswers.filter((w) => w.publishedToStudents)
-    .length;
+  const wrongCount = state.wrongAnswers.filter(
+    (w) => w.publishedToStudents,
+  ).length;
 
   const mainTabs: {
     id: StudentExamTab;

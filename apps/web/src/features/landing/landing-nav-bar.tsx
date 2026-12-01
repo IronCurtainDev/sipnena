@@ -69,10 +69,7 @@ export function LandingNavBar({
                   const result = resolveTeacherActivation(preferred);
                   if (result.kind === "single") {
                     applySingleTeacher(result.teacher);
-                  } else if (
-                    result.kind === "many" &&
-                    result.preferredId
-                  ) {
+                  } else if (result.kind === "many" && result.preferredId) {
                     applySingleTeacher(
                       result.teachers.find((t) => t.id === result.preferredId)!,
                     );

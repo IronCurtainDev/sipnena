@@ -26,12 +26,6 @@ function toTerm(val: unknown): 1 | 2 | 3 {
   return 2;
 }
 
-function parsePrice(val: string | null | undefined): number | null {
-  if (!val) return null;
-  const digits = val.replace(/[^0-9]/g, "");
-  return digits ? Number(digits) : null;
-}
-
 function parseDurationMin(val: string | undefined): number | undefined {
   if (!val) return undefined;
   const match = val.match(/\d+/);
@@ -145,8 +139,8 @@ export function migrateFromLegacyV1(
       description: existing
         ? { ...existing.description, en: c.description }
         : makeLocalized(c.description || ""),
-      isFree: Boolean(c.isFree),
-      priceLkr: c.isFree ? null : parsePrice(c.price),
+      isFree: true,
+      priceLkr: null,
       status: c.published ? "published" : "draft",
       teacherId: existing?.teacherId ?? "",
       teacherName: existing?.teacherName,

@@ -37,7 +37,9 @@ export function tryLocalPortalLogin(
     logoutTeacher();
     updatePrototypeState((prev) => ({ ...prev, role: "student" }));
     const dest =
-      redirectAfterStudent && redirectAfterStudent.startsWith("/")
+      redirectAfterStudent &&
+      redirectAfterStudent.startsWith("/") &&
+      redirectAfterStudent !== "/account"
         ? redirectAfterStudent
         : "/courses";
     return { kind: "student", redirectTo: dest };

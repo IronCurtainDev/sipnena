@@ -108,7 +108,8 @@ export const PAST_PAPERS_COPY: Record<AppLanguage, PastPapersCopy> = {
     allTypes: "සියලු වර්ග",
     part1Label: "I කොටස — බහුවරණ",
     part2Label: "II කොටස — ලිඛිත",
-    emptyText: "මෙම පෙරහන්වලට පත්‍ර නැත. වෙනත් ශ්‍රේණියක් හෝ විෂයක් උත්සාහ කරන්න.",
+    emptyText:
+      "මෙම පෙරහන්වලට පත්‍ර නැත. වෙනත් ශ්‍රේණියක් හෝ විෂයක් උත්සාහ කරන්න.",
     resetBtn: "පෙරහන් ඉවත් කරන්න",
     minsWord: "මිනි.",
     marksWord: "ලකුණු",
@@ -162,7 +163,8 @@ export const PAST_PAPERS_COPY: Record<AppLanguage, PastPapersCopy> = {
     removedToast: "சேமித்தவற்றிலிருந்து நீக்கப்பட்டது",
     backLink: "வினாத்தாள்களுக்குத் திரும்பு",
     notFoundTitle: "வினாத்தாள் இல்லை",
-    notFoundText: "இந்த வினாத்தாள் பட்டியலில் இல்லை. வேறொன்றைத் தேர்ந்தெடுக்கவும்.",
+    notFoundText:
+      "இந்த வினாத்தாள் பட்டியலில் இல்லை. வேறொன்றைத் தேர்ந்தெடுக்கவும்.",
     examMode: "பரீட்சை நேரம்",
     practiceMode: "பயிற்சி",
     untimedLabel: "நேர வரம்பு இல்லை — உங்கள் வேகத்தில் பயிற்சி",

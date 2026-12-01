@@ -29,9 +29,7 @@ export function LessonDiscussionTab({ onToast }: LessonDiscussionTabProps) {
     e.preventDefault();
     if (!questionInput.trim()) return;
     const student = getActiveStudent();
-    const author = student?.name
-      ? `${student.name} (You)`
-      : "You";
+    const author = student?.name ? `${student.name} (You)` : "You";
     const newPost: DiscussionPost = {
       id: `post-${Date.now()}`,
       author,
@@ -95,7 +93,9 @@ export function LessonDiscussionTab({ onToast }: LessonDiscussionTabProps) {
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <p className="text-sm font-bold text-slate-900">{post.author}</p>
+                  <p className="text-sm font-bold text-slate-900">
+                    {post.author}
+                  </p>
                   <p className="text-xs text-slate-500">{post.time}</p>
                 </div>
                 <button
@@ -110,7 +110,9 @@ export function LessonDiscussionTab({ onToast }: LessonDiscussionTabProps) {
               <p className="mt-2 text-sm text-slate-800">{post.question}</p>
               {post.reply ? (
                 <div className="mt-3 rounded-xl bg-slate-50 p-3 text-sm">
-                  <p className="font-bold text-slate-900">{post.reply.author}</p>
+                  <p className="font-bold text-slate-900">
+                    {post.reply.author}
+                  </p>
                   <p className="mt-1 text-slate-700">{post.reply.text}</p>
                 </div>
               ) : null}

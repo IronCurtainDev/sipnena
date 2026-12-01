@@ -61,9 +61,11 @@ export function TeacherReviewsPanel({
             onChange={(e) => setSubject(e.target.value)}
             className="min-h-11 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-bg)] px-3 text-sm"
           >
-            {["Mathematics", "Science", "English", "ICT", "History"].map((s) => (
-              <option key={s}>{s}</option>
-            ))}
+            {["Mathematics", "Science", "English", "ICT", "History"].map(
+              (s) => (
+                <option key={s}>{s}</option>
+              ),
+            )}
           </select>
           <input
             type="text"

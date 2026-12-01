@@ -187,9 +187,7 @@ export function StudentAiyoPlayScreen({ joinCode }: StudentPlayProps) {
             const text = word.trim();
             if (!text) return;
             const key = text.toLocaleLowerCase();
-            if (
-              sentWords.some((item) => item.toLocaleLowerCase() === key)
-            ) {
+            if (sentWords.some((item) => item.toLocaleLowerCase() === key)) {
               return;
             }
             sendRef.current({ type: "word", text });

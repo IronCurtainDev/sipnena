@@ -142,16 +142,6 @@ export const SipNenaProfilePage = lazyRouteComponent(
   "SipNenaProfilePage",
 );
 
-export const CheckoutPage = lazyRouteComponent(
-  () => import("./routes/checkout"),
-  "CheckoutPage",
-);
-
-export const EnrollPage = lazyRouteComponent(
-  () => import("./routes/enroll"),
-  "EnrollPage",
-);
-
 export const LandingPage = lazyRouteComponent(
   () => import("./routes/landing"),
   "LandingPage",

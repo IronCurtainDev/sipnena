@@ -1,8 +1,5 @@
 import { FileDown, FileJson, Plus } from "lucide-react";
-import {
-  useCoursesStore,
-  type Quiz,
-} from "@/data/courses";
+import { useCoursesStore, type Quiz } from "@/data/courses";
 import { formatGrade, formatSubject } from "@/lib/i18n-common";
 import type { AppLanguage } from "@/lib/language";
 import { COURSE_CONTENT_COPY } from "./course-content-strings";

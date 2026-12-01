@@ -34,14 +34,12 @@ export function AssignmentSubmissionCard({
 }: AssignmentSubmissionCardProps) {
   const [open, setOpen] = useState(false);
   const assignItem = getAssignmentItem(lesson);
-  const maxScore =
-    assignItem?.maxScore ?? sub.maxScore ?? 10;
+  const maxScore = assignItem?.maxScore ?? sub.maxScore ?? 10;
   const [score, setScore] = useState(
     sub.score !== undefined ? String(sub.score) : "8",
   );
   const [comment, setComment] = useState(sub.teacherComment ?? "");
-  const overdue =
-    !sub.gradedAt && isAssignmentOverdue(assignItem?.dueAt);
+  const overdue = !sub.gradedAt && isAssignmentOverdue(assignItem?.dueAt);
 
   return (
     <article className="space-y-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5">

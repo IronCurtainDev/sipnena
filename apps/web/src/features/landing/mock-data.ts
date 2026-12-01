@@ -172,23 +172,24 @@ export const LANDING_FEATURES: LandingFeatureItem[] = [
   {
     id: "f-free",
     iconName: "play",
-    titleEn: "Try free lessons first.",
-    titleSi: "නොමිලේ මුලින්ම බලන්න.",
+    titleEn: "100% free for class students.",
+    titleSi: "පන්ති සිසුන්ට 100% නොමිලේ.",
     descEn:
-      "Preview 2-3 full video lessons before using your parent enrollment.",
-    descSi: "දෙමාපියන් ගෙවීමට පෙර සම්පූර්ණ වීඩියෝ පාඩම් 3ක් නොමිලයේම නරඹන්න.",
+      "Access all video lessons, notes, and quizzes shared by your tuition teacher for free.",
+    descSi:
+      "ඔබේ ගුරුවරයා බෙදාගන්නා සියලුම වීඩියෝ පාඩම් සහ සටහන් නොමිලේම නරඹන්න.",
   },
 ];
 
 export const LANDING_PARENT_CHECKS: LandingParentCheckItem[] = [
   {
-    id: "p-pay",
-    titleEn: "Pay safely with a link.",
-    titleSi: "ආරක්ෂිත සබැඳියකින් ගෙවන්න.",
+    id: "p-free",
+    titleEn: "Free access for tuition students.",
+    titleSi: "පන්ති සිසුන් සඳහා නොමිලේ ප්‍රවේශය.",
     descEn:
-      "Your child shares a WhatsApp checkout link; you approve via Card, FriMi, Genie, or Bank Transfer.",
+      "All courses created by your child's tuition teacher are completely free—no bank slips or online payments needed.",
     descSi:
-      "දරුවා WhatsApp හරහා එවන සබැඳියෙන් කාඩ්පතින් හෝ බැංකු තැන්පතුවෙන් ආරක්ෂිතව ගෙවන්න.",
+      "ඔබේ දරුවාගේ ගුරුවරයා සාදන සියලුම පාඨමාලා නොමිලේ වන අතර අමතර ගෙවීම් අවශ්‍ය නොවේ.",
   },
   {
     id: "p-progress",

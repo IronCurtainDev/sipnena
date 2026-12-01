@@ -37,19 +37,23 @@ export const SAMPLE_QUIZ_JSON = JSON.stringify(
         prompt: "Which state of matter has a fixed volume but no fixed shape?",
         options: ["Solid", "Liquid", "Gas", "Plasma"],
         correctIndex: 1,
-        explanation: "Liquids take the shape of their container while keeping a fixed volume.",
+        explanation:
+          "Liquids take the shape of their container while keeping a fixed volume.",
       },
       {
-        prompt: "What process turns a liquid directly into a gas at its surface?",
+        prompt:
+          "What process turns a liquid directly into a gas at its surface?",
         options: ["Condensation", "Freezing", "Evaporation", "Sublimation"],
         correctIndex: 2,
-        explanation: "Evaporation happens at the surface of a liquid below its boiling point.",
+        explanation:
+          "Evaporation happens at the surface of a liquid below its boiling point.",
       },
       {
         prompt: "In which state are particles packed closest together?",
         options: ["Gas", "Liquid", "Solid", "Vapor"],
         correctIndex: 2,
-        explanation: "Particles in a solid are tightly packed in a fixed arrangement.",
+        explanation:
+          "Particles in a solid are tightly packed in a fixed arrangement.",
       },
     ],
   },
@@ -80,13 +84,17 @@ function parseGrade(raw: unknown): Grade {
   return 8;
 }
 
-function parseQuestion(raw: unknown, index: number): ParsedQuizQuestion | string {
+function parseQuestion(
+  raw: unknown,
+  index: number,
+): ParsedQuizQuestion | string {
   if (!raw || typeof raw !== "object") {
     return `Question ${index + 1} must be an object.`;
   }
   const q = raw as Record<string, unknown>;
   const prompt = toLocalized(q.prompt ?? q.question);
-  if (!prompt) return `Question ${index + 1} is missing a "prompt" (or "question").`;
+  if (!prompt)
+    return `Question ${index + 1} is missing a "prompt" (or "question").`;
 
   if (!Array.isArray(q.options) || q.options.length < 2) {
     return `Question ${index + 1} must have at least 2 "options".`;
@@ -99,7 +107,11 @@ function parseQuestion(raw: unknown, index: number): ParsedQuizQuestion | string
   }
 
   let correctIndex = Number(q.correctIndex);
-  if (!Number.isInteger(correctIndex) || correctIndex < 0 || correctIndex >= options.length) {
+  if (
+    !Number.isInteger(correctIndex) ||
+    correctIndex < 0 ||
+    correctIndex >= options.length
+  ) {
     if (typeof q.correctOption === "number") {
       correctIndex = q.correctOption - 1;
     } else if (typeof q.correctOption === "string") {
@@ -107,12 +119,17 @@ function parseQuestion(raw: unknown, index: number): ParsedQuizQuestion | string
       if (letterIdx >= 0) correctIndex = letterIdx;
     }
   }
-  if (!Number.isInteger(correctIndex) || correctIndex < 0 || correctIndex >= options.length) {
+  if (
+    !Number.isInteger(correctIndex) ||
+    correctIndex < 0 ||
+    correctIndex >= options.length
+  ) {
     return `Question ${index + 1} needs a valid "correctIndex" (0 to ${options.length - 1}).`;
   }
 
   const explanation =
-    toLocalized(q.explanation) ?? makeLocalized("Review the lesson notes for this topic.");
+    toLocalized(q.explanation) ??
+    makeLocalized("Review the lesson notes for this topic.");
   const diff = q.difficulty === 1 || q.difficulty === 3 ? q.difficulty : 2;
 
   return { prompt, options, correctIndex, explanation, difficulty: diff };
@@ -122,7 +139,8 @@ export function parseQuizJsonInput(
   rawText: string,
 ): { ok: true; quizzes: ParsedQuizPayload[] } | { ok: false; error: string } {
   const trimmed = rawText.trim();
-  if (!trimmed) return { ok: false, error: "Paste JSON or upload a .json file first." };
+  if (!trimmed)
+    return { ok: false, error: "Paste JSON or upload a .json file first." };
 
   let parsed: unknown;
   try {
@@ -145,10 +163,14 @@ export function parseQuizJsonInput(
     }
     const rec = item as Record<string, unknown>;
     const title = toLocalized(rec.title);
-    if (!title) return { ok: false, error: `Quiz #${qi + 1} is missing a "title".` };
+    if (!title)
+      return { ok: false, error: `Quiz #${qi + 1} is missing a "title".` };
 
     if (!Array.isArray(rec.questions) || rec.questions.length === 0) {
-      return { ok: false, error: `Quiz #${qi + 1} must have a non-empty "questions" array.` };
+      return {
+        ok: false,
+        error: `Quiz #${qi + 1} must have a non-empty "questions" array.`,
+      };
     }
 
     const questions: ParsedQuizQuestion[] = [];
@@ -168,7 +190,8 @@ export function parseQuizJsonInput(
       Number.isInteger(rawPass) && rawPass >= 1 && rawPass <= questions.length
         ? rawPass
         : Math.max(1, Math.ceil(questions.length * 0.6));
-    const status: PublishStatus = rec.status === "draft" ? "draft" : "published";
+    const status: PublishStatus =
+      rec.status === "draft" ? "draft" : "published";
 
     quizzes.push({ title, subject, grade, passMark, status, questions });
   }

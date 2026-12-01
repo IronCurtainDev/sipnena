@@ -22,13 +22,13 @@ export function TeacherAssignmentsScreen() {
   const { toast, showToast } = useToastMessage();
   const t = ASSIGN_COPY[lang];
 
-  const paidSubmissions = store.submissions.filter((sub) => {
+  const eligibleSubmissions = store.submissions.filter((sub) => {
     const lesson = store.lessons.find((l) => l.id === sub.lessonId);
     if (!lesson) return false;
     const course = store.courses.find((c) => c.id === lesson.courseId);
-    return Boolean(course && course.grade && !course.isFree);
+    return Boolean(course && course.grade);
   });
-  const pendingCount = paidSubmissions.filter((s) => !s.gradedAt).length;
+  const pendingCount = eligibleSubmissions.filter((s) => !s.gradedAt).length;
 
   const [mode, setMode] = useState<"marking" | "published">(
     pendingCount > 0 ? "marking" : "published",
@@ -47,12 +47,11 @@ export function TeacherAssignmentsScreen() {
     () =>
       listPublishedAssignmentLessons(store, {
         grade: gradeFilter,
-        paidOnly: true,
       }),
     [store, gradeFilter],
   );
 
-  const gradedList = paidSubmissions.filter((s) => Boolean(s.gradedAt));
+  const gradedList = eligibleSubmissions.filter((s) => Boolean(s.gradedAt));
   const avgScore =
     gradedList.length > 0
       ? Math.round(
@@ -62,7 +61,7 @@ export function TeacherAssignmentsScreen() {
         ) / 10
       : 0;
 
-  const visibleSubmissions = paidSubmissions.filter((s) => {
+  const visibleSubmissions = eligibleSubmissions.filter((s) => {
     const lesson = store.lessons.find((l) => l.id === s.lessonId);
     const course = lesson
       ? store.courses.find((c) => c.id === lesson.courseId)
@@ -97,7 +96,7 @@ export function TeacherAssignmentsScreen() {
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-2 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 py-2 text-sm font-bold text-[var(--sn-primary)]">
             <FileCheck2 className="h-4 w-4" />
-            {paidSubmissions.length} {t.submissionsLabel}
+            {eligibleSubmissions.length} {t.submissionsLabel}
           </span>
           <button
             type="button"

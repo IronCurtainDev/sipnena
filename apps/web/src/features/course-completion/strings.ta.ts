@@ -11,7 +11,7 @@ export const TA_COMPLETION_STRINGS: CompletionStrings = {
     "நீங்கள் 12 பாடங்கள், கதிர் வரைபட பயிற்சிகள் மற்றும் அனைத்து வினாடி வினாக்களையும் வெற்றிகரமாக முடித்துவிட்டீர்கள். நல்வாழ்த்துகள்!",
   statCompletedNum: "12/12",
   statCompletedLabel: "நிறைவுற்றது",
-  statNieBadge: "NIE அங்கீகரிக்கப்பட்ட",
+  statNieBadge: "பள்ளி பாடத்திட்டம்",
   statNieLabel: "பாடத்திட்டம்",
   statCertReady: "தயாராக உள்ளது",
   statCertLabel: "சான்றிதழ்",
@@ -25,7 +25,7 @@ export const TA_COMPLETION_STRINGS: CompletionStrings = {
   certificateIssuedTo: "இதன் மூலம் சான்றளிக்கப்படுவது யாதெனில்,",
   studentName: "கசுன் தேவப்பிரிய (தரம் 8)",
   certificateSubtitle:
-    "தேசிய கல்வி நிறுவனத்தின் (NIE) தரம் 8 விஞ்ஞான பாடத்திட்டத்தின் கீழ் ஒளி மற்றும் தெறிப்பு தொடர்பான அனைத்து அலகுகளையும் வெற்றிகரமாக பூர்த்தி செய்துள்ளார்.",
+    "பள்ளி பாடத்திட்டத்தின் தரம் 8 விஞ்ஞான பாடத்திட்டத்தின் கீழ் ஒளி மற்றும் தெறிப்பு தொடர்பான அனைத்து அலகுகளையும் வெற்றிகரமாக பூர்த்தி செய்துள்ளார்.",
   certDownloadPdf: "சான்றிதழை PDF ஆக பதிவிறக்கவும்",
   certClose: "மூடு",
   ratingModalTitle: "பாடநெறியை மதிப்பிடுங்கள்",

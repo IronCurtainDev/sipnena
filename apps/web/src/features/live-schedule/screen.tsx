@@ -45,7 +45,7 @@ export function LiveAndScheduleScreen({
     return () => clearInterval(id);
   }, []);
 
-  const liveSession = WEEKLY_TIMETABLE[0]!;
+  const liveSession = WEEKLY_TIMETABLE[0];
   const mins = Math.floor(countdownSec / 60);
   const secs = countdownSec % 60;
 
@@ -57,62 +57,64 @@ export function LiveAndScheduleScreen({
       roleOverride={defaultTab === "live" ? "student" : undefined}
       toastMessage={toast}
     >
-      <section className="rounded-3xl bg-[var(--sn-primary)] p-5 text-[var(--sn-cream)] shadow-sm sm:p-6">
-        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-          <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-500 px-3 py-1 text-xs font-extrabold text-white">
-                <Radio className="h-3.5 w-3.5 animate-pulse" />
-                <span>{copy.liveNowBadge}</span>
-              </span>
-              <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-bold">
-                {copy.nextQaPrefix} {String(mins).padStart(2, "0")}:
-                {String(secs).padStart(2, "0")}
-              </span>
-              <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-200">
-                <Users className="h-3.5 w-3.5" />
-                <span>{copy.watchingCount}</span>
-              </span>
+      {liveSession && (
+        <section className="rounded-3xl bg-[var(--sn-primary)] p-5 text-[var(--sn-cream)] shadow-sm sm:p-6">
+          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-500 px-3 py-1 text-xs font-extrabold text-white">
+                  <Radio className="h-3.5 w-3.5 animate-pulse" />
+                  <span>{copy.liveNowBadge}</span>
+                </span>
+                <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-bold">
+                  {copy.nextQaPrefix} {String(mins).padStart(2, "0")}:
+                  {String(secs).padStart(2, "0")}
+                </span>
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-200">
+                  <Users className="h-3.5 w-3.5" />
+                  <span>{copy.watchingCount}</span>
+                </span>
+              </div>
+              <h2 className="text-xl font-extrabold sm:text-2xl">
+                {formatGrade(lang, liveSession.grade)}{" "}
+                {formatSubject(lang, liveSession.subject)}:{" "}
+                {liveSession.localizedTopic[lang]}
+              </h2>
+              <p className="text-xs text-[var(--sn-cream)]/85 sm:text-sm">
+                {liveSession.teacher} • {liveSession.localizedMedium[lang]} •{" "}
+                {copy.lowDataSupported}
+              </p>
             </div>
-            <h2 className="text-xl font-extrabold sm:text-2xl">
-              {formatGrade(lang, liveSession.grade)}{" "}
-              {formatSubject(lang, liveSession.subject)}:{" "}
-              {liveSession.localizedTopic[lang]}
-            </h2>
-            <p className="text-xs text-[var(--sn-cream)]/85 sm:text-sm">
-              {liveSession.teacher} • {liveSession.localizedMedium[lang]} •{" "}
-              {copy.lowDataSupported}
-            </p>
-          </div>
 
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => setActiveLiveSession(liveSession)}
-              className="inline-flex min-h-[46px] items-center gap-2 rounded-2xl bg-[var(--sn-cream)] px-5 text-xs font-extrabold text-[var(--sn-primary)] hover:bg-[var(--sn-olive)]"
-            >
-              <Play className="h-4 w-4 fill-current" />
-              <span>{copy.joinMockPlayerBtn}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => showToast(copy.zoomToast)}
-              className="inline-flex min-h-[46px] items-center gap-1.5 rounded-2xl border border-white/25 bg-white/10 px-4 text-xs font-bold text-white hover:bg-white/20"
-            >
-              <span>{copy.zoomBtn}</span>
-              <ExternalLink className="h-3.5 w-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={() => showToast(copy.youtubeToast)}
-              className="inline-flex min-h-[46px] items-center gap-1.5 rounded-2xl border border-white/25 bg-white/10 px-4 text-xs font-bold text-white hover:bg-white/20"
-            >
-              <span>{copy.youtubeBtn}</span>
-              <ExternalLink className="h-3.5 w-3.5" />
-            </button>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setActiveLiveSession(liveSession)}
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-2xl bg-[var(--sn-cream)] px-5 text-xs font-extrabold text-[var(--sn-primary)] hover:bg-[var(--sn-olive)]"
+              >
+                <Play className="h-4 w-4 fill-current" />
+                <span>{copy.joinMockPlayerBtn}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => showToast(copy.zoomToast)}
+                className="inline-flex min-h-[46px] items-center gap-1.5 rounded-2xl border border-white/25 bg-white/10 px-4 text-xs font-bold text-white hover:bg-white/20"
+              >
+                <span>{copy.zoomBtn}</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => showToast(copy.youtubeToast)}
+                className="inline-flex min-h-[46px] items-center gap-1.5 rounded-2xl border border-white/25 bg-white/10 px-4 text-xs font-bold text-white hover:bg-white/20"
+              >
+                <span>{copy.youtubeBtn}</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </button>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <div className="flex flex-wrap gap-2">
         {(

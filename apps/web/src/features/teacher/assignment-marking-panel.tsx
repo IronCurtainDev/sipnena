@@ -83,7 +83,11 @@ export function AssignmentMarkingPanel({
             const lesson = store.lessons.find((l) => l.id === sub.lessonId)!;
             const course = store.courses.find((c) => c.id === lesson.courseId)!;
             const stu = store.students.find((s) => s.id === sub.studentId);
-            const latest = getLatestSubmission(store, sub.lessonId, sub.studentId);
+            const latest = getLatestSubmission(
+              store,
+              sub.lessonId,
+              sub.studentId,
+            );
             if (latest && latest.id !== sub.id) return null;
             return (
               <AssignmentSubmissionCard

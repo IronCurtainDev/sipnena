@@ -79,7 +79,7 @@ export function HelpAndSupportScreen() {
         </div>
       </section>
 
-      <section className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <section className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Link
           to="/terms"
           className="rounded-2xl border border-[var(--sn-border)] bg-white p-4 text-xs font-bold text-[var(--sn-primary)] hover:bg-[var(--sn-olive)]"
@@ -91,12 +91,6 @@ export function HelpAndSupportScreen() {
           className="rounded-2xl border border-[var(--sn-border)] bg-white p-4 text-xs font-bold text-[var(--sn-primary)] hover:bg-[var(--sn-olive)]"
         >
           {copy.privacyLink}
-        </Link>
-        <Link
-          to="/refund-policy"
-          className="rounded-2xl border border-[var(--sn-border)] bg-white p-4 text-xs font-bold text-[var(--sn-primary)] hover:bg-[var(--sn-olive)]"
-        >
-          {copy.refundLink}
         </Link>
       </section>
     </SipNenaPortalShell>

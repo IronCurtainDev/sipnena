@@ -1,40 +1,47 @@
-import { Play, X } from "lucide-react";
+import { Play, Send, X } from "lucide-react";
+import type { AppLanguage } from "@/lib/language";
+import { CATALOG_EXTRA_COPY } from "./catalog-copy";
+import {
+  CourseAccessIcon,
+  getAccessPresentation,
+} from "./course-access-status";
 import type { CourseItem } from "./mock-data";
 import type { CourseStrings } from "./strings.types";
 
 interface CourseModalProps {
   course: CourseItem | null;
+  lang: AppLanguage;
   onClose: () => void;
   onBeginLesson: (course: CourseItem) => void;
+  onRequestAccess: (course: CourseItem) => void;
   t: CourseStrings;
 }
 
 export function CourseModal({
   course,
+  lang,
   onClose,
   onBeginLesson,
+  onRequestAccess,
   t,
 }: CourseModalProps) {
   if (!course) return null;
 
-  const title =
-    course.title ??
-    (course.key !== "dynamic"
-      ? t[`course_${course.key}_titleDesktop` as keyof CourseStrings] ||
-        t[`course_${course.key}_title` as keyof CourseStrings] ||
-        ""
-      : "");
-  const desc =
-    course.desc ??
-    (course.key !== "dynamic"
-      ? t[`course_${course.key}_desc` as keyof CourseStrings] || ""
-      : "");
+  const extra = CATALOG_EXTRA_COPY[lang];
+  const access = getAccessPresentation(course, extra);
+  const title = course.title ?? "";
+  const desc = course.desc ?? "";
   const unitText =
     course.unitLabel ?? t[course.unitKey as keyof CourseStrings] ?? "";
   const mediumDesktop =
     course.mediumDesktopLabel ??
     t[`${course.mediumBadgeKey}Desktop` as keyof CourseStrings] ??
     "";
+
+  const canRequestHere =
+    !course.hasAccess &&
+    course.requestStatus !== "pending" &&
+    course.requestStatus !== "rejected";
 
   return (
     <div
@@ -76,7 +83,7 @@ export function CourseModal({
               {t.modalTeacherLabel}
             </dt>
             <dd className="mt-0.5 line-clamp-2 font-bold text-[var(--sn-text-main)]">
-              {course.teacher}
+              {course.teacher || "Teacher"}
             </dd>
           </div>
           <div>
@@ -97,22 +104,45 @@ export function CourseModal({
           </div>
         </dl>
 
+        <div
+          className={`flex items-center gap-2 rounded-xl border px-3.5 py-2.5 text-sm font-bold ${access.badgeCls}`}
+        >
+          <CourseAccessIcon kind={access.kind} className="h-4 w-4 shrink-0" />
+          <span>{access.summary}</span>
+        </div>
+
         <div className="flex flex-col-reverse items-center justify-end gap-3 pt-1 sm:flex-row">
           <button
             type="button"
-            onClick={onClose}
-            className="min-h-[48px] w-full rounded-xl bg-[var(--sn-surface-muted)] px-5 text-base font-semibold text-[var(--sn-text-main)] transition hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] sm:w-auto"
-          >
-            {t.modalCloseBtn}
-          </button>
-          <button
-            type="button"
             onClick={() => onBeginLesson(course)}
-            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--sn-primary)] px-6 text-base font-semibold text-white transition hover:bg-[var(--sn-primary-hover)] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] focus-visible:ring-offset-2 sm:w-auto"
+            className="min-h-[48px] w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-5 text-sm font-bold text-[var(--sn-primary)] transition hover:bg-[var(--sn-olive)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] sm:w-auto"
           >
-            <Play className="h-5 w-5 fill-current" aria-hidden="true" />
-            <span>{t.modalBeginLessonBtn}</span>
+            {extra.viewCourseBtn}
           </button>
+
+          {course.hasAccess ? (
+            <button
+              type="button"
+              onClick={() => onBeginLesson(course)}
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--sn-primary)] px-6 text-base font-semibold text-white transition hover:bg-[var(--sn-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] sm:w-auto"
+            >
+              <Play className="h-5 w-5 fill-current" aria-hidden="true" />
+              <span>{extra.openCourseBtn}</span>
+            </button>
+          ) : canRequestHere ? (
+            <button
+              type="button"
+              onClick={() => onRequestAccess(course)}
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--sn-primary)] px-6 text-base font-semibold text-white transition hover:bg-[var(--sn-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] sm:w-auto"
+            >
+              <Send className="h-4 w-4" aria-hidden="true" />
+              <span>
+                {course.studentSignedIn
+                  ? extra.askAccessBtn
+                  : extra.signInToAskBtn}
+              </span>
+            </button>
+          ) : null}
         </div>
       </div>
     </div>

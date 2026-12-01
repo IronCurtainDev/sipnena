@@ -165,7 +165,7 @@ export interface Enrollment {
   studentId: string;
   courseId: string;
   classId?: string;
-  source: "class-assignment" | "purchase" | "free";
+  source: "class-assignment" | "teacher-grant" | "purchase" | "free";
   enrolledAt: string;
 }
 
@@ -220,6 +220,18 @@ export interface ClassAnnouncement {
   createdAt: string;
 }
 
+export type CourseAccessRequestStatus = "pending" | "approved" | "rejected";
+
+export interface CourseAccessRequest {
+  id: string;
+  courseId: string;
+  studentId: string;
+  studentName: string;
+  status: CourseAccessRequestStatus;
+  requestedAt: string;
+  decidedAt?: string;
+}
+
 export interface CourseStoreState {
   version: 2;
   activeStudentId: string | null;
@@ -233,6 +245,7 @@ export interface CourseStoreState {
   classes: Class[];
   students: StudentAccount[];
   enrollments: Enrollment[];
+  accessRequests: CourseAccessRequest[];
   progress: Progress[];
   assignments: CourseAssignment[];
   submissions: AssignmentSubmission[];

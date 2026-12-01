@@ -6,6 +6,7 @@ import {
   getLessonsForCourse,
   pickLocalized,
   resolveActiveStudentId,
+  studentHasCourseAccess,
   useCoursesStore,
 } from "@/data/courses";
 import type { AppLanguage } from "@/lib/language";
@@ -35,7 +36,13 @@ export function ActiveLessonCard({ lang, onContinue }: ActiveLessonCardProps) {
     ? getCourseProgressPercent(store, studentId, courseId)
     : { completed: 0, total: 0, percent: 0 };
   const pct = progress.percent;
-  if (!activeCourse || !nextLesson) return null;
+  if (
+    !activeCourse ||
+    !nextLesson ||
+    !studentHasCourseAccess(store, courseId, studentId)
+  ) {
+    return null;
+  }
   const lessonTitleText = pickLocalized(nextLesson.title, lang);
   const courseTitleText = pickLocalized(activeCourse.title, lang);
   const gradeBadge =
