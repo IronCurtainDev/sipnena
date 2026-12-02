@@ -72,10 +72,10 @@ export function CourseMobileEnrollBar({
         </button>
       ) : !studentSignedIn ? (
         <Link
-          to="/login"
+          to={course.isPublic ? "/signup" : "/login"}
           className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-xl bg-[var(--sn-primary)] px-5 text-sm font-bold text-white"
         >
-          Student Sign In
+          {course.isPublic ? "Create Account" : "Student Sign In"}
         </Link>
       ) : requestStatus === "pending" ? (
         <span className="inline-flex min-h-[44px] shrink-0 items-center rounded-xl bg-amber-100 px-4 text-xs font-bold text-amber-900">

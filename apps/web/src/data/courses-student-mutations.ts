@@ -107,7 +107,10 @@ export function enrollActiveStudentInCourse(courseId: string): void {
   if (!course || course.status !== "published") {
     throw new StudentMutationError("Course is not available for enrollment.");
   }
-  if (!studentHasCourseAccess(store, courseId, studentId)) {
+  if (
+    course.visibility === "assigned" &&
+    !studentHasCourseAccess(store, courseId, studentId)
+  ) {
     throw new StudentMutationError(
       "Your teacher has not granted you access to this course yet.",
     );

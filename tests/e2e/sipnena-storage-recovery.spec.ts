@@ -109,7 +109,7 @@ test("all primary routes recover cleanly from legacy & malformed localStorage st
     "/teacher",
     "/teacher/courses",
     "/teacher/courses/proto-1",
-    "/teacher/exam-prep",
+    "/teacher/quizzes",
     "/teacher/students",
     "/parent",
     "/admin",

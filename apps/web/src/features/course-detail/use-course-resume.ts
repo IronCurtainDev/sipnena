@@ -1,6 +1,10 @@
 import { useCallback, useMemo } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { getCourseResumeTarget, type CourseStoreState } from "@/data/courses";
+import {
+  enrollActiveStudentInCourse,
+  getCourseResumeTarget,
+  type CourseStoreState,
+} from "@/data/courses";
 import type { CourseDetailData } from "./mock-data";
 
 export interface CourseResume {
@@ -35,6 +39,11 @@ export function useCourseResume(
 
   const startLearning = useCallback(() => {
     if (!course) return;
+    try {
+      enrollActiveStudentInCourse(course.id);
+    } catch {
+      // Assigned courses without teacher access stay locked; the lesson guard handles it.
+    }
     void navigate({
       to: "/courses/$courseId/lesson",
       params: { courseId: course.id },

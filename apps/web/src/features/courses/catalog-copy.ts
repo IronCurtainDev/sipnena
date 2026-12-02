@@ -19,6 +19,9 @@ export interface CatalogExtraCopy {
   pendingSummary: string;
   rejectedSummary: string;
   lockedSummary: string;
+  publicSummary: string;
+  publicStartBtn: string;
+  publicBadge: string;
   openCourseBtn: string;
   askAccessBtn: string;
   signInToAskBtn: string;
@@ -53,6 +56,9 @@ export const CATALOG_EXTRA_COPY: Record<AppLanguage, CatalogExtraCopy> = {
     pendingSummary: "Waiting for teacher approval",
     rejectedSummary: "Request declined by teacher",
     lockedSummary: "Free · Ask teacher for access",
+    publicSummary: "Free · Open to everyone",
+    publicStartBtn: "Create Account to Start",
+    publicBadge: "Open to All",
     openCourseBtn: "Open Course",
     askAccessBtn: "Ask Access",
     signInToAskBtn: "Sign In to Ask",
@@ -92,6 +98,9 @@ export const CATALOG_EXTRA_COPY: Record<AppLanguage, CatalogExtraCopy> = {
     pendingSummary: "ගුරු අනුමැතිය ලැබෙන තුරු",
     rejectedSummary: "ගුරුවරයා ඉල්ලීම ප්‍රතික්ෂේප කළේය",
     lockedSummary: "නොමිලේ · ප්‍රවේශය ඉල්ලන්න",
+    publicSummary: "නොමිලේ · සැමට විවෘතයි",
+    publicStartBtn: "ආරම්භ කිරීමට ගිණුමක් සාදන්න",
+    publicBadge: "සැමට විවෘතයි",
     openCourseBtn: "පාඨමාලාව අරින්න",
     askAccessBtn: "අවසර ඉල්ලන්න",
     signInToAskBtn: "ඉල්ලීමට පිවිසෙන්න",
@@ -131,6 +140,9 @@ export const CATALOG_EXTRA_COPY: Record<AppLanguage, CatalogExtraCopy> = {
     pendingSummary: "ஆசிரியர் ஒப்புதலுக்காகக் காத்திருக்கிறது",
     rejectedSummary: "கோரிக்கை நிராகரிக்கப்பட்டது",
     lockedSummary: "இலவசம் · அணுகல் கோரவும்",
+    publicSummary: "இலவசம் · அனைவருக்கும் திறந்தது",
+    publicStartBtn: "தொடங்க கணக்கை உருவாக்கு",
+    publicBadge: "அனைவருக்கும் திறந்தது",
     openCourseBtn: "பாடத்தைத் திற",
     askAccessBtn: "அனுமதி கோரு",
     signInToAskBtn: "உள்நுழையவும்",

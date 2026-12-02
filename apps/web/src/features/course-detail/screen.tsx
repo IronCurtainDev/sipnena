@@ -3,7 +3,7 @@ import { useNavigate } from "@tanstack/react-router";
 import {
   getStudentCourseRequestStatus,
   resolveActiveStudentId,
-  studentHasCourseAccess,
+  studentCanAccessCourse,
   useCoursesStore,
 } from "@/data/courses";
 import { MobileBottomNav, TabletRail } from "@/features/home/nav-bars";
@@ -49,16 +49,23 @@ export function SipNenaCourseDetailScreen(props?: {
   const t = COURSE_DETAIL_STRINGS[lang];
   const targetCourseId = props?.courseIdOverride ?? routeCourseId;
   const studentId = resolveActiveStudentId(store.activeStudentId);
-  const course = useMemo(
+  const builtCourse = useMemo(
     () =>
       buildCourseDetailFromStore(store, targetCourseId, lang, {
         includeDrafts: props?.teacherPreview ? props.includeDrafts : false,
       }),
     [store, targetCourseId, lang, props?.includeDrafts, props?.teacherPreview],
   );
+  const course =
+    builtCourse &&
+    builtCourse.isPublic === false &&
+    !props?.teacherPreview &&
+    !studentCanAccessCourse(store, builtCourse.id, studentId)
+      ? null
+      : builtCourse;
   const hasAccess =
     Boolean(props?.teacherPreview) ||
-    (course !== null && studentHasCourseAccess(store, course.id, studentId));
+    (course !== null && studentCanAccessCourse(store, course.id, studentId));
   const requestStatus =
     course !== null && studentId
       ? getStudentCourseRequestStatus(store, course.id, studentId)

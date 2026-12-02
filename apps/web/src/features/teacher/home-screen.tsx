@@ -251,7 +251,7 @@ export function TeacherStudioHomeScreen() {
         </Link>
 
         <Link
-          to="/teacher/exam-prep"
+          to="/teacher/quizzes"
           className="group rounded-3xl border border-teal-200 bg-white p-5 shadow-xs transition hover:border-[#0B3B3C]"
         >
           <ClipboardList className="h-6 w-6 text-[#0B3B3C]" />

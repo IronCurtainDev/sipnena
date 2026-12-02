@@ -99,6 +99,14 @@ export function useCoursesCatalog(
   };
 
   const handlePrimaryAction = (course: CourseItem) => {
+    if (course.isPublic && !studentId) {
+      setActiveCourseModal(null);
+      void navigate({
+        to: "/signup",
+        search: { redirect: `/courses/${course.id}` },
+      });
+      return;
+    }
     if (
       !course.hasAccess &&
       course.requestStatus !== "pending" &&

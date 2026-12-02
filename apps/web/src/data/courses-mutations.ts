@@ -1,6 +1,7 @@
 import type {
   Course,
   CourseStoreState,
+  CourseVisibility,
   Grade,
   Localized,
   Medium,
@@ -25,6 +26,7 @@ export interface CreateCourseInput {
   initialUnitTitles?: Localized[];
   syllabusRef?: string;
   coverImageUrl?: string;
+  visibility?: CourseVisibility;
 }
 
 export function createCourseWithUnits(input: CreateCourseInput): string {
@@ -47,6 +49,7 @@ export function createCourseWithUnits(input: CreateCourseInput): string {
       isFree: true,
       priceLkr: null,
       status: "draft",
+      visibility: input.visibility ?? "public",
       teacherId,
       teacherName,
       reviewsCount: 0,

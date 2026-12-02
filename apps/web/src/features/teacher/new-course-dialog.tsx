@@ -4,6 +4,7 @@ import {
   createCourseWithUnits,
   makeLocalized,
   TeacherMutationError,
+  type CourseVisibility,
   type Grade,
   type Medium,
 } from "@/data/courses";
@@ -45,6 +46,7 @@ export function NewCourseDialog({
   const [subject, setSubject] = useState("Science");
   const [medium, setMedium] = useState<Medium>(lang);
   const [term, setTerm] = useState<1 | 2 | 3>(2);
+  const [visibility, setVisibility] = useState<CourseVisibility>("public");
   const [titleText, setTitleText] = useState("");
   const [descText, setDescText] = useState("");
   const [coverImageUrl, setCoverImageUrl] = useState<string | undefined>();
@@ -65,6 +67,7 @@ export function NewCourseDialog({
         description: makeLocalized(descText.trim()),
         isFree: true,
         priceLkr: null,
+        visibility,
         coverImageUrl,
         initialUnitTitles: [],
       });
@@ -168,6 +171,19 @@ export function NewCourseDialog({
                 <option value={1}>{TERM_NAME_MAP["Term 1"][lang]}</option>
                 <option value={2}>{TERM_NAME_MAP["Term 2"][lang]}</option>
                 <option value={3}>{TERM_NAME_MAP["Term 3"][lang]}</option>
+              </select>
+            </label>
+            <label className="space-y-1 text-sm font-bold">
+              <span>Who can see it?</span>
+              <select
+                value={visibility}
+                onChange={(e) =>
+                  setVisibility(e.target.value as CourseVisibility)
+                }
+                className="min-h-12 w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 text-base"
+              >
+                <option value="public">Public (anyone)</option>
+                <option value="assigned">Assigned students only</option>
               </select>
             </label>
           </div>

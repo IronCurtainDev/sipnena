@@ -41,6 +41,7 @@ function normalizeCourse(raw: Record<string, unknown>, idx: number): Course {
     isFree: true,
     priceLkr: null,
     status: toStatus(raw.status),
+    visibility: raw.visibility === "assigned" ? "assigned" : "public",
     releaseAt: typeof raw.releaseAt === "string" ? raw.releaseAt : undefined,
     teacherId:
       typeof raw.teacherId === "string" && raw.teacherId ? raw.teacherId : "",

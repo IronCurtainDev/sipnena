@@ -6,9 +6,9 @@ import {
   MessageCircle,
   ShieldCheck,
 } from "lucide-react";
-import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
+import { PublicPageShell } from "./public-page-shell";
 import { HELP_COPY } from "./strings";
 
 export function HelpAndSupportScreen() {
@@ -18,12 +18,7 @@ export function HelpAndSupportScreen() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   return (
-    <SipNenaPortalShell
-      lang={lang}
-      onLanguageChange={setLang}
-      title={copy.pageTitle}
-      toastMessage={toast}
-    >
+    <PublicPageShell lang={lang} onLanguageChange={setLang} toast={toast}>
       <section className="flex flex-col justify-between gap-4 rounded-3xl bg-[var(--sn-primary)] p-6 text-[var(--sn-cream)] sm:flex-row sm:items-center">
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold">
@@ -93,6 +88,6 @@ export function HelpAndSupportScreen() {
           {copy.privacyLink}
         </Link>
       </section>
-    </SipNenaPortalShell>
+    </PublicPageShell>
   );
 }

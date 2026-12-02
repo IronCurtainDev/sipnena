@@ -10,7 +10,6 @@ import { StudentsHubScreen } from "@/features/teacher/students-hub-screen";
 import { TeacherAssignmentsScreen } from "@/features/teacher/assignments-screen";
 import { TeacherDoubtsScreen } from "@/features/teacher/doubts-screen";
 import { TeacherQuizzesScreen } from "@/features/teacher/quizzes-screen";
-import { TeacherExamPrepScreen } from "@/features/exam-prep/teacher-screen";
 import { TeacherScheduleScreen } from "@/features/teacher/schedule-screen";
 import { AdminTeachersScreen } from "@/features/admin-ops/teachers-screen";
 import { AdminStudentsScreen } from "@/features/admin-ops/students-screen";
@@ -64,10 +63,6 @@ export function TeacherAssignmentsPage() {
 
 export function TeacherQuizzesPage() {
   return <TeacherQuizzesScreen />;
-}
-
-export function TeacherExamPrepPage() {
-  return <TeacherExamPrepScreen />;
 }
 
 export function TeacherDoubtsPage() {

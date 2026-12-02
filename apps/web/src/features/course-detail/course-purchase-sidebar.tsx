@@ -138,16 +138,25 @@ export function CoursePurchaseSidebar({
               </>
             ) : !studentSignedIn ? (
               <div className="space-y-2 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-950">
-                <p className="font-bold">Student Sign In Required</p>
+                <p className="font-bold">
+                  {course.isPublic
+                    ? "Free Public Course"
+                    : "Student Sign In Required"}
+                </p>
                 <p className="leading-relaxed text-amber-900">
-                  Log in as a student to request access from{" "}
-                  {course.instructor.name || "the course teacher"}.
+                  {course.isPublic
+                    ? "Create a free student account to start this course right away."
+                    : `Log in as a student to request access from ${
+                        course.instructor.name || "the course teacher"
+                      }.`}
                 </p>
                 <Link
-                  to="/login"
+                  to={course.isPublic ? "/signup" : "/login"}
                   className="inline-flex min-h-[40px] w-full items-center justify-center rounded-xl bg-[var(--sn-primary)] px-4 text-xs font-bold text-white"
                 >
-                  Student Sign In
+                  {course.isPublic
+                    ? "Create Student Account"
+                    : "Student Sign In"}
                 </Link>
               </div>
             ) : requestStatus === "pending" ? (

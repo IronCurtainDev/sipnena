@@ -13,10 +13,7 @@ import {
   type Quiz,
 } from "@/data/courses";
 import type { AppLanguage } from "@/lib/language";
-import {
-  buildQuizPaperHtml,
-  printHtmlDocument,
-} from "@/features/exam-prep/print-paper";
+import { buildQuizPaperHtml, printHtmlDocument } from "./quiz-print";
 import { COURSE_CONTENT_COPY } from "./course-content-strings";
 import { QuestionBankTab } from "./question-bank-tab";
 import { QuizAnalyticsPanel } from "./quiz-analytics-panel";

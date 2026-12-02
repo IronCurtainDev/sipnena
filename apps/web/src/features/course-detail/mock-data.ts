@@ -70,5 +70,6 @@ export interface CourseDetailData {
   mediumPill?: string;
   isFree?: boolean;
   isAssigned?: boolean;
+  isPublic?: boolean;
   coverImageUrl?: string;
 }

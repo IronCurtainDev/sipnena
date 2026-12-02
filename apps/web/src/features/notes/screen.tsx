@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import {
   resolveActiveStudentId,
-  studentHasCourseAccess,
+  studentCanAccessCourse,
   useCoursesStore,
 } from "@/data/courses";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
@@ -45,7 +45,7 @@ export function NotesAndMaterialsScreen({
   const courseAccessDenied =
     courseScoped &&
     Boolean(courseId) &&
-    !studentHasCourseAccess(store, String(courseId), studentId);
+    !studentCanAccessCourse(store, String(courseId), studentId);
 
   const [category, setCategory] = useState<"All" | MaterialCategory>("All");
   const [subject, setSubject] = useState("All");

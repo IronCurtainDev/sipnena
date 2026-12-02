@@ -4,9 +4,10 @@ import {
   getStudentCourseRequestStatus,
   getUnitsForCourse,
   isCourseAssignedToStudent,
+  isCourseVisibleToStudent,
   pickLocalized,
   resolveActiveStudentId,
-  studentHasCourseAccess,
+  studentCanAccessCourse,
   type CourseStoreState,
 } from "@/data/courses";
 import type { AppLanguage } from "@/lib/language";
@@ -33,7 +34,11 @@ export function buildCatalogCourses(
   const extra = CATALOG_EXTRA_COPY[lang];
   const studentId = resolveActiveStudentId(state.activeStudentId);
   return state.courses
-    .filter((c) => c.status === "published")
+    .filter(
+      (c) =>
+        c.status === "published" &&
+        isCourseVisibleToStudent(state, c.id, studentId),
+    )
     .map((course, idx) => {
       const units = getUnitsForCourse(state, course.id, {
         includeDrafts: false,
@@ -52,7 +57,7 @@ export function buildCatalogCourses(
           : (course.hoursLabel ?? "0");
       const progress = getCourseProgressPercent(state, studentId, course.id);
       const isAssigned = isCourseAssignedToStudent(state, course.id, studentId);
-      const hasAccess = studentHasCourseAccess(state, course.id, studentId);
+      const hasAccess = studentCanAccessCourse(state, course.id, studentId);
       const requestStatus = studentId
         ? getStudentCourseRequestStatus(state, course.id, studentId)
         : null;
@@ -93,6 +98,7 @@ export function buildCatalogCourses(
         mediumLabel: extra.mediumShort[course.medium],
         mediumDesktopLabel: extra.mediumNames[course.medium],
         isAssigned,
+        isPublic: course.visibility !== "assigned",
         hasAccess,
         requestStatus,
         studentSignedIn: Boolean(studentId),

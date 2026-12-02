@@ -39,6 +39,7 @@ export interface CourseItem {
   mediumLabel?: string;
   mediumDesktopLabel?: string;
   isAssigned?: boolean;
+  isPublic?: boolean;
   hasAccess?: boolean;
   requestStatus?: CourseAccessRequestStatus | null;
   studentSignedIn?: boolean;

@@ -2,6 +2,7 @@ import { BookOpen, Clock, Play } from "lucide-react";
 import {
   getLessonsForCourse,
   isCourseAssignedToStudent,
+  isCourseVisibleToStudent,
   pickLocalized,
   resolveActiveStudentId,
   useCoursesStore,
@@ -59,7 +60,11 @@ export function NewCoursesSection({
 
   const studentId = resolveActiveStudentId(store.activeStudentId);
   const courses = store.courses
-    .filter((c) => c.status === "published")
+    .filter(
+      (c) =>
+        c.status === "published" &&
+        isCourseVisibleToStudent(store, c.id, studentId),
+    )
     .sort((a, b) => {
       const aAssigned = isCourseAssignedToStudent(store, a.id, studentId)
         ? 0

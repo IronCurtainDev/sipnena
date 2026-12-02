@@ -105,11 +105,6 @@ export const TeacherQuizzesPage = lazyRouteComponent(
   "TeacherQuizzesPage",
 );
 
-export const TeacherExamPrepPage = lazyRouteComponent(
-  () => import("./routes/portals"),
-  "TeacherExamPrepPage",
-);
-
 export const TeacherDoubtsPage = lazyRouteComponent(
   () => import("./routes/portals"),
   "TeacherDoubtsPage",
@@ -163,11 +158,6 @@ export const AdminStudentsPage = lazyRouteComponent(
 export const SearchPage = lazyRouteComponent(
   () => import("./routes/utilities"),
   "SearchPage",
-);
-
-export const ExamPrepHubPage = lazyRouteComponent(
-  () => import("./routes/utilities"),
-  "ExamPrepHubPage",
 );
 
 export const LiveAskHubPage = lazyRouteComponent(

@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import {
   pickLocalized,
   type Course,
+  type CourseVisibility,
   type Grade,
   type Medium,
 } from "@/data/courses";
@@ -42,6 +43,9 @@ export function CourseInfoPanel({
   const [grade, setGrade] = useState<Grade>(course.grade);
   const [medium, setMedium] = useState<Medium>(course.medium);
   const [term, setTerm] = useState<1 | 2 | 3>(course.term);
+  const [visibility, setVisibility] = useState<CourseVisibility>(
+    course.visibility,
+  );
   const [coverImageUrl, setCoverImageUrl] = useState(course.coverImageUrl);
 
   const switchLang = (next: AppLanguage) => {
@@ -59,6 +63,7 @@ export function CourseInfoPanel({
       grade,
       medium,
       term,
+      visibility,
       isFree: true,
       priceLkr: null,
       coverImageUrl,
@@ -163,6 +168,27 @@ export function CourseInfoPanel({
           </select>
         </label>
       </div>
+
+      <label className="block space-y-1 text-sm font-bold">
+        <span>Who can see this course?</span>
+        <select
+          value={visibility}
+          onChange={(e) => setVisibility(e.target.value as CourseVisibility)}
+          className="min-h-12 w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-2 text-base"
+        >
+          <option value="public">
+            Public — anyone can find it and start after creating an account
+          </option>
+          <option value="assigned">
+            Assigned only — visible only to students you add
+          </option>
+        </select>
+        <span className="block text-xs font-medium text-[var(--sn-text-muted)]">
+          {visibility === "public"
+            ? "This course appears in every student's catalogue."
+            : "This course stays hidden until you add a student to it."}
+        </span>
+      </label>
 
       <label className="block space-y-1 text-sm font-bold">
         <span>

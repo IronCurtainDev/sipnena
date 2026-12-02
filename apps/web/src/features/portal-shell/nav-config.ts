@@ -25,6 +25,8 @@ export interface PortalNavLink {
   label: Record<AppLanguage, string>;
   matchPrefix?: string;
   newTab?: boolean;
+  /** Render at the bottom of the sidebar, above the footer card. */
+  pinnedBottom?: boolean;
 }
 
 export interface PortalNavGroup {
@@ -118,12 +120,12 @@ export const PORTAL_NAV_GROUPS: Record<DemoRole, PortalNavGroup[]> = {
           },
         },
         {
-          to: "/teacher/exam-prep",
+          to: "/teacher/quizzes",
           icon: ClipboardList,
           label: {
-            en: "Exam Prep",
-            si: "විභාග සූදානම",
-            ta: "பரீட்சை ஆயத்தம்",
+            en: "Quizzes",
+            si: "ප්‍රශ්නාවලි",
+            ta: "வினாடிகள்",
           },
         },
         {
@@ -162,23 +164,15 @@ export const PORTAL_NAV_GROUPS: Record<DemoRole, PortalNavGroup[]> = {
             ta: "என் சுயவிவரம்",
           },
         },
-      ],
-    },
-    {
-      title: {
-        en: "AiyoQuiz",
-        si: "AiyoQuiz",
-        ta: "AiyoQuiz",
-      },
-      items: [
         {
           to: "/aiyoquiz/studio",
           newTab: true,
+          pinnedBottom: true,
           icon: Presentation,
           label: {
-            en: "Live quiz",
-            si: "සජීවී ප්‍රශ්නාවලිය",
-            ta: "நேரடி வினாடி வினா",
+            en: "AiyoSlide",
+            si: "AiyoSlide",
+            ta: "AiyoSlide",
           },
         },
       ],

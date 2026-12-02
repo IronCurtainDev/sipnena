@@ -62,11 +62,22 @@ export function TeacherCourseCard({
     <article className="flex flex-col justify-between rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 shadow-xs transition hover:border-[var(--sn-border-selected)]">
       <div>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <span
-            className={`rounded-full border px-2.5 py-0.5 text-xs font-bold ${statusBadgeCls}`}
-          >
-            {statusLabel}
-          </span>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span
+              className={`rounded-full border px-2.5 py-0.5 text-xs font-bold ${statusBadgeCls}`}
+            >
+              {statusLabel}
+            </span>
+            <span
+              className={`rounded-full border px-2.5 py-0.5 text-xs font-bold ${
+                course.visibility === "assigned"
+                  ? "border-violet-200 bg-violet-50 text-violet-800"
+                  : "border-emerald-200 bg-emerald-50 text-emerald-800"
+              }`}
+            >
+              {course.visibility === "assigned" ? "Assigned only" : "Public"}
+            </span>
+          </div>
           {pendingCount > 0 ? (
             <Link
               to="/teacher/courses/$courseId/students"

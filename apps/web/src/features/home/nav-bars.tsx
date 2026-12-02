@@ -1,12 +1,4 @@
-import {
-  Bell,
-  BookOpen,
-  FileCheck2,
-  Home,
-  Radio,
-  Search,
-  User,
-} from "lucide-react";
+import { Bell, BookOpen, Home, Radio, Search, User } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import type { AppLanguage } from "@/lib/language";
 import { CompactLanguageSwitcher } from "@/components/app/compact-language-switcher";
@@ -35,12 +27,6 @@ const COMPACT_LINKS = [
     to: "/courses",
     icon: BookOpen,
     label: { en: "Subjects", si: "විෂයන්", ta: "பாடங்கள்" },
-  },
-  {
-    id: "exam-prep",
-    to: "/exam-prep",
-    icon: FileCheck2,
-    label: { en: "Exams", si: "විභාග", ta: "பரீட்சை" },
   },
   {
     id: "live-ask",
@@ -107,7 +93,7 @@ export function MobileBottomNav({ activeTab, lang }: NavProps) {
   return (
     <nav
       aria-label="Primary mobile navigation"
-      className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 gap-1 border-t border-[var(--sn-border)] bg-[var(--sn-surface)]/95 px-2 py-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] shadow-lg backdrop-blur-md sm:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 gap-1 border-t border-[var(--sn-border)] bg-[var(--sn-surface)]/95 px-2 py-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] shadow-lg backdrop-blur-md sm:hidden"
     >
       {COMPACT_LINKS.map((item) => {
         const Icon = item.icon;

@@ -6,7 +6,7 @@ import {
   markLessonCompleted,
   recordStudentQuizAttempt,
   resolveActiveStudentId,
-  studentHasCourseAccess,
+  studentCanAccessCourse,
   useCoursesStore,
 } from "@/data/courses";
 import { MobileBottomNav } from "@/features/home/nav-bars";
@@ -94,7 +94,7 @@ export function SipNenaVideoLessonScreen(props?: {
   const hasAccess =
     Boolean(props?.teacherPreview) ||
     (Boolean(resolvedCourseId) &&
-      studentHasCourseAccess(store, resolvedCourseId, studentId));
+      studentCanAccessCourse(store, resolvedCourseId, studentId));
   if (!hasAccess) {
     return (
       <div className="sipnena-onboarding flex min-h-svh items-center justify-center bg-[var(--sn-page-bg)] p-6 text-center text-[var(--sn-text-main)]">

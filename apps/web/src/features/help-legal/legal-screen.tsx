@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { MessageCircle, ShieldCheck } from "lucide-react";
-import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { LEGAL_DOCS_TRANSLATED, type LegalDocKind } from "./legal-strings";
+import { PublicPageShell } from "./public-page-shell";
 import { HELP_COPY } from "./strings";
 
 export type { LegalDocKind } from "./legal-strings";
@@ -14,38 +14,23 @@ export function LegalDocumentScreen({ kind }: { kind: LegalDocKind }) {
   const copy = HELP_COPY[lang];
   const doc = LEGAL_DOCS_TRANSLATED[kind][lang];
 
+  const tabClass = (active: boolean) =>
+    `rounded-xl px-3.5 py-2 text-xs font-bold ${
+      active
+        ? "bg-[var(--sn-primary)] text-white"
+        : "border border-[var(--sn-border)] bg-white text-[var(--sn-text-secondary)]"
+    }`;
+
   return (
-    <SipNenaPortalShell
-      lang={lang}
-      onLanguageChange={setLang}
-      title={doc.title}
-      toastMessage={toast}
-    >
+    <PublicPageShell lang={lang} onLanguageChange={setLang} toast={toast}>
       <div className="flex flex-wrap gap-2">
-        <Link
-          to="/help"
-          className="rounded-xl border border-[var(--sn-border)] bg-white px-3.5 py-2 text-xs font-bold text-[var(--sn-primary)]"
-        >
+        <Link to="/help" className={tabClass(false)}>
           {copy.backHelpBtn}
         </Link>
-        <Link
-          to="/terms"
-          className={`rounded-xl px-3.5 py-2 text-xs font-bold ${
-            kind === "terms"
-              ? "bg-[var(--sn-primary)] text-white"
-              : "bg-white text-[var(--sn-text-secondary)]"
-          }`}
-        >
+        <Link to="/terms" className={tabClass(kind === "terms")}>
           {copy.tabTerms}
         </Link>
-        <Link
-          to="/privacy"
-          className={`rounded-xl px-3.5 py-2 text-xs font-bold ${
-            kind === "privacy"
-              ? "bg-[var(--sn-primary)] text-white"
-              : "bg-white text-[var(--sn-text-secondary)]"
-          }`}
-        >
+        <Link to="/privacy" className={tabClass(kind === "privacy")}>
           {copy.tabPrivacy}
         </Link>
       </div>
@@ -57,9 +42,9 @@ export function LegalDocumentScreen({ kind }: { kind: LegalDocKind }) {
               <ShieldCheck className="h-3.5 w-3.5" />
               <span>{copy.platformBadge}</span>
             </span>
-            <h2 className="mt-2 text-2xl font-extrabold text-[var(--sn-text-main)]">
+            <h1 className="mt-2 text-2xl font-extrabold text-[var(--sn-text-main)]">
               {doc.title}
-            </h2>
+            </h1>
           </div>
           <span className="text-xs font-semibold text-[var(--sn-text-muted)]">
             {copy.lastUpdatedPrefix} {doc.updated}
@@ -69,9 +54,9 @@ export function LegalDocumentScreen({ kind }: { kind: LegalDocKind }) {
         <div className="space-y-4">
           {doc.sections.map((sec) => (
             <section key={sec.heading} className="space-y-1.5">
-              <h3 className="text-sm font-extrabold text-[var(--sn-text-main)]">
+              <h2 className="text-sm font-extrabold text-[var(--sn-text-main)]">
                 {sec.heading}
-              </h3>
+              </h2>
               <p className="text-xs leading-relaxed text-[var(--sn-text-secondary)] sm:text-sm">
                 {sec.body}
               </p>
@@ -90,6 +75,6 @@ export function LegalDocumentScreen({ kind }: { kind: LegalDocKind }) {
           </button>
         </div>
       </article>
-    </SipNenaPortalShell>
+    </PublicPageShell>
   );
 }

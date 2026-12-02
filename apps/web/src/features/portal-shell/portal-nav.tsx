@@ -33,6 +33,15 @@ export function PortalDesktopNav({
   const gradeLabel = formatGrade(lang, grade);
   const mediumLabel = formatMedium(lang, medium);
   const entryRoute = ROLE_ENTRY_ROUTE[activeRole];
+  const pinnedItems = navGroups
+    .flatMap((group) => group.items)
+    .filter((item) => item.pinnedBottom);
+  const topGroups = navGroups
+    .map((group) => ({
+      ...group,
+      items: group.items.filter((item) => !item.pinnedBottom),
+    }))
+    .filter((group) => group.items.length > 0);
 
   return (
     <>
@@ -81,7 +90,7 @@ export function PortalDesktopNav({
           </div>
 
           <nav className="space-y-4" aria-label="Portal sections">
-            {navGroups.map((group) => (
+            {topGroups.map((group) => (
               <div key={group.title.en} className="space-y-1">
                 <p
                   className={`px-3 text-xs font-bold uppercase tracking-wider ${theme.groupTitleCls}`}
@@ -113,40 +122,67 @@ export function PortalDesktopNav({
           </nav>
         </div>
 
-        <div
-          className={`mt-4 space-y-2 rounded-2xl border p-3.5 ${theme.footerCardCls}`}
-        >
-          <div
-            className={`flex items-center justify-between text-xs font-bold ${theme.footerTextCls}`}
-          >
-            <span className="flex items-center gap-1.5">
-              {isStudent ? (
-                <GraduationCap className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-              )}
-              <span>{theme.footerTitle[lang]}</span>
-            </span>
-            <span
-              className={`rounded-full px-2 py-0.5 text-xs font-bold ${theme.footerBadgeCls}`}
-            >
-              {theme.footerBadge[lang]}
-            </span>
-          </div>
-          {isStudent || activeRole === "parent" ? (
-            <Link
-              to="/help"
-              onClick={onNavClick}
-              className={`flex items-center gap-1.5 text-xs font-semibold hover:underline ${theme.footerTextCls}`}
-            >
-              <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{labels.whatsapp}</span>
-            </Link>
-          ) : (
-            <p className={`text-xs font-medium ${theme.brandSubCls}`}>
-              {theme.portalBadge[lang]}
-            </p>
+        <div className="mt-4 space-y-3">
+          {pinnedItems.length > 0 && (
+            <nav className="space-y-1" aria-label="Pinned">
+              {pinnedItems.map((item) => {
+                const Icon = item.icon;
+                const active = isPortalRouteActive(pathname, item);
+                return (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    target={item.newTab ? "_blank" : undefined}
+                    rel={item.newTab ? "noreferrer" : undefined}
+                    onClick={onNavClick}
+                    aria-current={active ? "page" : undefined}
+                    className={`flex min-h-[42px] items-center gap-3 rounded-xl px-3 text-sm font-bold transition ${
+                      active ? theme.activeNavCls : theme.inactiveNavCls
+                    }`}
+                  >
+                    <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span className="truncate">{item.label[lang]}</span>
+                  </Link>
+                );
+              })}
+            </nav>
           )}
+
+          <div
+            className={`space-y-2 rounded-2xl border p-3.5 ${theme.footerCardCls}`}
+          >
+            <div
+              className={`flex items-center justify-between text-xs font-bold ${theme.footerTextCls}`}
+            >
+              <span className="flex items-center gap-1.5">
+                {isStudent ? (
+                  <GraduationCap className="h-4 w-4" aria-hidden="true" />
+                ) : (
+                  <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                )}
+                <span>{theme.footerTitle[lang]}</span>
+              </span>
+              <span
+                className={`rounded-full px-2 py-0.5 text-xs font-bold ${theme.footerBadgeCls}`}
+              >
+                {theme.footerBadge[lang]}
+              </span>
+            </div>
+            {isStudent || activeRole === "parent" ? (
+              <Link
+                to="/help"
+                onClick={onNavClick}
+                className={`flex items-center gap-1.5 text-xs font-semibold hover:underline ${theme.footerTextCls}`}
+              >
+                <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{labels.whatsapp}</span>
+              </Link>
+            ) : (
+              <p className={`text-xs font-medium ${theme.brandSubCls}`}>
+                {theme.portalBadge[lang]}
+              </p>
+            )}
+          </div>
         </div>
       </aside>
 
@@ -167,30 +203,30 @@ export function PortalDesktopNav({
                 : "Sip\nNena"}
           </Link>
           <nav className="flex w-full flex-col gap-1">
-            {navGroups
-              .flatMap((g) => g.items)
-              .slice(0, 7)
-              .map((item) => {
-                const Icon = item.icon;
-                const active = isPortalRouteActive(pathname, item);
-                return (
-                  <Link
-                    key={item.to}
-                    to={item.to}
-                    target={item.newTab ? "_blank" : undefined}
-                    rel={item.newTab ? "noreferrer" : undefined}
-                    onClick={onNavClick}
-                    className={`flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-xs font-bold ${
-                      active ? theme.activeNavCls : theme.inactiveNavCls
-                    }`}
-                  >
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                    <span className="line-clamp-1 text-center">
-                      {item.label[lang]}
-                    </span>
-                  </Link>
-                );
-              })}
+            {[
+              ...topGroups.flatMap((g) => g.items).slice(0, 7),
+              ...pinnedItems,
+            ].map((item) => {
+              const Icon = item.icon;
+              const active = isPortalRouteActive(pathname, item);
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  target={item.newTab ? "_blank" : undefined}
+                  rel={item.newTab ? "noreferrer" : undefined}
+                  onClick={onNavClick}
+                  className={`flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-xs font-bold ${
+                    active ? theme.activeNavCls : theme.inactiveNavCls
+                  }`}
+                >
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                  <span className="line-clamp-1 text-center">
+                    {item.label[lang]}
+                  </span>
+                </Link>
+              );
+            })}
           </nav>
         </div>
       </aside>

@@ -1,6 +1,5 @@
 import { GlobalSearchScreen } from "@/features/search/screen";
 import { ProgressAndMistakesScreen } from "@/features/progress/screen";
-import { ExamPrepHubScreen } from "@/features/student-hubs/exam-prep-screen";
 import { LiveAndAskHubScreen } from "@/features/student-hubs/live-ask-screen";
 import { SavedBookmarksScreen } from "@/features/saved/screen";
 import { DownloadsScreen } from "@/features/downloads/screen";
@@ -11,10 +10,6 @@ import { StudentAssignmentsScreen } from "@/features/student-hubs/assignments-sc
 
 export function SearchPage() {
   return <GlobalSearchScreen />;
-}
-
-export function ExamPrepHubPage() {
-  return <ExamPrepHubScreen />;
 }
 
 export function LiveAskHubPage() {

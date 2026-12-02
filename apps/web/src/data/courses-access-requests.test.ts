@@ -66,6 +66,7 @@ describe("student course access requests", () => {
       description: makeLocalized(""),
       isFree: true,
       priceLkr: null,
+      visibility: "assigned",
     });
     updateCourseFields(courseX, { status: "published" });
 
@@ -79,6 +80,7 @@ describe("student course access requests", () => {
       description: makeLocalized(""),
       isFree: true,
       priceLkr: null,
+      visibility: "assigned",
     });
     updateCourseFields(courseA, { status: "published" });
 

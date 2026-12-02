@@ -8,6 +8,17 @@ export function getAccessPresentation(
   course: CourseItem,
   extra: CatalogExtraCopy,
 ) {
+  if (course.isPublic) {
+    return {
+      badge: extra.publicBadge,
+      summary: extra.publicSummary,
+      cta: course.hasAccess ? extra.openCourseBtn : extra.publicStartBtn,
+      badgeCls: "border-emerald-200 bg-emerald-50 text-emerald-800",
+      ctaCls:
+        "bg-[var(--sn-primary)] text-[var(--sn-cream)] hover:bg-[var(--sn-primary-hover)]",
+      kind: (course.hasAccess ? "unlocked" : "locked") as CourseAccessKind,
+    };
+  }
   if (course.hasAccess) {
     return {
       badge: extra.unlockedBadge,

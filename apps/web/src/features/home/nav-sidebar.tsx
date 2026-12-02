@@ -5,7 +5,6 @@ import { HOME_STRINGS } from "./strings";
 import {
   BookOpen,
   ClipboardList,
-  FileCheck2,
   Home,
   Radio,
   User,
@@ -36,12 +35,6 @@ const TOP_LINKS = [
     to: "/teachers",
     icon: Users,
     label: { en: "Teachers", si: "ගුරුවරු", ta: "ஆசிரியர்கள்" },
-  },
-  {
-    id: "exam-prep",
-    to: "/exam-prep",
-    icon: FileCheck2,
-    label: { en: "Exam prep", si: "විභාග සූදානම", ta: "பரீட்சை" },
   },
   {
     id: "assignments",

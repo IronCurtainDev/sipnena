@@ -70,6 +70,15 @@ export function PortalMobileDrawer({
   const labels = SHELL_NAV_LABELS[lang];
   const theme = ROLE_VISUAL_CONFIG[activeRole];
   const isStudent = activeRole === "student";
+  const pinnedItems = navGroups
+    .flatMap((group) => group.items)
+    .filter((item) => item.pinnedBottom);
+  const topGroups = navGroups
+    .map((group) => ({
+      ...group,
+      items: group.items.filter((item) => !item.pinnedBottom),
+    }))
+    .filter((group) => group.items.length > 0);
 
   return (
     <div className="fixed inset-0 z-50 flex bg-black/50 backdrop-blur-xs lg:hidden">
@@ -99,15 +108,47 @@ export function PortalMobileDrawer({
           </button>
         </div>
 
-        <div className="mt-4 space-y-4">
-          {navGroups.map((group) => (
-            <div key={group.title.en} className="space-y-1">
-              <p
-                className={`px-2 text-xs font-bold uppercase tracking-wider ${theme.groupTitleCls}`}
-              >
-                {group.title[lang]}
-              </p>
-              {group.items.map((item) => {
+        <div className="mt-4 flex flex-1 flex-col gap-4">
+          <div className="space-y-4">
+            {topGroups.map((group) => (
+              <div key={group.title.en} className="space-y-1">
+                <p
+                  className={`px-2 text-xs font-bold uppercase tracking-wider ${theme.groupTitleCls}`}
+                >
+                  {group.title[lang]}
+                </p>
+                {group.items.map((item) => {
+                  const Icon = item.icon;
+                  const active = isPortalRouteActive(pathname, item);
+                  return (
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      target={item.newTab ? "_blank" : undefined}
+                      rel={item.newTab ? "noreferrer" : undefined}
+                      onClick={() => {
+                        onNavClick();
+                        onClose();
+                      }}
+                      className={`flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-sm font-bold ${
+                        active ? theme.activeNavCls : theme.inactiveNavCls
+                      }`}
+                    >
+                      <Icon className="h-4 w-4 shrink-0" />
+                      <span>{item.label[lang]}</span>
+                    </Link>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
+
+          {pinnedItems.length > 0 && (
+            <nav
+              aria-label="Pinned"
+              className={`mt-auto space-y-1 border-t pt-3 ${theme.sidebarBorderCls}`}
+            >
+              {pinnedItems.map((item) => {
                 const Icon = item.icon;
                 const active = isPortalRouteActive(pathname, item);
                 return (
@@ -129,8 +170,8 @@ export function PortalMobileDrawer({
                   </Link>
                 );
               })}
-            </div>
-          ))}
+            </nav>
+          )}
         </div>
       </div>
       <button

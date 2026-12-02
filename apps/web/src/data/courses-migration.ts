@@ -142,6 +142,7 @@ export function migrateFromLegacyV1(
       isFree: true,
       priceLkr: null,
       status: c.published ? "published" : "draft",
+      visibility: existing?.visibility ?? "public",
       teacherId: existing?.teacherId ?? "",
       teacherName: existing?.teacherName,
       createdAt: c.createdAt || new Date().toISOString(),

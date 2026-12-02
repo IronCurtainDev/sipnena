@@ -6,7 +6,7 @@ import {
   getLessonsForCourse,
   pickLocalized,
   resolveActiveStudentId,
-  studentHasCourseAccess,
+  studentCanAccessCourse,
   useCoursesStore,
 } from "@/data/courses";
 import type { AppLanguage } from "@/lib/language";
@@ -39,7 +39,7 @@ export function ActiveLessonCard({ lang, onContinue }: ActiveLessonCardProps) {
   if (
     !activeCourse ||
     !nextLesson ||
-    !studentHasCourseAccess(store, courseId, studentId)
+    !studentCanAccessCourse(store, courseId, studentId)
   ) {
     return null;
   }

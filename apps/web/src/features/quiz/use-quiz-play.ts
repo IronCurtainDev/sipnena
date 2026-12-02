@@ -3,7 +3,7 @@ import { useNavigate, useSearch } from "@tanstack/react-router";
 import {
   recordStudentQuizAttempt,
   resolveActiveStudentId,
-  studentHasCourseAccess,
+  studentCanAccessCourse,
   useCoursesStore,
 } from "@/data/courses";
 import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
@@ -38,7 +38,7 @@ export function useQuizPlay() {
       (q) =>
         q.status === "published" &&
         q.courseId &&
-        studentHasCourseAccess(store, q.courseId, studentId),
+        studentCanAccessCourse(store, q.courseId, studentId),
     );
   }, [search.quizId, store, studentId]);
 

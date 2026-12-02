@@ -5,6 +5,7 @@ import {
   isCourseAssignedToStudent,
   pickLocalized,
   resolveActiveStudentId,
+  studentCanAccessCourse,
   type CourseStoreState,
   type ItemKind,
 } from "@/data/courses";
@@ -103,11 +104,9 @@ export function buildCourseDetailFromStore(
 
   let totalLessons = 0;
   let totalMin = 0;
-  const isAssigned = isCourseAssignedToStudent(
-    state,
-    course.id,
-    resolveActiveStudentId(state.activeStudentId),
-  );
+  const studentId = resolveActiveStudentId(state.activeStudentId);
+  const isAssigned = isCourseAssignedToStudent(state, course.id, studentId);
+  const canAccess = studentCanAccessCourse(state, course.id, studentId);
 
   const modules = units.map((unit, uIdx) => {
     const lessons = getLessonsForUnit(state, unit.id, { includeDrafts });
@@ -131,7 +130,7 @@ export function buildCourseDetailFromStore(
           id: lesson.id,
           type: mapKindToLessonType(lesson.kind),
           isFreePreview,
-          accessible: isAssigned,
+          accessible: canAccess,
           mins: lesson.durationMin ?? 0,
           title: pickLocalized(lesson.title, lang),
           meta: `${KIND_LABELS[lang][lesson.kind]} · ${lesson.durationMin ?? 0} ${minWord}`,
@@ -180,6 +179,7 @@ export function buildCourseDetailFromStore(
     mediumPill: mediumLabel(lang, course.medium),
     isFree: true,
     isAssigned,
+    isPublic: course.visibility !== "assigned",
     coverImageUrl: course.coverImageUrl,
   };
 }

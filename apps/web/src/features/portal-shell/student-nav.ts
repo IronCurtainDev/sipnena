@@ -1,7 +1,6 @@
 import {
   BookOpen,
   ClipboardList,
-  FileCheck2,
   Home,
   Radio,
   Presentation,
@@ -32,12 +31,6 @@ export const STUDENT_NAV_GROUPS: PortalNavGroup[] = [
         matchPrefix: "/teachers",
       },
       {
-        to: "/exam-prep",
-        icon: FileCheck2,
-        label: { en: "Exam prep", si: "විභාග සූදානම", ta: "பரீட்சை" },
-        matchPrefix: "/exam-prep",
-      },
-      {
         to: "/assignments",
         icon: ClipboardList,
         label: { en: "Assignments", si: "පැවරුම්", ta: "ஒப்படைப்புகள்" },
@@ -45,8 +38,9 @@ export const STUDENT_NAV_GROUPS: PortalNavGroup[] = [
       {
         to: "/aiyoquiz/join",
         icon: Presentation,
-        label: { en: "AiyoQuiz", si: "AiyoQuiz", ta: "AiyoQuiz" },
+        label: { en: "AiyoSlide", si: "AiyoSlide", ta: "AiyoSlide" },
         matchPrefix: "/aiyoquiz",
+        pinnedBottom: true,
       },
       {
         to: "/live-ask",
@@ -80,9 +74,9 @@ export const STUDENT_MOBILE_TABS: PortalNavLink[] = [
     label: { en: "Subjects", si: "විෂයන්", ta: "பாடங்கள்" },
   },
   {
-    to: "/exam-prep",
-    icon: FileCheck2,
-    label: { en: "Exams", si: "විභාග", ta: "பரீட்சை" },
+    to: "/assignments",
+    icon: ClipboardList,
+    label: { en: "Assignments", si: "පැවරුම්", ta: "ஒப்படைப்புகள்" },
   },
   {
     to: "/live-ask",

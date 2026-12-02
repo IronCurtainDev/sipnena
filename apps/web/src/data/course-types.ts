@@ -3,6 +3,8 @@ export type Localized = Partial<Record<Lang, string>>;
 export type Medium = "si" | "ta" | "en";
 export type Grade = 6 | 7 | 8 | 9 | 10 | 11;
 export type PublishStatus = "draft" | "scheduled" | "published";
+/** Public courses are listed for everyone; assigned courses are hidden unless the teacher adds the student. */
+export type CourseVisibility = "public" | "assigned";
 
 export interface Course {
   id: string;
@@ -15,6 +17,7 @@ export interface Course {
   isFree: boolean;
   priceLkr: number | null;
   status: PublishStatus;
+  visibility: CourseVisibility;
   releaseAt?: string;
   teacherId: string;
   teacherName?: string;

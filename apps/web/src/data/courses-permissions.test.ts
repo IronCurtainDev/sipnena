@@ -66,6 +66,7 @@ describe("teacher course access permissions", () => {
       description: makeLocalized("Optics"),
       isFree: true,
       priceLkr: null,
+      visibility: "assigned",
     });
     updateCourseFields(courseA, { status: "published" });
 
@@ -100,11 +101,10 @@ describe("teacher course access permissions", () => {
       medium: "en",
     });
 
-    // Without teacher permission, both courses can be viewed in catalog (isAssigned: false),
-    // but neither student can enroll until the course owner grants access
+    // The assigned course stays hidden; the public course is listed for everyone.
     setActiveStudentId(stu1);
     const beforeCatalog = buildCatalogCourses(loadCourseStoreState(), "en");
-    expect(beforeCatalog.map((c) => c.id)).toEqual([courseB, courseA]);
+    expect(beforeCatalog.map((c) => c.id)).toEqual([courseB]);
     expect(beforeCatalog.every((c) => !c.isAssigned)).toBe(true);
     expect(() => enrollActiveStudentInCourse(courseA)).toThrow(
       /not granted you access/i,
@@ -123,7 +123,7 @@ describe("teacher course access permissions", () => {
       /Only the course owner teacher/i,
     );
 
-    // Course owner grants Amaya access to courseA only (courseB still requires separate permission)
+    // Course owner grants Amaya access to the assigned courseA.
     setActiveTeacherId(teacherId);
     grantStudentCourseAccess(courseA, stu1);
     const stateAfterGrant = loadCourseStoreState();
@@ -137,15 +137,15 @@ describe("teacher course access permissions", () => {
     expect(amayaCatalog.find((c) => c.id === courseA)?.isAssigned).toBe(true);
     expect(amayaCatalog.find((c) => c.id === courseB)?.isAssigned).toBe(false);
     expect(() => enrollActiveStudentInCourse(courseA)).not.toThrow();
-    expect(() => enrollActiveStudentInCourse(courseB)).toThrow(
-      /not granted you access/i,
-    );
+    // Public courses can be joined without teacher approval.
+    expect(() => enrollActiveStudentInCourse(courseB)).not.toThrow();
 
-    // Bhanuka still cannot enroll in courseA
+    // Bhanuka still cannot enroll in the assigned course.
     setActiveStudentId(stu2);
     expect(() => enrollActiveStudentInCourse(courseA)).toThrow(
       /not granted you access/i,
     );
+    expect(() => enrollActiveStudentInCourse(courseB)).not.toThrow();
 
     // Revoking Amaya's access removes her ability to enroll/open courseA
     setActiveTeacherId(teacherId);

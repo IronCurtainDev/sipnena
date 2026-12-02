@@ -6,14 +6,6 @@ const SHORTCUTS: {
   label: Record<AppLanguage, string>;
 }[] = [
   {
-    to: "/exam-prep",
-    label: {
-      en: "Exam Prep",
-      si: "විභාග සූදානම",
-      ta: "பரீட்சை ஆயத்தம்",
-    },
-  },
-  {
     to: "/notes",
     label: {
       en: "Tutes & Notes",
@@ -50,15 +42,15 @@ const SHORTCUTS: {
 export function HomeShortcuts({ lang }: { lang: AppLanguage }) {
   const aria =
     lang === "si"
-      ? "විභාග සහ අධ්‍යයන කෙටිමං"
+      ? "අධ්‍යයන කෙටිමං"
       : lang === "ta"
-        ? "பரீட்சை & படிப்புக் குறுக்குவழிகள்"
-        : "Exam & Study Shortcuts";
+        ? "படிப்புக் குறுக்குவழிகள்"
+        : "Study Shortcuts";
 
   return (
     <section
       aria-label={aria}
-      className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 xl:grid-cols-5"
+      className="grid grid-cols-2 gap-2.5 sm:grid-cols-4"
     >
       {SHORTCUTS.map((item) => (
         <Link

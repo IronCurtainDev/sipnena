@@ -1,9 +1,7 @@
 import {
   createRoute,
-  redirect,
   type AnyRootRoute,
   type AnyRoute,
-  type ParsedLocation,
   type RouteComponent,
 } from "@tanstack/react-router";
 import { parseQuizSearch } from "./features/quiz/quiz-search";
@@ -13,9 +11,6 @@ export function createSipnenaPortalRoutes(
   rootRoute: AnyRootRoute,
   publicPage: (path: string, Component: RouteComponent) => AnyRoute,
   teacherPage: (path: string, Component: RouteComponent) => AnyRoute,
-  requireTeacherSession: (ctx: {
-    location: ParsedLocation;
-  }) => void | Promise<void>,
 ): AnyRoute[] {
   return [
     publicPage("/home", Pages.SipNenaHomePage),
@@ -66,38 +61,7 @@ export function createSipnenaPortalRoutes(
     ),
     teacherPage("/teacher/students", Pages.TeacherStudentsPage),
     teacherPage("/teacher/assignments", Pages.TeacherAssignmentsPage),
-    createRoute({
-      getParentRoute: () => rootRoute,
-      path: "/teacher/quizzes",
-      beforeLoad: () => {
-        throw redirect({
-          to: "/teacher/exam-prep",
-          search: { tab: "quizzes" },
-          replace: true,
-        } as never);
-      },
-      component: Pages.TeacherQuizzesPage,
-    }),
-    createRoute({
-      getParentRoute: () => rootRoute,
-      path: "/teacher/exam-prep",
-      beforeLoad: requireTeacherSession,
-      validateSearch: (
-        search: Record<string, unknown>,
-      ): { tab?: "papers" | "quizzes" | "bank" | "reviews" } => {
-        const tab = search.tab;
-        if (
-          tab === "papers" ||
-          tab === "quizzes" ||
-          tab === "bank" ||
-          tab === "reviews"
-        ) {
-          return { tab };
-        }
-        return {};
-      },
-      component: Pages.TeacherExamPrepPage,
-    }),
+    teacherPage("/teacher/quizzes", Pages.TeacherQuizzesPage),
     teacherPage("/teacher/doubts", Pages.TeacherDoubtsPage),
     teacherPage("/teacher/schedule", Pages.TeacherSchedulePage),
     teacherPage("/teacher/profile", Pages.TeacherProfilePage),
@@ -106,7 +70,6 @@ export function createSipnenaPortalRoutes(
     publicPage("/admin/students", Pages.AdminStudentsPage),
     publicPage("/admin/links", Pages.AdminParentLinksPage),
     publicPage("/search", Pages.SearchPage),
-    publicPage("/exam-prep", Pages.ExamPrepHubPage),
     publicPage("/assignments", Pages.StudentAssignmentsPage),
     publicPage("/live-ask", Pages.LiveAskHubPage),
     publicPage("/progress", Pages.ProgressPage),

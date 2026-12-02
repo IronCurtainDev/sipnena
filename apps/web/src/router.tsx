@@ -191,12 +191,11 @@ const routeTree = rootRoute.addChildren([
   publicPage("/preparing-courses", Pages.PreparingCoursesPage),
   publicPage("/forgot-password", Pages.ForgotPasswordPage),
   publicPage("/reset-password", Pages.ResetPasswordPage),
-  ...(createSipnenaPortalRoutes(
+  ...createSipnenaPortalRoutes(
     rootRoute,
     publicPage as (path: string, Component: RouteComponent) => AnyRoute,
     teacherPage as (path: string, Component: RouteComponent) => AnyRoute,
-    requireTeacherSession,
-  ) as AnyRoute[]),
+  ),
   ...createAiyoquizRoutes(rootRoute, requireSession),
   loginRoute,
   loginStudentRoute,
