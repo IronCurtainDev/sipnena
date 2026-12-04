@@ -119,6 +119,24 @@ describe("AiyoQuiz bank and live session", () => {
     expect(live.joinCode).toBe(quiz.joinCode);
     expect(live.status).toBe("lobby");
 
+    const sessionLookup = await request(
+      `/api/v1/aiyoquiz/sessions/${live.id}`,
+      { headers },
+    );
+    expect(sessionLookup.status, await sessionLookup.clone().text()).toBe(200);
+    const reloaded = aiyoLiveSessionResponseSchema.parse(
+      await sessionLookup.json(),
+    ).data;
+    expect(reloaded.id).toBe(live.id);
+    expect(reloaded.joinCode).toBe(live.joinCode);
+    expect(reloaded.quizTitle).toBe("Live host quiz");
+
+    const outsider = await signUp(mockEmail());
+    const hidden = await request(`/api/v1/aiyoquiz/sessions/${live.id}`, {
+      headers: { authorization: `Bearer ${outsider.token}` },
+    });
+    expect(hidden.status).toBe(404);
+
     const rows = await bindings.DB.prepare(
       "SELECT join_code, status FROM aiyo_live_session WHERE id = ?",
     )

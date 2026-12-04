@@ -6,6 +6,8 @@ import {
   aiyoLiveSessionSchema,
   aiyoQuizDetailSchema,
   aiyoQuizSchema,
+  aiyoSessionReportSchema,
+  aiyoSessionSummarySchema,
 } from "./schemas";
 
 export const aiyoQuizResponseSchema = z
@@ -54,3 +56,11 @@ export const aiyoLiveResultsResponseSchema = z
     }),
   })
   .meta({ id: "AiyoLiveResultsResponse" });
+
+export const aiyoQuizSessionsResponseSchema = z
+  .object({ data: z.array(aiyoSessionSummarySchema) })
+  .meta({ id: "AiyoQuizSessionsResponse" });
+
+export const aiyoSessionReportResponseSchema = z
+  .object({ data: aiyoSessionReportSchema })
+  .meta({ id: "AiyoSessionReportResponse" });

@@ -5,6 +5,7 @@ import {
   leaderboard,
   playerSlots,
   questionKind,
+  reviewIndexes,
   scoreAnswer,
   wordCloud,
   type RoomState,
@@ -73,6 +74,7 @@ export function resultsPayload(state: RoomState, userId?: string) {
   return {
     type: "results" as const,
     index: state.questionIndex,
+    total: state.questions.length,
     kind,
     prompt: question.prompt,
     options: kind === "mcq" ? question.options : [],
@@ -91,6 +93,65 @@ export function resultsPayload(state: RoomState, userId?: string) {
             questionScoreRule(question),
           ),
   };
+}
+
+/** Store the current question's live answers before they are reset. */
+export function archiveSnapshot(state: RoomState) {
+  const question = state.questions[state.questionIndex];
+  if (!question) return;
+  const kind = questionKind(question);
+  state.history[String(state.questionIndex)] = {
+    answered: Object.keys(state.answers).length,
+    players: Object.keys(state.players).length,
+    counts: kind === "mcq" ? answerCounts(state, question.options.length) : [],
+    words: kind === "word_cloud" ? wordCloud(state.answers) : [],
+  };
+}
+
+/**
+ * Host-only results for a question that already revealed, independent of the
+ * live question so students' devices and timers keep running.
+ */
+export function reviewPayload(state: RoomState, index: number) {
+  const question = state.questions[index];
+  const snapshot = state.history[String(index)];
+  if (!question || !snapshot) return null;
+  const kind = questionKind(question);
+  const indexes = reviewIndexes(state);
+  const position = indexes.indexOf(index);
+  const livePhase =
+    state.phase === "results" || state.phase === "leaderboard"
+      ? state.phase
+      : "question";
+  return {
+    type: "review" as const,
+    index,
+    total: state.questions.length,
+    kind,
+    prompt: question.prompt,
+    options: kind === "mcq" ? question.options : [],
+    counts: snapshot.counts,
+    correctIndex: kind === "mcq" ? question.correctIndex : undefined,
+    explanation: question.explanation,
+    words: snapshot.words,
+    answered: snapshot.answered,
+    players: snapshot.players,
+    liveIndex: state.questionIndex,
+    livePhase,
+    canPrev: position > 0,
+    canNext: position >= 0 && position < indexes.length - 1,
+  };
+}
+
+/** Resolve a raw host request to the nearest stored question snapshot. */
+export function resolveReviewPayload(state: RoomState, rawIndex?: number) {
+  const indexes = reviewIndexes(state);
+  if (!indexes.length) return null;
+  const requested = Number(rawIndex);
+  const index = Number.isInteger(requested)
+    ? (indexes.filter((item) => item <= requested).at(-1) ?? indexes[0]!)
+    : indexes[indexes.length - 1]!;
+  return reviewPayload(state, index);
 }
 
 export function leaderboardPayload(state: RoomState) {

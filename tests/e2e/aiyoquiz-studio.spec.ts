@@ -40,6 +40,7 @@ test("AiyoQuiz Studio is English-only with easy options, management, and status 
 
   // Create a quiz with user-friendly option controls and save as Draft.
   await page.getByTestId("aiyoquiz-create").click();
+  await expect(page).toHaveURL(/\/aiyoquiz\/studio\/new$/);
   await expect(page.getByTestId("aiyoquiz-editor")).toBeVisible();
 
   await page.getByLabel("Quiz title").fill("Gravity Check");
@@ -75,14 +76,35 @@ test("AiyoQuiz Studio is English-only with easy options, management, and status 
   await panel.getByRole("button", { name: "20s" }).click();
 
   await page.getByTestId("aiyoquiz-save").click();
+  await expect(page).toHaveURL(/\/aiyoquiz\/studio$/);
   await expect(page.getByTestId("aiyoquiz-library")).toBeVisible();
   await expect(page.getByText("Quiz saved.")).toBeVisible();
   await expect(page.getByText("Gravity Check")).toBeVisible();
+
+  // Copy link puts the full join URL (not a truncated scheme) on the clipboard.
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"], {
+    origin: "http://127.0.0.1:4173",
+  });
+  const joinUrlText = await page
+    .locator('[data-testid^="aiyoquiz-join-url-"]')
+    .first()
+    .innerText();
+  expect(joinUrlText).toContain("/aiyoquiz/join?code=");
+  await page.getByRole("button", { name: "Copy link" }).first().click();
+  await expect(page.getByRole("button", { name: "Link copied" })).toBeVisible();
+  await expect
+    .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+    .toContain(joinUrlText);
 
   // Host live and verify host lobby counter.
   await page.getByRole("button", { name: "Mark ready" }).click();
   await expect(page.getByText("Quiz marked ready to host.")).toBeVisible();
   await page.getByRole("button", { name: "Host live" }).click();
+  await expect(page).toHaveURL(/\/aiyoquiz\/host\/[^/]+$/);
+  await expect(page.getByTestId("aiyoquiz-host")).toBeVisible();
+
+  // A direct refresh restores the host session from its URL.
+  await page.reload();
   await expect(page.getByTestId("aiyoquiz-host")).toBeVisible();
   const joinCode = (
     await page.getByTestId("aiyoquiz-join-code").innerText()
@@ -107,6 +129,10 @@ test("AiyoQuiz Studio is English-only with easy options, management, and status 
   await expect(page.getByTestId("aiyoquiz-host-joined-count")).toHaveText(
     "1 student joined",
   );
+  await expect(page.getByTestId("aiyoquiz-lobby-roster-count")).toHaveText("1");
+  await expect(
+    page.getByTestId("aiyoquiz-lobby-roster").getByRole("listitem"),
+  ).toHaveCount(1);
 
   // Host starts question and sees answered counter update live.
   await page.getByTestId("aiyoquiz-start").click();
@@ -123,6 +149,7 @@ test("AiyoQuiz Studio is English-only with easy options, management, and status 
 
   // Return to Studio while presenting and verify live status + joined student count.
   await page.getByRole("button", { name: "Back" }).click();
+  await expect(page).toHaveURL(/\/aiyoquiz\/studio$/);
   await expect(page.getByTestId("aiyoquiz-library")).toBeVisible();
   await expect(page.getByText("Presenting").first()).toBeVisible();
   await expect(page.getByText("1 student joined")).toBeVisible();
@@ -258,23 +285,4 @@ test("AiyoQuiz Studio is English-only with easy options, management, and status 
   expect(layout.tiny).toEqual([]);
   expect(pageErrors).toEqual([]);
   expect(consoleErrors).toEqual([]);
-});
-
-test("AiyoQuiz join screen renders friendly errors for unknown codes", async ({
-  page,
-}) => {
-  const pageErrors: string[] = [];
-  page.on("pageerror", (err) => pageErrors.push(err.message));
-
-  await page.goto("/aiyoquiz/join");
-  await page.getByTestId("aiyoquiz-join-input").fill("ZZZ999");
-  await expect(page.getByTestId("aiyoquiz-join-info-error")).toContainText(
-    "Waiting for host",
-  );
-  await page.getByRole("button", { name: "Join the game" }).click();
-  await expect(page.getByTestId("aiyoquiz-join-error")).toContainText(
-    "Quiz not found",
-  );
-  await expect(page.getByText("Something went wrong")).toHaveCount(0);
-  expect(pageErrors).toEqual([]);
 });

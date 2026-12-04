@@ -39,6 +39,7 @@ export type LiveMessage =
   | {
       type: "results";
       index: number;
+      total?: number;
       kind: "mcq" | "word_cloud";
       prompt: string;
       options: string[];
@@ -51,6 +52,24 @@ export type LiveMessage =
       youPoints?: number;
     }
   | { type: "word_cloud"; index: number; words: AiyoWord[] }
+  | {
+      type: "review";
+      index: number;
+      total: number;
+      kind: "mcq" | "word_cloud";
+      prompt: string;
+      options: string[];
+      counts: number[];
+      correctIndex?: number;
+      explanation?: string;
+      words: AiyoWord[];
+      answered: number;
+      players: number;
+      liveIndex: number;
+      livePhase: "question" | "results" | "leaderboard";
+      canPrev: boolean;
+      canNext: boolean;
+    }
   | { type: "answer_progress"; answered: number; players: number }
   | {
       type: "answer_ack";

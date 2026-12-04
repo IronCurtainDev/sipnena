@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { copyText } from "@/lib/clipboard";
 import { AiyoMark } from "./aiyo-mark";
 import { encodeQr } from "./join-qr";
 
@@ -9,29 +10,43 @@ export function aiyoJoinUrl(joinCode: string) {
 /** Slim top bar shown during all phases (URL + mark only). */
 export function PresentJoinBar({ joinCode }: { joinCode: string }) {
   const joinUrl = aiyoJoinUrl(joinCode);
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">(
+    "idle",
+  );
   const visible = joinUrl.replace(/^https?:\/\//, "");
 
   const copyLink = () => {
-    void navigator.clipboard.writeText(joinUrl).then(() => {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+    void copyText(joinUrl).then((ok) => {
+      setCopyState(ok ? "copied" : "failed");
+      window.setTimeout(() => setCopyState("idle"), 2400);
     });
   };
 
   return (
     <header className="flex shrink-0 items-center justify-between gap-4 border-b border-[var(--as-line)] bg-white px-4 py-2.5">
-      <button
-        type="button"
-        data-testid="aiyoquiz-copy-link"
-        className="min-w-0 truncate text-left text-sm text-[var(--as-ink)]"
-        onClick={copyLink}
-      >
-        To join, go to:{" "}
-        <span className="font-semibold" data-testid="aiyoquiz-join-url">
-          {copied ? "Link copied" : visible}
+      <div className="flex min-w-0 items-center gap-2">
+        <span className="min-w-0 truncate text-sm text-[var(--as-ink)]">
+          To join, go to:{" "}
+          <span
+            className="font-semibold select-all"
+            data-testid="aiyoquiz-join-url"
+          >
+            {visible}
+          </span>
         </span>
-      </button>
+        <button
+          type="button"
+          data-testid="aiyoquiz-copy-link"
+          className="inline-flex min-h-9 shrink-0 items-center rounded-lg border border-[var(--as-line)] px-2.5 text-xs font-bold text-[var(--as-ink)] transition-colors hover:bg-[var(--as-track)]"
+          onClick={copyLink}
+        >
+          {copyState === "copied"
+            ? "Copied"
+            : copyState === "failed"
+              ? "Copy failed"
+              : "Copy link"}
+        </button>
+      </div>
       <AiyoMark />
     </header>
   );
@@ -45,7 +60,7 @@ export function LobbyQr({ text }: { text: string }) {
   return (
     <svg
       viewBox={`-2 -2 ${size + 4} ${size + 4}`}
-      className="size-40 sm:size-52"
+      className="size-28 sm:size-40 lg:size-48"
       role="img"
       aria-label="Join QR code"
     >

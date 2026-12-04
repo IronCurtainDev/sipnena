@@ -1,18 +1,9 @@
 import { useState } from "react";
+import { copyText } from "@/lib/clipboard";
 import type { AiyoLiveSummary, AiyoQuiz } from "@repo/contracts";
-import {
-  Check,
-  CheckCircle2,
-  Copy,
-  CopyPlus,
-  Pencil,
-  Play,
-  Square,
-  Trash2,
-  Users,
-} from "lucide-react";
-import { ConfirmDialog } from "@/components/app/confirm-dialog";
+import { BookOpen, Check, Copy, Users } from "lucide-react";
 import { learnerLabel } from "./catalogue";
+import { AiyoQuizCardActions } from "./quiz-card-actions";
 import type { AiyoCopy } from "./strings";
 import type { AiyoStudioCopy } from "./studio-strings";
 
@@ -26,6 +17,7 @@ type QuizLibraryCardProps = {
   onEdit: (id: string) => void;
   onHost: (id: string) => void;
   onEndSession: (quizId: string, sessionId: string) => void;
+  onReport: (id: string) => void;
   onDuplicate: (id: string) => void;
   onDelete: (id: string) => Promise<boolean>;
 };
@@ -44,6 +36,10 @@ function formatStudentCount(count: number) {
   return count === 1 ? "1 student joined" : `${count} students joined`;
 }
 
+function slideLabel(count: number, studio: AiyoStudioCopy) {
+  return `${count} ${count === 1 ? "slide" : studio.slidesUnit}`;
+}
+
 export function AiyoQuizLibraryCard({
   copy,
   studio,
@@ -54,233 +50,185 @@ export function AiyoQuizLibraryCard({
   onEdit,
   onHost,
   onEndSession,
+  onReport,
   onDuplicate,
   onDelete,
 }: QuizLibraryCardProps) {
-  const [copied, setCopied] = useState(false);
-  const [deleteError, setDeleteError] = useState("");
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">(
+    "idle",
+  );
   const isReady = quiz.status === "ready";
   const live = quiz.liveSession ?? null;
   const joinPath = `/aiyoquiz/join?code=${quiz.joinCode}`;
+  const joinUrl = `${window.location.origin}${joinPath}`;
 
   const copyJoinLink = () => {
-    void navigator.clipboard
-      ?.writeText(`${window.location.origin}${joinPath}`)
-      .then(() => {
-        setCopied(true);
-        window.setTimeout(() => setCopied(false), 1800);
-      });
+    void copyText(joinUrl).then((ok) => {
+      setCopyState(ok ? "copied" : "failed");
+      window.setTimeout(() => setCopyState("idle"), 2000);
+    });
   };
 
   return (
     <li
-      className={`flex min-h-[16rem] flex-col gap-4 rounded-2xl border bg-white p-5 transition-shadow hover:shadow-sm ${
+      className={`group relative flex min-h-[18rem] flex-col overflow-hidden rounded-2xl border bg-white shadow-[0_1px_2px_rgba(26,26,26,0.04)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_20px_40px_-28px_rgba(26,26,26,0.4)] ${
         live
-          ? "border-[var(--as-pink)] ring-1 ring-[var(--as-pink)]/30"
-          : "border-[var(--as-line)]"
+          ? "border-[var(--as-pink)]/60 ring-2 ring-[var(--as-pink)]/15"
+          : "border-[var(--as-line)] hover:border-[var(--as-pink)]/30"
       }`}
       data-testid={`aiyoquiz-card-${quiz.id}`}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div
-          role="group"
-          aria-label={studio.quizStatus}
-          data-testid={`aiyoquiz-status-toggle-${quiz.id}`}
-          className="inline-flex rounded-xl border border-[var(--as-line)] bg-[var(--as-track)] p-0.5"
-        >
-          <button
-            type="button"
-            disabled={statusBusy || busy || Boolean(live)}
-            aria-pressed={!isReady}
-            title={live ? studio.endLive : undefined}
-            className={`min-h-8 rounded-lg px-3 text-xs font-bold transition-colors ${
-              !isReady
-                ? "bg-amber-100 text-amber-950 shadow-xs"
-                : "text-[var(--as-muted)] hover:text-[var(--as-ink)]"
-            } disabled:opacity-60`}
-            onClick={() => {
-              if (isReady && !live) onStatusChange(quiz.id, "draft");
-            }}
-          >
-            {studio.statusDraft}
-          </button>
-          <button
-            type="button"
-            disabled={statusBusy || busy || quiz.questionCount === 0}
-            aria-pressed={isReady}
-            className={`min-h-8 rounded-lg px-3 text-xs font-bold transition-colors ${
-              isReady
-                ? "bg-[var(--as-green)] text-white shadow-xs"
-                : "text-[var(--as-muted)] hover:text-[var(--as-ink)]"
-            } disabled:opacity-60`}
-            onClick={() => {
-              if (!isReady) onStatusChange(quiz.id, "ready");
-            }}
-          >
-            {studio.statusReady}
-          </button>
-        </div>
-        <span className="text-xs font-semibold text-[var(--as-muted)]">
-          {quiz.questionCount} {studio.slidesUnit}
-        </span>
-      </div>
+      <span
+        aria-hidden
+        className={`absolute inset-x-0 top-0 h-1 ${
+          live
+            ? "bg-[var(--as-pink)]"
+            : isReady
+              ? "bg-[var(--as-green)]"
+              : "bg-[var(--as-gold)]"
+        }`}
+      />
 
-      {live ? (
-        <div
-          data-testid={`aiyoquiz-live-banner-${quiz.id}`}
-          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--as-pink)]/30 bg-[var(--as-pink-soft)]/35 px-3 py-2"
-        >
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--as-pink)] px-2.5 py-0.5 text-xs font-bold text-white">
-              <span className="size-2 animate-pulse rounded-full bg-white" />
-              {studio.presenting}
+      <div className="flex flex-1 flex-col gap-4 p-5">
+        <div className="flex items-start justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span
+              className={`flex size-10 shrink-0 items-center justify-center rounded-xl ring-1 ${
+                live
+                  ? "bg-[var(--as-pink-soft)]/60 text-[var(--as-pink)] ring-[var(--as-pink)]/15"
+                  : isReady
+                    ? "bg-emerald-50 text-emerald-700 ring-emerald-100"
+                    : "bg-amber-50 text-amber-700 ring-amber-100"
+              }`}
+            >
+              <BookOpen className="size-4.5" aria-hidden />
             </span>
-            <span className="text-xs font-bold text-[var(--as-ink)]">
-              {formatLivePhase(live, studio)}
-            </span>
+            <div
+              role="group"
+              aria-label={studio.quizStatus}
+              data-testid={`aiyoquiz-status-toggle-${quiz.id}`}
+              className="inline-flex rounded-xl border border-[var(--as-line)] bg-[var(--as-track)] p-0.5"
+            >
+              <button
+                type="button"
+                disabled={statusBusy || busy || Boolean(live)}
+                aria-pressed={!isReady}
+                title={live ? studio.endLive : undefined}
+                className={`min-h-8 rounded-lg px-3 text-xs font-bold transition-colors ${
+                  !isReady
+                    ? "bg-amber-100 text-amber-950 shadow-xs"
+                    : "text-[var(--as-muted)] hover:text-[var(--as-ink)]"
+                } disabled:opacity-60`}
+                onClick={() => {
+                  if (isReady && !live) onStatusChange(quiz.id, "draft");
+                }}
+              >
+                {studio.statusDraft}
+              </button>
+              <button
+                type="button"
+                disabled={statusBusy || busy || quiz.questionCount === 0}
+                aria-pressed={isReady}
+                className={`min-h-8 rounded-lg px-3 text-xs font-bold transition-colors ${
+                  isReady
+                    ? "bg-[var(--as-green)] text-white shadow-xs"
+                    : "text-[var(--as-muted)] hover:text-[var(--as-ink)]"
+                } disabled:opacity-60`}
+                onClick={() => {
+                  if (!isReady) onStatusChange(quiz.id, "ready");
+                }}
+              >
+                {studio.statusReady}
+              </button>
+            </div>
           </div>
-          <span
-            data-testid={`aiyoquiz-live-count-${quiz.id}`}
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--as-ink)]"
-          >
-            <Users className="size-3.5 text-[var(--as-pink)]" aria-hidden />
-            {formatStudentCount(live.playerCount)}
+          <span className="shrink-0 rounded-full border border-[var(--as-line)] bg-[var(--as-stage)] px-2.5 py-1 text-xs font-bold text-[var(--as-muted)]">
+            {slideLabel(quiz.questionCount, studio)}
           </span>
         </div>
-      ) : null}
 
-      <div className="flex-1 space-y-2">
-        <h2 className="text-xl font-extrabold leading-snug text-[var(--as-ink)]">
-          {quiz.title}
-        </h2>
-        <p className="text-sm font-medium text-[var(--as-muted)]">
-          {learnerLabel(quiz.learnerGroup, quiz.grade)} · {quiz.subject}
-        </p>
-
-        <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--as-line)] bg-[var(--as-stage)] px-3 py-2">
-          <div className="min-w-0">
-            <span className="text-xs font-medium text-[var(--as-muted)]">
-              {studio.codeLabel}:{" "}
+        {live ? (
+          <div
+            data-testid={`aiyoquiz-live-banner-${quiz.id}`}
+            className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--as-pink)]/25 bg-[linear-gradient(120deg,rgba(255,45,120,0.1),rgba(255,183,3,0.08))] px-3 py-2"
+          >
+            <div className="flex items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--as-pink)] px-2.5 py-0.5 text-xs font-bold text-white">
+                <span className="size-2 animate-pulse rounded-full bg-white" />
+                {studio.presenting}
+              </span>
+              <span className="text-xs font-bold text-[var(--as-ink)]">
+                {formatLivePhase(live, studio)}
+              </span>
+            </div>
+            <span
+              data-testid={`aiyoquiz-live-count-${quiz.id}`}
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--as-ink)]"
+            >
+              <Users className="size-3.5 text-[var(--as-pink)]" aria-hidden />
+              {formatStudentCount(live.playerCount)}
             </span>
-            <span className="font-mono text-sm font-bold tracking-wider text-[var(--as-ink)]">
+          </div>
+        ) : null}
+
+        <div className="flex-1 space-y-1.5">
+          <h2 className="line-clamp-2 text-lg leading-snug font-extrabold text-[var(--as-ink)]">
+            {quiz.title}
+          </h2>
+          <p className="text-sm font-medium text-[var(--as-muted)]">
+            {learnerLabel(quiz.learnerGroup, quiz.grade)} · {quiz.subject}
+          </p>
+        </div>
+
+        <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--as-line)] bg-[var(--as-stage)]/70 px-3 py-2">
+          <div className="min-w-0">
+            <span className="block text-xs font-semibold tracking-wide text-[var(--as-muted)] uppercase">
+              {studio.codeLabel}
+            </span>
+            <span className="font-mono text-base font-bold tracking-[0.2em] text-[var(--as-ink)]">
               {quiz.joinCode}
             </span>
           </div>
           <button
             type="button"
             onClick={copyJoinLink}
-            className="inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-lg bg-white px-2.5 text-xs font-bold text-[var(--as-pink)] ring-1 ring-[var(--as-line)] transition-colors hover:bg-[var(--as-pink-soft)]/40"
+            className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-lg bg-white px-2.5 text-xs font-bold text-[var(--as-pink)] ring-1 ring-[var(--as-line)] transition-colors hover:bg-[var(--as-pink-soft)]/40"
           >
-            {copied ? (
+            {copyState === "copied" ? (
               <Check className="size-3.5" aria-hidden />
             ) : (
               <Copy className="size-3.5" aria-hidden />
             )}
-            {copied ? copy.linkCopied : copy.copyLink}
+            {copyState === "copied"
+              ? copy.linkCopied
+              : copyState === "failed"
+                ? "Copy failed"
+                : copy.copyLink}
           </button>
         </div>
-      </div>
+        <p
+          className="truncate px-1 text-xs font-medium text-[var(--as-muted)] select-all"
+          title={joinUrl}
+          data-testid={`aiyoquiz-join-url-${quiz.id}`}
+        >
+          {joinUrl}
+        </p>
 
-      <div className="mt-auto flex flex-wrap items-center gap-2 pt-1">
-        {live ? (
-          <>
-            <button
-              type="button"
-              disabled={busy}
-              data-testid={`aiyoquiz-host-${quiz.id}`}
-              className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--as-pink)] px-4 text-sm font-bold text-white transition-transform active:scale-[0.98] disabled:opacity-50"
-              onClick={() => onHost(quiz.id)}
-            >
-              <Play className="size-4" aria-hidden />
-              {studio.resumePresenting}
-            </button>
-            <button
-              type="button"
-              disabled={busy}
-              data-testid={`aiyoquiz-end-live-${quiz.id}`}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[var(--as-line)] bg-white px-3.5 text-sm font-semibold text-red-700 transition-colors hover:bg-red-50 disabled:opacity-50"
-              onClick={() => onEndSession(quiz.id, live.sessionId)}
-            >
-              <Square className="size-3.5" aria-hidden />
-              {studio.endLive}
-            </button>
-          </>
-        ) : isReady ? (
-          <button
-            type="button"
-            disabled={busy}
-            data-testid={`aiyoquiz-host-${quiz.id}`}
-            className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--as-pink)] px-4 text-sm font-bold text-white transition-transform active:scale-[0.98] disabled:opacity-50"
-            onClick={() => onHost(quiz.id)}
-          >
-            <Play className="size-4" aria-hidden />
-            {copy.host}
-          </button>
-        ) : (
-          <button
-            type="button"
-            disabled={statusBusy || busy || quiz.questionCount === 0}
-            data-testid={`aiyoquiz-mark-ready-${quiz.id}`}
-            className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--as-green)] px-4 text-sm font-bold text-white transition-transform active:scale-[0.98] disabled:opacity-50"
-            onClick={() => onStatusChange(quiz.id, "ready")}
-          >
-            <CheckCircle2 className="size-4" aria-hidden />
-            {studio.markReady}
-          </button>
-        )}
-        <button
-          type="button"
-          disabled={busy}
-          data-testid={`aiyoquiz-edit-${quiz.id}`}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[var(--as-line)] bg-white px-3.5 text-sm font-semibold text-[var(--as-ink)] transition-colors hover:bg-[var(--as-track)] disabled:opacity-50"
-          onClick={() => onEdit(quiz.id)}
-        >
-          <Pencil className="size-4" aria-hidden />
-          {copy.edit}
-        </button>
-        <button
-          type="button"
-          disabled={busy}
-          aria-label={studio.duplicate}
-          title={studio.duplicate}
-          data-testid={`aiyoquiz-duplicate-${quiz.id}`}
-          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-[var(--as-line)] bg-white text-[var(--as-ink)] transition-colors hover:bg-[var(--as-track)] disabled:opacity-50"
-          onClick={() => onDuplicate(quiz.id)}
-        >
-          <CopyPlus className="size-4" aria-hidden />
-        </button>
-        <ConfirmDialog
-          title={studio.deleteTitle}
-          description={
-            <span>
-              <strong className="font-semibold text-[var(--as-ink)]">
-                {quiz.title}
-              </strong>{" "}
-              — {studio.deleteDescription}
-            </span>
-          }
-          confirmLabel={copy.delete}
-          destructive
-          pending={busy}
-          error={deleteError}
-          onConfirm={async () => {
-            setDeleteError("");
-            const ok = await onDelete(quiz.id);
-            if (!ok) setDeleteError(copy.error);
-            return ok;
-          }}
-          trigger={
-            <button
-              type="button"
-              disabled={busy}
-              aria-label={copy.delete}
-              title={copy.delete}
-              data-testid={`aiyoquiz-delete-${quiz.id}`}
-              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-[var(--as-line)] bg-white text-red-700 transition-colors hover:bg-red-50 disabled:opacity-50"
-            >
-              <Trash2 className="size-4" aria-hidden />
-            </button>
-          }
+        <AiyoQuizCardActions
+          copy={copy}
+          studio={studio}
+          quiz={quiz}
+          live={live}
+          busy={busy}
+          statusBusy={statusBusy}
+          isReady={isReady}
+          onStatusChange={onStatusChange}
+          onEdit={onEdit}
+          onHost={onHost}
+          onEndSession={onEndSession}
+          onReport={onReport}
+          onDuplicate={onDuplicate}
+          onDelete={onDelete}
         />
       </div>
     </li>

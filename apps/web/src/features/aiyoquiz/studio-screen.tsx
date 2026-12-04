@@ -1,145 +1,73 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { Link } from "@tanstack/react-router";
-import type { AiyoGrade, AiyoQuiz } from "@repo/contracts";
-import { AlertCircle, CheckCircle2, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { AlertCircle, CheckCircle2, LockKeyhole, X } from "lucide-react";
 import { authClient } from "@/lib/auth/client";
-import { listAiyoQuizzes } from "./api";
-import type { AudienceFilter } from "./catalogue";
+import {
+  createAiyoQuiz,
+  deleteAiyoQuiz,
+  endAiyoSession,
+  getAiyoQuiz,
+  startAiyoSession,
+  updateAiyoQuiz,
+} from "./api";
+import { AiyoQuizLibrary } from "./quiz-library";
 import { AiyoStudioShell } from "./studio-shell";
-import { AiyoTeacherWorkspace } from "./teacher-workspace";
-import type { AiyoSubject } from "./types";
+import { consumeStudioNotice } from "./studio-notice";
 import { useAiyoCopy } from "./use-aiyo-copy";
+import { useAiyoQuizList } from "./use-aiyo-quiz-list";
+import { toDuplicateQuizRequest } from "./workspace-helpers";
 
 export function AiyoQuizStudioScreen() {
   const { copy, studio } = useAiyoCopy();
+  const navigate = useNavigate();
   const { data: session, isPending } = authClient.useSession();
-  const [quizzes, setQuizzes] = useState<AiyoQuiz[]>([]);
-  const [nextCursor, setNextCursor] = useState<string | null>(null);
-  const [refreshing, setRefreshing] = useState(false);
-  const [loadingMore, setLoadingMore] = useState(false);
-  const [error, setError] = useState("");
-  const [notice, setNotice] = useState("");
-  const [loaded, setLoaded] = useState(false);
-  const [audience, setAudience] = useState<AudienceFilter>("all");
-  const [gradeFilter, setGradeFilter] = useState<"all" | AiyoGrade>("all");
-  const [subjectFilter, setSubjectFilter] = useState<"all" | AiyoSubject>(
-    "all",
-  );
-
-  const listQuery = useMemo(() => {
-    const query: {
-      grade?: string;
-      learnerGroup?: "school" | "adult";
-      subject?: AiyoSubject;
-    } = {};
-    if (audience !== "all") query.learnerGroup = audience;
-    if (audience === "school" && gradeFilter !== "all") {
-      query.grade = String(gradeFilter);
-    }
-    if (audience !== "all" && subjectFilter !== "all") {
-      query.subject = subjectFilter;
-    }
-    return query;
-  }, [audience, gradeFilter, subjectFilter]);
-
-  const refresh = useCallback(async () => {
-    setRefreshing(true);
-    setError("");
-    try {
-      const result = await listAiyoQuizzes(listQuery);
-      setQuizzes(result.data);
-      setNextCursor(result.meta.nextCursor ?? null);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : copy.error);
-    } finally {
-      setRefreshing(false);
-      setLoaded(true);
-    }
-  }, [copy.error, listQuery]);
-
-  const loadMore = useCallback(async () => {
-    if (!nextCursor || loadingMore) return;
-    setLoadingMore(true);
-    setError("");
-    try {
-      const result = await listAiyoQuizzes({
-        ...listQuery,
-        cursor: nextCursor,
-      });
-      setQuizzes((prev) => {
-        const seen = new Set(prev.map((q) => q.id));
-        return [...prev, ...result.data.filter((q) => !seen.has(q.id))];
-      });
-      setNextCursor(result.meta.nextCursor ?? null);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : copy.error);
-    } finally {
-      setLoadingMore(false);
-    }
-  }, [nextCursor, loadingMore, copy.error, listQuery]);
-
   const sessionUserId = session?.user.id;
+  const list = useAiyoQuizList(sessionUserId, copy.error);
+  const [notice, setNotice] = useState(consumeStudioNotice);
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const [statusBusyId, setStatusBusyId] = useState<string | null>(null);
 
+  // Older `?quiz=<id>` links now point at the dedicated edit route.
   useEffect(() => {
-    if (!sessionUserId) return;
-    let cancelled = false;
-    // Keep workspace mounted after first load so host/edit mode survives
-    // tab focus and session object refreshes.
-    void listAiyoQuizzes(listQuery)
-      .then((result) => {
-        if (cancelled) return;
-        setQuizzes(result.data);
-        setNextCursor(result.meta.nextCursor ?? null);
-        setError("");
-      })
-      .catch((err: unknown) => {
-        if (!cancelled) {
-          setError(err instanceof Error ? err.message : copy.error);
-        }
-      })
-      .finally(() => {
-        if (!cancelled) setLoaded(true);
+    const quizId = new URLSearchParams(window.location.search).get("quiz");
+    if (quizId) {
+      void navigate({
+        to: "/aiyoquiz/studio/$quizId/edit",
+        params: { quizId },
+        replace: true,
       });
-    return () => {
-      cancelled = true;
-    };
-  }, [sessionUserId, copy.error, listQuery]);
+    }
+  }, [navigate]);
 
-  useEffect(() => {
-    if (!sessionUserId) return;
-    const onVisible = () => {
-      if (document.visibilityState === "visible") void refresh();
-    };
-    const onFocus = () => void refresh();
-    window.addEventListener("focus", onFocus);
-    document.addEventListener("visibilitychange", onVisible);
-    return () => {
-      window.removeEventListener("focus", onFocus);
-      document.removeEventListener("visibilitychange", onVisible);
-    };
-  }, [sessionUserId, refresh]);
-
-  const handleAudience = (value: AudienceFilter) => {
-    setAudience(value);
-    setGradeFilter("all");
-    setSubjectFilter("all");
+  const runBusy = async (
+    id: string,
+    work: () => Promise<void>,
+    setLoader: (next: string | null) => void = setBusyId,
+  ) => {
+    setLoader(id);
+    list.setError("");
+    try {
+      await work();
+      return true;
+    } catch (err) {
+      list.setError(err instanceof Error ? err.message : copy.error);
+      return false;
+    } finally {
+      setLoader(null);
+    }
   };
 
-  const handleGradeFilter = (value: "all" | AiyoGrade) => {
-    setGradeFilter(value);
-    setSubjectFilter("all");
-  };
-
-  if (isPending || (session && !loaded)) {
+  if (isPending || (session && !list.loaded)) {
     return (
       <AiyoStudioShell copy={copy}>
-        <div className="space-y-6" aria-busy="true">
-          <div className="h-12 w-64 animate-pulse rounded-xl bg-white" />
-          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+        <div className="space-y-5" aria-busy="true">
+          <div className="h-64 animate-pulse rounded-3xl bg-[var(--as-ink)]/90 sm:h-56" />
+          <div className="h-28 animate-pulse rounded-2xl border border-[var(--as-line)] bg-white" />
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
             {[1, 2, 3, 4].map((item) => (
               <div
                 key={item}
-                className="h-56 animate-pulse rounded-2xl border border-[var(--as-line)] bg-white"
+                className="h-72 animate-pulse rounded-2xl border border-[var(--as-line)] bg-white"
               />
             ))}
           </div>
@@ -151,15 +79,28 @@ export function AiyoQuizStudioScreen() {
   if (!session) {
     return (
       <AiyoStudioShell copy={copy}>
-        <div className="max-w-lg rounded-2xl border border-[var(--as-line)] bg-white p-6">
-          <p className="text-base font-medium">{copy.needAuth}</p>
-          <Link
-            to="/login"
-            search={{ redirect: "/aiyoquiz/studio" }}
-            className="mt-4 inline-flex min-h-12 items-center rounded-xl bg-[var(--as-pink)] px-5 text-sm font-bold text-white transition-transform active:scale-[0.98]"
-          >
-            {copy.signIn}
-          </Link>
+        <div className="flex min-h-[60vh] items-center justify-center py-8">
+          <div className="relative w-full max-w-lg overflow-hidden rounded-3xl border border-[var(--as-line)] bg-white p-8 text-center shadow-[0_24px_50px_-32px_rgba(26,26,26,0.45)] sm:p-10">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -top-24 left-1/2 size-56 -translate-x-1/2 rounded-full bg-[var(--as-pink-soft)]/50 blur-3xl"
+            />
+            <div className="relative">
+              <span className="mx-auto flex size-16 items-center justify-center rounded-2xl bg-[var(--as-pink-soft)]/60 text-[var(--as-pink)] ring-1 ring-[var(--as-pink)]/10">
+                <LockKeyhole className="size-7" aria-hidden />
+              </span>
+              <p className="mx-auto mt-5 max-w-sm text-base leading-relaxed font-semibold text-[var(--as-ink)]">
+                {copy.needAuth}
+              </p>
+              <Link
+                to="/login"
+                search={{ redirect: "/aiyoquiz/studio" }}
+                className="mt-6 inline-flex min-h-12 items-center justify-center rounded-xl bg-[var(--as-pink)] px-6 text-sm font-bold text-white shadow-[0_14px_28px_-14px_rgba(255,45,120,0.95)] transition-transform hover:bg-[#e62068] active:scale-[0.98]"
+              >
+                {copy.signIn}
+              </Link>
+            </div>
+          </div>
         </div>
       </AiyoStudioShell>
     );
@@ -167,20 +108,20 @@ export function AiyoQuizStudioScreen() {
 
   return (
     <AiyoStudioShell copy={copy}>
-      {error ? (
+      {list.error ? (
         <div
           role="alert"
-          className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800"
+          className="mb-4 flex items-center justify-between gap-3 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800 shadow-xs"
         >
           <span className="flex items-center gap-2">
             <AlertCircle className="size-4 shrink-0" aria-hidden />
-            {error}
+            {list.error}
           </span>
           <button
             type="button"
             className="rounded-lg p-1 text-red-700 hover:bg-red-100"
             aria-label="Dismiss error"
-            onClick={() => setError("")}
+            onClick={() => list.setError("")}
           >
             <X className="size-4" aria-hidden />
           </button>
@@ -189,7 +130,7 @@ export function AiyoQuizStudioScreen() {
       {notice ? (
         <div
           role="status"
-          className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-900"
+          className="mb-4 flex items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-900 shadow-xs"
         >
           <span className="flex items-center gap-2">
             <CheckCircle2
@@ -208,24 +149,97 @@ export function AiyoQuizStudioScreen() {
           </button>
         </div>
       ) : null}
-      <AiyoTeacherWorkspace
+      <AiyoQuizLibrary
         copy={copy}
         studio={studio}
-        quizzes={quizzes}
-        audience={audience}
-        gradeFilter={gradeFilter}
-        subjectFilter={subjectFilter}
-        onAudience={handleAudience}
-        onGradeFilter={handleGradeFilter}
-        onSubjectFilter={setSubjectFilter}
-        refreshing={refreshing}
-        hasMore={Boolean(nextCursor)}
-        loadingMore={loadingMore}
-        onLoadMore={() => void loadMore()}
-        onRefresh={refresh}
-        onQuizzesChange={setQuizzes}
-        onError={setError}
-        onNotice={setNotice}
+        quizzes={list.quizzes}
+        audience={list.audience}
+        gradeFilter={list.gradeFilter}
+        subjectFilter={list.subjectFilter}
+        onAudience={list.handleAudience}
+        onGradeFilter={list.handleGradeFilter}
+        onSubjectFilter={list.setSubjectFilter}
+        busyId={busyId}
+        statusBusyId={statusBusyId}
+        refreshing={list.refreshing}
+        hasMore={Boolean(list.nextCursor)}
+        loadingMore={list.loadingMore}
+        onRefresh={() => void list.refresh()}
+        onLoadMore={() => void list.loadMore()}
+        onCreate={() => void navigate({ to: "/aiyoquiz/studio/new" })}
+        onImportJson={() => void navigate({ to: "/aiyoquiz/studio/import" })}
+        onStatusChange={(id, status) => {
+          setNotice("");
+          void runBusy(
+            id,
+            async () => {
+              const updated = await updateAiyoQuiz(id, { status });
+              list.setQuizzes((prev) =>
+                prev.map((item) =>
+                  item.id === id
+                    ? {
+                        ...item,
+                        status: updated.status,
+                        updatedAt: updated.updatedAt,
+                      }
+                    : item,
+                ),
+              );
+              setNotice(
+                status === "ready"
+                  ? studio.statusUpdatedReady
+                  : studio.statusUpdatedDraft,
+              );
+            },
+            setStatusBusyId,
+          );
+        }}
+        onEdit={(id) =>
+          void navigate({
+            to: "/aiyoquiz/studio/$quizId/edit",
+            params: { quizId: id },
+          })
+        }
+        onHost={(id) =>
+          void runBusy(id, async () => {
+            const row = await startAiyoSession(id);
+            await navigate({
+              to: "/aiyoquiz/host/$sessionId",
+              params: { sessionId: row.id },
+            });
+          })
+        }
+        onReport={(id) =>
+          void navigate({
+            to: "/aiyoquiz/studio/$quizId/reports",
+            params: { quizId: id },
+          })
+        }
+        onEndSession={(quizId, sessionId) => {
+          setNotice("");
+          void runBusy(quizId, async () => {
+            await endAiyoSession(sessionId);
+            await list.refresh();
+            setNotice(studio.sessionEndedNotice);
+          });
+        }}
+        onDuplicate={(id) => {
+          setNotice("");
+          void runBusy(id, async () => {
+            const detail = await getAiyoQuiz(id);
+            await createAiyoQuiz(toDuplicateQuizRequest(detail));
+            await list.refresh();
+            setNotice(studio.duplicated);
+          });
+        }}
+        onDelete={(id) => {
+          setNotice("");
+          return runBusy(id, async () => {
+            await deleteAiyoQuiz(id);
+            await list.refresh();
+            setNotice(studio.deletedNotice);
+          });
+        }}
       />
     </AiyoStudioShell>
   );

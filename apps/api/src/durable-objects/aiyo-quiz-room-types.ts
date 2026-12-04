@@ -26,6 +26,7 @@ export type ClientRole = "host" | "player";
 
 export type SocketCommand = {
   type?: string;
+  index?: number;
   optionIndex?: number;
   text?: string;
 };

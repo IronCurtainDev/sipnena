@@ -6,9 +6,12 @@ import {
   type FormEvent,
 } from "react";
 import { useNavigate } from "@tanstack/react-router";
+import { ArrowRight, Loader2 } from "lucide-react";
 import { getAiyoJoinInfo, joinAiyoQuiz } from "./api";
 import { AiyoMark } from "./aiyo-mark";
-import { AIYO_AVATARS, defaultAiyoAvatar, type AiyoAvatar } from "./avatars";
+import { defaultAiyoAvatar, type AiyoAvatar } from "./avatars";
+import { AiyoJoinAvatarPicker } from "./join-avatar-picker";
+import { AiyoJoinHeroPanel } from "./join-hero-panel";
 import {
   AiyoJoinErrorAlert,
   AiyoJoinStatusBanner,
@@ -138,105 +141,121 @@ export function StudentAiyoJoinScreen() {
 
   return (
     <main
-      className="aiyo-slide mx-auto flex min-h-svh w-full max-w-md flex-col bg-white px-6 py-10"
+      className="aiyo-slide flex min-h-svh w-full flex-col bg-[var(--as-stage)] bg-[radial-gradient(circle_at_1px_1px,rgba(26,26,26,0.07)_1px,transparent_0)] bg-[length:22px_22px] sm:items-center sm:justify-center sm:p-6 lg:p-10"
       data-testid="aiyoquiz-join"
     >
-      <div className="mb-8 flex justify-center">
-        <AiyoMark />
-      </div>
-      <form className="space-y-6" onSubmit={(e) => void onSubmit(e)}>
-        <p className="text-sm text-[var(--as-muted)]">{copy.studentJoinHint}</p>
+      <div className="grid w-full flex-1 grid-cols-1 overflow-hidden bg-white sm:flex-none sm:max-w-3xl sm:rounded-[2rem] sm:border sm:border-[var(--as-line)] sm:shadow-[0_30px_80px_-48px_rgba(26,26,26,0.55)] md:grid-cols-2 lg:max-w-5xl lg:grid-cols-[1.05fr_1fr]">
+        <AiyoJoinHeroPanel />
 
-        <AiyoJoinStatusBanner
-          info={activeInfo}
-          infoError={error ? "" : activeInfoError}
-          loading={loadingInfo}
-          onRefresh={() => void fetchInfo(normalizedCode)}
-        />
-
-        <div className="space-y-3">
-          <p className="text-sm text-[var(--as-ink)]">
-            Choose an emoji as your avatar
-          </p>
-          <div className="flex items-center gap-4">
-            <span className="text-6xl" aria-hidden>
-              {avatar}
-            </span>
-            <button
-              type="button"
-              className="text-sm font-semibold text-[var(--as-pink)]"
-              onClick={() => setPickAvatar((open) => !open)}
-            >
-              Change avatar
-            </button>
-          </div>
-          {pickAvatar ? (
-            <ul className="grid grid-cols-4 gap-2">
-              {AIYO_AVATARS.map((item) => (
-                <li key={item}>
-                  <button
-                    type="button"
-                    className={`flex h-14 w-full items-center justify-center rounded-xl border-2 text-2xl ${
-                      item === avatar
-                        ? "border-[var(--as-pink)] bg-[var(--as-pink-soft)]"
-                        : "border-[var(--as-line)]"
-                    }`}
-                    onClick={() => {
-                      setAvatar(item);
-                      setPickAvatar(false);
-                    }}
-                  >
-                    {item}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          ) : null}
-        </div>
-
-        {codeLocked ? null : (
-          <label className="block space-y-2">
-            <span className="flex items-center justify-between text-sm font-semibold text-[var(--as-ink)]">
-              <span>{copy.joinCode}</span>
-              <span className="text-xs font-medium text-[var(--as-muted)]">
-                {normalizedCode.length}/6 characters
+        <div className="flex flex-col justify-center px-5 py-8 sm:px-8 sm:py-10 md:px-6 lg:px-10 xl:px-12">
+          <div className="mx-auto w-full max-w-md">
+            <header className="mb-6">
+              <span className="mb-5 inline-flex rounded-2xl bg-[var(--as-pink-soft)]/50 p-3 md:hidden">
+                <AiyoMark />
               </span>
-            </span>
-            <input
-              ref={inputRef}
-              className={`min-h-14 w-full rounded-xl border-2 px-4 text-center font-mono text-3xl font-black tracking-[0.35em] uppercase outline-none transition-colors ${
-                error?.codeIssue
-                  ? "border-red-400 bg-red-50/30 focus:border-red-500"
-                  : "border-[var(--as-line)] bg-white focus:border-[var(--as-pink)]"
-              }`}
-              value={code}
-              maxLength={6}
-              placeholder="ABC123"
-              autoComplete="off"
-              aria-invalid={Boolean(error?.codeIssue)}
-              data-testid="aiyoquiz-join-input"
-              onChange={(event) => {
-                const cleaned = event.target.value
-                  .toUpperCase()
-                  .replace(/[^A-Z0-9]/g, "")
-                  .slice(0, 6);
-                setCode(cleaned);
-                if (error) setError(null);
-              }}
-            />
-          </label>
-        )}
+              <p className="text-[11px] font-black tracking-[0.2em] text-[var(--as-pink)] uppercase">
+                Student entry
+              </p>
+              <h1 className="mt-1.5 text-3xl font-black tracking-tight text-[var(--as-ink)] sm:text-4xl">
+                Join a live quiz
+              </h1>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--as-muted)]">
+                {copy.studentJoinHint}
+              </p>
+            </header>
 
-        <AiyoJoinErrorAlert error={error} />
+            <form className="space-y-5" onSubmit={(e) => void onSubmit(e)}>
+              <AiyoJoinStatusBanner
+                info={activeInfo}
+                infoError={error ? "" : activeInfoError}
+                loading={loadingInfo}
+                onRefresh={() => void fetchInfo(normalizedCode)}
+              />
 
-        <button
-          type="submit"
-          disabled={busy}
-          className="min-h-12 w-full rounded-xl bg-[var(--as-pink)] text-base font-bold text-white transition-transform active:scale-[0.98] disabled:opacity-60"
-        >
-          {copy.joinCta}
-        </button>
-      </form>
+              <AiyoJoinAvatarPicker
+                avatar={avatar}
+                open={pickAvatar}
+                onToggle={() => setPickAvatar((open) => !open)}
+                onSelect={(item) => {
+                  setAvatar(item);
+                  setPickAvatar(false);
+                }}
+              />
+
+              {codeLocked ? (
+                <div className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--as-line)] bg-white px-4 py-3">
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold tracking-wide text-[var(--as-muted)] uppercase">
+                      {copy.joinCode}
+                    </p>
+                    <p className="font-mono text-2xl font-black tracking-[0.25em] text-[var(--as-ink)]">
+                      {normalizedCode}
+                    </p>
+                  </div>
+                  <span className="shrink-0 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700">
+                    Ready
+                  </span>
+                </div>
+              ) : (
+                <label className="block space-y-2">
+                  <span className="flex items-center justify-between gap-2 text-sm font-bold text-[var(--as-ink)]">
+                    <span>{copy.joinCode}</span>
+                    <span className="text-xs font-medium text-[var(--as-muted)]">
+                      {normalizedCode.length}/6 characters
+                    </span>
+                  </span>
+                  <input
+                    ref={inputRef}
+                    className={`min-h-14 w-full rounded-2xl border-2 px-4 text-center font-mono text-2xl font-black tracking-[0.28em] uppercase outline-none transition-colors sm:text-3xl ${
+                      error?.codeIssue
+                        ? "border-red-400 bg-red-50/30 focus:border-red-500"
+                        : "border-[var(--as-line)] bg-white focus:border-[var(--as-pink)]"
+                    }`}
+                    value={code}
+                    maxLength={6}
+                    placeholder="ABC123"
+                    autoComplete="off"
+                    autoCapitalize="characters"
+                    spellCheck={false}
+                    aria-invalid={Boolean(error?.codeIssue)}
+                    data-testid="aiyoquiz-join-input"
+                    onChange={(event) => {
+                      const cleaned = event.target.value
+                        .toUpperCase()
+                        .replace(/[^A-Z0-9]/g, "")
+                        .slice(0, 6);
+                      setCode(cleaned);
+                      if (error) setError(null);
+                    }}
+                  />
+                  <span className="block text-xs leading-relaxed text-[var(--as-muted)]">
+                    6 letters or numbers, like ABC123.
+                  </span>
+                </label>
+              )}
+
+              <AiyoJoinErrorAlert error={error} />
+
+              <button
+                type="submit"
+                disabled={busy}
+                className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-[var(--as-pink)] px-5 text-base font-extrabold text-white shadow-[0_14px_28px_-14px_rgba(255,45,120,0.85)] transition-transform hover:bg-[#e62068] active:scale-[0.98] disabled:opacity-60"
+              >
+                {copy.joinCta}
+                {busy ? (
+                  <Loader2 className="size-5 animate-spin" aria-hidden />
+                ) : (
+                  <ArrowRight className="size-5" aria-hidden />
+                )}
+              </button>
+
+              <p className="text-center text-xs leading-relaxed text-[var(--as-muted)]">
+                Your teacher&apos;s screen shows the join code.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
     </main>
   );
 }

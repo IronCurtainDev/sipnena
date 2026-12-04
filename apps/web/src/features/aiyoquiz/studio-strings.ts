@@ -74,6 +74,25 @@ export const AIYO_STUDIO_COPY = {
   liveNow: "Live",
   liveResults: "Showing results",
   liveLeaderboard: "Leaderboard",
+  report: "Report",
+  reportTitle: "Quiz report",
+  reportBack: "Back to quizzes",
+  reportSessions: "Past sessions",
+  reportSelectSession: "Choose a session",
+  reportNoSessions:
+    "No finished sessions yet. Host this quiz, then come back to see the report.",
+  reportNoQuestions:
+    "No question detail was saved for this session. Future sessions will include it.",
+  reportStudents: "Students",
+  reportQuestions: "Questions",
+  reportAverage: "Average score",
+  reportAnswered: "answered",
+  reportCorrectAnswer: "Correct answer",
+  reportNeedsReview: "Revisit this",
+  reportWordCloud: "Student words",
+  reportNoWords: "No words were submitted.",
+  reportCompleted: "Finished",
+  reportAnswers: "answers",
 } as const;
 
 export type AiyoStudioCopy = typeof AIYO_STUDIO_COPY;

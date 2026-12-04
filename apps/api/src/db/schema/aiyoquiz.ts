@@ -132,3 +132,33 @@ export const aiyoLiveScore = sqliteTable(
     index("aiyo_live_score_session_score_idx").on(table.sessionId, table.score),
   ],
 );
+
+/**
+ * Per-question report snapshot. Prompt, options, and correct answer are copied
+ * so editing or deleting the quiz later cannot rewrite past results.
+ */
+export const aiyoLiveQuestion = sqliteTable(
+  "aiyo_live_question",
+  {
+    id: text("id").primaryKey(),
+    sessionId: text("session_id")
+      .notNull()
+      .references(() => aiyoLiveSession.id, { onDelete: "cascade" }),
+    questionIndex: integer("question_index").notNull(),
+    kind: text("kind").notNull(),
+    prompt: text("prompt").notNull(),
+    optionsJson: text("options_json").notNull(),
+    correctIndex: integer("correct_index").notNull(),
+    explanation: text("explanation"),
+    answered: integer("answered").notNull(),
+    players: integer("players").notNull(),
+    countsJson: text("counts_json").notNull(),
+    wordsJson: text("words_json").notNull(),
+  },
+  (table) => [
+    uniqueIndex("aiyo_live_question_session_index_uidx").on(
+      table.sessionId,
+      table.questionIndex,
+    ),
+  ],
+);

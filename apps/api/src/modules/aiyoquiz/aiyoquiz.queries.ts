@@ -19,6 +19,8 @@ export {
   findSessionByJoinCode,
   lookupSessionByJoinCode,
   insertSession,
+  listEndedSessionsForQuiz,
+  listSessionReportQuestions,
   listSessionResults,
   publicSession,
   replaceSessionResults,

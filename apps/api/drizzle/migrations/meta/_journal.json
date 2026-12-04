@@ -85,6 +85,20 @@
       "when": 1795895669696,
       "tag": "0011_aiyo_quiz_join_code",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1795900000000,
+      "tag": "0012_aiyo_quiz_learner_group",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1796265432013,
+      "tag": "0013_aiyo_live_question_report",
+      "breakpoints": true
     }
   ]
 }

@@ -5,6 +5,8 @@ import {
   aiyoLiveSessionResponseSchema,
   aiyoQuizListResponseSchema,
   aiyoQuizResponseSchema,
+  aiyoQuizSessionsResponseSchema,
+  aiyoSessionReportResponseSchema,
   type CreateAiyoQuizRequest,
   type JoinAiyoQuizRequest,
   type AiyoLearnerGroup,
@@ -97,6 +99,14 @@ export async function joinAiyoQuiz(body: JoinAiyoQuizRequest) {
   return aiyoGuestJoinResponseSchema.parse(await response.json()).data;
 }
 
+export async function getAiyoSession(id: string) {
+  const response = await apiClient.api.v1.aiyoquiz.sessions[":id"].$get({
+    param: { id },
+  });
+  if (!response.ok) throw new Error(await readError(response));
+  return aiyoLiveSessionResponseSchema.parse(await response.json()).data;
+}
+
 export async function getAiyoSessionByCode(joinCode: string) {
   const response = await apiClient.api.v1.aiyoquiz.sessions.code[
     ":joinCode"
@@ -113,4 +123,20 @@ export async function getAiyoSessionResults(id: string) {
   );
   if (!response.ok) throw new Error(await readError(response));
   return aiyoLiveResultsResponseSchema.parse(await response.json()).data;
+}
+
+export async function listAiyoQuizSessions(id: string) {
+  const response = await apiClient.api.v1.aiyoquiz.quizzes[":id"].sessions.$get(
+    { param: { id } },
+  );
+  if (!response.ok) throw new Error(await readError(response));
+  return aiyoQuizSessionsResponseSchema.parse(await response.json()).data;
+}
+
+export async function getAiyoSessionReport(id: string) {
+  const response = await apiClient.api.v1.aiyoquiz.sessions[":id"].report.$get({
+    param: { id },
+  });
+  if (!response.ok) throw new Error(await readError(response));
+  return aiyoSessionReportResponseSchema.parse(await response.json()).data;
 }

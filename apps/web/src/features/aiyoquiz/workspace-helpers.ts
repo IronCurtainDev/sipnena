@@ -1,12 +1,5 @@
 import type { AiyoQuizDetail, CreateAiyoQuizRequest } from "@repo/contracts";
 
-export function syncQuizUrl(quizId?: string) {
-  const url = new URL(window.location.href);
-  if (quizId) url.searchParams.set("quiz", quizId);
-  else url.searchParams.delete("quiz");
-  window.history.replaceState(null, "", url.toString());
-}
-
 export function toDuplicateQuizRequest(
   detail: AiyoQuizDetail,
 ): CreateAiyoQuizRequest {

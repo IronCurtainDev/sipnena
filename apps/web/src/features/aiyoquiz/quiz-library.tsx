@@ -1,9 +1,11 @@
 import { useMemo, useState } from "react";
 import type { AiyoGrade, AiyoQuiz } from "@repo/contracts";
-import { FileJson, Plus, RefreshCw } from "lucide-react";
+import { SearchX } from "lucide-react";
 import type { AudienceFilter } from "./catalogue";
 import { AiyoQuizFilterBar, type QuizStatusFilter } from "./quiz-filter-bar";
 import { AiyoQuizLibraryCard } from "./quiz-library-card";
+import { AiyoLibraryEmpty } from "./studio-library-empty";
+import { AiyoStudioHero } from "./studio-library-hero";
 import type { AiyoCopy } from "./strings";
 import type { AiyoStudioCopy } from "./studio-strings";
 import type { AiyoSubject } from "./types";
@@ -31,6 +33,7 @@ type QuizLibraryProps = {
   onEdit: (id: string) => void;
   onHost: (id: string) => void;
   onEndSession: (quizId: string, sessionId: string) => void;
+  onReport: (id: string) => void;
   onDuplicate: (id: string) => void;
   onDelete: (id: string) => Promise<boolean>;
 };
@@ -58,6 +61,7 @@ export function AiyoQuizLibrary({
   onEdit,
   onHost,
   onEndSession,
+  onReport,
   onDuplicate,
   onDelete,
 }: QuizLibraryProps) {
@@ -107,65 +111,16 @@ export function AiyoQuizLibrary({
   };
 
   return (
-    <div className="w-full space-y-6" data-testid="aiyoquiz-library">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <div className="flex flex-wrap items-center gap-3">
-            <h1 className="text-3xl font-extrabold text-[var(--as-ink)] sm:text-4xl">
-              {copy.library}
-            </h1>
-            {counts.presenting > 0 ? (
-              <span
-                data-testid="aiyoquiz-library-presenting-count"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--as-pink-soft)] px-3 py-1 text-xs font-bold text-[var(--as-pink)]"
-              >
-                <span className="size-2 animate-pulse rounded-full bg-[var(--as-pink)]" />
-                {counts.presenting} {studio.presenting.toLowerCase()}
-              </span>
-            ) : null}
-          </div>
-          <p className="mt-1.5 text-base text-[var(--as-muted)]">
-            {copy.subtitle}
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2.5">
-          {onRefresh && quizzes.length > 0 ? (
-            <button
-              type="button"
-              disabled={refreshing}
-              data-testid="aiyoquiz-refresh"
-              aria-label={studio.refreshLive}
-              title={studio.refreshLive}
-              className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-[var(--as-line)] bg-white px-4 text-sm font-semibold text-[var(--as-ink)] transition-colors hover:bg-[var(--as-track)] disabled:opacity-60"
-              onClick={onRefresh}
-            >
-              <RefreshCw
-                className={`size-4 text-[var(--as-muted)] ${refreshing ? "animate-spin" : ""}`}
-                aria-hidden
-              />
-              <span className="hidden sm:inline">{studio.refreshLive}</span>
-            </button>
-          ) : null}
-          <button
-            type="button"
-            data-testid="aiyoquiz-import-json"
-            className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-[var(--as-line)] bg-white px-5 text-sm font-bold text-[var(--as-ink)] transition-colors hover:bg-[var(--as-track)]"
-            onClick={onImportJson}
-          >
-            <FileJson className="size-4 text-[var(--as-pink)]" aria-hidden />
-            {copy.importJson}
-          </button>
-          <button
-            type="button"
-            data-testid="aiyoquiz-create"
-            className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[var(--as-pink)] px-5 text-sm font-bold text-white transition-transform active:scale-[0.98]"
-            onClick={onCreate}
-          >
-            <Plus className="size-4" aria-hidden />
-            {copy.create}
-          </button>
-        </div>
-      </div>
+    <div className="w-full space-y-5" data-testid="aiyoquiz-library">
+      <AiyoStudioHero
+        copy={copy}
+        studio={studio}
+        counts={counts}
+        refreshing={refreshing}
+        onRefresh={onRefresh}
+        onCreate={onCreate}
+        onImportJson={onImportJson}
+      />
 
       {quizzes.length > 0 || hasFilters ? (
         <AiyoQuizFilterBar
@@ -186,31 +141,16 @@ export function AiyoQuizLibrary({
       ) : null}
 
       {!quizzes.length && !hasFilters ? (
-        <div className="flex flex-col items-center justify-center gap-4 rounded-2xl border border-dashed border-[var(--as-line)] bg-white p-12 text-center">
-          <p className="max-w-md text-lg font-medium text-[var(--as-muted)]">
-            {copy.empty}
-          </p>
-          <div className="flex flex-wrap justify-center gap-3">
-            <button
-              type="button"
-              onClick={onCreate}
-              className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[var(--as-pink)] px-5 text-sm font-bold text-white"
-            >
-              <Plus className="size-4" aria-hidden />
-              {copy.create}
-            </button>
-            <button
-              type="button"
-              onClick={onImportJson}
-              className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-[var(--as-line)] bg-white px-5 text-sm font-bold text-[var(--as-ink)]"
-            >
-              <FileJson className="size-4 text-[var(--as-pink)]" aria-hidden />
-              {copy.importJson}
-            </button>
-          </div>
-        </div>
+        <AiyoLibraryEmpty
+          copy={copy}
+          onCreate={onCreate}
+          onImportJson={onImportJson}
+        />
       ) : !filtered.length ? (
         <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-[var(--as-line)] bg-white p-10 text-center">
+          <span className="flex size-12 items-center justify-center rounded-2xl bg-[var(--as-stage)] text-[var(--as-muted)]">
+            <SearchX className="size-5" aria-hidden />
+          </span>
           <p className="text-base font-medium text-[var(--as-muted)]">
             {studio.noMatches}
           </p>
@@ -218,7 +158,7 @@ export function AiyoQuizLibrary({
             <button
               type="button"
               onClick={resetFilters}
-              className="min-h-10 rounded-xl border border-[var(--as-line)] px-4 text-sm font-semibold text-[var(--as-ink)] hover:bg-[var(--as-track)]"
+              className="min-h-10 rounded-xl border border-[var(--as-line)] bg-white px-4 text-sm font-semibold text-[var(--as-ink)] transition-colors hover:bg-[var(--as-track)]"
             >
               {studio.clearFilters}
             </button>
@@ -226,10 +166,18 @@ export function AiyoQuizLibrary({
         </div>
       ) : (
         <>
-          <p className="text-sm font-medium text-[var(--as-muted)]">
-            {studio.showingCount.replace("{count}", String(filtered.length))}
-          </p>
-          <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+          <div className="flex items-center justify-between gap-3 px-1">
+            <p className="text-sm font-semibold text-[var(--as-muted)]">
+              {studio.showingCount.replace("{count}", String(filtered.length))}
+            </p>
+            {counts.ready > 0 ? (
+              <span className="hidden items-center gap-1.5 text-xs font-semibold text-[var(--as-muted)] sm:inline-flex">
+                <span className="size-1.5 rounded-full bg-[var(--as-green)]" />
+                {counts.ready} ready to host
+              </span>
+            ) : null}
+          </div>
+          <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
             {filtered.map((quiz) => (
               <AiyoQuizLibraryCard
                 key={quiz.id}
@@ -242,6 +190,7 @@ export function AiyoQuizLibrary({
                 onEdit={onEdit}
                 onHost={onHost}
                 onEndSession={onEndSession}
+                onReport={onReport}
                 onDuplicate={onDuplicate}
                 onDelete={onDelete}
               />

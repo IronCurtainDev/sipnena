@@ -5,15 +5,18 @@ import {
   updateSessionStatus,
 } from "../modules/aiyoquiz/aiyoquiz.session-queries";
 import {
+  archiveSnapshot,
   endedPayload,
   leaderboardPayload,
   lobbyPayload,
   questionPayload,
   resultsPayload,
+  resolveReviewPayload,
   roomSummary,
   snapshotFor,
 } from "./aiyo-quiz-payloads";
 import { applyMcqAnswer, applyWordAnswer } from "./aiyo-quiz-room-answers";
+import { persistSessionReport } from "./aiyo-quiz-report";
 import {
   claimIssuedPlayer,
   issueRoomPlayer,
@@ -127,7 +130,7 @@ export class AiyoQuizRoom extends DurableObject<Bindings> {
     if (!role || !userId) return;
     const parsed = parseSocketCommand(message);
     if (!parsed) return;
-    if (role === "host") await this.#handleHost(parsed.type ?? "");
+    if (role === "host") await this.#handleHost(parsed);
     else if (parsed.type === "answer") {
       await this.#handleMcq(userId, Number(parsed.optionIndex));
     } else if (parsed.type === "word") {
@@ -161,7 +164,17 @@ export class AiyoQuizRoom extends DurableObject<Bindings> {
     return true;
   }
 
-  async #handleHost(type: string) {
+  async #handleHost(command: { type?: string; index?: number }) {
+    const type = command.type ?? "";
+    if (type === "review") {
+      const payload = resolveReviewPayload(this.#state, command.index);
+      if (payload) this.#sendHost(payload);
+      return;
+    }
+    if (type === "live") {
+      this.#sendHost(snapshotFor(this.#state, this.#state.hostUserId));
+      return;
+    }
     const effect = hostEffect(this.#state, type);
     if (effect.type === "question") await this.#startQuestion(effect.index);
     else if (effect.type === "results") await this.#showResults();
@@ -201,6 +214,7 @@ export class AiyoQuizRoom extends DurableObject<Bindings> {
   async #showResults() {
     if (this.#state.phase !== "question") return;
     await this.ctx.storage.deleteAlarm();
+    archiveSnapshot(this.#state);
     this.#state.phase = "results";
     await this.#persist();
     const payload = resultsPayload(this.#state);
@@ -240,6 +254,7 @@ export class AiyoQuizRoom extends DurableObject<Bindings> {
   async #end() {
     if (this.#state.phase === "ended") return;
     await this.ctx.storage.deleteAlarm();
+    if (this.#state.phase === "question") archiveSnapshot(this.#state);
     this.#state.phase = "ended";
     await this.#persist();
     const endedAt = new Date().toISOString();
@@ -252,6 +267,7 @@ export class AiyoQuizRoom extends DurableObject<Bindings> {
       this.#state.sessionId,
       podiumRows(this.#state, this.#state.sessionId),
     );
+    await persistSessionReport(this.env.DB, this.#state);
     this.#broadcast(endedPayload(this.#state));
   }
 
@@ -275,5 +291,10 @@ export class AiyoQuizRoom extends DurableObject<Bindings> {
 
   #broadcast(payload: unknown) {
     for (const socket of this.ctx.getWebSockets()) sendSocket(socket, payload);
+  }
+
+  #sendHost(payload: unknown) {
+    for (const socket of this.ctx.getWebSockets("host"))
+      sendSocket(socket, payload);
   }
 }

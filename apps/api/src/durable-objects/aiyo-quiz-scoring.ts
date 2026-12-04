@@ -8,7 +8,7 @@ export {
   type ScoreRule,
 } from "./aiyo-quiz-score";
 
-export const MAX_AIYO_PLAYERS = 80;
+export const MAX_AIYO_PLAYERS = 100;
 
 /** Faster-answer MCQ cue: prompt only before timer/answers open. */
 export const QUESTION_CUE_MS = 5000;
@@ -48,6 +48,13 @@ export type AnswerState = {
   elapsedMs: number;
 };
 
+export type QuestionSnapshot = {
+  answered: number;
+  players: number;
+  counts: number[];
+  words: Array<{ text: string; count: number }>;
+};
+
 export type RoomPhase =
   "lobby" | "question" | "results" | "leaderboard" | "ended";
 
@@ -65,6 +72,7 @@ export type RoomState = {
   players: Record<string, PlayerState>;
   issued: Record<string, IssuedEntry | string>;
   answers: Record<string, AnswerState>;
+  history: Record<string, QuestionSnapshot>;
 };
 
 export type HostEffect =
@@ -89,6 +97,7 @@ export function emptyRoomState(): RoomState {
     players: {},
     issued: {},
     answers: {},
+    history: {},
   };
 }
 
@@ -98,6 +107,7 @@ export function hydrateRoomState(stored: RoomState): RoomState {
     ...stored,
     issued: stored.issued ?? {},
     questions: withQuestionKinds(stored.questions ?? []),
+    history: stored.history ?? {},
   };
 }
 
@@ -214,6 +224,17 @@ export function answerCounts(state: RoomState, optionCount: number) {
     }
   }
   return counts;
+}
+
+/** Question indexes that have a stored result snapshot, ascending. */
+export function reviewIndexes(state: RoomState) {
+  return Object.keys(state.history)
+    .map(Number)
+    .filter(
+      (index) =>
+        Number.isInteger(index) && index >= 0 && index < state.questions.length,
+    )
+    .sort((a, b) => a - b);
 }
 
 export function hostEffect(state: RoomState, command: string): HostEffect {

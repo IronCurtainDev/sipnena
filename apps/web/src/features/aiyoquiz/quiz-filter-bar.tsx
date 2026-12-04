@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { AIYO_GRADES, type AiyoGrade } from "@repo/contracts";
 import { Search, X } from "lucide-react";
 import { type AudienceFilter, subjectsForFilter } from "./catalogue";
@@ -21,14 +22,37 @@ function FilterChip({ label, pressed, testId, onClick }: ChipProps) {
       aria-pressed={pressed}
       data-testid={testId}
       onClick={onClick}
-      className={`min-h-10 shrink-0 rounded-full px-3.5 text-sm font-semibold transition-colors ${
+      className={`min-h-10 shrink-0 rounded-xl px-3.5 text-sm font-semibold whitespace-nowrap transition-colors ${
         pressed
-          ? "bg-[var(--as-pink)] text-white shadow-xs"
-          : "bg-white text-[var(--as-ink)] ring-1 ring-[var(--as-line)] hover:bg-[var(--as-track)]"
+          ? "bg-[var(--as-ink)] text-white shadow-sm"
+          : "border border-[var(--as-line)] bg-white text-[var(--as-ink)] hover:border-[var(--as-pink)]/30 hover:bg-[var(--as-pink-soft)]/20"
       }`}
     >
       {label}
     </button>
+  );
+}
+
+function FilterGroup({
+  label,
+  ariaLabel,
+  children,
+}: {
+  label: string;
+  ariaLabel?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div
+      role="group"
+      aria-label={ariaLabel ?? label}
+      className="min-w-0 space-y-2"
+    >
+      <p className="text-xs font-bold tracking-wide text-[var(--as-muted)] uppercase">
+        {label}
+      </p>
+      <div className="flex gap-2 overflow-x-auto pb-1">{children}</div>
+    </div>
   );
 }
 
@@ -67,41 +91,50 @@ export function AiyoQuizFilterBar({
   const showGrades = audience === "school";
   const showSubjects = audience !== "all";
 
+  const statuses = [
+    ["all", studio.filterAll, counts.all],
+    ["ready", studio.statusReady, counts.ready],
+    ["draft", studio.statusDraft, counts.draft],
+  ] as const;
+
   return (
-    <div className="space-y-3 rounded-2xl border border-[var(--as-line)] bg-white p-3 sm:p-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="rounded-2xl border border-[var(--as-line)] bg-white p-3 shadow-[0_1px_2px_rgba(26,26,26,0.04)] sm:p-4">
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div
           role="group"
           aria-label={studio.quizStatus}
-          className="inline-flex flex-wrap gap-1 rounded-xl bg-[var(--as-stage)] p-1"
+          className="flex flex-wrap gap-1 rounded-xl bg-[var(--as-stage)] p-1"
         >
-          {(
-            [
-              ["all", `${studio.filterAll} (${counts.all})`],
-              ["ready", `${studio.statusReady} (${counts.ready})`],
-              ["draft", `${studio.statusDraft} (${counts.draft})`],
-            ] as const
-          ).map(([key, label]) => (
+          {statuses.map(([key, label, count]) => (
             <button
               key={key}
               type="button"
               aria-pressed={statusFilter === key}
               data-testid={`aiyoquiz-filter-${key}`}
               onClick={() => onStatusFilter(key)}
-              className={`min-h-10 rounded-lg px-3.5 text-sm font-semibold transition-colors ${
+              className={`inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 text-sm font-semibold transition-colors ${
                 statusFilter === key
                   ? "bg-white text-[var(--as-ink)] shadow-xs"
                   : "text-[var(--as-muted)] hover:text-[var(--as-ink)]"
               }`}
             >
               {label}
+              <span
+                className={`rounded-md px-1.5 py-0.5 text-xs font-bold ${
+                  statusFilter === key
+                    ? "bg-[var(--as-pink-soft)]/60 text-[var(--as-pink)]"
+                    : "bg-white/70 text-[var(--as-muted)]"
+                }`}
+              >
+                {count}
+              </span>
             </button>
           ))}
         </div>
 
-        <label className="relative min-w-[14rem] flex-1 sm:max-w-xs">
+        <label className="relative w-full lg:max-w-xs">
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[var(--as-muted)]"
+            className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[var(--as-muted)]"
             aria-hidden
           />
           <input
@@ -111,14 +144,14 @@ export function AiyoQuizFilterBar({
             placeholder={studio.searchPlaceholder}
             aria-label={studio.searchPlaceholder}
             data-testid="aiyoquiz-search"
-            className="min-h-10 w-full rounded-xl border border-[var(--as-line)] bg-white pl-9 pr-8 text-sm outline-none focus:border-[var(--as-pink)]"
+            className="min-h-11 w-full rounded-xl border border-[var(--as-line)] bg-[var(--as-stage)]/60 pr-9 pl-9 text-sm outline-none transition-colors focus:border-[var(--as-pink)] focus:bg-white"
           />
           {search ? (
             <button
               type="button"
               aria-label={studio.clearFilters}
               onClick={() => onSearch("")}
-              className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-[var(--as-muted)] hover:text-[var(--as-ink)]"
+              className="absolute top-1/2 right-2 -translate-y-1/2 rounded-lg p-1.5 text-[var(--as-muted)] transition-colors hover:bg-white hover:text-[var(--as-ink)]"
             >
               <X className="size-3.5" aria-hidden />
             </button>
@@ -126,14 +159,10 @@ export function AiyoQuizFilterBar({
         </label>
       </div>
 
-      <div className="space-y-2">
-        <p className="text-xs font-bold uppercase tracking-wide text-[var(--as-muted)]">
-          {studio.audienceLabel}
-        </p>
-        <div
-          role="group"
-          aria-label={studio.audienceLabel}
-          className="flex gap-2 overflow-x-auto pb-1"
+      <div className="mt-3 grid gap-3 border-t border-[var(--as-line)]/70 pt-3 md:grid-cols-2 xl:grid-cols-4">
+        <FilterGroup
+          label={studio.audienceLabel}
+          ariaLabel={studio.audienceLabel}
         >
           <FilterChip
             label={studio.audienceAll}
@@ -153,19 +182,10 @@ export function AiyoQuizFilterBar({
             testId="aiyoquiz-audience-adult"
             onClick={() => onAudience("adult")}
           />
-        </div>
-      </div>
+        </FilterGroup>
 
-      {showGrades ? (
-        <div className="space-y-2">
-          <p className="text-xs font-bold uppercase tracking-wide text-[var(--as-muted)]">
-            {studio.gradeLabel}
-          </p>
-          <div
-            role="group"
-            aria-label={copy.grade}
-            className="flex gap-2 overflow-x-auto pb-1"
-          >
+        {showGrades ? (
+          <FilterGroup label={studio.gradeLabel} ariaLabel={copy.grade}>
             <FilterChip
               label={studio.allGrades}
               pressed={gradeFilter === "all"}
@@ -181,20 +201,11 @@ export function AiyoQuizFilterBar({
                 onClick={() => onGradeFilter(item)}
               />
             ))}
-          </div>
-        </div>
-      ) : null}
+          </FilterGroup>
+        ) : null}
 
-      {showSubjects ? (
-        <div className="space-y-2">
-          <p className="text-xs font-bold uppercase tracking-wide text-[var(--as-muted)]">
-            {studio.subjectLabel}
-          </p>
-          <div
-            role="group"
-            aria-label={copy.subject}
-            className="flex gap-2 overflow-x-auto pb-1"
-          >
+        {showSubjects ? (
+          <FilterGroup label={studio.subjectLabel} ariaLabel={copy.subject}>
             <FilterChip
               label={studio.allSubjects}
               pressed={subjectFilter === "all"}
@@ -210,9 +221,9 @@ export function AiyoQuizFilterBar({
                 onClick={() => onSubjectFilter(item)}
               />
             ))}
-          </div>
-        </div>
-      ) : null}
+          </FilterGroup>
+        ) : null}
+      </div>
     </div>
   );
 }

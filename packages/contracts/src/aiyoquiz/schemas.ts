@@ -200,6 +200,45 @@ export const aiyoLiveResultSchema = z
   })
   .meta({ id: "AiyoLiveResult" });
 
+export const aiyoSessionSummarySchema = z
+  .object({
+    id: z.string().min(1),
+    startedAt: z.iso.datetime().nullable(),
+    endedAt: z.iso.datetime().nullable(),
+    playerCount: z.number().int().min(0),
+  })
+  .meta({ id: "AiyoSessionSummary" });
+
+export const aiyoReportWordSchema = z
+  .object({
+    text: z.string().min(1),
+    count: z.number().int().min(1),
+  })
+  .meta({ id: "AiyoReportWord" });
+
+export const aiyoReportQuestionSchema = z
+  .object({
+    index: z.number().int().min(0),
+    kind: z.enum(AIYO_QUESTION_KINDS),
+    prompt: z.string().min(1),
+    options: z.array(z.string()),
+    correctIndex: z.number().int().min(0),
+    explanation: z.string().optional(),
+    answered: z.number().int().min(0),
+    players: z.number().int().min(0),
+    counts: z.array(z.number().int().min(0)),
+    words: z.array(aiyoReportWordSchema),
+  })
+  .meta({ id: "AiyoReportQuestion" });
+
+export const aiyoSessionReportSchema = z
+  .object({
+    session: aiyoLiveSessionSchema,
+    questions: z.array(aiyoReportQuestionSchema),
+    results: z.array(aiyoLiveResultSchema),
+  })
+  .meta({ id: "AiyoSessionReport" });
+
 export type AiyoAvatar = z.infer<typeof aiyoAvatarSchema>;
 export type AiyoGrade = z.infer<typeof aiyoGradeSchema>;
 export type AiyoLearnerGroup = z.infer<typeof aiyoLearnerGroupSchema>;
@@ -210,3 +249,6 @@ export type AiyoQuizDetail = z.infer<typeof aiyoQuizDetailSchema>;
 export type AiyoLiveSession = z.infer<typeof aiyoLiveSessionSchema>;
 export type AiyoLiveSummary = z.infer<typeof aiyoLiveSummarySchema>;
 export type AiyoLiveResult = z.infer<typeof aiyoLiveResultSchema>;
+export type AiyoSessionSummary = z.infer<typeof aiyoSessionSummarySchema>;
+export type AiyoReportQuestion = z.infer<typeof aiyoReportQuestionSchema>;
+export type AiyoSessionReport = z.infer<typeof aiyoSessionReportSchema>;

@@ -37,6 +37,42 @@ export function createAiyoquizRoutes(
     }),
     createRoute({
       getParentRoute: () => rootRoute,
+      path: "/aiyoquiz/studio/new",
+      beforeLoad: requireSession,
+      component: Pages.AiyoQuizStudioNewPage,
+    }),
+    createRoute({
+      getParentRoute: () => rootRoute,
+      path: "/aiyoquiz/studio/import",
+      beforeLoad: requireSession,
+      component: Pages.AiyoQuizStudioImportPage,
+    }),
+    createRoute({
+      getParentRoute: () => rootRoute,
+      path: "/aiyoquiz/studio/$quizId/edit",
+      beforeLoad: requireSession,
+      component: Pages.AiyoQuizStudioEditPage,
+    }),
+    createRoute({
+      getParentRoute: () => rootRoute,
+      path: "/aiyoquiz/studio/$quizId/reports",
+      beforeLoad: requireSession,
+      validateSearch: (
+        search: Record<string, unknown>,
+      ): { session?: string } => ({
+        session:
+          typeof search.session === "string" ? search.session : undefined,
+      }),
+      component: Pages.AiyoQuizStudioReportPage,
+    }),
+    createRoute({
+      getParentRoute: () => rootRoute,
+      path: "/aiyoquiz/host/$sessionId",
+      beforeLoad: requireSession,
+      component: Pages.AiyoQuizHostPage,
+    }),
+    createRoute({
+      getParentRoute: () => rootRoute,
       path: "/aiyoquiz/join",
       validateSearch: (search: Record<string, unknown>): { code?: string } => ({
         code:

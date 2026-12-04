@@ -1,7 +1,8 @@
 import type { AiyoLiveResult, AiyoLiveSession } from "@repo/contracts";
-import { and, asc, desc, eq, inArray, ne } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, ne, sql } from "drizzle-orm";
 import { createDb } from "../../db/client";
 import {
+  aiyoLiveQuestion,
   aiyoLiveResult,
   aiyoLiveScore,
   aiyoLiveSession,
@@ -131,6 +132,104 @@ export async function replaceSessionScores(
   const db = createDb(d1);
   await db.delete(aiyoLiveScore).where(eq(aiyoLiveScore.sessionId, sessionId));
   if (results.length) await db.insert(aiyoLiveScore).values(results);
+}
+
+export async function replaceSessionQuestionReport(
+  d1: D1Database,
+  sessionId: string,
+  rows: (typeof aiyoLiveQuestion.$inferInsert)[],
+) {
+  const db = createDb(d1);
+  await db
+    .delete(aiyoLiveQuestion)
+    .where(eq(aiyoLiveQuestion.sessionId, sessionId));
+  if (rows.length) await db.insert(aiyoLiveQuestion).values(rows);
+}
+
+function parseJsonArray<T>(raw: string): T[] {
+  try {
+    const parsed = JSON.parse(raw) as unknown;
+    return Array.isArray(parsed) ? (parsed as T[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export async function listSessionReportQuestions(
+  d1: D1Database,
+  sessionId: string,
+) {
+  const rows = await createDb(d1)
+    .select()
+    .from(aiyoLiveQuestion)
+    .where(eq(aiyoLiveQuestion.sessionId, sessionId))
+    .orderBy(asc(aiyoLiveQuestion.questionIndex));
+  return rows.map((row) => ({
+    index: row.questionIndex,
+    kind:
+      row.kind === "word_cloud" ? ("word_cloud" as const) : ("mcq" as const),
+    prompt: row.prompt,
+    options: parseJsonArray<string>(row.optionsJson),
+    correctIndex: row.correctIndex,
+    explanation: row.explanation ?? undefined,
+    answered: row.answered,
+    players: row.players,
+    counts: parseJsonArray<number>(row.countsJson),
+    words: parseJsonArray<{ text: string; count: number }>(row.wordsJson),
+  }));
+}
+
+export async function listEndedSessionsForQuiz(
+  d1: D1Database,
+  hostUserId: string,
+  quizId: string,
+) {
+  const db = createDb(d1);
+  const sessions = await db
+    .select()
+    .from(aiyoLiveSession)
+    .where(
+      and(
+        eq(aiyoLiveSession.quizId, quizId),
+        eq(aiyoLiveSession.hostUserId, hostUserId),
+        eq(aiyoLiveSession.status, "ended"),
+      ),
+    )
+    .orderBy(desc(aiyoLiveSession.endedAt))
+    .limit(30);
+  if (!sessions.length) return [];
+  const ids = sessions.map((row) => row.id);
+  const [scores, results] = await Promise.all([
+    db
+      .select({
+        sessionId: aiyoLiveScore.sessionId,
+        total: sql<number>`count(*)`,
+      })
+      .from(aiyoLiveScore)
+      .where(inArray(aiyoLiveScore.sessionId, ids))
+      .groupBy(aiyoLiveScore.sessionId),
+    db
+      .select({
+        sessionId: aiyoLiveResult.sessionId,
+        total: sql<number>`count(*)`,
+      })
+      .from(aiyoLiveResult)
+      .where(inArray(aiyoLiveResult.sessionId, ids))
+      .groupBy(aiyoLiveResult.sessionId),
+  ]);
+  const counts = new Map<string, number>();
+  for (const row of [...scores, ...results]) {
+    counts.set(
+      row.sessionId,
+      (counts.get(row.sessionId) ?? 0) + Number(row.total),
+    );
+  }
+  return sessions.map((row) => ({
+    id: row.id,
+    startedAt: row.startedAt,
+    endedAt: row.endedAt,
+    playerCount: counts.get(row.id) ?? 0,
+  }));
 }
 
 export async function listSessionResults(

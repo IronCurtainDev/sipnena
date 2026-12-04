@@ -135,6 +135,31 @@ export const AiyoQuizPlayPage = lazyRouteComponent(
   "AiyoQuizPlayPage",
 );
 
+export const AiyoQuizStudioNewPage = lazyRouteComponent(
+  () => import("./routes/aiyoquiz-editor"),
+  "AiyoQuizStudioNewPage",
+);
+
+export const AiyoQuizStudioEditPage = lazyRouteComponent(
+  () => import("./routes/aiyoquiz-editor"),
+  "AiyoQuizStudioEditPage",
+);
+
+export const AiyoQuizStudioImportPage = lazyRouteComponent(
+  () => import("./routes/aiyoquiz-import"),
+  "AiyoQuizStudioImportPage",
+);
+
+export const AiyoQuizStudioReportPage = lazyRouteComponent(
+  () => import("./routes/aiyoquiz-report"),
+  "AiyoQuizStudioReportPage",
+);
+
+export const AiyoQuizHostPage = lazyRouteComponent(
+  () => import("./routes/aiyoquiz-host"),
+  "AiyoQuizHostPage",
+);
+
 export const AdminTeachersPage = lazyRouteComponent(
   () => import("./routes/portals"),
   "AdminTeachersPage",
