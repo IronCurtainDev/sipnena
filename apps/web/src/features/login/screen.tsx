@@ -2,11 +2,15 @@ import { useNavigate } from "@tanstack/react-router";
 import { SipNenaOnboardingShell } from "@/components/layout/sipnena-auth-shell";
 import { LoginHighlightCard } from "./highlight-card";
 import { LoginForm } from "./login-form";
-import { LOGIN_STRINGS } from "./strings";
+import { LOGIN_STRINGS, TEACHER_LOGIN_STRINGS } from "./strings";
 
-export function SipNenaLoginScreen() {
+interface Props {
+  role?: "student" | "teacher";
+}
+
+export function SipNenaLoginScreen({ role = "student" }: Props) {
   const navigate = useNavigate();
-  const t = LOGIN_STRINGS;
+  const t = role === "teacher" ? TEACHER_LOGIN_STRINGS : LOGIN_STRINGS;
 
   const handleBack = () => {
     void navigate({ to: "/login" });
@@ -24,7 +28,12 @@ export function SipNenaLoginScreen() {
         <LoginHighlightCard t={t} />
         <LoginForm
           t={t}
-          onCreateAccountClick={() => void navigate({ to: "/create-account" })}
+          role={role}
+          onCreateAccountClick={() =>
+            void navigate({
+              to: role === "teacher" ? "/login" : "/create-account/student",
+            })
+          }
         />
       </div>
     </SipNenaOnboardingShell>

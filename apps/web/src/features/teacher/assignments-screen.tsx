@@ -178,6 +178,7 @@ export function TeacherAssignmentsScreen() {
             setMode("marking");
             setStatusFilter("all");
           }}
+          onToast={showToast}
         />
       )}
     </SipNenaPortalShell>

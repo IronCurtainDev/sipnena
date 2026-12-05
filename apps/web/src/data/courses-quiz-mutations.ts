@@ -148,10 +148,14 @@ export function saveQuizRecord(
     const quizzes = exists
       ? prev.quizzes.map((q) => (q.id === quiz.id ? quiz : q))
       : [quiz, ...prev.quizzes];
+    const lessons = prev.lessons.map((l) =>
+      l.quizId === quiz.id ? { ...l, dueAt: quiz.dueAt } : l,
+    );
     return {
       ...prev,
       questions: Array.from(questionMap.values()),
       quizzes,
+      lessons,
     };
   });
 }
@@ -166,6 +170,7 @@ export function createInlineCourseQuiz(input: {
   options: [string, string, string, string];
   correctIndex: number;
   explanation: string;
+  dueAt?: string;
   status?: PublishStatus;
 }): string {
   const safeGrade = (
@@ -195,6 +200,7 @@ export function createInlineCourseQuiz(input: {
     questionIds: [qId],
     passMark: 1,
     retriesAllowed: "unlimited",
+    dueAt: input.dueAt,
     status,
   };
   saveQuizRecord(newQuiz, [question]);
@@ -204,6 +210,6 @@ export function createInlineCourseQuiz(input: {
     "quiz",
     input.title,
   );
-  updateLessonFields(lessonId, { quizId, status });
-  return quizId;
+  updateLessonFields(lessonId, { quizId, status, dueAt: input.dueAt });
+  return lessonId;
 }

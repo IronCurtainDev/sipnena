@@ -1,7 +1,11 @@
+import type { CourseAccessRequestStatus } from "@/data/courses";
+import { MobileBottomNav } from "@/features/home/nav-bars";
 import { CourseEnrollModal } from "./course-enroll-modal";
+import { CourseMobileEnrollBar } from "./course-mobile-enroll-bar";
 import { CoursePreviewModal } from "./course-preview-modal";
 import type { CourseDetailData, LessonItem } from "./mock-data";
 import type { CourseDetailStrings } from "./strings.types";
+import type { CourseResume } from "./use-course-resume";
 
 interface CourseDetailOverlaysProps {
   course: CourseDetailData | null;
@@ -71,6 +75,41 @@ export function CourseDetailOverlays({
           <span>{statusToast}</span>
         </aside>
       ) : null}
+    </>
+  );
+}
+
+interface StudentChromeProps extends CourseDetailOverlaysProps {
+  activeTab: string;
+  onTabChange: (tab: string) => void;
+  hasAccess: boolean;
+  studentSignedIn: boolean;
+  requestStatus: CourseAccessRequestStatus | null;
+  resume: CourseResume | null;
+  onRequestAccess: () => void;
+  onStartLearning: () => void;
+}
+
+export function CourseDetailStudentChrome(props: StudentChromeProps) {
+  return (
+    <>
+      {props.course ? (
+        <CourseMobileEnrollBar
+          course={props.course}
+          t={props.t}
+          hasAccess={props.hasAccess}
+          studentSignedIn={props.studentSignedIn}
+          requestStatus={props.requestStatus}
+          resume={props.resume}
+          onRequestAccess={props.onRequestAccess}
+          onStartLearning={props.onStartLearning}
+        />
+      ) : null}
+      <MobileBottomNav
+        activeTab={props.activeTab}
+        onTabChange={props.onTabChange}
+      />
+      <CourseDetailOverlays {...props} />
     </>
   );
 }

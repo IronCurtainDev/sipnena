@@ -90,9 +90,10 @@ test("P0 & P3 nav gating, English-only UI, Admin Hub, Signup hygiene, and layout
   await expect(page.getByTestId("admin-hub-teachers")).toBeVisible();
 
   await page.goto("/home");
+  await expect(page).toHaveURL(/\/student$/);
   await expect(page.getByTestId("role-switch-student")).toHaveCount(0);
   await expect(
-    page.locator("aside a[href='/live-ask']:visible").first(),
+    page.locator("aside a[href='/student/live-ask']:visible").first(),
   ).toBeVisible();
   await expect(page.getByRole("link", { name: /^Past Papers$/i })).toHaveCount(
     0,
@@ -101,22 +102,22 @@ test("P0 & P3 nav gating, English-only UI, Admin Hub, Signup hygiene, and layout
     0,
   );
 
-  await page.goto("/home?demo=1");
-  await expect(
-    page.locator('[data-testid="role-switch-teacher"]:visible').first(),
-  ).toBeVisible();
+  await page.goto("/student?demo=1");
+  await expect(page.getByTestId("role-switch-teacher")).toHaveCount(0);
+  await expect(page.getByTestId("role-switch-parent")).toHaveCount(0);
+  await expect(page.getByTestId("role-switch-admin")).toHaveCount(0);
 
-  await page.goto("/live-ask");
+  await page.goto("/student/live-ask");
   await expect(
-    page.getByRole("main").locator('a[href="/doubts"]'),
+    page.getByRole("main").locator('a[href="/student/doubts"]'),
   ).toBeVisible();
 
   await page.setViewportSize({ width: 390, height: 844 });
   for (const r of [
-    "/home",
-    "/courses",
-    "/live-ask",
-    "/me",
+    "/student",
+    "/student/courses",
+    "/student/live-ask",
+    "/student/me",
     "/teacher/courses",
     "/teacher/quizzes",
     "/admin",
@@ -126,8 +127,8 @@ test("P0 & P3 nav gating, English-only UI, Admin Hub, Signup hygiene, and layout
 
   await page.setViewportSize({ width: 1280, height: 800 });
   for (const r of [
-    "/home",
-    "/courses",
+    "/student",
+    "/student/courses",
     "/teacher/courses",
     "/teacher/quizzes",
     "/parent",

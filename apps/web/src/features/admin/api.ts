@@ -79,8 +79,9 @@ export async function listAdminUsers({
 export async function createAdminUser(input: {
   name: string;
   email: string;
-  password: string;
+  password?: string;
   role: string[];
+  data?: Record<string, unknown>;
 }) {
   await request("/api/auth/admin/create-user", {
     method: "POST",

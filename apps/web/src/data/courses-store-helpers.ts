@@ -1,3 +1,4 @@
+import { normalizeSubjectsList } from "@/lib/subjects";
 import {
   pickLocalized,
   type Class,
@@ -119,13 +120,17 @@ export function normalizeTeacher(
     name,
     email,
     password: typeof raw.password === "string" ? raw.password : "",
-    subjects: toStringList(raw.subjects),
+    subjects: normalizeSubjectsList(toStringList(raw.subjects)),
     bio: typeof raw.bio === "string" && raw.bio ? raw.bio : undefined,
     phone: typeof raw.phone === "string" && raw.phone ? raw.phone : undefined,
     avatarInitials:
       typeof raw.avatarInitials === "string" && raw.avatarInitials
         ? raw.avatarInitials
         : initialsFromName(name),
+    avatarUrl:
+      typeof raw.avatarUrl === "string" && raw.avatarUrl
+        ? raw.avatarUrl
+        : undefined,
     status,
     createdAt: typeof raw.createdAt === "string" ? raw.createdAt : now,
     updatedAt: typeof raw.updatedAt === "string" ? raw.updatedAt : now,

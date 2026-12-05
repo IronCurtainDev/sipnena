@@ -17,10 +17,11 @@ export const ADMIN_HUB_COPY: {
   pageTitle: "Admin Home",
   heroBadge: `${brand.name} Operations`,
   heroTitle: "Admin & Operations Desk",
-  heroSub: "Manage teacher accounts and administer users, files, and roles.",
+  heroSub:
+    "Manage teacher accounts, monitor students, and verify parent–child link requests.",
   teachersTitle: "Teacher registry",
   teachersDesc:
-    "Create teacher accounts for the course studio. Teachers pick their account via the demo role switcher.",
+    "Create teacher accounts for the course studio. Teachers sign in with their email and password.",
   teachersCta: "Open Teachers",
   teacherCountLabel: "teachers",
   accountHeading: "Admin dashboard",

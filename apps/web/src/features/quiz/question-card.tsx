@@ -186,7 +186,7 @@ export function QuestionCard({
           {question.showDiagram === false ? null : (
             <button
               type="button"
-              onClick={() => void navigate({ to: "/lesson" })}
+              onClick={() => void navigate({ to: "/student/lesson" })}
               className="flex w-full items-center justify-between border-t border-emerald-200/70 pt-3 text-xs font-semibold text-emerald-800 hover:underline cursor-pointer"
             >
               <span>{t.reviewTextbookLabel}</span>

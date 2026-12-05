@@ -97,6 +97,43 @@ export function logoutStudent(): void {
   setActiveStudentId(null);
 }
 
+/** Attach or register a Google-authenticated student by email without password. */
+export function syncGoogleStudentAccount(input: {
+  name?: string | null;
+  email: string;
+  grade?: Grade;
+  medium?: Medium;
+}): StudentAccount {
+  const email = input.email.trim().toLowerCase();
+  if (!email || !email.includes("@")) {
+    throw new StudentMutationError("A valid Google email is required.");
+  }
+  const store = loadCourseStoreState();
+  const existing = store.students.find((s) => s.email.toLowerCase() === email);
+  if (existing) {
+    setActiveStudentId(existing.id);
+    return existing;
+  }
+  const displayName = input.name?.trim() || email.split("@")[0] || "Student";
+  const id = `stu-${Date.now()}`;
+  const student: StudentAccount = {
+    id,
+    name: displayName,
+    email,
+    password: "",
+    grade: input.grade ?? 9,
+    medium: input.medium ?? "en",
+    avatarInitials: initialsFromName(displayName),
+    xp: 0,
+  };
+  updateCourseStore((prev) => ({
+    ...prev,
+    students: [student, ...prev.students],
+    activeStudentId: id,
+  }));
+  return student;
+}
+
 export function enrollActiveStudentInCourse(courseId: string): void {
   const store = loadCourseStoreState();
   const studentId = store.activeStudentId;

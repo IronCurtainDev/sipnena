@@ -50,12 +50,6 @@ export function TeacherHomeNoAccountBanner() {
           >
             Sign in
           </Link>
-          <Link
-            to="/admin/teachers"
-            className="inline-flex min-h-11 items-center rounded-xl border border-amber-800/30 bg-white/70 px-4 text-sm font-bold text-amber-950 transition-colors hover:bg-white"
-          >
-            Open admin teachers
-          </Link>
         </div>
       </div>
     </section>

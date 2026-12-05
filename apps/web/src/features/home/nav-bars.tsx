@@ -1,7 +1,5 @@
 import { Bell, BookOpen, Home, Radio, Search, User } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import { isDemoModeEnabled } from "@/features/portal-shell/demo-mode";
-import { PrototypeRoleSwitcher } from "@/features/portal-shell/role-switcher";
 import { ROLE_VISUAL_CONFIG } from "@/features/portal-shell/role-themes";
 import { getActiveStudent } from "@/data/courses";
 import { usePrototypeState } from "@/lib/prototype-state";
@@ -15,25 +13,25 @@ interface NavProps {
 const COMPACT_LINKS = [
   {
     id: "home",
-    to: "/home",
+    to: "/student",
     icon: Home,
     label: "Today",
   },
   {
     id: "courses",
-    to: "/courses",
+    to: "/student/courses",
     icon: BookOpen,
     label: "Subjects",
   },
   {
     id: "live-ask",
-    to: "/live-ask",
+    to: "/student/live-ask",
     icon: Radio,
     label: "Live",
   },
   {
     id: "me",
-    to: "/me",
+    to: "/student/me",
     icon: User,
     label: "Me",
   },
@@ -118,7 +116,6 @@ export function MobileBottomNav({ activeTab }: NavProps) {
 export function HomeTopBar({ onProfileClick }: { onProfileClick: () => void }) {
   const t = HOME_STRINGS;
   const studentTheme = ROLE_VISUAL_CONFIG.student;
-  const demo = isDemoModeEnabled();
   const { state } = usePrototypeState();
   const activeStudent = getActiveStudent();
   const displayName = activeStudent?.name || state.studentName || "Student";
@@ -142,7 +139,7 @@ export function HomeTopBar({ onProfileClick }: { onProfileClick: () => void }) {
 
         <div className="flex items-center gap-1.5">
           <Link
-            to="/search"
+            to="/student/search"
             aria-label={"Search"}
             className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] text-[var(--sn-text-main)]"
           >
@@ -159,12 +156,6 @@ export function HomeTopBar({ onProfileClick }: { onProfileClick: () => void }) {
         </div>
       </div>
 
-      {demo ? (
-        <div className="border-t border-[var(--sn-border)] bg-emerald-50/70 px-4 py-1.5 sm:hidden">
-          <PrototypeRoleSwitcher activeRoleOverride="student" compact />
-        </div>
-      ) : null}
-
       <div className="hidden h-16 shrink-0 items-center justify-between gap-2 px-6 sm:flex lg:px-8">
         <div className="flex min-w-0 items-center gap-2.5">
           <span
@@ -176,19 +167,18 @@ export function HomeTopBar({ onProfileClick }: { onProfileClick: () => void }) {
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--sn-primary)]" />
             <span>{t.topContextPill}</span>
           </div>
-          {demo ? <PrototypeRoleSwitcher activeRoleOverride="student" /> : null}
         </div>
 
         <div className="flex items-center gap-2">
           <Link
-            to="/search"
+            to="/student/search"
             aria-label={"Search"}
             className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] text-[var(--sn-text-main)] hover:bg-[var(--sn-sage)]"
           >
             <Search className="h-4 w-4" />
           </Link>
           <Link
-            to="/notifications"
+            to="/student/notifications"
             aria-label={"Notifications"}
             className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] text-[var(--sn-text-main)] hover:bg-[var(--sn-sage)]"
           >

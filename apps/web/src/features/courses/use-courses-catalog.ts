@@ -106,7 +106,7 @@ export function useCoursesCatalog(showToast: (msg: string) => void) {
   const handleRequestAccess = (course: CourseItem) => {
     if (!studentId) {
       setActiveCourseModal(null);
-      void navigate({ to: "/login", search: { redirect: "/courses" } });
+      void navigate({ to: "/login", search: { redirect: "/student/courses" } });
       return;
     }
     try {
@@ -127,7 +127,7 @@ export function useCoursesCatalog(showToast: (msg: string) => void) {
       setActiveCourseModal(null);
       void navigate({
         to: "/signup",
-        search: { redirect: `/courses/${course.id}` },
+        search: { redirect: `/student/courses/${course.id}` },
       });
       return;
     }
@@ -140,7 +140,7 @@ export function useCoursesCatalog(showToast: (msg: string) => void) {
       return;
     }
     void navigate({
-      to: "/courses/$courseId",
+      to: "/student/courses/$courseId",
       params: { courseId: course.id },
     });
   };
@@ -200,7 +200,7 @@ export function useCoursesCatalog(showToast: (msg: string) => void) {
     toggleSaveCourse,
     resetAllFilters,
     openCourse: (courseId: string) => {
-      void navigate({ to: "/courses/$courseId", params: { courseId } });
+      void navigate({ to: "/student/courses/$courseId", params: { courseId } });
     },
   };
 }

@@ -1,14 +1,17 @@
 import {
+  AlertTriangle,
+  BarChart3,
   Calendar,
   ClipboardList,
   FileCheck2,
   GraduationCap,
-  HelpCircle,
   LayoutDashboard,
   Library,
+  Link2,
   MessageCircleQuestion,
   Radio,
   Presentation,
+  UserPlus,
   UserRound,
   Users,
   type LucideIcon,
@@ -34,7 +37,7 @@ export interface PortalNavGroup {
 }
 
 export const ROLE_ENTRY_ROUTE: Record<DemoRole, string> = {
-  student: "/home",
+  student: "/student",
   parent: "/parent",
   teacher: "/teacher",
   admin: "/admin",
@@ -51,7 +54,7 @@ export const PORTAL_NAV_GROUPS: Record<DemoRole, PortalNavGroup[]> = {
   student: STUDENT_NAV_GROUPS,
   parent: [
     {
-      title: "Children & Progress",
+      title: "Children & Monitoring",
       items: [
         {
           to: "/parent",
@@ -59,14 +62,24 @@ export const PORTAL_NAV_GROUPS: Record<DemoRole, PortalNavGroup[]> = {
           label: "My children",
         },
         {
-          to: "/schedule",
-          icon: Calendar,
-          label: "Tuition Timetable",
+          to: "/parent/progress",
+          icon: BarChart3,
+          label: "Student progress",
         },
         {
-          to: "/help",
-          icon: HelpCircle,
-          label: "Parent Helpdesk",
+          to: "/parent/issues",
+          icon: AlertTriangle,
+          label: "Issues & alerts",
+        },
+        {
+          to: "/parent/schedule",
+          icon: Calendar,
+          label: "Tuition timetable",
+        },
+        {
+          to: "/parent/link-request",
+          icon: UserPlus,
+          label: "Link a child",
         },
       ],
     },
@@ -146,7 +159,7 @@ export const PORTAL_NAV_GROUPS: Record<DemoRole, PortalNavGroup[]> = {
         },
         {
           to: "/admin/links",
-          icon: Users,
+          icon: Link2,
           label: "Parent links",
         },
       ],

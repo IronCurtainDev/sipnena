@@ -76,7 +76,7 @@ export function BreadcrumbTrustRow({ t }: BreadcrumbTrustRowProps) {
     >
       <button
         type="button"
-        onClick={() => void navigate({ to: "/home" })}
+        onClick={() => void navigate({ to: "/student" })}
         className="min-h-[44px] rounded-lg px-2 font-medium text-[var(--sn-text-secondary)] transition hover:text-[var(--sn-text-main)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)]"
       >
         {t.breadcrumbRoot}

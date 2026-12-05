@@ -67,7 +67,7 @@ export function PastPapersCatalogScreen() {
             </h2>
           </div>
           <Link
-            to="/term-tests"
+            to="/student/term-tests"
             className="min-h-11 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] px-3.5 py-2 text-xs font-bold text-[var(--sn-primary)] hover:bg-[var(--sn-sage)]"
           >
             {copy.termTestsLink}
@@ -172,7 +172,7 @@ export function PastPapersCatalogScreen() {
                     {formatMedium("en", paper.medium)}
                   </span>
                   <Link
-                    to="/past-papers/$paperId"
+                    to="/student/past-papers/$paperId"
                     params={{ paperId: paper.id }}
                     className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[var(--sn-primary)] px-4 py-2 text-xs font-bold text-white hover:bg-[var(--sn-primary-hover)]"
                   >

@@ -10,6 +10,7 @@ import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { useOptionalRouteParam } from "@/lib/route-params";
 import { AccessRequestsPanel } from "./access-requests-panel";
 import { CourseAnnounceForm } from "./course-announce-form";
+import { CourseDeadlinesPanel } from "./course-deadlines-panel";
 import { CourseStudentsMissing } from "./course-students-missing";
 import { StudentDetailDrawer } from "./student-detail-drawer";
 import {
@@ -124,6 +125,12 @@ export function CourseStudentsScreen() {
       </div>
 
       <div className="mt-4 space-y-4">
+        <CourseDeadlinesPanel
+          store={store}
+          course={scopedCourse}
+          onSelectStudent={setSelectedStudentId}
+          onToast={showToast}
+        />
         <CourseAnnounceForm courseId={scopedCourse.id} onToast={showToast} />
         <AccessRequestsPanel
           requests={store.accessRequests ?? []}

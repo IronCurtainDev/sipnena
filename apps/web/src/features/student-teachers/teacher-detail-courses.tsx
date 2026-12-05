@@ -81,7 +81,7 @@ export function TeacherDetailCourses({
                 </p>
               </div>
               <Link
-                to="/courses/$courseId"
+                to="/student/courses/$courseId"
                 params={{ courseId: course.id }}
                 className="inline-flex min-h-11 shrink-0 items-center rounded-xl border border-[var(--sn-border)] bg-white px-3 text-xs font-bold text-[var(--sn-primary)]"
               >

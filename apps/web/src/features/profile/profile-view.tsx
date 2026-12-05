@@ -135,7 +135,7 @@ export function ProfileView({
           </button>
 
           <Link
-            to="/help"
+            to="/student/help"
             className="flex items-center justify-between gap-3 px-4 py-3 transition hover:bg-[var(--sn-surface-muted)]"
           >
             <div className="flex min-w-0 items-center gap-3">

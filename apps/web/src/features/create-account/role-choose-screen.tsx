@@ -1,6 +1,7 @@
-import { useNavigate, useSearch } from "@tanstack/react-router";
-import { GraduationCap, Users } from "lucide-react";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { BookOpen, GraduationCap, Users } from "lucide-react";
 import { SipNenaOnboardingShell } from "@/components/layout/sipnena-auth-shell";
+import { safeRedirect, searchParam } from "@/lib/auth/redirect";
 import { RoleChoiceCard } from "./role-choice-card";
 import {
   ROLE_CHOOSE_STRINGS,
@@ -13,13 +14,12 @@ interface Props {
 
 export function CreateAccountRoleChooseScreen({ mode = "register" }: Props) {
   const navigate = useNavigate();
-  const search = useSearch({ strict: false }) as { redirect?: string };
+  const rawRedirect = searchParam("redirect");
+  const redirect = rawRedirect ? safeRedirect(rawRedirect, "") : "";
 
   const t = ROLE_CHOOSE_STRINGS;
   const isLogin = mode === "login";
-  const studentSignInSearch = search.redirect
-    ? { redirect: search.redirect }
-    : undefined;
+  const redirectSearch = redirect ? { redirect } : undefined;
 
   return (
     <SipNenaOnboardingShell
@@ -32,7 +32,11 @@ export function CreateAccountRoleChooseScreen({ mode = "register" }: Props) {
       }}
       backAria={t.backBtn}
     >
-      <div className="mx-auto w-full max-w-2xl space-y-6 rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-6 shadow-sm sm:p-8">
+      <div
+        className={`mx-auto w-full space-y-6 rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-6 shadow-sm sm:p-8 ${
+          isLogin ? "max-w-4xl" : "max-w-2xl"
+        }`}
+      >
         <div className="space-y-2 text-center sm:text-left">
           <h1 className="text-2xl font-extrabold text-[var(--sn-text-main)]">
             {isLogin ? t.loginTitle : t.title}
@@ -42,7 +46,11 @@ export function CreateAccountRoleChooseScreen({ mode = "register" }: Props) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div
+          className={`grid grid-cols-1 gap-4 ${
+            isLogin ? "md:grid-cols-3" : "sm:grid-cols-2"
+          }`}
+        >
           <RoleChoiceCard
             icon={
               <GraduationCap
@@ -52,13 +60,13 @@ export function CreateAccountRoleChooseScreen({ mode = "register" }: Props) {
             }
             title={t.studentTitle}
             subtitle={t.studentSub}
-            createLabel={t.createAccountBtn}
+            createLabel={isLogin ? undefined : t.createAccountBtn}
             signInLabel={t.signInBtn}
-            createTo="/select-grade"
+            createTo={isLogin ? undefined : "/create-account/student"}
             signInTo="/login/student"
-            createTestId="register-role-student"
+            createTestId={isLogin ? undefined : "register-role-student"}
             signInTestId="login-role-student"
-            signInSearch={studentSignInSearch}
+            signInSearch={redirectSearch}
             emphasize
           />
           <RoleChoiceCard
@@ -67,13 +75,71 @@ export function CreateAccountRoleChooseScreen({ mode = "register" }: Props) {
             }
             title={t.parentTitle}
             subtitle={t.parentSub}
-            createLabel={t.createAccountBtn}
+            createLabel={isLogin ? undefined : t.createAccountBtn}
             signInLabel={t.signInBtn}
-            createTo="/create-account/parent"
+            createTo={isLogin ? undefined : "/create-account/parent"}
             signInTo="/login/parent"
-            createTestId="register-role-parent"
+            createTestId={isLogin ? undefined : "register-role-parent"}
             signInTestId="login-role-parent"
           />
+          {isLogin ? (
+            <RoleChoiceCard
+              icon={
+                <BookOpen
+                  className="h-7 w-7 text-[var(--sn-primary)]"
+                  aria-hidden
+                />
+              }
+              title={t.teacherTitle}
+              subtitle={t.teacherSub}
+              signInLabel={t.signInBtn}
+              signInTo="/login/teacher"
+              signInTestId="login-role-teacher"
+              signInSearch={redirectSearch}
+              note={t.teacherLoginOnlyNote}
+            />
+          ) : null}
+        </div>
+
+        <div className="space-y-2 border-t border-[var(--sn-border)] pt-4 text-center text-sm text-[var(--sn-text-secondary)]">
+          {isLogin ? (
+            <>
+              <p>
+                {t.noAccountPrompt}{" "}
+                <Link
+                  to="/create-account"
+                  data-testid="login-to-create-account"
+                  className="font-bold text-[var(--sn-primary)] hover:underline"
+                >
+                  {t.createStudentOrParentLink}
+                </Link>
+              </p>
+              <p className="text-xs text-[var(--sn-text-muted)]">
+                {t.adminSignInPrompt}{" "}
+                <Link
+                  to="/login/admin"
+                  data-testid="login-role-admin"
+                  className="font-semibold text-[var(--sn-primary)] hover:underline"
+                >
+                  {t.adminSignInLink}
+                </Link>
+              </p>
+            </>
+          ) : (
+            <p>
+              {t.teacherRegisterPrompt}{" "}
+              <Link
+                to="/login/teacher"
+                data-testid="create-account-teacher-login"
+                className="font-bold text-[var(--sn-primary)] hover:underline"
+              >
+                {t.teacherSignInLink}
+              </Link>{" "}
+              <span className="text-[var(--sn-text-muted)]">
+                ({t.teacherRegisterNote})
+              </span>
+            </p>
+          )}
         </div>
       </div>
     </SipNenaOnboardingShell>

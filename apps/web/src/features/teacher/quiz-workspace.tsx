@@ -92,6 +92,7 @@ export function QuizWorkspace({
       questionIds: [qId],
       passMark: 1,
       retriesAllowed: "unlimited",
+      dueAt: input.dueAt,
       status,
     };
     saveQuizRecord(newQuiz, [question]);
@@ -101,7 +102,7 @@ export function QuizWorkspace({
       "quiz",
       input.title,
     );
-    updateLessonFields(lessonId, { quizId, status });
+    updateLessonFields(lessonId, { quizId, status, dueAt: input.dueAt });
     backToList();
     showToast(
       status === "published" ? copy.quizPublishedToast : copy.quizDraftToast,

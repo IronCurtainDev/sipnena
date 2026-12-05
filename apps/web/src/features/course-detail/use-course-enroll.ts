@@ -23,7 +23,7 @@ export function useCourseEnroll(
     if (!student) {
       void navigate({
         to: "/create-account",
-        search: { redirect: `/courses/${courseId}` },
+        search: { redirect: `/student/courses/${courseId}` },
       });
       return;
     }
@@ -47,7 +47,7 @@ export function useCourseEnroll(
         if (err.message.toLowerCase().includes("create an account")) {
           void navigate({
             to: "/create-account",
-            search: { redirect: `/courses/${courseId}` },
+            search: { redirect: `/student/courses/${courseId}` },
           });
         }
       }

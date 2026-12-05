@@ -1,5 +1,6 @@
 import {
   getCourseProgressPercent,
+  getStudentDeadlineItems,
   getStudentEnrollments,
   getStudentLastActiveAt,
   getStudentProgressEntries,
@@ -46,7 +47,11 @@ export function summarizeStudent(
   const inactiveDays = lastActive
     ? Math.floor((Date.now() - new Date(lastActive).getTime()) / 86400000)
     : null;
+  const overdueCount = getStudentDeadlineItems(store, studentId).filter(
+    (item) => item.status === "overdue",
+  ).length;
   const atRisk =
+    overdueCount > 0 ||
     inactiveDays === null ||
     inactiveDays >= 7 ||
     (avgQuiz !== null && avgQuiz < 50);

@@ -1,6 +1,7 @@
 import {
   mergeSeedGuardians,
   mergeSeedLinks,
+  normalizeGuardianReports,
   normalizeLinkRequests,
 } from "@/data/parent-guardian-links";
 import type { StudyMedium } from "./language-types";
@@ -99,6 +100,9 @@ export function sanitizePrototypeState(
     parentGuardians: mergeSeedGuardians(parsed.parentGuardians),
     parentGuardianLinks: mergeSeedLinks(parsed.parentGuardianLinks),
     parentLinkRequests: normalizeLinkRequests(parsed.parentLinkRequests),
+    parentGuardianReports: normalizeGuardianReports(
+      parsed.parentGuardianReports,
+    ),
     selectedSubjects: safeStringArray(parsed.selectedSubjects, []),
     bookmarkedIds: safeStringArray(parsed.bookmarkedIds, []),
     downloadedIds: safeStringArray(parsed.downloadedIds, []),

@@ -2,6 +2,7 @@ import { useState } from "react";
 import {
   getStudentLastActiveAt,
   getStudentQuizAttempts,
+  getTeacherOverdueSummary,
   useCoursesStore,
 } from "@/data/courses";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
@@ -67,6 +68,11 @@ export function TeacherStudioHomeScreen() {
   const courseCount = activeTeacher
     ? store.courses.filter((c) => c.teacherId === activeTeacher.id).length
     : 0;
+  const overdueSummary = getTeacherOverdueSummary(
+    store,
+    activeTeacher?.id,
+    nowMs,
+  );
 
   return (
     <SipNenaPortalShell title={copy.homeTitle} roleOverride="teacher">
@@ -94,6 +100,7 @@ export function TeacherStudioHomeScreen() {
         <TeacherHomeAlerts
           pendingAccessRequests={pendingAccessRequests}
           atRiskStudents={atRiskStudents}
+          overdueSummary={overdueSummary}
         />
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">

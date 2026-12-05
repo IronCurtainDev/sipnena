@@ -20,6 +20,7 @@ interface CoursePurchaseSidebarProps {
   studentSignedIn: boolean;
   requestStatus: CourseAccessRequestStatus | null;
   resume: CourseResume | null;
+  teacherPreview?: boolean;
   onRequestAccess: () => void;
   onWatchPreview: () => void;
   onStartLearning: () => void;
@@ -40,6 +41,7 @@ export function CoursePurchaseSidebar({
   studentSignedIn,
   requestStatus,
   resume,
+  teacherPreview = false,
   onRequestAccess,
   onWatchPreview,
   onStartLearning,
@@ -192,24 +194,26 @@ export function CoursePurchaseSidebar({
               </div>
             )}
 
-            <div className="grid grid-cols-2 gap-2 pt-1">
-              <Link
-                to="/courses/$courseId/materials"
-                params={{ courseId: course.id }}
-                className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] px-3 text-xs font-bold text-[var(--sn-primary)] hover:bg-[var(--sn-sage)]"
-              >
-                <FileText className="h-3.5 w-3.5" />
-                <span>{"Course Tutes"}</span>
-              </Link>
-              <Link
-                to="/courses/$courseId/qa"
-                params={{ courseId: course.id }}
-                className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] px-3 text-xs font-bold text-[var(--sn-primary)] hover:bg-[var(--sn-sage)]"
-              >
-                <MessageCircleQuestion className="h-3.5 w-3.5" />
-                <span>{"Course Q&A"}</span>
-              </Link>
-            </div>
+            {!teacherPreview ? (
+              <div className="grid grid-cols-2 gap-2 pt-1">
+                <Link
+                  to="/student/courses/$courseId/materials"
+                  params={{ courseId: course.id }}
+                  className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] px-3 text-xs font-bold text-[var(--sn-primary)] hover:bg-[var(--sn-sage)]"
+                >
+                  <FileText className="h-3.5 w-3.5" />
+                  <span>{"Course Tutes"}</span>
+                </Link>
+                <Link
+                  to="/student/courses/$courseId/qa"
+                  params={{ courseId: course.id }}
+                  className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] px-3 text-xs font-bold text-[var(--sn-primary)] hover:bg-[var(--sn-sage)]"
+                >
+                  <MessageCircleQuestion className="h-3.5 w-3.5" />
+                  <span>{"Course Q&A"}</span>
+                </Link>
+              </div>
+            ) : null}
           </div>
 
           {course.inclusions.length > 0 ? (

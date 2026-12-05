@@ -15,7 +15,7 @@ export function PastPaperNotFound() {
           {copy.notFoundText}
         </p>
         <Link
-          to="/past-papers"
+          to="/student/past-papers"
           className="mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[var(--sn-primary)] px-4 py-2 text-sm font-bold text-white"
         >
           <ArrowLeft className="h-4 w-4" />

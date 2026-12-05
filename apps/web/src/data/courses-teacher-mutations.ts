@@ -1,6 +1,7 @@
 import type { TeacherAccount, TeacherStatus } from "./course-types";
 import { loadCourseStoreState, updateCourseStore } from "./courses-store-core";
 import { initialsFromName } from "./courses-store-helpers";
+import { normalizeSubjectsList } from "@/lib/subjects";
 
 export class TeacherMutationError extends Error {
   constructor(message: string) {
@@ -66,15 +67,16 @@ export function setActiveTeacherId(teacherId: string | null): void {
 export function createTeacher(input: {
   name: string;
   email: string;
-  password: string;
+  password?: string;
   subjects?: string[];
   bio?: string;
   phone?: string;
   avatarInitials?: string;
+  avatarUrl?: string;
 }): string {
   const name = input.name.trim();
   const email = input.email.trim().toLowerCase();
-  const password = requirePassword(input.password, true);
+  const password = requirePassword(input.password, false);
   if (!name) throw new TeacherMutationError("Name is required.");
   if (!email || !email.includes("@")) {
     throw new TeacherMutationError("A valid email is required.");
@@ -87,10 +89,11 @@ export function createTeacher(input: {
     name,
     email,
     password,
-    subjects: (input.subjects ?? []).map((s) => s.trim()).filter(Boolean),
+    subjects: normalizeSubjectsList(input.subjects ?? []),
     bio: input.bio?.trim() || undefined,
     phone: input.phone?.trim() || undefined,
     avatarInitials: input.avatarInitials?.trim() || initialsFromName(name),
+    avatarUrl: input.avatarUrl?.trim() || undefined,
     status: "active",
     createdAt: now,
     updatedAt: now,
@@ -121,6 +124,7 @@ export function updateTeacher(
     bio?: string;
     phone?: string;
     avatarInitials?: string;
+    avatarUrl?: string;
   },
 ): void {
   updateCourseStore((prev) => {
@@ -154,7 +158,7 @@ export function updateTeacher(
       password,
       subjects:
         patch.subjects !== undefined
-          ? patch.subjects.map((s) => s.trim()).filter(Boolean)
+          ? normalizeSubjectsList(patch.subjects)
           : existing.subjects,
       bio:
         patch.bio !== undefined ? patch.bio.trim() || undefined : existing.bio,
@@ -166,6 +170,10 @@ export function updateTeacher(
         patch.avatarInitials?.trim() ||
         existing.avatarInitials ||
         initialsFromName(name),
+      avatarUrl:
+        patch.avatarUrl !== undefined
+          ? patch.avatarUrl.trim() || undefined
+          : existing.avatarUrl,
       updatedAt: new Date().toISOString(),
     };
 
@@ -220,4 +228,43 @@ export function loginTeacher(email: string, password: string): TeacherAccount {
 
 export function logoutTeacher(): void {
   setActiveTeacherId(null);
+}
+
+export type GoogleTeacherLoginResult =
+  | { status: "ok"; teacher: TeacherAccount }
+  | { status: "disabled" }
+  | { status: "not_registered" };
+
+/** Match a Google-authenticated teacher by exact admin-registered email. */
+export function loginTeacherByGoogleEmail(
+  email: string,
+  options?: { name?: string; allowMissing?: boolean },
+): GoogleTeacherLoginResult {
+  const normalized = email.trim().toLowerCase();
+  if (!normalized || !normalized.includes("@")) {
+    return { status: "not_registered" };
+  }
+  const store = loadCourseStoreState();
+  const existing = store.teachers.find(
+    (t) => t.email.toLowerCase() === normalized,
+  );
+  if (existing) {
+    if (existing.status !== "active") {
+      setActiveTeacherId(null);
+      return { status: "disabled" };
+    }
+    setActiveTeacherId(existing.id);
+    return { status: "ok", teacher: existing };
+  }
+  if (options?.allowMissing) {
+    const id = createTeacher({
+      name: options.name?.trim() || normalized.split("@")[0] || "Teacher",
+      email: normalized,
+    });
+    setActiveTeacherId(id);
+    const created = loadCourseStoreState().teachers.find((t) => t.id === id)!;
+    return { status: "ok", teacher: created };
+  }
+  setActiveTeacherId(null);
+  return { status: "not_registered" };
 }

@@ -17,7 +17,7 @@ export function QuizSettingsFields({
   onChange: (next: Quiz) => void;
 }) {
   return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
       <label className="space-y-1 text-sm font-bold sm:col-span-2">
         <span>Quiz title</span>
         <input
@@ -43,6 +43,20 @@ export function QuizSettingsFields({
             onChange({
               ...draftQuiz,
               passMark: Math.max(1, Number(e.target.value) || 1),
+            })
+          }
+          className="min-h-11 w-full rounded-xl border border-[var(--sn-border)] px-3 text-base"
+        />
+      </label>
+      <label className="space-y-1 text-sm font-bold">
+        <span>Deadline</span>
+        <input
+          type="date"
+          value={(draftQuiz.dueAt ?? "").slice(0, 10)}
+          onChange={(e) =>
+            onChange({
+              ...draftQuiz,
+              dueAt: e.target.value || undefined,
             })
           }
           className="min-h-11 w-full rounded-xl border border-[var(--sn-border)] px-3 text-base"

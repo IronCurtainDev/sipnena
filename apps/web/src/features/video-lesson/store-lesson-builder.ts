@@ -1,6 +1,7 @@
 import {
   getCompletedLessonIds,
   getCourseById,
+  getLessonDueAt,
   getLessonsForUnit,
   getQuizWithQuestions,
   getUnitsForCourse,
@@ -105,8 +106,10 @@ export function buildStoreCourseLessonBundle(
             id: it.id,
             title: pickLocalized(it.title, undefined, it.fileName),
             meta: it.sizeKb
-              ? `PDF · ${(it.sizeKb / 1024).toFixed(1)} MB`
+              ? `PDF · ${it.sizeKb >= 1024 ? `${(it.sizeKb / 1024).toFixed(1)} MB` : `${it.sizeKb} KB`}`
               : it.fileName,
+            url: it.url || undefined,
+            fileName: it.fileName,
           }));
 
         const { quiz, questions } =
@@ -154,10 +157,14 @@ export function buildStoreCourseLessonBundle(
             assignItem?.type === "assignment"
               ? {
                   instructions: pickLocalized(assignItem.instructions),
-                  dueAt: assignItem.dueAt,
+                  dueAt: assignItem.dueAt ?? lesson.dueAt,
                   maxScore: assignItem.maxScore ?? 10,
+                  submissionMode: assignItem.submissionMode,
+                  attachmentName: assignItem.attachmentName,
+                  attachmentUrl: assignItem.attachmentUrl,
                 }
               : undefined,
+          dueAt: getLessonDueAt(lesson, state.quizzes),
           videoItem: videoItem?.type === "video" ? videoItem : undefined,
           status: lesson.status,
         };

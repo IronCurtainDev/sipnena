@@ -93,7 +93,7 @@ export function NotesAndMaterialsScreen({
             materials.
           </p>
           <Link
-            to="/courses"
+            to="/student/courses"
             className="mt-4 inline-flex min-h-[44px] items-center rounded-xl bg-[var(--sn-primary)] px-5 text-sm font-bold text-white"
           >
             Back to My Courses
@@ -112,7 +112,7 @@ export function NotesAndMaterialsScreen({
       {courseScoped && (
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Link
-            to="/course"
+            to="/student/course"
             className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--sn-primary)] hover:underline"
           >
             <ArrowLeft className="h-4 w-4" />
@@ -120,14 +120,14 @@ export function NotesAndMaterialsScreen({
           </Link>
           <div className="flex gap-2">
             <Link
-              to="/courses/$courseId/qa"
+              to="/student/courses/$courseId/qa"
               params={{ courseId: courseId ?? "" }}
               className="rounded-xl border border-[var(--sn-border)] bg-white px-3 py-1.5 text-xs font-bold text-[var(--sn-primary)]"
             >
               {copy.courseQa}
             </Link>
             <Link
-              to="/lesson"
+              to="/student/lesson"
               className="rounded-xl bg-[var(--sn-primary)] px-3 py-1.5 text-xs font-bold text-white"
             >
               {copy.openVideoLesson}

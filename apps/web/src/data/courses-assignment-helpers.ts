@@ -33,7 +33,20 @@ export function isAssignmentOverdue(
   nowMs = Date.now(),
 ) {
   if (!dueAt) return false;
-  return new Date(dueAt).getTime() < nowMs;
+  const trimmed = dueAt.trim();
+  const dateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmed);
+  const dueEndMs = dateOnly
+    ? new Date(
+        Number(dateOnly[1]),
+        Number(dateOnly[2]) - 1,
+        Number(dateOnly[3]),
+        23,
+        59,
+        59,
+        999,
+      ).getTime()
+    : Date.parse(trimmed);
+  return Number.isFinite(dueEndMs) && nowMs > dueEndMs;
 }
 
 export function assignmentStatusForStudent(

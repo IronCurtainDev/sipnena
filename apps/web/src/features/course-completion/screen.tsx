@@ -64,19 +64,20 @@ export function CourseCompletionScreen() {
 
   const handleNavTab = (tab: string) => {
     setActiveNav(tab);
-    if (tab === "home") void navigate({ to: "/home" });
+    if (tab === "home") void navigate({ to: "/student" });
     else if (tab === "courses" || tab === "saved")
-      void navigate({ to: "/courses" });
-    else if (tab === "me" || tab === "profile") void navigate({ to: "/me" });
+      void navigate({ to: "/student/courses" });
+    else if (tab === "me" || tab === "profile")
+      void navigate({ to: "/student/me" });
     else showToast(tab.toUpperCase());
   };
 
   const handleBack = () => {
-    void navigate({ to: "/course" });
+    void navigate({ to: "/student/course" });
   };
 
   const handleFindNextCourse = () => {
-    void navigate({ to: "/courses" });
+    void navigate({ to: "/student/courses" });
   };
 
   return (

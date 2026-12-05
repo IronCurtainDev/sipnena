@@ -122,7 +122,7 @@ export function RecordingCards({
           </div>
           <div className="mt-4 border-t border-slate-100 pt-3">
             <Link
-              to="/live"
+              to="/student/live"
               className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--sn-primary)] px-4 py-2 text-xs font-bold text-white"
             >
               <Play className="h-3.5 w-3.5 fill-current" />

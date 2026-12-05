@@ -32,6 +32,21 @@ export const LoginParentPage = lazyRouteComponent(
   "LoginParentPage",
 );
 
+export const LoginTeacherPage = lazyRouteComponent(
+  () => import("./routes/login"),
+  "LoginTeacherPage",
+);
+
+export const LoginAdminPage = lazyRouteComponent(
+  () => import("./routes/login"),
+  "LoginAdminPage",
+);
+
+export const GoogleCompletePage = lazyRouteComponent(
+  () => import("./routes/login"),
+  "GoogleCompletePage",
+);
+
 export const SignupPage = lazyRouteComponent(
   () => import("./routes/login"),
   "SignupPage",

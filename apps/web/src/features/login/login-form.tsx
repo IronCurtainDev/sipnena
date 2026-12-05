@@ -1,263 +1,135 @@
-import { useState, type FormEvent } from "react";
-import { Link, useNavigate } from "@tanstack/react-router";
-import {
-  AlertCircle,
-  ArrowRight,
-  Eye,
-  EyeOff,
-  ShieldCheck,
-} from "lucide-react";
+import { useState } from "react";
+import { ShieldCheck } from "lucide-react";
+import { GoogleIcon } from "@/components/ui/google-icon";
 import { useAction } from "@/hooks/use-action";
-import { authClient, checkAuth } from "@/lib/auth/client";
+import { useAppConfig } from "@/lib/api/config";
 import { safeRedirect, searchParam } from "@/lib/auth/redirect";
+import { readGoogleAuthError, startGoogleAuth } from "./google-auth";
 import type { LoginStrings } from "./strings";
-import { LoginGoogleDivider } from "./login-google-divider";
-import { runEmailLogin } from "./login-submit";
-import { TestTeacherHint } from "./test-teacher-hint";
 
 interface Props {
   t: LoginStrings;
+  role?: "student" | "teacher";
   onCreateAccountClick: () => void;
 }
 
-export function LoginForm({ t, onCreateAccountClick }: Props) {
-  const navigate = useNavigate();
+export function LoginForm({
+  t,
+  role = "student",
+  onCreateAccountClick,
+}: Props) {
   const action = useAction();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
+  const config = useAppConfig();
   const [statusMsg, setStatusMsg] = useState<{
     type: "info" | "warning" | "success";
     text: string;
-  } | null>(null);
+  } | null>(() => {
+    const initialError = readGoogleAuthError();
+    return initialError ? { type: "warning", text: initialError } : null;
+  });
 
   const rawRedirect = searchParam("redirect");
   const explicitRedirect = rawRedirect ? safeRedirect(rawRedirect, "") : "";
-  const destination = safeRedirect(rawRedirect);
-  const callbackURL = `${window.location.origin}${destination}`;
-
-  const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
-  const showEmailWarning = email.trim().length > 0 && !isEmailValid;
-
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    if (!email.trim() || !isEmailValid) {
-      setStatusMsg({ type: "warning", text: t.emailInvalidErr });
-      return;
-    }
-    if (!password) {
-      setStatusMsg({ type: "warning", text: t.passwordEmptyErr });
-      return;
-    }
-
-    void action.run(async () => {
-      try {
-        await runEmailLogin({
-          email,
-          password,
-          explicitRedirect,
-          destination,
-          callbackURL,
-          successMessage: t.loginSuccessMsg,
-          navigate,
-          onStatus: setStatusMsg,
-        });
-      } catch (err: unknown) {
-        const error = err as Error;
-        setStatusMsg({
-          type: "warning",
-          text: error.message || t.passwordEmptyErr,
-        });
-      }
-    });
-  };
+  const googleUnavailable =
+    config.data !== undefined && !config.data.googleEnabled;
 
   const handleGoogle = () => {
+    setStatusMsg({ type: "info", text: t.googleStatusMsg });
     void action.run(async () => {
-      setStatusMsg({ type: "info", text: t.googleStatusMsg });
-      checkAuth(
-        await authClient.signIn.social({
-          provider: "google",
-          callbackURL,
-          errorCallbackURL: `${window.location.origin}/login`,
-        }),
-      );
+      try {
+        await startGoogleAuth({
+          role,
+          mode: "login",
+          next: explicitRedirect || undefined,
+          errorPath: role === "teacher" ? "/login/teacher" : "/login/student",
+        });
+      } catch (err: unknown) {
+        setStatusMsg({
+          type: "warning",
+          text:
+            err instanceof Error
+              ? err.message
+              : "Google sign-in is not available right now.",
+        });
+      }
     });
   };
 
   return (
     <section
       aria-labelledby="login-heading"
-      data-testid="sipnena-login-form"
-      className="md:col-span-7 px-5 sm:px-8 lg:px-10 py-6 sm:py-8 animate-lang-switch flex flex-col justify-between"
+      data-testid={
+        role === "teacher" ? "teacher-login-form" : "sipnena-login-form"
+      }
+      className="flex flex-col justify-between px-5 py-6 animate-lang-switch sm:px-8 sm:py-8 md:col-span-7 lg:px-10"
     >
-      <div>
+      <div className="space-y-5">
         <div className="space-y-1">
           <h1
             id="login-heading"
             data-testid="login-heading"
-            className="text-[26px] sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-tight"
+            className="text-[26px] font-extrabold leading-tight tracking-tight text-slate-900 sm:text-3xl"
           >
             {t.formTitle}
           </h1>
-          <p className="text-sm sm:text-base text-slate-600 mt-1">
+          <p className="mt-1 text-sm text-slate-600 sm:text-base">
             {t.formSubtitle}
           </p>
         </div>
 
-        <LoginGoogleDivider
-          googleLabel={t.googleBtn}
-          dividerLabel={t.dividerText}
-          onGoogleClick={handleGoogle}
-        />
+        <button
+          type="button"
+          data-testid="google-login-submit"
+          disabled={action.pending}
+          onClick={handleGoogle}
+          className="flex min-h-[52px] w-full items-center justify-center gap-3 rounded-xl border border-slate-300 bg-white px-5 text-sm font-bold text-slate-900 shadow-xs transition-colors hover:border-[var(--sn-primary)] hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] focus-visible:ring-offset-2 disabled:opacity-50 sm:text-base"
+        >
+          <GoogleIcon />
+          <span>{t.googleBtn}</span>
+        </button>
 
-        <form onSubmit={handleSubmit} noValidate className="space-y-4">
-          <div>
-            <label
-              htmlFor="login-email"
-              className="block mb-1.5 text-sm font-semibold text-slate-900"
-            >
-              {t.emailLabel}
-            </label>
-            <div className="relative">
-              <input
-                id="login-email"
-                name="email"
-                type="email"
-                autoComplete="email"
-                data-testid="login-email"
-                value={email}
-                onChange={(e) => {
-                  setEmail(e.target.value);
-                  if (statusMsg) setStatusMsg(null);
-                }}
-                aria-invalid={showEmailWarning}
-                placeholder={t.emailPlaceholder}
-                className={`w-full min-h-[46px] pl-3.5 pr-10 rounded-xl text-sm sm:text-base text-slate-900 placeholder:text-slate-400 border focus:outline-none focus:ring-2 transition-colors ${
-                  showEmailWarning
-                    ? "bg-amber-50 border-amber-400 text-amber-900"
-                    : "bg-slate-100 border-transparent focus:border-[var(--sn-primary)] focus:bg-white"
-                }`}
-              />
-              {showEmailWarning && (
-                <AlertCircle
-                  className="w-4 h-4 text-amber-600 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"
-                  aria-hidden="true"
-                />
-              )}
-            </div>
-            {showEmailWarning ? (
-              <p
-                role="alert"
-                className="mt-1.5 text-xs text-amber-700 font-medium"
-              >
-                {t.emailInvalidErr}
-              </p>
-            ) : null}
-          </div>
-
-          <div>
-            <div className="flex items-center justify-between mb-1.5">
-              <label
-                htmlFor="login-password"
-                className="text-sm font-semibold text-slate-900"
-              >
-                {t.passwordLabel}
-              </label>
-              <Link
-                to="/forgot-password"
-                className="text-xs font-semibold text-[var(--sn-primary)] hover:underline"
-              >
-                {t.forgotPasswordBtn}
-              </Link>
-            </div>
-            <div className="relative">
-              <input
-                id="login-password"
-                name="password"
-                type={showPassword ? "text" : "password"}
-                autoComplete="current-password"
-                data-testid="login-password"
-                value={password}
-                onChange={(e) => {
-                  setPassword(e.target.value);
-                  if (statusMsg) setStatusMsg(null);
-                }}
-                placeholder={t.passwordPlaceholder}
-                className="w-full min-h-[46px] pl-3.5 pr-11 rounded-xl text-sm sm:text-base text-slate-900 placeholder:text-slate-400 bg-slate-100 border border-transparent focus:border-[var(--sn-primary)] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--sn-primary)]/20 transition-colors"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword((prev) => !prev)}
-                aria-label={
-                  showPassword ? t.hidePasswordAria : t.showPasswordAria
-                }
-                className="w-10 h-10 rounded-xl flex items-center justify-center text-slate-500 hover:text-slate-800 absolute right-0.5 top-1/2 -translate-y-1/2 focus:outline-none"
-              >
-                {showPassword ? (
-                  <EyeOff className="w-4 h-4" />
-                ) : (
-                  <Eye className="w-4 h-4" />
-                )}
-              </button>
-            </div>
-          </div>
-
-          <div className="rounded-xl p-3 flex items-center gap-2.5 bg-[var(--sn-olive)]/60 border border-[var(--sn-border)]">
-            <ShieldCheck className="w-4 h-4 text-[var(--sn-primary)] shrink-0" />
-            <p className="text-xs text-slate-700 leading-snug">
-              {t.safetyBannerText}
-            </p>
-          </div>
-
-          {statusMsg && (
-            <div
-              role="status"
-              aria-live="polite"
-              className={`rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-medium border ${
-                statusMsg.type === "success"
-                  ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-                  : statusMsg.type === "warning"
-                    ? "bg-amber-50 border-amber-200 text-amber-800"
-                    : "bg-[var(--sn-olive)] border-[var(--sn-border)] text-[var(--sn-text-main)]"
-              }`}
-            >
-              {statusMsg.text}
-            </div>
-          )}
-
-          <TestTeacherHint
-            onFill={() => {
-              setEmail("teacher@sipnena.test");
-              setPassword("password123");
-              if (statusMsg) setStatusMsg(null);
-            }}
-            onFillStudent={() => {
-              setEmail("student@sipnena.test");
-              setPassword("password123");
-              if (statusMsg) setStatusMsg(null);
-            }}
-          />
-
-          <button
-            type="submit"
-            data-testid="login-submit"
-            disabled={action.pending}
-            className="w-full min-h-[48px] px-6 rounded-xl text-base font-semibold text-white inline-flex items-center justify-center gap-2 bg-[var(--sn-primary)] hover:bg-[var(--sn-primary-hover)] transition-colors shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] disabled:opacity-50"
+        {googleUnavailable ? (
+          <p
+            role="note"
+            className="rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs font-medium text-amber-900"
           >
-            <span>{t.submitBtn}</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </button>
-        </form>
+            Google sign-in is not configured on this server yet. Configure{" "}
+            <code>GOOGLE_CLIENT_ID</code> and <code>GOOGLE_CLIENT_SECRET</code>{" "}
+            to enable Google authentication.
+          </p>
+        ) : null}
+
+        <div className="flex items-start gap-2.5 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-olive)]/60 p-3.5">
+          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--sn-primary)]" />
+          <p className="text-xs leading-relaxed text-slate-700 sm:text-sm">
+            {t.safetyBannerText}
+          </p>
+        </div>
+
+        {statusMsg ? (
+          <div
+            role="status"
+            aria-live="polite"
+            className={`rounded-xl border px-3.5 py-2.5 text-xs font-medium sm:text-sm ${
+              statusMsg.type === "success"
+                ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                : statusMsg.type === "warning"
+                  ? "border-amber-200 bg-amber-50 text-amber-800"
+                  : "border-[var(--sn-border)] bg-[var(--sn-olive)] text-[var(--sn-text-main)]"
+            }`}
+          >
+            {statusMsg.text}
+          </div>
+        ) : null}
       </div>
 
-      <div className="mt-6 pt-4 border-t border-slate-100 text-center">
-        <p className="text-xs sm:text-sm text-slate-600">
+      <div className="mt-6 border-t border-slate-100 pt-4 text-center">
+        <p className="text-xs text-slate-600 sm:text-sm">
           {t.noAccountPrompt}{" "}
           <button
             type="button"
             onClick={onCreateAccountClick}
-            className="font-semibold text-[var(--sn-primary)] hover:underline focus:outline-none rounded px-1 py-0.5"
+            className="rounded px-1 py-0.5 font-semibold text-[var(--sn-primary)] hover:underline focus:outline-none"
           >
             {t.createAccountLink}
           </button>

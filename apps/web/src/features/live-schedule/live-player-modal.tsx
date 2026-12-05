@@ -47,7 +47,7 @@ export function LivePlayerModal({
           </p>
           <div className="mt-4 flex gap-2">
             <Link
-              to="/doubts"
+              to="/student/doubts"
               className="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white"
             >
               {copy.askDoubtLiveBtn}

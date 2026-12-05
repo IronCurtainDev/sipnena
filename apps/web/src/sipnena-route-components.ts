@@ -60,6 +60,21 @@ export const ParentLinkRequestPage = lazyRouteComponent(
   "ParentLinkRequestPage",
 );
 
+export const ParentProgressPage = lazyRouteComponent(
+  () => import("./routes/portals"),
+  "ParentProgressPage",
+);
+
+export const ParentIssuesPage = lazyRouteComponent(
+  () => import("./routes/portals"),
+  "ParentIssuesPage",
+);
+
+export const ParentSchedulePage = lazyRouteComponent(
+  () => import("./routes/portals"),
+  "ParentSchedulePage",
+);
+
 export const AdminParentLinksPage = lazyRouteComponent(
   () => import("./routes/portals"),
   "AdminParentLinksPage",
@@ -163,6 +178,16 @@ export const AiyoQuizHostPage = lazyRouteComponent(
 export const AdminTeachersPage = lazyRouteComponent(
   () => import("./routes/portals"),
   "AdminTeachersPage",
+);
+
+export const AdminTeacherNewPage = lazyRouteComponent(
+  () => import("./routes/portals"),
+  "AdminTeacherNewPage",
+);
+
+export const AdminTeacherEditPage = lazyRouteComponent(
+  () => import("./routes/portals"),
+  "AdminTeacherEditPage",
 );
 
 export const StudentTeachersPage = lazyRouteComponent(

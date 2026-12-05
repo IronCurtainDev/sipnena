@@ -73,7 +73,7 @@ export function createAiyoquizRoutes(
     }),
     createRoute({
       getParentRoute: () => rootRoute,
-      path: "/aiyoquiz/join",
+      path: "/student/aiyoquiz/join",
       validateSearch: (search: Record<string, unknown>): { code?: string } => ({
         code:
           typeof search.code === "string"
@@ -84,8 +84,38 @@ export function createAiyoquizRoutes(
     }),
     createRoute({
       getParentRoute: () => rootRoute,
-      path: "/aiyoquiz/play/$joinCode",
+      path: "/student/aiyoquiz/play/$joinCode",
       component: Pages.AiyoQuizPlayPage,
+    }),
+    createRoute({
+      getParentRoute: () => rootRoute,
+      path: "/aiyoquiz/join",
+      validateSearch: (search: Record<string, unknown>): { code?: string } => ({
+        code:
+          typeof search.code === "string"
+            ? search.code.slice(0, 6).toUpperCase()
+            : undefined,
+      }),
+      beforeLoad: ({ search }) => {
+        throw redirect({
+          to: "/student/aiyoquiz/join",
+          search,
+          replace: true,
+        });
+      },
+      component: () => null,
+    }),
+    createRoute({
+      getParentRoute: () => rootRoute,
+      path: "/aiyoquiz/play/$joinCode",
+      beforeLoad: ({ params }) => {
+        throw redirect({
+          to: "/student/aiyoquiz/play/$joinCode",
+          params,
+          replace: true,
+        });
+      },
+      component: () => null,
     }),
   ];
 }

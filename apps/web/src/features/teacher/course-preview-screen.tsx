@@ -1,17 +1,19 @@
 import { useState } from "react";
-import { Link, useParams } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { ArrowLeft, Monitor, Smartphone } from "lucide-react";
 import { SipNenaCourseDetailScreen } from "@/features/course-detail/screen";
 import { SipNenaVideoLessonScreen } from "@/features/video-lesson/screen";
+import { useOptionalRouteParam } from "@/lib/route-params";
 import { BUILDER_EXTRA_COPY } from "./course-builder-strings";
 
 export function TeacherCoursePreviewScreen() {
-  const { courseId } = useParams({
-    from: "/teacher/courses/$courseId/preview",
-  });
+  const courseId = useOptionalRouteParam("courseId") ?? "";
   const extra = BUILDER_EXTRA_COPY;
   const [includeDrafts, setIncludeDrafts] = useState(true);
   const [viewMode, setViewMode] = useState<"lesson" | "course">("lesson");
+  const [previewLessonId, setPreviewLessonId] = useState<string | undefined>(
+    undefined,
+  );
   const [viewport, setViewport] = useState<"desktop" | "phone">("desktop");
 
   return (
@@ -114,10 +116,15 @@ export function TeacherCoursePreviewScreen() {
             courseIdOverride={courseId}
             includeDrafts={includeDrafts}
             teacherPreview
+            onPreviewLesson={(lessonId) => {
+              setPreviewLessonId(lessonId);
+              setViewMode("lesson");
+            }}
           />
         ) : (
           <SipNenaVideoLessonScreen
             courseIdOverride={courseId}
+            initialLessonId={previewLessonId}
             includeDrafts={includeDrafts}
             teacherPreview
           />

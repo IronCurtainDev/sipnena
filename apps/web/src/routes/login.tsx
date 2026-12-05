@@ -1,4 +1,6 @@
 import { CreateAccountRoleChooseScreen } from "@/features/create-account/role-choose-screen";
+import { AdminLoginScreen } from "@/features/login/admin-login-screen";
+import { GoogleCompleteScreen } from "@/features/login/google-complete-screen";
 import { SipNenaLoginScreen } from "@/features/login/screen";
 import { ParentLoginScreen } from "@/features/login/parent-login-screen";
 import { SipNenaSignupScreen } from "@/features/signup/screen";
@@ -13,6 +15,18 @@ export function LoginStudentPage() {
 
 export function LoginParentPage() {
   return <ParentLoginScreen />;
+}
+
+export function LoginTeacherPage() {
+  return <SipNenaLoginScreen role="teacher" />;
+}
+
+export function LoginAdminPage() {
+  return <AdminLoginScreen />;
+}
+
+export function GoogleCompletePage() {
+  return <GoogleCompleteScreen />;
 }
 
 export function SignupPage() {

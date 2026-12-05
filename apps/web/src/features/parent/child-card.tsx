@@ -9,6 +9,7 @@ interface ChildCardProps {
   child: StudentAccount;
   relationship: GuardianRelationship;
   stats: ParentChildStats;
+  coGuardianCount?: number;
   copy: ParentCopy;
 }
 
@@ -16,6 +17,7 @@ export function ParentChildCard({
   child,
   relationship,
   stats,
+  coGuardianCount = 0,
   copy,
 }: ChildCardProps) {
   return (
@@ -40,9 +42,20 @@ export function ParentChildCard({
               {" · "}
               {formatMedium("en", child.medium)}
             </p>
-            <span className="inline-flex items-center rounded-full bg-[var(--sn-olive)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[var(--sn-primary)]">
+            <span className="inline-flex items-center rounded-full bg-[var(--sn-olive)] px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-[var(--sn-primary)]">
               {copy.relationship[relationship]}
             </span>
+            {stats.overdueCount > 0 ? (
+              <span className="inline-flex items-center rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-bold text-rose-900">
+                {stats.overdueCount} overdue
+              </span>
+            ) : null}
+            {coGuardianCount > 0 ? (
+              <span className="inline-flex items-center rounded-full bg-[var(--sn-surface-muted)] px-2.5 py-0.5 text-xs font-bold text-[var(--sn-text-secondary)]">
+                +{coGuardianCount}{" "}
+                {coGuardianCount === 1 ? "other guardian" : "other guardians"}
+              </span>
+            ) : null}
           </div>
         </div>
       </div>

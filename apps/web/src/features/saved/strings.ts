@@ -37,7 +37,7 @@ export const BOOKMARKABLE_CATALOG: SavedCatalogItem[] = [
     kindKey: "lesson",
     type: "Lesson",
     title: "Lesson 4: Mirrors & Image Formation (Unit 7)",
-    to: "/lesson",
+    to: "/student/lesson",
   },
   {
     id: "note-light-short",
@@ -45,7 +45,7 @@ export const BOOKMARKABLE_CATALOG: SavedCatalogItem[] = [
     kindKey: "note",
     type: "Short Note",
     title: "O/L Science — Electricity & Ohm's Law One-Page Note",
-    to: "/notes",
+    to: "/student/notes",
   },
   {
     id: "pp-2023-sci-mcq-12",
@@ -53,7 +53,7 @@ export const BOOKMARKABLE_CATALOG: SavedCatalogItem[] = [
     kindKey: "paper",
     type: "Past Paper Question",
     title: "2024 O/L Science MCQ #1 — Concave vs Convex Lens Image",
-    to: "/past-papers",
+    to: "/student/past-papers",
   },
   {
     id: "note-algebra-formula",
@@ -61,7 +61,7 @@ export const BOOKMARKABLE_CATALOG: SavedCatalogItem[] = [
     kindKey: "note",
     type: "Short Note",
     title: "G.C.E. O/L Mathematics Master Formula Sheet (All 3 Terms)",
-    to: "/notes",
+    to: "/student/notes",
   },
   {
     id: "ol-2024-science-p1",
@@ -69,7 +69,7 @@ export const BOOKMARKABLE_CATALOG: SavedCatalogItem[] = [
     kindKey: "paper",
     type: "Past Paper Question",
     title: "G.C.E. O/L Science — 2024 Part I Paper",
-    to: "/past-papers",
+    to: "/student/past-papers",
   },
   {
     id: "ol-2023-maths-p2",
@@ -77,6 +77,6 @@ export const BOOKMARKABLE_CATALOG: SavedCatalogItem[] = [
     kindKey: "paper",
     type: "Past Paper Question",
     title: "G.C.E. O/L Mathematics — 2023 Part II",
-    to: "/past-papers",
+    to: "/student/past-papers",
   },
 ];

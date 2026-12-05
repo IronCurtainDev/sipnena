@@ -1,3 +1,4 @@
+import { TeacherAvatarBadge } from "@/components/ui/teacher-avatar-badge";
 import type { TeacherAccount } from "@/data/courses";
 import { formatSubject } from "@/lib/i18n-common";
 import type { StudentTeachersCopy } from "./strings";
@@ -20,12 +21,12 @@ export function TeacherDrawerProfile({
         {copy.profileHeading}
       </p>
       <div className="mt-3 flex items-start gap-3">
-        <span
-          aria-hidden="true"
-          className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[var(--sn-sage)] text-lg font-extrabold text-[var(--sn-primary)]"
-        >
-          {teacher.avatarInitials}
-        </span>
+        <TeacherAvatarBadge
+          name={teacher.name}
+          avatarInitials={teacher.avatarInitials}
+          avatarUrl={teacher.avatarUrl}
+          className="h-16 w-16 bg-[var(--sn-sage)] text-lg font-extrabold text-[var(--sn-primary)]"
+        />
         <div className="min-w-0">
           <h2
             id="student-teacher-drawer-title"

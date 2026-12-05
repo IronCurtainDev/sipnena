@@ -1,9 +1,9 @@
 import {
+  AlertTriangle,
   BarChart3,
   Calendar,
   ClipboardList,
   GraduationCap,
-  HelpCircle,
   LayoutDashboard,
   MessageCircleQuestion,
   Library,
@@ -29,19 +29,19 @@ export const MOBILE_TABS_BY_ROLE: Record<DemoRole, PortalNavLink[]> = {
       label: "Children",
     },
     {
-      to: "/progress",
+      to: "/parent/progress",
       icon: BarChart3,
       label: "Progress",
     },
     {
-      to: "/schedule",
-      icon: Calendar,
-      label: "Schedule",
+      to: "/parent/issues",
+      icon: AlertTriangle,
+      label: "Issues",
     },
     {
-      to: "/help",
-      icon: HelpCircle,
-      label: "Help",
+      to: "/parent/schedule",
+      icon: Calendar,
+      label: "Schedule",
     },
   ],
   teacher: [

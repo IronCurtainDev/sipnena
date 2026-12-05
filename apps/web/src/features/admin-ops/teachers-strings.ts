@@ -28,13 +28,21 @@ export interface AdminTeachersCopy {
   enableBtn: string;
   dialogCreateTitle: string;
   dialogEditTitle: string;
+  backToTeachers: string;
+  notFoundTitle: string;
+  notFoundDesc: string;
+  photoLabel: string;
+  photoHint: string;
+  photoChangeBtn: string;
+  photoRemoveBtn: string;
+  photoError: string;
   nameLabel: string;
   emailLabel: string;
-  passwordLabel: string;
-  passwordHint: string;
-  passwordEditHint: string;
+  emailHint: string;
   subjectsLabel: string;
   subjectsHint: string;
+  subjectsCustomPlaceholder: string;
+  subjectsAddBtn: string;
   bioLabel: string;
   phoneLabel: string;
   initialsLabel: string;
@@ -54,7 +62,7 @@ export interface AdminTeachersCopy {
 export const ADMIN_TEACHERS_COPY: AdminTeachersCopy = {
   pageTitle: "Teachers",
   heading: "Teacher registry",
-  sub: "Create teacher accounts with email and password. Teachers sign in on the login page to create courses.",
+  sub: "Register teacher accounts with their Google email address. Teachers sign in with Google using the exact same email.",
   createBtn: "Add teacher",
   emptyTitle: "No teachers yet",
   emptyDesc: "Add a teacher so they can create courses for students.",
@@ -81,13 +89,22 @@ export const ADMIN_TEACHERS_COPY: AdminTeachersCopy = {
   enableBtn: "Enable",
   dialogCreateTitle: "Add teacher",
   dialogEditTitle: "Edit teacher",
+  backToTeachers: "Back to teachers",
+  notFoundTitle: "Teacher not found",
+  notFoundDesc: "This teacher account may have been removed.",
+  photoLabel: "Profile photo",
+  photoHint: "Upload a JPG or PNG photo (optional)",
+  photoChangeBtn: "Change photo",
+  photoRemoveBtn: "Remove photo",
+  photoError: "Please choose a valid image file.",
   nameLabel: "Full name",
-  emailLabel: "Email",
-  passwordLabel: "Password",
-  passwordHint: "At least 8 characters. Teacher uses this on /login.",
-  passwordEditHint: "Leave blank to keep the current password.",
+  emailLabel: "Google email",
+  emailHint:
+    "Teacher signs in at /login/teacher with Google using this exact email.",
   subjectsLabel: "Subjects",
-  subjectsHint: "Comma-separated, e.g. Science, Mathematics",
+  subjectsHint: "Select all subjects this teacher teaches.",
+  subjectsCustomPlaceholder: "Other subject (e.g. Accounting)",
+  subjectsAddBtn: "Add",
   bioLabel: "Bio",
   phoneLabel: "Phone",
   initialsLabel: "Initials",

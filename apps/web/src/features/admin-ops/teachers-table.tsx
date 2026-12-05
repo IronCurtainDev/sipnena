@@ -1,4 +1,6 @@
+import { Link } from "@tanstack/react-router";
 import { Ban, Check, Pencil, Phone } from "lucide-react";
+import { TeacherAvatarBadge } from "@/components/ui/teacher-avatar-badge";
 import type { TeacherAccount } from "@/data/courses";
 import type { AdminTeachersCopy } from "./teachers-strings";
 
@@ -57,25 +59,24 @@ function StatusBadge({
 function TeacherActions({
   copy,
   teacher,
-  onEdit,
   onToggleStatus,
 }: {
   copy: AdminTeachersCopy;
   teacher: TeacherAccount;
-  onEdit: (teacher: TeacherAccount) => void;
   onToggleStatus: (teacher: TeacherAccount) => void;
 }) {
   const active = teacher.status === "active";
   return (
     <div className="flex flex-wrap gap-1.5">
-      <button
-        type="button"
-        onClick={() => onEdit(teacher)}
+      <Link
+        to="/admin/teachers/$teacherId/edit"
+        params={{ teacherId: teacher.id }}
+        data-testid={`admin-edit-teacher-${teacher.id}`}
         className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[var(--sn-border)] px-3 text-xs font-bold text-[var(--sn-text-main)] hover:bg-[var(--sn-cream)]"
       >
         <Pencil className="h-3.5 w-3.5" />
         {copy.editBtn}
-      </button>
+      </Link>
       <button
         type="button"
         onClick={() => onToggleStatus(teacher)}
@@ -100,13 +101,11 @@ export function TeachersTable({
   copy,
   teachers,
   courseCounts,
-  onEdit,
   onToggleStatus,
 }: {
   copy: AdminTeachersCopy;
   teachers: TeacherAccount[];
   courseCounts: Map<string, number>;
-  onEdit: (teacher: TeacherAccount) => void;
   onToggleStatus: (teacher: TeacherAccount) => void;
 }) {
   return (
@@ -119,9 +118,11 @@ export function TeachersTable({
             className="space-y-3 p-4"
           >
             <div className="flex items-start gap-3">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#0B3B3C] text-xs font-extrabold text-amber-300">
-                {teacher.avatarInitials}
-              </span>
+              <TeacherAvatarBadge
+                name={teacher.name}
+                avatarInitials={teacher.avatarInitials}
+                avatarUrl={teacher.avatarUrl}
+              />
               <div className="min-w-0 flex-1">
                 <p className="truncate font-bold text-[var(--sn-text-main)]">
                   {teacher.name}
@@ -146,7 +147,6 @@ export function TeachersTable({
               <TeacherActions
                 copy={copy}
                 teacher={teacher}
-                onEdit={onEdit}
                 onToggleStatus={onToggleStatus}
               />
             </div>
@@ -176,9 +176,11 @@ export function TeachersTable({
               >
                 <td className="px-4 py-3">
                   <div className="flex items-start gap-3">
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#0B3B3C] text-xs font-extrabold text-amber-300">
-                      {teacher.avatarInitials}
-                    </span>
+                    <TeacherAvatarBadge
+                      name={teacher.name}
+                      avatarInitials={teacher.avatarInitials}
+                      avatarUrl={teacher.avatarUrl}
+                    />
                     <div className="min-w-0">
                       <p className="truncate font-bold text-[var(--sn-text-main)]">
                         {teacher.name}
@@ -212,7 +214,6 @@ export function TeachersTable({
                     <TeacherActions
                       copy={copy}
                       teacher={teacher}
-                      onEdit={onEdit}
                       onToggleStatus={onToggleStatus}
                     />
                   </div>

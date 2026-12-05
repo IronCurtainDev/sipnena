@@ -1,9 +1,8 @@
 import { ArrowLeft, User } from "lucide-react";
-import { PrototypeRoleSwitcher } from "@/features/portal-shell/role-switcher";
 import type { CourseDetailStrings } from "./strings.types";
 
 interface CourseDetailTopBarProps {
-  onProfileClick: () => void;
+  onProfileClick?: () => void;
   onBack?: () => void;
   t: CourseDetailStrings;
 }
@@ -34,14 +33,16 @@ export function CourseDetailTopBar({
         </div>
 
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={onProfileClick}
-            aria-label={t.profileAria}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--sn-primary)] text-white shadow-xs transition hover:bg-[var(--sn-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] focus-visible:ring-offset-2"
-          >
-            <User className="h-5 w-5" aria-hidden="true" />
-          </button>
+          {onProfileClick ? (
+            <button
+              type="button"
+              onClick={onProfileClick}
+              aria-label={t.profileAria}
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--sn-primary)] text-white shadow-xs transition hover:bg-[var(--sn-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] focus-visible:ring-offset-2"
+            >
+              <User className="h-5 w-5" aria-hidden="true" />
+            </button>
+          ) : null}
         </div>
       </header>
 
@@ -51,18 +52,19 @@ export function CourseDetailTopBar({
           <div className="hidden xl:inline-flex items-center rounded-full bg-[var(--sn-surface-muted)] px-3.5 py-1.5 text-sm font-semibold text-[var(--sn-text-secondary)]">
             {t.topContextPill}
           </div>
-          <PrototypeRoleSwitcher activeRoleOverride="student" />
         </div>
 
         <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={onProfileClick}
-            aria-label={t.profileAria}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--sn-primary)] text-white shadow-xs transition hover:bg-[var(--sn-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] focus-visible:ring-offset-2"
-          >
-            <User className="h-5 w-5" aria-hidden="true" />
-          </button>
+          {onProfileClick ? (
+            <button
+              type="button"
+              onClick={onProfileClick}
+              aria-label={t.profileAria}
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--sn-primary)] text-white shadow-xs transition hover:bg-[var(--sn-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] focus-visible:ring-offset-2"
+            >
+              <User className="h-5 w-5" aria-hidden="true" />
+            </button>
+          ) : null}
         </div>
       </header>
     </>

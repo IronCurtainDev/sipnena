@@ -51,7 +51,7 @@ async function requireTeacherSession({
     });
   }
   if (!hasRole(data.user.role, "teacher", "admin")) {
-    throw redirect({ to: "/courses", replace: true });
+    throw redirect({ to: "/student/courses", replace: true });
   }
 }
 
@@ -178,6 +178,30 @@ const loginStudentRoute = createRoute({
   }),
 });
 
+const loginTeacherRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/login/teacher",
+  component: Pages.LoginTeacherPage,
+  validateSearch: (search: Record<string, unknown>): { redirect?: string } => ({
+    redirect:
+      typeof search.redirect === "string"
+        ? safeRedirect(search.redirect)
+        : undefined,
+  }),
+});
+
+const loginAdminRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/login/admin",
+  component: Pages.LoginAdminPage,
+  validateSearch: (search: Record<string, unknown>): { redirect?: string } => ({
+    redirect:
+      typeof search.redirect === "string"
+        ? safeRedirect(search.redirect)
+        : undefined,
+  }),
+});
+
 const routeTree = rootRoute.addChildren([
   publicPage("/", Pages.HomePage),
   publicPage("/landing", Pages.LandingPage),
@@ -198,7 +222,10 @@ const routeTree = rootRoute.addChildren([
   ...createAiyoquizRoutes(rootRoute, requireSession),
   loginRoute,
   loginStudentRoute,
+  loginTeacherRoute,
+  loginAdminRoute,
   publicPage("/login/parent", Pages.LoginParentPage),
+  publicPage("/login/google-complete", Pages.GoogleCompletePage),
   publicPage("/signup", Pages.SignupPage),
   authLayout.addChildren([authPage("/verify-email", Pages.VerifyEmailPage)]),
   appLayout.addChildren([

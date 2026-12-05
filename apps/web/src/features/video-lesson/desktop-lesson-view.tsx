@@ -13,6 +13,7 @@ import {
   LabPanel,
 } from "./lesson-activity";
 import { LessonActionBar } from "./lesson-action-bar";
+import { LessonDeadlineBanner } from "./lesson-deadline-banner";
 import { LessonDiscussionTab } from "./lesson-discussion-tab";
 import { LessonDownloadsTab } from "./lesson-downloads-tab";
 import { LessonNotesTab } from "./lesson-notes-tab";
@@ -48,6 +49,7 @@ interface DesktopLessonViewProps {
   onToast: (msg: string) => void;
   bundle?: CourseLessonBundle;
   lessonCopy?: CourseLessonCopy;
+  teacherPreview?: boolean;
 }
 
 export function DesktopLessonView({
@@ -69,6 +71,7 @@ export function DesktopLessonView({
   onToast,
   bundle,
   lessonCopy,
+  teacherPreview = false,
 }: DesktopLessonViewProps) {
   const playlist = bundle?.playlist ?? [];
   const lessons = flatLessons(playlist);
@@ -86,7 +89,9 @@ export function DesktopLessonView({
 
   return (
     <div className="sipnena-onboarding hidden min-h-svh flex-row bg-[var(--sn-page-bg)] lg:flex">
-      <DesktopSidebar activeTab={activeNav} onTabChange={onNavTab} />
+      {!teacherPreview ? (
+        <DesktopSidebar activeTab={activeNav} onTabChange={onNavTab} />
+      ) : null}
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex h-16 shrink-0 items-center justify-between border-b border-[var(--sn-border)] bg-[var(--sn-cream)]/95 px-6 xl:px-8">
@@ -114,14 +119,16 @@ export function DesktopLessonView({
                 className={`h-4 w-4 ${isSaved ? "fill-current" : ""}`}
               />
             </button>
-            <button
-              type="button"
-              onClick={() => onNavTab("me")}
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--sn-primary)] text-[var(--sn-cream)] transition hover:bg-[var(--sn-primary-hover)]"
-              aria-label="Profile (Me)"
-            >
-              <User className="h-5 w-5" />
-            </button>
+            {!teacherPreview ? (
+              <button
+                type="button"
+                onClick={() => onNavTab("me")}
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--sn-primary)] text-[var(--sn-cream)] transition hover:bg-[var(--sn-primary-hover)]"
+                aria-label="Profile (Me)"
+              >
+                <User className="h-5 w-5" />
+              </button>
+            ) : null}
           </div>
         </header>
 
@@ -133,18 +140,30 @@ export function DesktopLessonView({
                   {lessonCopy?.emptyPlaylist}
                 </p>
               ) : isQuiz ? (
-                <CourseInlineQuiz
-                  activeLessonId={activeLessonId}
-                  authored={authored}
-                  bundle={bundle}
-                  playlist={playlist}
-                  lessonCopy={lessonCopy}
-                  onSelectLesson={onSelectLesson}
-                  onQuizCompleted={onQuizCompleted}
-                  onToast={onToast}
-                />
+                <>
+                  <LessonDeadlineBanner
+                    dueAt={authored?.dueAt}
+                    isDone={isDone}
+                  />
+                  <CourseInlineQuiz
+                    activeLessonId={activeLessonId}
+                    authored={authored}
+                    bundle={bundle}
+                    playlist={playlist}
+                    lessonCopy={lessonCopy}
+                    onSelectLesson={onSelectLesson}
+                    onQuizCompleted={onQuizCompleted}
+                    onToast={onToast}
+                  />
+                </>
               ) : (
                 <>
+                  {authored?.kind !== "assignment" ? (
+                    <LessonDeadlineBanner
+                      dueAt={authored?.dueAt}
+                      isDone={isDone}
+                    />
+                  ) : null}
                   {authored?.kind === "assignment" && authored.assignment ? (
                     <AssignmentLessonPanel
                       lessonId={activeLessonId}
@@ -153,6 +172,9 @@ export function DesktopLessonView({
                       instructions={authored.assignment.instructions}
                       dueAt={authored.assignment.dueAt}
                       maxScore={authored.assignment.maxScore}
+                      submissionMode={authored.assignment.submissionMode}
+                      attachmentName={authored.assignment.attachmentName}
+                      attachmentUrl={authored.assignment.attachmentUrl}
                       onToast={onToast}
                     />
                   ) : authored?.kind === "lab" ? (

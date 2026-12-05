@@ -49,6 +49,7 @@ export const INITIAL_COURSE_STORE: CourseStoreState = {
   assignments: [],
   submissions: [],
   announcements: [],
+  notifications: [],
   streakDays: 0,
   streakFreezeUsedThisWeek: false,
   lastStudyDate: "",

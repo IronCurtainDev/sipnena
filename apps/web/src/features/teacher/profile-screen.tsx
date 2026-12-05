@@ -33,10 +33,10 @@ export function TeacherProfileScreen() {
             {copy.noTeacherDesc}
           </p>
           <Link
-            to="/admin/teachers"
+            to="/login"
             className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-teal-700 px-4 text-sm font-bold text-white"
           >
-            Admin teachers
+            Sign in
           </Link>
         </section>
       ) : teacher.status !== "active" ? (

@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
-import { Link, Navigate, useNavigate, useParams } from "@tanstack/react-router";
+import { Link, Navigate, useNavigate } from "@tanstack/react-router";
 import { Lock } from "lucide-react";
 import {
   getCompletedLessonIds,
@@ -11,6 +11,7 @@ import {
 } from "@/data/courses";
 import { MobileBottomNav } from "@/features/home/nav-bars";
 import { useMinWidth } from "@/hooks/use-min-width";
+import { useOptionalRouteParam } from "@/lib/route-params";
 import { COURSE_LESSON_COPY } from "./course-lesson-copy";
 import { DesktopLessonView } from "./desktop-lesson-view";
 import { MobileLessonView } from "./mobile-lesson-view";
@@ -29,7 +30,7 @@ export function SipNenaVideoLessonScreen(props?: {
   teacherPreview?: boolean;
 }) {
   const navigate = useNavigate();
-  const { courseId: paramCourseId } = useParams({ strict: false });
+  const paramCourseId = useOptionalRouteParam("courseId");
   const { store } = useCoursesStore();
 
   const includeDrafts = props?.teacherPreview
@@ -88,7 +89,13 @@ export function SipNenaVideoLessonScreen(props?: {
     setTimeout(() => setToastMsg(null), 3000);
   }, []);
 
-  if (paramCourseId && !bundle) return <Navigate to="/courses" />;
+  if (paramCourseId && !bundle) {
+    return (
+      <Navigate
+        to={props?.teacherPreview ? "/teacher/courses" : "/student/courses"}
+      />
+    );
+  }
   const hasAccess =
     Boolean(props?.teacherPreview) ||
     (Boolean(resolvedCourseId) &&
@@ -105,7 +112,7 @@ export function SipNenaVideoLessonScreen(props?: {
           </p>
           <div className="flex flex-wrap justify-center gap-2 pt-2">
             <Link
-              to="/courses"
+              to="/student/courses"
               className="inline-flex min-h-[44px] items-center rounded-xl bg-[var(--sn-primary)] px-5 text-sm font-bold text-white"
             >
               Back to My Courses
@@ -125,16 +132,22 @@ export function SipNenaVideoLessonScreen(props?: {
   }
 
   const handleNavTab = (tab: string) => {
+    if (props?.teacherPreview) return;
     setActiveNav(tab);
-    if (tab === "home") void navigate({ to: "/home" });
+    if (tab === "home") void navigate({ to: "/student" });
     else if (tab === "courses" || tab === "saved")
-      void navigate({ to: "/courses" });
-    else if (tab === "me" || tab === "profile") void navigate({ to: "/me" });
+      void navigate({ to: "/student/courses" });
+    else if (tab === "me" || tab === "profile")
+      void navigate({ to: "/student/me" });
   };
 
   const handleSelectLesson = (id: string, isLocked?: boolean) => {
     if (id === "course-completed") {
-      void navigate({ to: "/course-completed" });
+      if (props?.teacherPreview) {
+        showToast("End of course reached (teacher preview).");
+        return;
+      }
+      void navigate({ to: "/student/course-completed" });
       return;
     }
     if (isLocked) {
@@ -199,7 +212,7 @@ export function SipNenaVideoLessonScreen(props?: {
       return;
     }
     void navigate({
-      to: "/courses/$courseId",
+      to: "/student/courses/$courseId",
       params: { courseId: resolvedCourseId },
     });
   };
@@ -226,6 +239,7 @@ export function SipNenaVideoLessonScreen(props?: {
           onToast={showToast}
           bundle={bundle ?? undefined}
           lessonCopy={bundle ? lessonCopy : undefined}
+          teacherPreview={Boolean(props?.teacherPreview)}
         />
       ) : (
         <>
@@ -245,8 +259,11 @@ export function SipNenaVideoLessonScreen(props?: {
             onNavTab={handleNavTab}
             onQuizCompleted={handleQuizCompleted}
             onToast={showToast}
+            teacherPreview={Boolean(props?.teacherPreview)}
           />
-          <MobileBottomNav activeTab={activeNav} onTabChange={handleNavTab} />
+          {!props?.teacherPreview ? (
+            <MobileBottomNav activeTab={activeNav} onTabChange={handleNavTab} />
+          ) : null}
         </>
       )}
 

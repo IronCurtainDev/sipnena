@@ -16,25 +16,48 @@ export interface RoleChooseStrings {
   studentSub: string;
   parentTitle: string;
   parentSub: string;
+  teacherTitle: string;
+  teacherSub: string;
+  teacherLoginOnlyNote: string;
   createAccountBtn: string;
   signInBtn: string;
+  noAccountPrompt: string;
+  createStudentOrParentLink: string;
+  teacherRegisterPrompt: string;
+  teacherSignInLink: string;
+  teacherRegisterNote: string;
+  adminSignInPrompt: string;
+  adminSignInLink: string;
 }
 
 export const ROLE_CHOOSE_STRINGS: RoleChooseStrings = {
   langSwitcherAria: "Language",
   brandSubtitle: brand.name,
-  topBadge: "Create account",
-  loginTopBadge: "Sign in",
+  topBadge: "Create account • Google only",
+  loginTopBadge: "Sign in • Google only",
   footer: "Grades 6–11 & Beyond · Sri Lanka",
   backBtn: "Back",
   title: `Who is joining ${brand.name}?`,
   loginTitle: "Who is signing in?",
-  subtitle: "Choose student or parent. You can create an account or sign in.",
-  loginSubtitle: "Choose student or parent to continue.",
+  subtitle: "Students and parents register and sign in with Google only.",
+  loginSubtitle:
+    "Choose Student, Parent, or Teacher to continue with Google sign-in.",
   studentTitle: "Student",
-  studentSub: "Learn lessons, quizzes, and courses.",
+  studentSub: "Learn lessons, quizzes, and courses with your Google account.",
   parentTitle: "Parent / Guardian",
-  parentSub: "Follow your child's progress. School links children for you.",
-  createAccountBtn: "Create account",
-  signInBtn: "Sign in",
+  parentSub:
+    "Register or sign in with Google. School links your children for you.",
+  teacherTitle: "Teacher",
+  teacherSub: "Manage courses, lessons, assignments, and live quizzes.",
+  teacherLoginOnlyNote: "Registered in Admin • Same Google email",
+  createAccountBtn: "Register with Google",
+  signInBtn: "Sign in with Google",
+  noAccountPrompt: "Don't have an account?",
+  createStudentOrParentLink: "Register as a Student or Parent",
+  teacherRegisterPrompt: "Are you a teacher?",
+  teacherSignInLink: "Sign in with Google as a Teacher",
+  teacherRegisterNote:
+    "Teachers are registered in Admin and sign in with the same Google email.",
+  adminSignInPrompt: "School administrator?",
+  adminSignInLink: "Admin sign in",
 };

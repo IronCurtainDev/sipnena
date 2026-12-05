@@ -48,7 +48,7 @@ export function SavedBookmarksScreen() {
             </p>
           </div>
           <Link
-            to="/notes"
+            to="/student/notes"
             className="rounded-xl bg-[var(--sn-olive)] px-3.5 py-2 text-xs font-bold text-[var(--sn-primary)]"
           >
             {copy.browseNotesBtn}
@@ -62,7 +62,7 @@ export function SavedBookmarksScreen() {
             {copy.emptyText}
           </p>
           <Link
-            to="/past-papers"
+            to="/student/past-papers"
             className="mt-3 inline-block rounded-xl bg-[var(--sn-primary)] px-4 py-2 text-xs font-bold text-white"
           >
             {copy.bookmarkPapersBtn}

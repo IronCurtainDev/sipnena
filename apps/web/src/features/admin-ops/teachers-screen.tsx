@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import {
   Ban,
   BookOpen,
@@ -9,20 +10,13 @@ import {
   UserPlus,
 } from "lucide-react";
 import {
-  createTeacher,
   setTeacherStatus,
-  updateTeacher,
   useCoursesStore,
   type TeacherAccount,
-  TeacherMutationError,
 } from "@/data/courses";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
-import {
-  parseSubjects,
-  TeachersDialog,
-  type TeacherFormValues,
-} from "./teachers-dialog";
+import { TEACHER_SAVED_TOAST_KEY } from "./teacher-form-screen";
 import { TeachersTable } from "./teachers-table";
 import { TeachersToolbar, type TeacherFilter } from "./teachers-toolbar";
 import { ADMIN_TEACHERS_COPY } from "./teachers-strings";
@@ -32,10 +26,16 @@ export function AdminTeachersScreen() {
   const { store } = useCoursesStore();
   const { toast, showToast } = useToastMessage();
   const copy = ADMIN_TEACHERS_COPY;
-  const [dialog, setDialog] = useState<"create" | TeacherAccount | null>(null);
-  const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<TeacherFilter>("all");
+
+  useEffect(() => {
+    const savedToast = sessionStorage.getItem(TEACHER_SAVED_TOAST_KEY);
+    if (savedToast) {
+      sessionStorage.removeItem(TEACHER_SAVED_TOAST_KEY);
+      showToast(savedToast);
+    }
+  }, [showToast]);
 
   const query = search.trim().toLowerCase();
   const visible = store.teachers.filter((teacher) => {
@@ -60,29 +60,6 @@ export function AdminTeachersScreen() {
   }
   const filtering = query.length > 0 || filter !== "all";
 
-  const handleSave = (values: TeacherFormValues) => {
-    setError(null);
-    try {
-      const subjects = parseSubjects(values.subjects);
-      if (dialog === "create") {
-        createTeacher({ ...values, subjects });
-        showToast(copy.createdToast);
-      } else if (dialog) {
-        updateTeacher(dialog.id, {
-          ...values,
-          subjects,
-          password: values.password || undefined,
-        });
-        showToast(copy.updatedToast);
-      }
-      setDialog(null);
-    } catch (err) {
-      setError(
-        err instanceof TeacherMutationError ? err.message : copy.errorGeneric,
-      );
-    }
-  };
-
   const toggleStatus = (teacher: TeacherAccount) => {
     const next = teacher.status === "active" ? "disabled" : "active";
     setTeacherStatus(teacher.id, next);
@@ -104,18 +81,14 @@ export function AdminTeachersScreen() {
             {copy.sub}
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => {
-            setError(null);
-            setDialog("create");
-          }}
+        <Link
+          to="/admin/teachers/new"
           data-testid="admin-add-teacher"
           className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-[var(--sn-primary)] px-5 text-base font-extrabold text-white"
         >
           <Plus className="h-4 w-4" />
           {copy.createBtn}
-        </button>
+        </Link>
       </section>
 
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -194,24 +167,9 @@ export function AdminTeachersScreen() {
           copy={copy}
           teachers={visible}
           courseCounts={courseCounts}
-          onEdit={(teacher) => {
-            setError(null);
-            setDialog(teacher);
-          }}
           onToggleStatus={toggleStatus}
         />
       )}
-
-      {dialog ? (
-        <TeachersDialog
-          copy={copy}
-          mode={dialog === "create" ? "create" : "edit"}
-          initial={dialog === "create" ? null : dialog}
-          error={error}
-          onClose={() => setDialog(null)}
-          onSave={handleSave}
-        />
-      ) : null}
     </SipNenaPortalShell>
   );
 }

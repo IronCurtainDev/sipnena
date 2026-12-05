@@ -1,3 +1,4 @@
+import { TeacherAvatarBadge } from "@/components/ui/teacher-avatar-badge";
 import type { TeacherAccount } from "@/data/courses";
 
 const COPY = {
@@ -55,9 +56,12 @@ export function TeacherPickerDialog({
                       : "border-slate-200 hover:border-slate-300"
                   }`}
                 >
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900 text-xs font-bold text-teal-200">
-                    {teacher.avatarInitials}
-                  </span>
+                  <TeacherAvatarBadge
+                    name={teacher.name}
+                    avatarInitials={teacher.avatarInitials}
+                    avatarUrl={teacher.avatarUrl}
+                    className="h-9 w-9 bg-slate-900 text-xs font-bold text-teal-200"
+                  />
                   <span className="min-w-0">
                     <span className="block truncate text-sm font-extrabold">
                       {teacher.name}

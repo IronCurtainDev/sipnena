@@ -223,7 +223,7 @@ export function TermTestsScreen() {
                     <span>{copy.downloadBtn}</span>
                   </button>
                   <Link
-                    to="/past-papers/$paperId"
+                    to="/student/past-papers/$paperId"
                     params={{ paperId: pack.paperLinkId }}
                     className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--sn-primary)] py-2.5 text-xs font-bold text-white hover:bg-[var(--sn-primary-hover)]"
                   >

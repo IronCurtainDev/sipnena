@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
+import { TeacherAvatarBadge } from "@/components/ui/teacher-avatar-badge";
 import type { TeacherAccount } from "@/data/courses";
 import type { StudentTeachersCopy } from "./strings";
 
@@ -20,17 +21,17 @@ export function TeacherCard({
 
   return (
     <Link
-      to="/teachers/$teacherId"
+      to="/student/teachers/$teacherId"
       params={{ teacherId: teacher.id }}
       data-testid={`student-teacher-card-${teacher.id}`}
       className="group flex w-full items-center gap-4 rounded-2xl border border-[var(--sn-border)] bg-white p-4 text-left transition-colors hover:border-[var(--sn-primary)]"
     >
-      <span
-        aria-hidden="true"
-        className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[var(--sn-sage)] text-lg font-extrabold text-[var(--sn-primary)]"
-      >
-        {teacher.avatarInitials}
-      </span>
+      <TeacherAvatarBadge
+        name={teacher.name}
+        avatarInitials={teacher.avatarInitials}
+        avatarUrl={teacher.avatarUrl}
+        className="h-14 w-14 bg-[var(--sn-sage)] text-lg font-extrabold text-[var(--sn-primary)]"
+      />
       <div className="min-w-0 flex-1">
         <h3 className="truncate text-base font-extrabold text-[var(--sn-primary)] group-hover:underline">
           {teacher.name}

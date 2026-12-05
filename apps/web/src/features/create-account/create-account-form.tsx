@@ -1,14 +1,16 @@
 import { useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Lightbulb } from "lucide-react";
 import { GoogleIcon } from "@/components/ui/google-icon";
-import {
-  createStudentAccount,
-  type Grade,
-  StudentMutationError,
-} from "@/data/courses";
+import type { Grade } from "@/data/courses";
+import { useAction } from "@/hooks/use-action";
+import { useAppConfig } from "@/lib/api/config";
 import { safeRedirect, searchParam } from "@/lib/auth/redirect";
 import { updatePrototypeState } from "@/lib/prototype-state";
-import { CreateAccountFields } from "./create-account-fields";
+import {
+  readGoogleAuthError,
+  startGoogleAuth,
+} from "@/features/login/google-auth";
+import { GradeSelector } from "./grade-selector";
 import { CREATE_ACCOUNT_CONFIG } from "./strings";
 import type { CreateAccountStrings } from "./strings";
 
@@ -27,72 +29,61 @@ export function CreateAccountForm({
   formFeedback,
   setFormFeedback,
 }: FormProps) {
-  const [firstName, setFirstName] = useState("");
+  const action = useAction();
+  const config = useAppConfig();
   const [selectedGrade, setSelectedGrade] = useState<number>(
     CREATE_ACCOUNT_CONFIG.defaultGrade,
   );
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
+  const initialError = readGoogleAuthError();
+  const feedback =
+    formFeedback ??
+    (initialError ? { type: "warning" as const, text: initialError } : null);
+  const googleUnavailable =
+    config.data !== undefined && !config.data.googleEnabled;
 
-  const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
-  const showEmailWarning = email.trim().length > 0 && !isEmailValid;
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!firstName.trim()) {
-      setFormFeedback({ type: "warning", text: t.firstNameRequiredErr });
-      return;
-    }
-    if (!isEmailValid) {
-      setFormFeedback({ type: "warning", text: t.emailErrorMsg });
-      return;
-    }
-    if (password.length < 8) {
-      setFormFeedback({ type: "warning", text: t.passwordShortErr });
-      return;
-    }
+  const handleGoogleRegister = () => {
+    const grade = selectedGrade as Grade;
+    updatePrototypeState((prev) => ({
+      ...prev,
+      role: "student",
+      grade,
+    }));
     try {
-      const grade = selectedGrade as Grade;
-      createStudentAccount({
-        name: firstName.trim(),
-        email: email.trim(),
-        password,
-        grade,
-      });
-      updatePrototypeState((prev) => ({
-        ...prev,
-        role: "student",
-        grade,
-      }));
-      try {
-        localStorage.setItem("sipnena_student_name", firstName.trim());
-        localStorage.setItem("sipnena_student_grade", String(selectedGrade));
-      } catch {
-        // Ignore storage restrictions
-      }
-      setFormFeedback({ type: "success", text: t.accountCreatedMsg });
-      const redirectTo = safeRedirect(searchParam("redirect")) || "/courses";
-      setTimeout(() => {
-        window.location.assign(redirectTo);
-      }, 500);
-    } catch (err) {
-      setFormFeedback({
-        type: "warning",
-        text:
-          err instanceof StudentMutationError
-            ? err.message
-            : t.firstNameRequiredErr,
-      });
+      localStorage.setItem("sipnena_student_grade", String(selectedGrade));
+    } catch {
+      // Ignore storage restrictions
     }
+    setFormFeedback({ type: "info", text: t.googleStatusMsg });
+    const rawRedirect = searchParam("redirect");
+    const explicitRedirect = rawRedirect ? safeRedirect(rawRedirect, "") : "";
+    void action.run(async () => {
+      try {
+        await startGoogleAuth({
+          role: "student",
+          mode: "register",
+          grade,
+          next: explicitRedirect || undefined,
+          errorPath: "/create-account/student",
+        });
+      } catch (err: unknown) {
+        setFormFeedback({
+          type: "warning",
+          text:
+            err instanceof Error
+              ? err.message
+              : "Google sign-in is not available right now.",
+        });
+      }
+    });
   };
 
   return (
     <section
       aria-labelledby="create-account-heading"
-      className="md:col-span-7 flex flex-col justify-between px-5 py-6 animate-lang-switch sm:px-8 sm:py-8 lg:px-10"
+      data-testid="student-create-form"
+      className="flex flex-col justify-between px-5 py-6 animate-lang-switch sm:px-8 sm:py-8 md:col-span-7 lg:px-10"
     >
-      <div>
+      <div className="space-y-5">
         <div className="space-y-1">
           <h1
             id="create-account-heading"
@@ -105,47 +96,64 @@ export function CreateAccountForm({
           </p>
         </div>
 
-        <div className="mt-5">
-          <button
-            type="button"
-            onClick={() =>
-              setFormFeedback({ type: "info", text: t.googleStatusMsg })
-            }
-            className="flex min-h-[48px] w-full items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-800 shadow-xs transition-colors hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] focus-visible:ring-offset-2 sm:text-base"
-          >
-            <GoogleIcon />
-            <span>{t.googleBtn}</span>
-          </button>
-        </div>
-
-        <div className="relative my-4 flex items-center">
-          <div className="flex-1 border-t border-slate-200" />
-          <span className="px-3 text-xs font-medium text-slate-500">
-            {t.dividerText}
-          </span>
-          <div className="flex-1 border-t border-slate-200" />
-        </div>
-
-        <CreateAccountFields
-          t={t}
-          firstName={firstName}
-          setFirstName={setFirstName}
+        <GradeSelector
           selectedGrade={selectedGrade}
-          setSelectedGrade={setSelectedGrade}
-          email={email}
-          setEmail={setEmail}
-          password={password}
-          setPassword={setPassword}
-          showPassword={showPassword}
-          setShowPassword={setShowPassword}
-          showEmailWarning={showEmailWarning}
-          formFeedback={formFeedback}
-          setFormFeedback={setFormFeedback}
-          onSubmit={handleSubmit}
+          onSelectGrade={setSelectedGrade}
+          gradeLabel={t.gradeLabel}
+          olBadge={t.olBadge}
+          gradeItem={t.gradeItem}
         />
+
+        <button
+          type="button"
+          data-testid="google-register-submit"
+          disabled={action.pending}
+          onClick={handleGoogleRegister}
+          className="flex min-h-[52px] w-full items-center justify-center gap-3 rounded-xl border border-slate-300 bg-white px-5 text-sm font-bold text-slate-900 shadow-xs transition-colors hover:border-[var(--sn-primary)] hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] focus-visible:ring-offset-2 disabled:opacity-50 sm:text-base"
+        >
+          <GoogleIcon />
+          <span>{t.googleBtn}</span>
+        </button>
+
+        {googleUnavailable ? (
+          <p
+            role="note"
+            className="rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs font-medium text-amber-900"
+          >
+            Google sign-in is not configured on this server yet. Configure{" "}
+            <code>GOOGLE_CLIENT_ID</code> and <code>GOOGLE_CLIENT_SECRET</code>{" "}
+            to enable Google registration.
+          </p>
+        ) : null}
+
+        <div className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3">
+          <Lightbulb
+            className="mt-0.5 h-4 w-4 shrink-0 text-[var(--sn-primary)]"
+            aria-hidden="true"
+          />
+          <p className="text-xs leading-relaxed text-slate-700">
+            {t.parentCalloutDesktop}
+          </p>
+        </div>
+
+        {feedback ? (
+          <div
+            role="status"
+            aria-live="polite"
+            className={`rounded-xl border px-3.5 py-2.5 text-xs font-medium sm:text-sm ${
+              feedback.type === "success"
+                ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                : feedback.type === "warning"
+                  ? "border-amber-200 bg-amber-50 text-amber-800"
+                  : "border-[var(--sn-border)] bg-[var(--sn-olive)] text-[var(--sn-text-main)]"
+            }`}
+          >
+            {feedback.text}
+          </div>
+        ) : null}
       </div>
 
-      <div className="mt-4 space-y-1 text-center">
+      <div className="mt-6 border-t border-slate-100 pt-4 text-center">
         <p className="text-xs text-slate-600 sm:text-sm">
           {t.alreadyHaveDesktop}{" "}
           <button
@@ -155,15 +163,6 @@ export function CreateAccountForm({
           >
             {t.logInLink}
           </button>
-        </p>
-        <p className="text-xs text-slate-500">
-          Need full account?{" "}
-          <Link
-            to="/signup"
-            className="font-semibold text-[var(--sn-primary)] hover:underline"
-          >
-            Sign up here
-          </Link>
         </p>
       </div>
     </section>

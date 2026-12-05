@@ -3,16 +3,22 @@ import {
   SEED_PARENT_GUARDIANS,
 } from "./parent-guardian-seed";
 import type {
+  GuardianIssueReason,
+  GuardianIssueStatus,
   GuardianRelationship,
   ParentGuardianAccount,
   ParentGuardianLink,
+  ParentGuardianReport,
   ParentLinkRequest,
 } from "./parent-link-types";
 
 export type {
+  GuardianIssueReason,
+  GuardianIssueStatus,
   GuardianRelationship,
   ParentGuardianAccount,
   ParentGuardianLink,
+  ParentGuardianReport,
   ParentLinkRequest,
   ParentLinkRequestStatus,
 } from "./parent-link-types";
@@ -117,17 +123,170 @@ export function mergeSeedGuardians(
 export function mergeSeedLinks(
   stored: ParentGuardianLink[] | undefined,
 ): ParentGuardianLink[] {
-  const list = Array.isArray(stored) ? [...stored] : [];
-  const key = (l: ParentGuardianLink) => `${l.guardianId}:${l.studentId}`;
-  const keys = new Set(list.map(key));
-  for (const seed of SEED_PARENT_GUARDIAN_LINKS) {
-    if (!keys.has(key(seed))) list.push(seed);
+  if (!Array.isArray(stored)) {
+    return [...SEED_PARENT_GUARDIAN_LINKS];
   }
-  return list;
+  const seen = new Set<string>();
+  const valid: ParentGuardianLink[] = [];
+  for (const item of stored) {
+    if (
+      !item ||
+      typeof item !== "object" ||
+      typeof item.guardianId !== "string" ||
+      typeof item.studentId !== "string"
+    ) {
+      continue;
+    }
+    const key = `${item.guardianId}:${item.studentId}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    valid.push(item);
+  }
+  return valid;
 }
+
+export interface CoGuardianAccessEntry {
+  guardian: ParentGuardianAccount;
+  sharedChildren: Array<{
+    studentId: string;
+    studentName: string;
+    relationship: GuardianRelationship;
+  }>;
+}
+
+/**
+ * Other parents/guardians who share access to at least one of THIS guardian's linked children.
+ * Never returns guardians of unrelated students.
+ */
+export function getCoGuardiansAcrossChildren(
+  guardians: ParentGuardianAccount[],
+  links: ParentGuardianLink[],
+  linkedChildren: Array<{ id: string; name: string }>,
+  excludeGuardianId: string,
+): CoGuardianAccessEntry[] {
+  const byGuardian = new Map<string, CoGuardianAccessEntry>();
+  for (const child of linkedChildren) {
+    const others = getCoGuardiansForChild(
+      guardians,
+      links,
+      child.id,
+      excludeGuardianId,
+    );
+    for (const { guardian, relationship } of others) {
+      const existing = byGuardian.get(guardian.id);
+      const entry = {
+        studentId: child.id,
+        studentName: child.name,
+        relationship,
+      };
+      if (existing) {
+        existing.sharedChildren.push(entry);
+      } else {
+        byGuardian.set(guardian.id, {
+          guardian,
+          sharedChildren: [entry],
+        });
+      }
+    }
+  }
+  return Array.from(byGuardian.values());
+}
+
+/** Mask an email address for co-guardian display so full personal email is not exposed. */
+export function maskGuardianEmail(email: string): string {
+  const [local, domain] = email.split("@");
+  if (!local || !domain) return "";
+  const visible = local.slice(0, Math.min(2, local.length));
+  return `${visible}***@${domain}`;
+}
+
+const VALID_REPORT_REASONS = new Set<GuardianIssueReason>([
+  "unrecognized-person",
+  "remove-access",
+  "wrong-relationship",
+  "privacy-concern",
+  "other",
+]);
+const VALID_REPORT_STATUSES = new Set<GuardianIssueStatus>([
+  "open",
+  "resolved",
+  "dismissed",
+]);
+
+export function normalizeGuardianReports(
+  stored: ParentGuardianReport[] | undefined,
+): ParentGuardianReport[] {
+  if (!Array.isArray(stored)) return [];
+  return stored
+    .filter((item): item is ParentGuardianReport =>
+      Boolean(item && typeof item === "object" && typeof item.id === "string"),
+    )
+    .map((item) => ({
+      ...item,
+      targetGuardianId:
+        typeof item.targetGuardianId === "string" && item.targetGuardianId
+          ? item.targetGuardianId
+          : null,
+      targetGuardianName:
+        typeof item.targetGuardianName === "string"
+          ? item.targetGuardianName
+          : "",
+      reason: VALID_REPORT_REASONS.has(item.reason) ? item.reason : "other",
+      status: VALID_REPORT_STATUSES.has(item.status) ? item.status : "open",
+      details: typeof item.details === "string" ? item.details : "",
+      resolutionNote:
+        typeof item.resolutionNote === "string" && item.resolutionNote.trim()
+          ? item.resolutionNote.trim()
+          : undefined,
+    }));
+}
+
+const VALID_MEDIUMS = new Set(["si", "ta", "en"]);
 
 export function normalizeLinkRequests(
   stored: ParentLinkRequest[] | undefined,
 ): ParentLinkRequest[] {
-  return Array.isArray(stored) ? stored : [];
+  if (!Array.isArray(stored)) return [];
+  return stored
+    .filter((item): item is ParentLinkRequest =>
+      Boolean(item && typeof item === "object"),
+    )
+    .map((item) => {
+      const rawGrade = Number(item.childGrade);
+      const childGrade =
+        Number.isFinite(rawGrade) && rawGrade >= 6 && rawGrade <= 11
+          ? rawGrade
+          : undefined;
+      const childEmail =
+        typeof item.childEmail === "string" && item.childEmail.trim()
+          ? item.childEmail.trim()
+          : undefined;
+      const childMedium =
+        typeof item.childMedium === "string" &&
+        VALID_MEDIUMS.has(item.childMedium)
+          ? item.childMedium
+          : undefined;
+      const contactPhone =
+        typeof item.contactPhone === "string" && item.contactPhone.trim()
+          ? item.contactPhone.trim()
+          : undefined;
+      const rejectionReason =
+        typeof item.rejectionReason === "string" && item.rejectionReason.trim()
+          ? item.rejectionReason.trim()
+          : undefined;
+      return {
+        ...item,
+        studentId:
+          item.status === "linked" && typeof item.studentId === "string"
+            ? item.studentId
+            : null,
+        childName: typeof item.childName === "string" ? item.childName : "",
+        childEmail,
+        childGrade,
+        childMedium,
+        contactPhone,
+        rejectionReason,
+        note: typeof item.note === "string" ? item.note : "",
+      };
+    });
 }

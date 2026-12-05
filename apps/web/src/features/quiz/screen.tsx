@@ -26,7 +26,7 @@ export function SipNenaQuizScreen() {
           onNext={play.handleNext}
           onBack={() => {
             if (play.isStarted) play.handleExitQuestions();
-            else void play.navigate({ to: "/courses" });
+            else void play.navigate({ to: "/student/courses" });
           }}
           onNavTab={play.handleNavTab}
         />
@@ -45,7 +45,7 @@ export function SipNenaQuizScreen() {
         isChecked={play.isChecked}
         onCheck={play.handleCheck}
         onNext={play.handleNext}
-        onBackToCourse={() => void play.navigate({ to: "/courses" })}
+        onBackToCourse={() => void play.navigate({ to: "/student/courses" })}
       />
 
       {play.toastMsg ? (

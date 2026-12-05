@@ -90,6 +90,7 @@ export function AssignmentCreateForm({
     );
     updateLessonFields(lessonId, {
       status: "published",
+      dueAt: dueAt || undefined,
       items: [
         {
           id: `asg-item-${lessonId}`,

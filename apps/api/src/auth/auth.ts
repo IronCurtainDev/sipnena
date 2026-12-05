@@ -181,6 +181,12 @@ export function createAuth(env: Bindings): Auth<AuthOptions> {
         });
       },
     },
+    account: {
+      accountLinking: {
+        enabled: true,
+        trustedProviders: ["google"],
+      },
+    },
     socialProviders: settings.googleEnabled
       ? {
           google: {

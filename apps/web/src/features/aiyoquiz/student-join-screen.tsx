@@ -75,7 +75,7 @@ export function StudentAiyoJoinScreen() {
     const existing = readAiyoPlayer(normalizedCode);
     if (existing) {
       void navigate({
-        to: "/aiyoquiz/play/$joinCode",
+        to: "/student/aiyoquiz/play/$joinCode",
         params: { joinCode: normalizedCode },
       });
       return;
@@ -128,7 +128,7 @@ export function StudentAiyoJoinScreen() {
       const ticket = await joinAiyoQuiz({ joinCode: normalizedCode, avatar });
       saveAiyoPlayer({ ...ticket, avatar });
       void navigate({
-        to: "/aiyoquiz/play/$joinCode",
+        to: "/student/aiyoquiz/play/$joinCode",
         params: { joinCode: normalizedCode },
       });
     } catch (err) {

@@ -54,7 +54,9 @@ function CourseItemForm({
   const timerRef = useRef<number | null>(null);
   const pendingDraftRef = useRef<Lesson | null>(null);
   const onSaveRef = useRef(onSave);
-  onSaveRef.current = onSave;
+  useEffect(() => {
+    onSaveRef.current = onSave;
+  }, [onSave]);
 
   const flushPendingSave = (silent = true) => {
     if (timerRef.current) {
@@ -111,6 +113,18 @@ function CourseItemForm({
         <p className="text-sm text-[var(--sn-text-secondary)]">
           {quiz?.questionIds.length ?? 0} {content.questionsWord}
         </p>
+        <label className="block max-w-xs space-y-1 text-sm font-bold">
+          <span>Completion deadline (optional)</span>
+          <input
+            type="date"
+            data-testid="quiz-slot-deadline-input"
+            value={(draft.dueAt ?? quiz?.dueAt ?? "").slice(0, 10)}
+            onChange={(e) =>
+              handlePatch({ dueAt: e.target.value || undefined })
+            }
+            className="min-h-12 w-full rounded-xl border border-[var(--sn-border)] px-3 text-base"
+          />
+        </label>
         <div className="flex flex-wrap gap-3">
           {quiz && onOpenQuizEditor ? (
             <button
@@ -138,7 +152,7 @@ function CourseItemForm({
     <form
       onSubmit={handleSubmit}
       onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+        if (!e.currentTarget.contains(e.relatedTarget)) {
           flushPendingSave(true);
         }
       }}

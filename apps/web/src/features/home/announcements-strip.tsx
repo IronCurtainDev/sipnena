@@ -47,14 +47,14 @@ export function HomeAnnouncementsStrip() {
             <li key={item.id}>
               {item.courseId ? (
                 <Link
-                  to="/courses/$courseId"
+                  to="/student/courses/$courseId"
                   params={{ courseId: item.courseId }}
                   className={className}
                 >
                   {body}
                 </Link>
               ) : (
-                <Link to="/notifications" className={className}>
+                <Link to="/student/notifications" className={className}>
                   {body}
                 </Link>
               )}

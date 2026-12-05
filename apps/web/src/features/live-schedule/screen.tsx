@@ -48,7 +48,7 @@ export function LiveAndScheduleScreen({
   return (
     <SipNenaPortalShell
       title={tab === "timetable" ? copy.timetablePageTitle : copy.livePageTitle}
-      roleOverride={defaultTab === "live" ? "student" : undefined}
+      roleOverride="student"
       toastMessage={toast}
     >
       {liveSession ? (

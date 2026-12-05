@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import {
   ArrowUpRight,
+  CalendarClock,
   ShieldCheck,
   Sparkles,
   TriangleAlert,
@@ -10,18 +11,67 @@ import type { CourseAccessRequest, StudentAccount } from "@/data/courses";
 interface TeacherHomeAlertsProps {
   pendingAccessRequests: CourseAccessRequest[];
   atRiskStudents: StudentAccount[];
+  overdueSummary?: {
+    overdueTaskCount: number;
+    overdueStudentCount: number;
+    firstOverdueCourseId: string | null;
+  };
 }
 
 export function TeacherHomeAlerts({
   pendingAccessRequests,
   atRiskStudents,
+  overdueSummary,
 }: TeacherHomeAlertsProps) {
-  if (pendingAccessRequests.length === 0 && atRiskStudents.length === 0) {
+  const hasOverdue = Boolean(
+    overdueSummary && overdueSummary.overdueTaskCount > 0,
+  );
+  if (
+    pendingAccessRequests.length === 0 &&
+    atRiskStudents.length === 0 &&
+    !hasOverdue
+  ) {
     return null;
   }
 
   return (
     <section className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+      {hasOverdue && overdueSummary ? (
+        <div
+          data-testid="teacher-overdue-alert"
+          className="relative overflow-hidden rounded-3xl border border-rose-200 bg-[linear-gradient(135deg,#fff1f2,#ffffff)] p-5"
+        >
+          <div className="relative flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-start gap-3">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-white text-rose-800 shadow-xs ring-1 ring-rose-100">
+                <CalendarClock className="size-5" aria-hidden />
+              </span>
+              <div>
+                <h3 className="text-sm font-extrabold text-rose-950">
+                  {overdueSummary.overdueTaskCount} missed deadline
+                  {overdueSummary.overdueTaskCount === 1 ? "" : "s"} (
+                  {overdueSummary.overdueStudentCount} student
+                  {overdueSummary.overdueStudentCount === 1 ? "" : "s"})
+                </h3>
+                <p className="mt-0.5 text-xs text-rose-900/80">
+                  System alerts are active for overdue students and linked
+                  parents. Review and send a reminder.
+                </p>
+              </div>
+            </div>
+            {overdueSummary.firstOverdueCourseId ? (
+              <Link
+                to="/teacher/courses/$courseId/students"
+                params={{ courseId: overdueSummary.firstOverdueCourseId }}
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-rose-700 px-4 text-xs font-bold text-white transition-colors hover:bg-rose-800"
+              >
+                Check deadlines
+                <ArrowUpRight className="size-3.5" aria-hidden />
+              </Link>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
       {pendingAccessRequests.length > 0 ? (
         <div className="relative overflow-hidden rounded-3xl border border-teal-200 bg-[linear-gradient(135deg,#f0fdfa,#ffffff)] p-5">
           <div

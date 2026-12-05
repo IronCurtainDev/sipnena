@@ -12,6 +12,7 @@ import {
   FollowQuizBanner,
   LabPanel,
 } from "./lesson-activity";
+import { LessonDeadlineBanner } from "./lesson-deadline-banner";
 import { LessonDiscussionTab } from "./lesson-discussion-tab";
 import { LessonDownloadsTab } from "./lesson-downloads-tab";
 import { LessonNotesTab } from "./lesson-notes-tab";
@@ -42,6 +43,7 @@ interface MobileLessonViewProps {
   onToast: (msg: string) => void;
   bundle?: CourseLessonBundle;
   lessonCopy?: CourseLessonCopy;
+  teacherPreview?: boolean;
 }
 
 export function MobileLessonView({
@@ -60,6 +62,7 @@ export function MobileLessonView({
   onToast,
   bundle,
   lessonCopy,
+  teacherPreview = false,
 }: MobileLessonViewProps) {
   const [mobileTab, setMobileTab] = useState<
     "lessons" | "notes" | "discussion" | "files"
@@ -102,14 +105,16 @@ export function MobileLessonView({
         </button>
 
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => onNavTab?.("me")}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--sn-primary)] text-[var(--sn-cream)]"
-            aria-label="Profile (Me)"
-          >
-            <User className="h-4 w-4" />
-          </button>
+          {!teacherPreview ? (
+            <button
+              type="button"
+              onClick={() => onNavTab?.("me")}
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--sn-primary)] text-[var(--sn-cream)]"
+              aria-label="Profile (Me)"
+            >
+              <User className="h-4 w-4" />
+            </button>
+          ) : null}
         </div>
       </header>
 
@@ -118,7 +123,8 @@ export function MobileLessonView({
           {lessonCopy?.emptyPlaylist}
         </p>
       ) : isQuiz ? (
-        <div className="p-4">
+        <div className="space-y-3 p-4">
+          <LessonDeadlineBanner dueAt={authored?.dueAt} isDone={isDone} />
           <CourseInlineQuiz
             activeLessonId={activeLessonId}
             authored={authored}
@@ -132,6 +138,11 @@ export function MobileLessonView({
         </div>
       ) : (
         <>
+          {authored?.kind !== "assignment" && authored?.dueAt ? (
+            <div className="px-4 pt-3">
+              <LessonDeadlineBanner dueAt={authored.dueAt} isDone={isDone} />
+            </div>
+          ) : null}
           {authored?.kind === "assignment" && authored.assignment ? (
             <div className="p-4">
               <AssignmentLessonPanel
@@ -141,6 +152,9 @@ export function MobileLessonView({
                 instructions={authored.assignment.instructions}
                 dueAt={authored.assignment.dueAt}
                 maxScore={authored.assignment.maxScore}
+                submissionMode={authored.assignment.submissionMode}
+                attachmentName={authored.assignment.attachmentName}
+                attachmentUrl={authored.assignment.attachmentUrl}
                 onToast={onToast}
               />
             </div>

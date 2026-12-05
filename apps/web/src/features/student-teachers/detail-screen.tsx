@@ -44,11 +44,12 @@ export function StudentTeacherDetailScreen() {
   return (
     <SipNenaPortalShell
       title={teacher?.name ?? copy.pageTitle}
+      roleOverride="student"
       toastMessage={toast}
     >
       <div className="w-full space-y-6">
         <Link
-          to="/teachers"
+          to="/student/teachers"
           className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[var(--sn-primary)] hover:underline"
         >
           <ArrowLeft className="h-4 w-4" />

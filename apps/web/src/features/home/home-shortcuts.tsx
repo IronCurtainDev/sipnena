@@ -1,10 +1,10 @@
 import { Link } from "@tanstack/react-router";
 
 const SHORTCUTS: { to: string; label: string }[] = [
-  { to: "/notes", label: "Tutes & Notes" },
-  { to: "/live", label: "Live Classes" },
-  { to: "/doubts", label: "Ask Doubts" },
-  { to: "/progress", label: "Progress" },
+  { to: "/student/notes", label: "Tutes & Notes" },
+  { to: "/student/live", label: "Live Classes" },
+  { to: "/student/doubts", label: "Ask Doubts" },
+  { to: "/student/progress", label: "Progress" },
 ];
 
 export function HomeShortcuts() {

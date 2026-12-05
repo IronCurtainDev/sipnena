@@ -45,7 +45,7 @@ export function useCourseResume(
       // Assigned courses without teacher access stay locked; the lesson guard handles it.
     }
     void navigate({
-      to: "/courses/$courseId/lesson",
+      to: "/student/courses/$courseId/lesson",
       params: { courseId: course.id },
       search: resume?.lessonId ? { lessonId: resume.lessonId } : {},
     });

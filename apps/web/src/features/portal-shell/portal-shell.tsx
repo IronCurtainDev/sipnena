@@ -1,23 +1,30 @@
 import { useState, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Bell, Menu, MessageCircleQuestion, Search, User } from "lucide-react";
+import {
+  announcementsForStudent,
+  getAllStudentNotifications,
+  getParentDeadlineNotifications,
+  resolveActiveStudentId,
+  useCoursesStore,
+} from "@/data/courses";
+import {
+  DEFAULT_ACTIVE_GUARDIAN_ID,
+  getLinksForGuardian,
+} from "@/data/parent-guardian-links";
 import { usePrototypeState, type DemoRole } from "@/lib/prototype-state";
 import { ActiveTeacherChip } from "./active-teacher-chip";
-import { isDemoModeEnabled } from "./demo-mode";
 import { MOBILE_TABS_BY_ROLE, PORTAL_NAV_GROUPS } from "./nav-config";
 import { PortalMobileBottomBar } from "./portal-bottom-nav";
 import { PortalDesktopNav, PortalMobileDrawer } from "./portal-nav";
-import { PrototypeRoleSwitcher } from "./role-switcher";
 import { ROLE_VISUAL_CONFIG } from "./role-themes";
 
 interface PortalShellProps {
   title: string;
-  roleOverride?: DemoRole;
+  roleOverride: DemoRole;
   toastMessage?: string | null;
   children: ReactNode;
 }
-
-const TOTAL_NOTIFICATIONS = 6;
 
 export function SipNenaPortalShell({
   title,
@@ -27,27 +34,45 @@ export function SipNenaPortalShell({
 }: PortalShellProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { state, setRole } = usePrototypeState();
+  const { store } = useCoursesStore();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
-  const activeRole = roleOverride ?? state.role;
+  const activeRole = roleOverride;
   const theme = ROLE_VISUAL_CONFIG[activeRole];
   const navGroups = PORTAL_NAV_GROUPS[activeRole];
   const mobileTabs = MOBILE_TABS_BY_ROLE[activeRole].slice(0, 4);
-  const unreadCount = Math.max(
-    0,
-    TOTAL_NOTIFICATIONS - state.readNotificationIds.length,
-  );
+  const studentId = resolveActiveStudentId(store.activeStudentId);
+  const liveNotificationIds =
+    activeRole === "student" && studentId
+      ? [
+          ...getAllStudentNotifications(store, studentId).map((n) => n.id),
+          ...announcementsForStudent(store, studentId).map((a) => a.id),
+        ]
+      : [];
+  const readSet = new Set(state.readNotificationIds);
+  const unreadCount = liveNotificationIds.filter(
+    (id) => !readSet.has(id),
+  ).length;
   const pendingDoubtsCount = state.doubts.filter(
     (d) => d.status === "pending",
   ).length;
+  const parentAlertCount =
+    activeRole === "parent"
+      ? getParentDeadlineNotifications(
+          store,
+          getLinksForGuardian(
+            state.parentGuardianLinks,
+            state.activeGuardianId || DEFAULT_ACTIVE_GUARDIAN_ID,
+          ).map((l) => l.studentId),
+        ).length
+      : 0;
 
   const lockRole = () => {
-    if (roleOverride && state.role !== roleOverride) {
+    if (state.role !== roleOverride) {
       setRole(roleOverride);
     }
   };
 
-  const demo = isDemoModeEnabled();
   return (
     <div
       className={`sipnena-onboarding flex min-h-svh flex-col text-[var(--sn-text-main)] antialiased sm:flex-row ${theme.pageBgCls}`}
@@ -89,17 +114,11 @@ export function SipNenaPortalShell({
               </h1>
             </div>
 
-            {demo ? (
-              <div className="hidden xl:block">
-                <PrototypeRoleSwitcher activeRoleOverride={activeRole} />
-              </div>
-            ) : null}
-
             <div className="flex items-center gap-2">
               {activeRole === "student" && (
                 <>
                   <Link
-                    to="/search"
+                    to="/student/search"
                     onClick={lockRole}
                     aria-label="Search lessons and past papers"
                     className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] text-[var(--sn-text-main)] hover:bg-[var(--sn-sage)]"
@@ -107,7 +126,7 @@ export function SipNenaPortalShell({
                     <Search className="h-4 w-4" />
                   </Link>
                   <Link
-                    to="/notifications"
+                    to="/student/notifications"
                     onClick={lockRole}
                     aria-label="Notifications"
                     className="relative flex h-11 w-11 items-center justify-center rounded-full border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] text-[var(--sn-text-main)] hover:bg-[var(--sn-sage)]"
@@ -120,6 +139,23 @@ export function SipNenaPortalShell({
                     )}
                   </Link>
                 </>
+              )}
+
+              {activeRole === "parent" && (
+                <Link
+                  to="/parent/issues"
+                  onClick={lockRole}
+                  aria-label="Student issues and alerts"
+                  data-testid="parent-header-alerts"
+                  className="relative flex h-11 w-11 items-center justify-center rounded-full border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] text-[var(--sn-text-main)] hover:bg-[var(--sn-sage)]"
+                >
+                  <Bell className="h-4 w-4" />
+                  {parentAlertCount > 0 && (
+                    <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-600 px-1 text-xs font-bold text-white">
+                      {parentAlertCount}
+                    </span>
+                  )}
+                </Link>
               )}
 
               {activeRole === "teacher" && (
@@ -138,7 +174,7 @@ export function SipNenaPortalShell({
 
               {activeRole === "student" ? (
                 <Link
-                  to="/me"
+                  to="/student/me"
                   onClick={lockRole}
                   aria-label={theme.personaName}
                   className={`flex h-11 w-11 items-center justify-center rounded-full text-xs font-bold ${theme.avatarBtnCls}`}
@@ -154,14 +190,6 @@ export function SipNenaPortalShell({
               )}
             </div>
           </div>
-
-          {demo ? (
-            <div
-              className={`border-t px-4 py-1.5 xl:hidden ${theme.topStripCls}`}
-            >
-              <PrototypeRoleSwitcher activeRoleOverride={activeRole} compact />
-            </div>
-          ) : null}
         </header>
 
         <main

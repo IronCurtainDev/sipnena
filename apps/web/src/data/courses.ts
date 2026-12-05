@@ -3,6 +3,8 @@ export * from "./courses-store-core";
 export * from "./courses-selectors";
 export * from "./courses-visibility";
 export * from "./courses-assignment-helpers";
+export * from "./courses-deadlines";
+export * from "./courses-notifications";
 export * from "./courses-assignment-mutations";
 export * from "./courses-mutations";
 export * from "./courses-quiz-mutations";

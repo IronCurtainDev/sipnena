@@ -3,7 +3,7 @@ import { CheckCircle2, Eye } from "lucide-react";
 import {
   getAssignmentItem,
   gradeStudentAssignment,
-  isAssignmentOverdue,
+  isSubmittedLate,
   pickLocalized,
   type AssignmentSubmission,
   type Course,
@@ -36,7 +36,7 @@ export function AssignmentSubmissionCard({
     sub.score !== undefined ? String(sub.score) : "8",
   );
   const [comment, setComment] = useState(sub.teacherComment ?? "");
-  const overdue = !sub.gradedAt && isAssignmentOverdue(assignItem?.dueAt);
+  const submittedLate = isSubmittedLate(sub.submittedAt, assignItem?.dueAt);
 
   return (
     <article className="space-y-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5">
@@ -56,15 +56,22 @@ export function AssignmentSubmissionCard({
               <CheckCircle2 className="h-3.5 w-3.5" />
               {t.graded} ({sub.score ?? 0}/{maxScore})
             </span>
-          ) : overdue ? (
-            <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-950">
-              {t.overdue}
-            </span>
           ) : (
             <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-950">
               {t.needsReview}
             </span>
           )}
+          {assignItem?.dueAt ? (
+            <span
+              className={`rounded-full px-3 py-1 text-xs font-bold ${
+                submittedLate
+                  ? "bg-rose-100 text-rose-900"
+                  : "bg-emerald-50 text-emerald-800"
+              }`}
+            >
+              {submittedLate ? "Submitted late" : "Submitted on time"}
+            </span>
+          ) : null}
           <button
             type="button"
             onClick={() => setOpen((prev) => !prev)}

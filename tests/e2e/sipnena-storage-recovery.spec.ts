@@ -137,6 +137,8 @@ test("onboarding continue chain and primary student navigation render without co
 
   await page.goto("/create-account");
   await page.getByTestId("register-role-student").click();
+  await expect(page).toHaveURL(/\/create-account\/student$/);
+  await page.goto("/select-grade");
   await expect(page).toHaveURL(/\/select-grade$/);
 
   await page.locator("main:visible button:visible").last().click();

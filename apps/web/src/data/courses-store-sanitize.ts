@@ -7,6 +7,7 @@ import {
   type Quiz,
   type Unit,
 } from "./course-types";
+import { normalizeDeadlineNotifications } from "./deadline-types";
 import {
   DEFAULT_TEST_STUDENT,
   DEFAULT_TEST_TEACHER,
@@ -82,6 +83,8 @@ function normalizeUnit(raw: Record<string, unknown>, idx: number): Unit {
 function normalizeLesson(raw: Record<string, unknown>, idx: number): Lesson {
   const kind =
     raw.kind === "video" ||
+    raw.kind === "reading" ||
+    raw.kind === "pdf" ||
     raw.kind === "quiz" ||
     raw.kind === "lab" ||
     raw.kind === "assignment"
@@ -98,6 +101,7 @@ function normalizeLesson(raw: Record<string, unknown>, idx: number): Lesson {
     durationMin: typeof raw.durationMin === "number" ? raw.durationMin : 15,
     status: toStatus(raw.status),
     releaseAt: typeof raw.releaseAt === "string" ? raw.releaseAt : undefined,
+    dueAt: typeof raw.dueAt === "string" ? raw.dueAt : undefined,
     isFreePreview: Boolean(raw.isFreePreview),
     items: Array.isArray(raw.items)
       ? (raw.items.filter(isRecord) as unknown as Lesson["items"])
@@ -135,6 +139,7 @@ function normalizeQuiz(raw: Record<string, unknown>, idx: number): Quiz {
       raw.retriesAllowed === "unlimited"
         ? raw.retriesAllowed
         : "unlimited",
+    dueAt: typeof raw.dueAt === "string" ? raw.dueAt : undefined,
     status: toStatus(raw.status),
   };
 }
@@ -285,5 +290,6 @@ export function normalizeCourseStore(raw: CourseStoreState): CourseStoreState {
           message: ensureLocalized(a.message, ""),
         }))
       : INITIAL_COURSE_STORE.announcements,
+    notifications: normalizeDeadlineNotifications(raw.notifications),
   };
 }

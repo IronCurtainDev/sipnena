@@ -19,37 +19,37 @@ interface DesktopSidebarProps {
 const TOP_LINKS = [
   {
     id: "home",
-    to: "/home",
+    to: "/student",
     icon: Home,
     label: "Today",
   },
   {
     id: "courses",
-    to: "/courses",
+    to: "/student/courses",
     icon: BookOpen,
     label: "Subjects",
   },
   {
     id: "teachers",
-    to: "/teachers",
+    to: "/student/teachers",
     icon: Users,
     label: "Teachers",
   },
   {
     id: "assignments",
-    to: "/assignments",
+    to: "/student/assignments",
     icon: ClipboardList,
     label: "Assignments",
   },
   {
     id: "live-ask",
-    to: "/live-ask",
+    to: "/student/live-ask",
     icon: Radio,
     label: "Live & Ask",
   },
   {
     id: "me",
-    to: "/me",
+    to: "/student/me",
     icon: User,
     label: "Me",
   },

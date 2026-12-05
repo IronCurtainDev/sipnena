@@ -1,22 +1,26 @@
 import { useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import {
   ChevronDown,
   HelpCircle,
   MessageCircle,
   ShieldCheck,
 } from "lucide-react";
+import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { PublicPageShell } from "./public-page-shell";
 import { HELP_COPY } from "./strings";
 
 export function HelpAndSupportScreen() {
   const { toast, showToast } = useToastMessage();
+  const inStudentPortal = useRouterState({
+    select: (s) => s.location.pathname.startsWith("/student"),
+  });
   const copy = HELP_COPY;
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
-  return (
-    <PublicPageShell toast={toast}>
+  const content = (
+    <>
       <section className="flex flex-col justify-between gap-4 rounded-3xl bg-[var(--sn-primary)] p-6 text-[var(--sn-cream)] sm:flex-row sm:items-center">
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold">
@@ -86,6 +90,20 @@ export function HelpAndSupportScreen() {
           {copy.privacyLink}
         </Link>
       </section>
-    </PublicPageShell>
+    </>
   );
+
+  if (inStudentPortal) {
+    return (
+      <SipNenaPortalShell
+        title="Help & Support"
+        roleOverride="student"
+        toastMessage={toast}
+      >
+        {content}
+      </SipNenaPortalShell>
+    );
+  }
+
+  return <PublicPageShell toast={toast}>{content}</PublicPageShell>;
 }

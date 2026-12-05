@@ -1,3 +1,4 @@
+import { BellRing } from "lucide-react";
 import {
   countSubmissionsForLesson,
   enrolledStudentIdsForCourse,
@@ -5,6 +6,7 @@ import {
   isAssignmentOverdue,
   missingStudentsForLesson,
   pickLocalized,
+  sendDeadlineReminder,
   type Course,
   type CourseStoreState,
   type Lesson,
@@ -26,6 +28,7 @@ interface AssignmentPublishedListProps {
   emptyLabel: string;
   onSelect: (lessonId: string) => void;
   onOpenMarking: (lessonId: string) => void;
+  onToast?: (msg: string) => void;
 }
 
 export function AssignmentPublishedList({
@@ -36,6 +39,7 @@ export function AssignmentPublishedList({
   emptyLabel,
   onSelect,
   onOpenMarking,
+  onToast,
 }: AssignmentPublishedListProps) {
   if (rows.length === 0) {
     return (
@@ -101,10 +105,44 @@ export function AssignmentPublishedList({
             </div>
 
             {selected ? (
-              <div className="space-y-2 border-t border-[var(--sn-border)] pt-3">
-                <p className="text-xs font-bold uppercase tracking-wide text-[var(--sn-text-muted)]">
-                  {t.missingHeading}
-                </p>
+              <div className="space-y-3 border-t border-[var(--sn-border)] pt-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="text-xs font-bold uppercase tracking-wide text-[var(--sn-text-muted)]">
+                      {t.missingHeading}
+                    </p>
+                    {overdue && missing.length > 0 ? (
+                      <span className="rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-bold text-rose-900">
+                        System auto-notified
+                      </span>
+                    ) : null}
+                  </div>
+                  {missing.length > 0 ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const sent = sendDeadlineReminder({
+                          studentIds: missing.map((s) => s.id),
+                          courseId: course.id,
+                          lessonId: lesson.id,
+                          lessonTitle: pickLocalized(lesson.title),
+                          courseTitle: pickLocalized(course.title),
+                          dueAt: item.dueAt,
+                          notifyParent: true,
+                        });
+                        if (sent > 0) {
+                          onToast?.(
+                            `Reminder sent to ${sent} missing student${sent === 1 ? "" : "s"} and linked parents.`,
+                          );
+                        }
+                      }}
+                      className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[var(--sn-primary)] px-3 text-xs font-bold text-white hover:bg-[var(--sn-primary-hover)]"
+                    >
+                      <BellRing className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Notify missing ({missing.length})</span>
+                    </button>
+                  ) : null}
+                </div>
                 {missing.length === 0 ? (
                   <p className="text-sm text-[var(--sn-text-secondary)]">
                     {t.noMissing}

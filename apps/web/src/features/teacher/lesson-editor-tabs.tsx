@@ -72,7 +72,7 @@ export function LessonEditorTabs({
           />
         </label>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <label className="space-y-1 text-sm font-bold">
             <span>Kind</span>
             <select
@@ -115,6 +115,36 @@ export function LessonEditorTabs({
               <option value="scheduled">{extra.statusScheduled}</option>
               <option value="published">{extra.statusPublished}</option>
             </select>
+          </label>
+          <label className="space-y-1 text-sm font-bold">
+            <span>Deadline (optional)</span>
+            <input
+              type="date"
+              data-testid="lesson-deadline-input"
+              value={(
+                draft.dueAt ??
+                (assignItem?.type === "assignment" ? assignItem.dueAt : "") ??
+                ""
+              ).slice(0, 10)}
+              onChange={(e) => {
+                const nextDue = e.target.value || undefined;
+                if (
+                  draft.kind === "assignment" &&
+                  assignItem?.type === "assignment"
+                ) {
+                  const rest = draft.items.filter(
+                    (it) => it.type !== "assignment",
+                  );
+                  onPatch({
+                    dueAt: nextDue,
+                    items: [...rest, { ...assignItem, dueAt: nextDue }],
+                  });
+                } else {
+                  onPatch({ dueAt: nextDue });
+                }
+              }}
+              className="min-h-12 w-full rounded-xl border border-[var(--sn-border)] px-3 text-base"
+            />
           </label>
         </div>
 

@@ -1,153 +1,119 @@
 import { Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { Clock, GraduationCap, Link2, Users } from "lucide-react";
 import { useCoursesStore } from "@/data/courses";
-import { adminLinkParentToChild } from "@/data/parent-guardian-mutations";
-import type { GuardianRelationship } from "@/data/parent-guardian-links";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
+import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { usePrototypeState } from "@/lib/prototype-state";
+import { AdminStatCard } from "./admin-stat-card";
+import { AdminParentLinksExisting } from "./parent-links-existing";
+import { AdminParentLinksManualForm } from "./parent-links-manual-form";
 import { AdminParentLinksPending } from "./parent-links-pending";
+import { AdminParentLinkReports } from "./parent-links-reports";
 import { ADMIN_PARENT_LINKS_COPY } from "./parent-links-strings";
 
 export function AdminParentLinksScreen() {
   const copy = ADMIN_PARENT_LINKS_COPY;
   const { store } = useCoursesStore();
   const { state } = usePrototypeState();
+  const { toast, showToast } = useToastMessage();
 
-  const [guardianId, setGuardianId] = useState(
-    state.parentGuardians[0]?.id ?? "",
-  );
-  const [studentId, setStudentId] = useState(store.students[0]?.id ?? "");
-  const [relationship, setRelationship] =
-    useState<GuardianRelationship>("mother");
-  const [message, setMessage] = useState<string | null>(null);
-
-  const pending = useMemo(
-    () => state.parentLinkRequests.filter((r) => r.status === "pending"),
-    [state.parentLinkRequests],
-  );
+  const pendingCount = state.parentLinkRequests.filter(
+    (r) => r.status === "pending",
+  ).length;
+  const linkedParentsCount = new Set(
+    state.parentGuardianLinks.map((l) => l.guardianId),
+  ).size;
+  const linkedStudentsCount = new Set(
+    state.parentGuardianLinks.map((l) => l.studentId),
+  ).size;
 
   return (
-    <SipNenaPortalShell title={copy.pageTitle} roleOverride="admin">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-base text-[var(--sn-text-secondary)]">
-          {copy.pageSub}
-        </p>
+    <SipNenaPortalShell
+      title={copy.pageTitle}
+      roleOverride="admin"
+      toastMessage={toast}
+    >
+      <section className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 className="text-xl font-extrabold text-[var(--sn-text-main)]">
+            {copy.heading}
+          </h2>
+          <p className="mt-1 text-sm text-[var(--sn-text-secondary)]">
+            {copy.pageSub}
+          </p>
+        </div>
         <Link
           to="/admin/students"
-          className="text-sm font-bold text-[var(--sn-primary)] hover:underline"
+          className="inline-flex min-h-11 items-center self-start rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-4 text-sm font-bold text-[var(--sn-primary)] hover:bg-[var(--sn-cream)] sm:self-auto"
         >
           {copy.backStudents}
         </Link>
-      </div>
-
-      <section className="grid grid-cols-1 gap-4 rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-6 shadow-xs lg:grid-cols-2">
-        <label className="block space-y-1.5">
-          <span className="text-sm font-bold">{copy.parentLabel}</span>
-          <select
-            value={guardianId}
-            onChange={(e) => setGuardianId(e.target.value)}
-            className="h-12 w-full rounded-2xl border border-[var(--sn-border)] px-3"
-            data-testid="admin-link-guardian"
-          >
-            {state.parentGuardians.map((g) => (
-              <option key={g.id} value={g.id}>
-                {g.name} ({g.email})
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="block space-y-1.5">
-          <span className="text-sm font-bold">{copy.studentLabel}</span>
-          <select
-            value={studentId}
-            onChange={(e) => setStudentId(e.target.value)}
-            className="h-12 w-full rounded-2xl border border-[var(--sn-border)] px-3"
-            data-testid="admin-link-student"
-          >
-            {store.students.map((s) => (
-              <option key={s.id} value={s.id}>
-                {s.name} · G{s.grade}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="block space-y-1.5">
-          <span className="text-sm font-bold">{copy.relationshipLabel}</span>
-          <select
-            value={relationship}
-            onChange={(e) =>
-              setRelationship(e.target.value as GuardianRelationship)
-            }
-            className="h-12 w-full rounded-2xl border border-[var(--sn-border)] px-3"
-          >
-            <option value="mother">Mother</option>
-            <option value="father">Father</option>
-            <option value="guardian">Guardian</option>
-          </select>
-        </label>
-        <div className="flex items-end">
-          <button
-            type="button"
-            data-testid="admin-link-submit"
-            className="inline-flex h-12 w-full items-center justify-center rounded-2xl bg-[var(--sn-primary)] text-sm font-bold text-white"
-            onClick={() => {
-              if (!guardianId || !studentId) {
-                setMessage(copy.missingSelection);
-                return;
-              }
-              adminLinkParentToChild({ guardianId, studentId, relationship });
-              setMessage(copy.linkedMsg);
-            }}
-          >
-            {copy.linkBtn}
-          </button>
-        </div>
-        {message ? (
-          <p className="text-sm font-bold text-[var(--sn-primary)] lg:col-span-2">
-            {message}
-          </p>
-        ) : null}
       </section>
 
-      <section className="space-y-3">
-        <h2 className="text-lg font-extrabold text-[var(--sn-text-main)]">
-          {copy.pendingHeading}
-        </h2>
-        <AdminParentLinksPending
-          pending={pending}
-          guardians={state.parentGuardians}
-          students={store.students}
-          fallbackStudentId={studentId}
-          copy={copy}
-          onLinked={() => setMessage(copy.linkedMsg)}
-          onRejected={() => setMessage(copy.rejectedMsg)}
-          onNeedStudent={() => setMessage(copy.missingSelection)}
-          onPrefill={(input) => {
-            setGuardianId(input.guardianId);
-            setStudentId(input.studentId);
-            setRelationship(input.relationship);
-          }}
+      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <AdminStatCard
+          icon={Clock}
+          label={copy.statPending}
+          value={pendingCount}
+          tone={
+            pendingCount > 0
+              ? "bg-amber-100 text-amber-950"
+              : "bg-slate-200 text-slate-700"
+          }
+        />
+        <AdminStatCard
+          icon={Link2}
+          label={copy.statActiveLinks}
+          value={state.parentGuardianLinks.length}
+          tone="bg-emerald-100 text-emerald-900"
+        />
+        <AdminStatCard
+          icon={Users}
+          label={copy.statParents}
+          value={linkedParentsCount}
+          tone="bg-[#111827] text-amber-300"
+        />
+        <AdminStatCard
+          icon={GraduationCap}
+          label={copy.statStudents}
+          value={linkedStudentsCount}
+          tone="bg-sky-100 text-sky-900"
         />
       </section>
 
-      <section className="space-y-2">
-        <h2 className="text-lg font-extrabold">{copy.existingHeading}</h2>
-        <ul className="space-y-1 text-sm">
-          {state.parentGuardianLinks.map((l) => {
-            const g = state.parentGuardians.find((x) => x.id === l.guardianId);
-            const s = store.students.find((x) => x.id === l.studentId);
-            return (
-              <li
-                key={`${l.guardianId}-${l.studentId}`}
-                className="rounded-xl bg-[var(--sn-surface-muted)] px-3 py-2"
-              >
-                {g?.name ?? l.guardianId} · {s?.name ?? l.studentId} ·{" "}
-                {l.relationship}
-              </li>
-            );
-          })}
-        </ul>
-      </section>
+      <AdminParentLinkReports
+        reports={state.parentGuardianReports}
+        links={state.parentGuardianLinks}
+        guardians={state.parentGuardians}
+        onResolved={(msg) => showToast(msg)}
+      />
+
+      <AdminParentLinksPending
+        requests={state.parentLinkRequests}
+        links={state.parentGuardianLinks}
+        guardians={state.parentGuardians}
+        students={store.students}
+        copy={copy}
+        onLinked={() => showToast(copy.linkedMsg)}
+        onRejected={() => showToast(copy.rejectedMsg)}
+        onNeedStudent={() => showToast(copy.missingSelection)}
+      />
+
+      <AdminParentLinksExisting
+        links={state.parentGuardianLinks}
+        guardians={state.parentGuardians}
+        students={store.students}
+        copy={copy}
+        onUnlinked={() => showToast(copy.unlinkedToast)}
+      />
+
+      <AdminParentLinksManualForm
+        guardians={state.parentGuardians}
+        students={store.students}
+        copy={copy}
+        onLinked={() => showToast(copy.linkedMsg)}
+        onMissing={() => showToast(copy.missingSelection)}
+      />
     </SipNenaPortalShell>
   );
 }

@@ -81,6 +81,10 @@ export function CurriculumLessonRow({
 }) {
   const Icon = ICONS[lesson.kind] ?? FileText;
   const lessonTitle = pickLocalized(lesson.title);
+  const assignDue = lesson.items.find((it) => it.type === "assignment");
+  const dueAt =
+    lesson.dueAt ??
+    (assignDue?.type === "assignment" ? assignDue.dueAt : undefined);
 
   return (
     <li
@@ -116,6 +120,11 @@ export function CurriculumLessonRow({
       >
         <Icon className="h-4 w-4 shrink-0" />
         <span className="line-clamp-2 flex-1">{lessonTitle}</span>
+        {dueAt ? (
+          <span className="shrink-0 rounded-full bg-amber-50 px-2 py-0.5 text-xs font-bold text-amber-900">
+            Due {dueAt.slice(0, 10)}
+          </span>
+        ) : null}
         {lesson.status !== "published" ? (
           <StatusPill status={lesson.status} />
         ) : null}

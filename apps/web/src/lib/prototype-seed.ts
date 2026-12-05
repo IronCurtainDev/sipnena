@@ -1,6 +1,7 @@
 import type {
   ParentGuardianAccount,
   ParentGuardianLink,
+  ParentGuardianReport,
   ParentLinkRequest,
 } from "@/data/parent-link-types";
 import {
@@ -101,6 +102,7 @@ export interface PrototypeState {
   parentGuardians: ParentGuardianAccount[];
   parentGuardianLinks: ParentGuardianLink[];
   parentLinkRequests: ParentLinkRequest[];
+  parentGuardianReports: ParentGuardianReport[];
 }
 
 /** Empty defaults — no invented students, payments, doubts, or teacher drafts. */
@@ -126,6 +128,7 @@ export const INITIAL_PROTOTYPE_STATE: PrototypeState = {
   parentGuardians: SEED_PARENT_GUARDIANS,
   parentGuardianLinks: SEED_PARENT_GUARDIAN_LINKS,
   parentLinkRequests: SEED_PARENT_LINK_REQUESTS,
+  parentGuardianReports: [],
   bankSlips: [],
   doubts: [],
   teacherCourses: [],

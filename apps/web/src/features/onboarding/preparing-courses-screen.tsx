@@ -26,7 +26,7 @@ function getInitialChosenSubjects(): string[] {
 }
 
 export function PreparingCoursesLoadingScreen({
-  targetRoute = "/home",
+  targetRoute = "/student",
   onComplete,
 }: Props) {
   const navigate = useNavigate();
@@ -210,8 +210,7 @@ export function PreparingCoursesLoadingScreen({
 
       {/* Footer */}
       <footer className="py-4 text-center text-xs text-slate-500">
-        Made for School Students, A/L & Adult Learners • Easy & Focused
-        Learning
+        Made for School Students, A/L & Adult Learners • Easy & Focused Learning
       </footer>
     </div>
   );

@@ -1,15 +1,25 @@
 import { Link } from "@tanstack/react-router";
 import {
+  AlertTriangle,
   BookOpen,
   Calendar,
   CheckCircle2,
+  FileCheck2,
   PenLine,
   TrendingUp,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { useMemo } from "react";
-import type { AssignmentSubmission, CourseStoreState } from "@/data/courses";
-import { useCoursesStore } from "@/data/courses";
+import {
+  getAssignmentItem,
+  getStudentQuizAttempts,
+  isQuizAttemptPassed,
+  isSubmittedLate,
+  pickLocalized,
+  useCoursesStore,
+  type AssignmentSubmission,
+  type CourseStoreState,
+} from "@/data/courses";
 import { teacherSessionsToTimetable } from "@/features/live-schedule/sessions-from-store";
 import { DAY_LABELS } from "@/features/live-schedule/strings";
 import { ProgressBar } from "@/features/portal-shell/progress-bar";
@@ -27,7 +37,7 @@ export function ParentChildStatRow({
   copy: ParentCopy;
 }) {
   return (
-    <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+    <section className="grid grid-cols-2 gap-4 lg:grid-cols-4">
       <StatCard
         icon={<BookOpen className="h-5 w-5 text-[var(--sn-primary)]" />}
         label={copy.enrolledCourses}
@@ -44,71 +54,162 @@ export function ParentChildStatRow({
         label={copy.quizAttempts}
         value={stats.quizAttempts}
       />
+      <StatCard
+        icon={
+          <AlertTriangle
+            className={`h-5 w-5 ${stats.overdueCount > 0 ? "text-rose-700" : "text-emerald-700"}`}
+          />
+        }
+        label="Overdue Tasks"
+        value={stats.overdueCount}
+        valueClassName={
+          stats.overdueCount > 0 ? "text-rose-700" : "text-emerald-700"
+        }
+      />
     </section>
   );
 }
 
 export function ParentChildQuizPanel({
   store,
+  studentId,
   submissions,
   copy,
   onViewProgress,
 }: {
   store: CourseStoreState;
+  studentId: string;
   submissions: AssignmentSubmission[];
   copy: ParentCopy;
   onViewProgress: () => void;
 }) {
+  const attempts = getStudentQuizAttempts(store, studentId)
+    .slice()
+    .sort((a, b) => b.at.localeCompare(a.at));
+
   return (
-    <section className="space-y-4 lg:col-span-8">
-      <div className="flex items-center justify-between gap-3">
-        <h3 className="flex items-center gap-2 text-lg font-extrabold text-[var(--sn-text-main)]">
-          <TrendingUp className="h-5 w-5" aria-hidden />
-          {copy.recentQuizScores}
-        </h3>
-        <button
-          type="button"
-          onClick={onViewProgress}
-          className="text-sm font-bold text-[var(--sn-primary)] hover:underline"
-        >
-          {copy.viewProgress}
-        </button>
-      </div>
-      {submissions.length === 0 ? (
-        <p className="rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 text-sm text-[var(--sn-text-secondary)]">
-          {copy.noQuizzes}
-        </p>
-      ) : (
-        <div className="space-y-4">
-          {submissions.map((sub) => {
-            const title = resolveLessonTitle(store, sub.lessonId);
-            const pct =
-              sub.score !== undefined && sub.maxScore > 0
-                ? Math.round((sub.score / sub.maxScore) * 100)
-                : null;
-            return (
-              <div
-                key={sub.id}
-                className="rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 shadow-xs"
-              >
-                <div className="mb-3 flex items-center justify-between gap-2">
-                  <span className="font-bold text-[var(--sn-text-main)]">
-                    {title}
-                  </span>
-                  <span className="rounded-full bg-[var(--sn-olive)] px-3 py-1 text-sm font-bold text-[var(--sn-text-main)]">
-                    {sub.score !== undefined
-                      ? `${sub.score}/${sub.maxScore}`
-                      : copy.submittedLabel}
-                  </span>
-                </div>
-                {pct !== null ? (
-                  <ProgressBar value={pct} label={title} />
-                ) : null}
-              </div>
-            );
-          })}
+    <section className="space-y-6 lg:col-span-8">
+      <div className="space-y-4">
+        <div className="flex items-center justify-between gap-3">
+          <h3 className="flex items-center gap-2 text-lg font-extrabold text-[var(--sn-text-main)]">
+            <TrendingUp className="h-5 w-5" aria-hidden />
+            {copy.recentQuizScores}
+          </h3>
+          <button
+            type="button"
+            onClick={onViewProgress}
+            className="text-sm font-bold text-[var(--sn-primary)] hover:underline"
+          >
+            {copy.viewProgress}
+          </button>
         </div>
-      )}
+        {attempts.length === 0 ? (
+          <p className="rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 text-sm text-[var(--sn-text-secondary)]">
+            {copy.noQuizzes}
+          </p>
+        ) : (
+          <div className="space-y-3">
+            {attempts.map((att, idx) => {
+              const quiz = store.quizzes.find((q) => q.id === att.quizId);
+              const title = quiz ? pickLocalized(quiz.title) : att.quizId;
+              const pct =
+                att.total > 0 ? Math.round((att.score / att.total) * 100) : 0;
+              const passed = isQuizAttemptPassed(att, quiz);
+              return (
+                <div
+                  key={`${att.quizId}-${att.at}-${idx}`}
+                  className="rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-4 shadow-xs"
+                >
+                  <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <span className="font-bold text-[var(--sn-text-main)]">
+                        {title}
+                      </span>
+                      <p className="text-xs text-[var(--sn-text-muted)]">
+                        {att.at.slice(0, 10)}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                          passed
+                            ? "bg-emerald-100 text-emerald-900"
+                            : "bg-amber-100 text-amber-950"
+                        }`}
+                      >
+                        {passed ? "Passed" : "Needs practice"}
+                      </span>
+                      <span className="rounded-full bg-[var(--sn-olive)] px-3 py-1 text-sm font-bold text-[var(--sn-text-main)]">
+                        {att.score}/{att.total}
+                      </span>
+                    </div>
+                  </div>
+                  <ProgressBar value={pct} label={title} />
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      <div className="space-y-3">
+        <h3 className="flex items-center gap-2 text-lg font-extrabold text-[var(--sn-text-main)]">
+          <FileCheck2 className="h-5 w-5" aria-hidden />
+          <span>Assignment Submissions</span>
+        </h3>
+        {submissions.length === 0 ? (
+          <p className="rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 text-sm text-[var(--sn-text-secondary)]">
+            No assignment submissions yet for this child.
+          </p>
+        ) : (
+          <div className="space-y-3">
+            {submissions.map((sub) => {
+              const lesson = store.lessons.find((l) => l.id === sub.lessonId);
+              const assignItem = lesson ? getAssignmentItem(lesson) : undefined;
+              const title = resolveLessonTitle(store, sub.lessonId);
+              const late = isSubmittedLate(
+                sub.submittedAt,
+                lesson?.dueAt ?? assignItem?.dueAt,
+              );
+              const pct =
+                sub.score !== undefined && sub.maxScore > 0
+                  ? Math.round((sub.score / sub.maxScore) * 100)
+                  : null;
+              return (
+                <div
+                  key={sub.id}
+                  className="rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-4 shadow-xs"
+                >
+                  <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <span className="font-bold text-[var(--sn-text-main)]">
+                        {title}
+                      </span>
+                      <p className="text-xs text-[var(--sn-text-muted)]">
+                        Submitted {sub.submittedAt.slice(0, 10)}
+                        {late ? " · Late" : " · On time"}
+                      </p>
+                    </div>
+                    <span className="rounded-full bg-[var(--sn-olive)] px-3 py-1 text-sm font-bold text-[var(--sn-text-main)]">
+                      {sub.score !== undefined
+                        ? `${sub.score}/${sub.maxScore}`
+                        : copy.submittedLabel}
+                    </span>
+                  </div>
+                  {pct !== null ? (
+                    <ProgressBar value={pct} label={title} />
+                  ) : null}
+                  {sub.teacherComment ? (
+                    <p className="mt-2 text-xs font-semibold text-[var(--sn-text-secondary)]">
+                      Teacher comment: {sub.teacherComment}
+                    </p>
+                  ) : null}
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
     </section>
   );
 }
@@ -131,7 +232,7 @@ export function ParentChildTimetablePanel({ copy }: { copy: ParentCopy }) {
             {copy.timetableHeading}
           </h3>
           <Link
-            to="/schedule"
+            to="/parent/schedule"
             className="text-xs font-bold text-[var(--sn-primary)] hover:underline"
           >
             {copy.fullTimetableLink}

@@ -94,19 +94,64 @@ export function loginParentGuardianAccount(
 export function createParentLinkRequest(input: {
   guardianId: string;
   childName: string;
-  studentId: string | null;
+  childEmail?: string;
+  childGrade?: number;
+  childMedium?: "si" | "ta" | "en";
+  contactPhone?: string;
   relationship: GuardianRelationship;
   note: string;
 }): ParentLinkRequest {
   const childName = input.childName.trim();
-  if (!childName && !input.studentId) {
-    throw new ParentGuardianMutationError("Enter the child's name");
+  if (!childName) {
+    throw new ParentGuardianMutationError("Enter your child's full name");
   }
+  const childEmail = input.childEmail?.trim().toLowerCase() || undefined;
+  if (childEmail && !childEmail.includes("@")) {
+    throw new ParentGuardianMutationError(
+      "Enter a valid student login email or leave it blank",
+    );
+  }
+  const childGrade =
+    typeof input.childGrade === "number" &&
+    input.childGrade >= 6 &&
+    input.childGrade <= 11
+      ? input.childGrade
+      : undefined;
+  const childMedium =
+    input.childMedium === "si" ||
+    input.childMedium === "ta" ||
+    input.childMedium === "en"
+      ? input.childMedium
+      : undefined;
+  const contactPhone = input.contactPhone?.trim() || undefined;
+
+  // Prevent accidental duplicate pending submission for THIS guardian only
+  // (never checks global students — zero existence oracle).
+  const existing = readPrototypeState();
+  const duplicate = existing.parentLinkRequests.some(
+    (r) =>
+      r.guardianId === input.guardianId &&
+      r.status === "pending" &&
+      r.childName.trim().toLowerCase() === childName.toLowerCase() &&
+      (r.childEmail?.trim().toLowerCase() ?? "") === (childEmail ?? ""),
+  );
+  if (duplicate) {
+    throw new ParentGuardianMutationError(
+      "You already have a pending request with those details. Wait for school staff to review it or cancel the existing request first.",
+    );
+  }
+
+  // Privacy invariant: parents never pick or look up a studentId.
+  // Only school staff match and assign studentId when approving the request.
   const request: ParentLinkRequest = {
     id: `plink-${Date.now()}`,
     guardianId: input.guardianId,
-    studentId: input.studentId,
-    childName: childName || input.studentId || "",
+    studentId: null,
+    childName,
+    childEmail,
+    childGrade,
+    childMedium,
+    contactPhone,
     relationship: input.relationship,
     note: input.note.trim(),
     status: "pending",
@@ -118,6 +163,23 @@ export function createParentLinkRequest(input: {
     parentLinkRequests: [request, ...prev.parentLinkRequests],
   }));
   return request;
+}
+
+export function cancelParentLinkRequest(
+  guardianId: string,
+  requestId: string,
+): void {
+  updatePrototypeState((prev) => ({
+    ...prev,
+    parentLinkRequests: prev.parentLinkRequests.filter(
+      (r) =>
+        !(
+          r.id === requestId &&
+          r.guardianId === guardianId &&
+          r.status === "pending"
+        ),
+    ),
+  }));
 }
 
 export function adminLinkParentToChild(input: {
@@ -182,7 +244,23 @@ export function adminLinkParentToChild(input: {
   });
 }
 
-export function adminRejectLinkRequest(requestId: string): void {
+export function adminUnlinkParentFromChild(
+  guardianId: string,
+  studentId: string,
+): void {
+  updatePrototypeState((prev) => ({
+    ...prev,
+    parentGuardianLinks: prev.parentGuardianLinks.filter(
+      (l) => !(l.guardianId === guardianId && l.studentId === studentId),
+    ),
+  }));
+}
+
+export function adminRejectLinkRequest(
+  requestId: string,
+  reason?: string,
+): void {
+  const trimmedReason = reason?.trim() || undefined;
   updatePrototypeState((prev) => ({
     ...prev,
     parentLinkRequests: prev.parentLinkRequests.map((r) =>
@@ -190,6 +268,7 @@ export function adminRejectLinkRequest(requestId: string): void {
         ? {
             ...r,
             status: "rejected" as const,
+            rejectionReason: trimmedReason,
             resolvedAt: new Date().toISOString(),
           }
         : r,

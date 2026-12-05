@@ -59,7 +59,7 @@ export function tryLocalPortalLogin(
       redirectAfterStudent.startsWith("/") &&
       redirectAfterStudent !== "/account"
         ? redirectAfterStudent
-        : "/courses";
+        : "/student";
     return { kind: "student", redirectTo: dest };
   } catch (err) {
     if (!(err instanceof StudentMutationError)) throw err;

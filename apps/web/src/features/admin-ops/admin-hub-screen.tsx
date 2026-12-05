@@ -5,6 +5,7 @@ import {
   FileJson,
   Files,
   GraduationCap,
+  Link2,
   LogIn,
   ShieldAlert,
   ShieldCheck,
@@ -21,7 +22,9 @@ import { FileManagement } from "@/features/admin/file-management";
 import { UserManagement } from "@/features/admin/user-management";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
 import { authClient } from "@/lib/auth/client";
+import { usePrototypeState } from "@/lib/prototype-state";
 import { ADMIN_HUB_COPY } from "./admin-hub-strings";
+import { AdminHubActionBanners } from "./admin-hub-alerts";
 import { ADMIN_STUDENTS_COPY } from "./students-strings";
 
 const apiTools = [
@@ -38,12 +41,22 @@ const apiTools = [
 
 export function AdminHubScreen() {
   const { store } = useCoursesStore();
+  const { state } = usePrototypeState();
   const session = authClient.useSession();
   const access = useAccess();
   const copy = ADMIN_HUB_COPY;
   const studentCopy = ADMIN_STUDENTS_COPY;
   const teacherCount = store.teachers.length;
   const studentCount = store.students.length;
+  const parentLinkCount = state.parentGuardianLinks.length;
+  const pendingRequests = state.parentLinkRequests.filter(
+    (r) => r.status === "pending",
+  );
+  const openReports = state.parentGuardianReports.filter(
+    (r) => r.status === "open",
+  );
+  const pendingLinkRequests = pendingRequests.length;
+  const openReportsCount = openReports.length;
 
   const isSignedIn = Boolean(session.data?.user);
   const accessReady = isSignedIn && !access.pending && !access.error;
@@ -87,6 +100,12 @@ export function AdminHubScreen() {
         </h2>
         <p className="mt-1 text-sm text-slate-300">{copy.heroSub}</p>
       </section>
+
+      <AdminHubActionBanners
+        pendingRequests={pendingRequests}
+        openReports={openReports}
+        guardians={state.parentGuardians}
+      />
 
       <section className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         <Link
@@ -137,6 +156,36 @@ export function AdminHubScreen() {
           </div>
           <span className="mt-5 inline-flex min-h-[44px] items-center text-sm font-bold text-sky-900 group-hover:underline">
             {studentCopy.hubCta} →
+          </span>
+        </Link>
+        <Link
+          to="/admin/links"
+          className="group flex flex-col justify-between rounded-3xl border border-slate-300 bg-white p-6 shadow-xs transition hover:border-amber-500"
+          data-testid="admin-hub-links"
+        >
+          <div>
+            <div className="flex items-center justify-between gap-2">
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-100 text-amber-900">
+                <Link2 className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-extrabold text-amber-900">
+                {openReportsCount > 0
+                  ? `${openReportsCount} ${openReportsCount === 1 ? "report" : "reports"}`
+                  : pendingLinkRequests > 0
+                    ? `${pendingLinkRequests} pending`
+                    : `${parentLinkCount} linked`}
+              </span>
+            </div>
+            <h3 className="mt-4 text-lg font-extrabold text-[var(--sn-text-main)]">
+              Parent–child links
+            </h3>
+            <p className="mt-1 text-sm text-[var(--sn-text-secondary)]">
+              Connect parent accounts to their children so guardians can track
+              course progress and missed deadlines.
+            </p>
+          </div>
+          <span className="mt-5 inline-flex min-h-[44px] items-center text-sm font-bold text-amber-900 group-hover:underline">
+            Manage parent links →
           </span>
         </Link>
       </section>
@@ -199,7 +248,7 @@ export function AdminHubScreen() {
             </p>
           </div>
           <Link
-            to="/login"
+            to="/login/admin"
             search={{ redirect: "/admin" }}
             className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#111827] px-4 text-sm font-bold text-amber-300 hover:bg-slate-800"
           >

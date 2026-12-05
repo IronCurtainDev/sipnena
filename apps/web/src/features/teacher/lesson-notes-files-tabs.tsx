@@ -1,6 +1,9 @@
-import { Trash2, Upload } from "lucide-react";
+import { useState } from "react";
+import { ExternalLink, Trash2, Upload } from "lucide-react";
 import { pickLocalized, type Item, type Lesson } from "@/data/courses";
 import type { CourseContentCopy } from "./course-content-strings";
+
+const MAX_LOCAL_PDF_BYTES = 1_500_000;
 
 export function LessonNotesAndFilesTabs({
   activeTab,
@@ -22,6 +25,7 @@ export function LessonNotesAndFilesTabs({
   const formulaItem = draft.items.find((it) => it.type === "formula");
   const noteItem = draft.items.find((it) => it.type === "teacherNote");
   const fileItems = draft.items.filter((it) => it.type === "file");
+  const [fileNotice, setFileNotice] = useState<string | null>(null);
 
   if (activeTab === "notes") {
     return (
@@ -106,22 +110,39 @@ export function LessonNotesAndFilesTabs({
                 {file.fileName}
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() =>
-                onPatch({
-                  items: draft.items.filter((it) => it.id !== file.id),
-                })
-              }
-              aria-label="Remove file"
-              className="flex h-11 w-11 items-center justify-center rounded-xl text-red-700 hover:bg-red-50"
-            >
-              <Trash2 className="h-4 w-4" />
-            </button>
+            <div className="flex items-center gap-1">
+              {file.url.startsWith("data:") ? (
+                <a
+                  href={file.url}
+                  download={file.fileName}
+                  className="inline-flex h-11 items-center gap-1 rounded-xl px-2.5 text-xs font-bold text-[var(--sn-primary)] hover:bg-[var(--sn-olive)]"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Open</span>
+                </a>
+              ) : null}
+              <button
+                type="button"
+                onClick={() =>
+                  onPatch({
+                    items: draft.items.filter((it) => it.id !== file.id),
+                  })
+                }
+                aria-label="Remove file"
+                className="flex h-11 w-11 items-center justify-center rounded-xl text-red-700 hover:bg-red-50"
+              >
+                <Trash2 className="h-4 w-4" />
+              </button>
+            </div>
           </div>
         ) : null,
       )}
-      <label className="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-xl border border-dashed border-[var(--sn-border)] px-4 text-sm font-bold text-[var(--sn-primary)]">
+      {fileNotice ? (
+        <p className="rounded-xl bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-900">
+          {fileNotice}
+        </p>
+      ) : null}
+      <label className="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-xl border border-dashed border-[var(--sn-border)] px-4 text-sm font-bold text-[var(--sn-primary)] hover:bg-[var(--sn-cream)]">
         <Upload className="h-4 w-4" />
         <span>Add PDF / Tute</span>
         <input
@@ -130,19 +151,46 @@ export function LessonNotesAndFilesTabs({
           onChange={(e) => {
             const f = e.target.files?.[0];
             if (!f) return;
-            onPatch({
-              items: [
-                ...draft.items,
-                {
-                  id: `file-${Date.now()}`,
-                  type: "file",
-                  title: f.name,
-                  fileName: f.name,
-                  url: `/files/${encodeURIComponent(f.name)}`,
-                  sizeKb: Math.max(10, Math.round(f.size / 1024)),
-                },
-              ],
-            });
+            const sizeKb = Math.max(1, Math.round(f.size / 1024));
+            if (f.size > MAX_LOCAL_PDF_BYTES) {
+              setFileNotice(
+                "Saved filename only (files under 1.5 MB can be previewed and downloaded directly in browser storage).",
+              );
+              onPatch({
+                items: [
+                  ...draft.items,
+                  {
+                    id: `file-${Date.now()}`,
+                    type: "file",
+                    title: f.name,
+                    fileName: f.name,
+                    url: "",
+                    sizeKb,
+                  },
+                ],
+              });
+              return;
+            }
+            setFileNotice(null);
+            const reader = new FileReader();
+            reader.onload = () => {
+              const dataUrl =
+                typeof reader.result === "string" ? reader.result : "";
+              onPatch({
+                items: [
+                  ...draft.items,
+                  {
+                    id: `file-${Date.now()}`,
+                    type: "file",
+                    title: f.name,
+                    fileName: f.name,
+                    url: dataUrl,
+                    sizeKb,
+                  },
+                ],
+              });
+            };
+            reader.readAsDataURL(f);
           }}
           className="sr-only"
         />

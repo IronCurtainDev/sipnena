@@ -4,6 +4,7 @@ import { BookOpen, SearchX, Users } from "lucide-react";
 import { useCoursesStore } from "@/data/courses";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
 import { usePrototypeState } from "@/lib/prototype-state";
+import { normalizeSubject, normalizeSubjectsList } from "@/lib/subjects";
 import { STUDENT_TEACHERS_COPY } from "./strings";
 import { TeacherCard } from "./teacher-card";
 import {
@@ -53,13 +54,7 @@ export function StudentTeachersScreen() {
   }, [state.teacherLiveSessions]);
 
   const availableSubjects = useMemo(() => {
-    const set = new Set<string>();
-    for (const teacher of teachers) {
-      for (const s of teacher.subjects) {
-        if (s) set.add(s);
-      }
-    }
-    return Array.from(set).sort();
+    return normalizeSubjectsList(teachers.flatMap((t) => t.subjects)).sort();
   }, [teachers]);
 
   const teacherMeta = useMemo(() => {
@@ -69,7 +64,8 @@ export function StudentTeachersScreen() {
       if (course.status !== "published" || course.visibility === "assigned") {
         continue;
       }
-      if (!mediums.has(course.teacherId)) mediums.set(course.teacherId, new Set());
+      if (!mediums.has(course.teacherId))
+        mediums.set(course.teacherId, new Set());
       mediums.get(course.teacherId)!.add(course.medium);
       if (!audiences.has(course.teacherId)) {
         audiences.set(course.teacherId, new Set());
@@ -88,7 +84,11 @@ export function StudentTeachersScreen() {
       }
       if (
         selectedSubject !== "all" &&
-        !teacher.subjects.includes(selectedSubject)
+        !teacher.subjects.some(
+          (subject) =>
+            normalizeSubject(subject).toLowerCase() ===
+            selectedSubject.toLowerCase(),
+        )
       ) {
         return false;
       }
@@ -131,7 +131,7 @@ export function StudentTeachersScreen() {
   };
 
   return (
-    <SipNenaPortalShell title={copy.pageTitle}>
+    <SipNenaPortalShell title={copy.pageTitle} roleOverride="student">
       <section className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="text-2xl font-extrabold tracking-tight text-[var(--sn-primary)] sm:text-3xl">
@@ -142,7 +142,7 @@ export function StudentTeachersScreen() {
           </p>
         </div>
         <Link
-          to="/courses"
+          to="/student/courses"
           className="inline-flex min-h-11 items-center gap-2 self-start rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-4 text-sm font-bold text-[var(--sn-text-main)] transition hover:bg-[var(--sn-olive)]"
         >
           <BookOpen className="h-4 w-4 text-[var(--sn-primary)]" />

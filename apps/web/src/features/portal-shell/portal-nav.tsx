@@ -72,7 +72,7 @@ export function PortalDesktopNav({
 
             {isStudent ? (
               <Link
-                to="/select-grade"
+                to="/student/me"
                 className="shrink-0 rounded-lg bg-[var(--sn-olive)] px-2.5 py-1.5 text-xs font-bold text-[var(--sn-primary)] hover:bg-[var(--sn-sage)]"
               >
                 {grade >= 10 ? labels.olBadge : gradeLabel}
@@ -165,14 +165,22 @@ export function PortalDesktopNav({
                 {theme.footerBadge}
               </span>
             </div>
-            {isStudent || activeRole === "parent" ? (
+            {isStudent ? (
               <Link
-                to="/help"
+                to="/student/help"
                 onClick={onNavClick}
                 className={`flex items-center gap-1.5 text-xs font-semibold hover:underline ${theme.footerTextCls}`}
               >
                 <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{labels.whatsapp}</span>
+              </Link>
+            ) : activeRole === "parent" ? (
+              <Link
+                to="/parent/issues"
+                onClick={onNavClick}
+                className={`flex items-center gap-1.5 text-xs font-semibold hover:underline ${theme.footerTextCls}`}
+              >
+                <span>View student issues &amp; alerts →</span>
               </Link>
             ) : (
               <p className={`text-xs font-medium ${theme.brandSubCls}`}>

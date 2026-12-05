@@ -1,4 +1,5 @@
 import { BookOpen, Mail, Phone, ShieldCheck } from "lucide-react";
+import { TeacherAvatarBadge } from "@/components/ui/teacher-avatar-badge";
 import type { TeacherAccount } from "@/data/courses";
 import type { TeacherProfileCopy } from "./profile-strings";
 
@@ -23,12 +24,12 @@ export function TeacherProfileDetails({
       </div>
 
       <div className="mt-4 flex items-center gap-4">
-        <span
-          aria-hidden="true"
-          className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[var(--sn-sage)] text-lg font-extrabold text-[var(--sn-primary)]"
-        >
-          {teacher.avatarInitials}
-        </span>
+        <TeacherAvatarBadge
+          name={teacher.name}
+          avatarInitials={teacher.avatarInitials}
+          avatarUrl={teacher.avatarUrl}
+          className="h-16 w-16 bg-[var(--sn-sage)] text-lg font-extrabold text-[var(--sn-primary)]"
+        />
         <div className="min-w-0">
           <p className="truncate text-lg font-extrabold text-[var(--sn-text-main)]">
             {teacher.name}

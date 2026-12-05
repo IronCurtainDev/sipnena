@@ -104,7 +104,7 @@ export function LandingTracksSection({
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </button>
                   <Link
-                    to="/teachers"
+                    to="/student/teachers"
                     search={{ track: track.id } as never}
                     className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-4 py-3 text-sm font-bold text-[var(--sn-text-main)] transition hover:bg-[var(--sn-olive)] sm:w-auto"
                   >

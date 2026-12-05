@@ -11,6 +11,7 @@ import {
 import { useCoursesStore } from "@/data/courses";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
 import { StudentDetailDrawer } from "@/features/teacher/student-detail-drawer";
+import { usePrototypeState } from "@/lib/prototype-state";
 import { AdminStatCard } from "./admin-stat-card";
 import { summarizeStudent } from "./student-overview";
 import { StudentsTable } from "./students-table";
@@ -19,7 +20,11 @@ import { ADMIN_STUDENTS_COPY } from "./students-strings";
 
 export function AdminStudentsScreen() {
   const { store } = useCoursesStore();
+  const { state } = usePrototypeState();
   const copy = ADMIN_STUDENTS_COPY;
+  const pendingLinkCount = state.parentLinkRequests.filter(
+    (r) => r.status === "pending",
+  ).length;
   const [search, setSearch] = useState("");
   const [grade, setGrade] = useState("all");
   const [medium, setMedium] = useState("all");
@@ -73,10 +78,16 @@ export function AdminStudentsScreen() {
       <div className="flex justify-end">
         <Link
           to="/admin/links"
-          className="inline-flex h-11 items-center rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-4 text-sm font-bold text-[var(--sn-primary)]"
+          className="inline-flex h-11 items-center gap-2 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-4 text-sm font-bold text-[var(--sn-primary)]"
           data-testid="admin-students-to-links"
         >
-          Link parent to child →
+          <span>Parent links</span>
+          {pendingLinkCount > 0 ? (
+            <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-extrabold text-amber-950">
+              {pendingLinkCount} pending
+            </span>
+          ) : null}
+          <span>→</span>
         </Link>
       </div>
       <section className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">

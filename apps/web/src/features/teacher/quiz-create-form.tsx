@@ -16,6 +16,7 @@ export interface NewQuizInput {
   options: [string, string, string, string];
   correctIndex: number;
   explanation: string;
+  dueAt?: string;
   status: PublishStatus;
 }
 
@@ -54,6 +55,7 @@ export function QuizCreateForm({
   const [options, setOptions] = useState(["", "", "", ""]);
   const [correctIndex, setCorrectIndex] = useState(0);
   const [explanation, setExplanation] = useState("");
+  const [dueAt, setDueAt] = useState("");
   const [placementError, setPlacementError] = useState("");
   const locked = Boolean(lockedPlacement);
   const selectedCourse = courses.find((course) => course.id === courseId);
@@ -89,6 +91,7 @@ export function QuizCreateForm({
       ],
       correctIndex,
       explanation: explanation.trim() || copy.defaultExplanation,
+      dueAt: dueAt || undefined,
       status,
     };
   };
@@ -121,17 +124,34 @@ export function QuizCreateForm({
         {locked ? content.createNewQuiz : copy.buildQuizHeading}
       </h2>
 
-      <label className="block text-base font-bold" htmlFor="quiz-title">
-        <span className="mb-1 block text-sm">{copy.quizTitlePlaceholder}</span>
-        <input
-          id="quiz-title"
-          type="text"
-          value={quizTitle}
-          onChange={(event) => setQuizTitle(event.target.value)}
-          placeholder={copy.defaultQuizTitleInput}
-          className="w-full rounded-xl border border-[var(--sn-border)] px-3 py-3 text-base"
-        />
-      </label>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <label
+          className="block text-base font-bold sm:col-span-2"
+          htmlFor="quiz-title"
+        >
+          <span className="mb-1 block text-sm">
+            {copy.quizTitlePlaceholder}
+          </span>
+          <input
+            id="quiz-title"
+            type="text"
+            value={quizTitle}
+            onChange={(event) => setQuizTitle(event.target.value)}
+            placeholder={copy.defaultQuizTitleInput}
+            className="w-full rounded-xl border border-[var(--sn-border)] px-3 py-3 text-base"
+          />
+        </label>
+        <label className="block text-base font-bold" htmlFor="quiz-due-at">
+          <span className="mb-1 block text-sm">Deadline (optional)</span>
+          <input
+            id="quiz-due-at"
+            type="date"
+            value={dueAt}
+            onChange={(event) => setDueAt(event.target.value)}
+            className="w-full rounded-xl border border-[var(--sn-border)] px-3 py-3 text-base"
+          />
+        </label>
+      </div>
 
       {!locked ? (
         <fieldset className="space-y-2">

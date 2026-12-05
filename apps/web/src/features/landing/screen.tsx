@@ -28,7 +28,7 @@ export function SipNenaLandingScreen() {
         onStartFree={() => void navigate({ to: "/create-account" })}
         onLogin={() => void navigate({ to: "/login" })}
         onScrollToSection={scrollToSection}
-        onExploreCourses={() => void navigate({ to: "/courses" })}
+        onExploreCourses={() => void navigate({ to: "/student/courses" })}
         t={t}
       />
 
@@ -36,13 +36,16 @@ export function SipNenaLandingScreen() {
         <LandingHero
           onStartFree={() => void navigate({ to: "/create-account" })}
           onForParents={() => scrollToSection("parents")}
-          onWatchSample={() => void navigate({ to: "/lesson" })}
+          onWatchSample={() => void navigate({ to: "/student/lesson" })}
           t={t}
         />
 
         <LandingTracksSection
           onSelectTrack={(track) =>
-            void navigate({ to: "/courses", search: { track } as never })
+            void navigate({
+              to: "/student/courses",
+              search: { track } as never,
+            })
           }
         />
 
@@ -53,7 +56,7 @@ export function SipNenaLandingScreen() {
             } catch {
               // Ignore storage restrictions
             }
-            void navigate({ to: "/courses" });
+            void navigate({ to: "/student/courses" });
           }}
           t={t}
         />
@@ -65,7 +68,7 @@ export function SipNenaLandingScreen() {
             } catch {
               // Ignore storage restrictions
             }
-            void navigate({ to: "/courses" });
+            void navigate({ to: "/student/courses" });
           }}
           t={t}
         />

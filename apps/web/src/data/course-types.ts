@@ -1,3 +1,10 @@
+import type { DeadlineNotification } from "./deadline-types";
+
+export type {
+  DeadlineNotification,
+  DeadlineNotificationKind,
+} from "./deadline-types";
+
 export type Medium = "si" | "ta" | "en";
 export type Grade = 6 | 7 | 8 | 9 | 10 | 11;
 export type PublishStatus = "draft" | "scheduled" | "published";
@@ -93,6 +100,7 @@ export interface Lesson {
   durationMin?: number;
   status: PublishStatus;
   releaseAt?: string;
+  dueAt?: string;
   isFreePreview?: boolean;
   items: Item[];
   quizId?: string;
@@ -109,6 +117,7 @@ export interface Quiz {
   passMark: number;
   timeLimitMin?: number;
   retriesAllowed: number | "unlimited";
+  dueAt?: string;
   status: PublishStatus;
 }
 
@@ -131,8 +140,8 @@ export interface StudentAccount {
   id: string;
   name: string;
   email: string;
-  /** Prototype-only plaintext password (localStorage). */
-  password: string;
+  /** Optional legacy prototype password (Google-only accounts leave empty). */
+  password?: string;
   grade: Grade;
   medium: Medium;
   avatarInitials: string;
@@ -146,12 +155,13 @@ export interface TeacherAccount {
   id: string;
   name: string;
   email: string;
-  /** Prototype-only plaintext password (localStorage). */
-  password: string;
+  /** Optional legacy prototype password (Google-only teachers leave empty). */
+  password?: string;
   subjects: string[];
   bio?: string;
   phone?: string;
   avatarInitials: string;
+  avatarUrl?: string;
   status: TeacherStatus;
   createdAt: string;
   updatedAt: string;
@@ -258,36 +268,15 @@ export interface CourseStoreState {
   assignments: CourseAssignment[];
   submissions: AssignmentSubmission[];
   announcements: ClassAnnouncement[];
+  notifications: DeadlineNotification[];
   streakDays: number;
   streakFreezeUsedThisWeek: boolean;
   lastStudyDate: string;
   leaderboardOptIn: boolean;
 }
 
-/** Collapse legacy Localized maps or pass through plain strings. */
-export function pickLocalized(
-  value: Localized | string | undefined,
-  _lang?: Lang,
-  fallback = "",
-): string {
-  if (!value) return fallback;
-  if (typeof value === "string") return value || fallback;
-  return value.en?.trim() || value.si?.trim() || value.ta?.trim() || fallback;
-}
-
-/** Identity helper kept so call sites can migrate off Localized gradually. */
-export function makeLocalized(text: string): string {
-  return text;
-}
-
-export function isReleasedToStudent(
-  item: { status: PublishStatus; releaseAt?: string },
-  nowMs = Date.now(),
-): boolean {
-  if (item.status === "published") return true;
-  if (item.status === "scheduled" && item.releaseAt) {
-    const t = Date.parse(item.releaseAt);
-    return Number.isFinite(t) && t <= nowMs;
-  }
-  return false;
-}
+export {
+  isReleasedToStudent,
+  makeLocalized,
+  pickLocalized,
+} from "./course-helpers";

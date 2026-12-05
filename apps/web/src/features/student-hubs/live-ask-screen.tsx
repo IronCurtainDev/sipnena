@@ -7,19 +7,19 @@ export function LiveAndAskHubScreen() {
 
   const cards = [
     {
-      to: "/live",
+      to: "/student/live",
       icon: Radio,
       title: "Live Classes",
       desc: "Join active Zoom/YouTube classes and live Q&A.",
     },
     {
-      to: "/schedule",
+      to: "/student/schedule",
       icon: Calendar,
       title: "Weekly Class Timetable",
       desc: "View this week's Sri Lankan class schedule by subject.",
     },
     {
-      to: "/doubts",
+      to: "/student/doubts",
       icon: MessageCircleQuestion,
       title: "Ask Teacher Doubts",
       desc: "Post homework questions or textbook photos to your tutor.",

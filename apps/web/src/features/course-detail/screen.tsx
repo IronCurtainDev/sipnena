@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import {
   getStudentCourseRequestStatus,
@@ -6,15 +6,15 @@ import {
   studentCanAccessCourse,
   useCoursesStore,
 } from "@/data/courses";
-import { MobileBottomNav, TabletRail } from "@/features/home/nav-bars";
+import { TabletRail } from "@/features/home/nav-bars";
 import { DesktopSidebar } from "@/features/home/nav-sidebar";
+import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { useOptionalRouteParam } from "@/lib/route-params";
 import { buildCourseDetailFromStore } from "./course-detail-adapter";
 import { CourseBreadcrumbBar } from "./course-breadcrumb-bar";
-import { CourseDetailOverlays } from "./course-detail-overlays";
+import { CourseDetailStudentChrome } from "./course-detail-overlays";
 import { CourseDetailTopBar } from "./course-detail-top-bar";
 import { CourseInstructorSection } from "./course-instructor-section";
-import { CourseMobileEnrollBar } from "./course-mobile-enroll-bar";
 import { CourseOverviewSection } from "./course-overview-section";
 import { CoursePurchaseSidebar } from "./course-purchase-sidebar";
 import { CourseStateViews } from "./course-state-views";
@@ -28,6 +28,7 @@ export function SipNenaCourseDetailScreen(props?: {
   courseIdOverride?: string;
   includeDrafts?: boolean;
   teacherPreview?: boolean;
+  onPreviewLesson?: (lessonId?: string) => void;
 }) {
   const navigate = useNavigate();
   const routeCourseId = useOptionalRouteParam("courseId");
@@ -42,7 +43,7 @@ export function SipNenaCourseDetailScreen(props?: {
   const [previewLesson, setPreviewLesson] = useState<LessonItem | null>(null);
   const [isEnrollModalOpen, setIsEnrollModalOpen] = useState(false);
   const [isEnrollSuccess, setIsEnrollSuccess] = useState(false);
-  const [statusToast, setStatusToast] = useState<string | null>(null);
+  const { toast: statusToast, showToast } = useToastMessage();
 
   const t = COURSE_DETAIL_STRINGS;
   const targetCourseId = props?.courseIdOverride ?? routeCourseId;
@@ -80,23 +81,47 @@ export function SipNenaCourseDetailScreen(props?: {
     ? openModuleIds.length >= course.modules.length && course.modules.length > 0
     : false;
 
-  const showToast = useCallback((msg: string) => {
-    setStatusToast(msg);
-    const timer = setTimeout(() => setStatusToast(null), 3200);
-    return () => clearTimeout(timer);
-  }, []);
+  const isPreview = Boolean(props?.teacherPreview);
 
   const handleTabChange = (tab: string) => {
+    if (isPreview) return;
     setActiveTab(tab);
-    if (tab === "home") void navigate({ to: "/home" });
-    else if (tab === "courses") void navigate({ to: "/courses" });
-    else if (tab === "saved") void navigate({ to: "/saved" });
-    else if (tab === "me" || tab === "profile") void navigate({ to: "/me" });
+    if (tab === "home") void navigate({ to: "/student" });
+    else if (tab === "courses") void navigate({ to: "/student/courses" });
+    else if (tab === "saved") void navigate({ to: "/student/saved" });
+    else if (tab === "me" || tab === "profile")
+      void navigate({ to: "/student/me" });
     else showToast(tab.toUpperCase());
   };
 
   const handleBackToCourses = () => {
-    void navigate({ to: "/courses" });
+    if (isPreview && props?.courseIdOverride) {
+      void navigate({
+        to: "/teacher/courses/$courseId",
+        params: { courseId: props.courseIdOverride },
+      });
+      return;
+    }
+    void navigate({ to: "/student/courses" });
+  };
+
+  const openLesson = (lessonId?: string) => {
+    if (!course) return;
+    if (isPreview) {
+      props?.onPreviewLesson?.(lessonId);
+      return;
+    }
+    if (!hasAccess) {
+      showToast(
+        "Teacher permission is required to open lessons in this course.",
+      );
+      return;
+    }
+    void navigate({
+      to: "/student/courses/$courseId/lesson",
+      params: { courseId: course.id },
+      search: lessonId ? { lessonId } : undefined,
+    });
   };
 
   const { beginEnroll, confirmEnroll, handleRequestAccess } = useCourseEnroll(
@@ -107,14 +132,25 @@ export function SipNenaCourseDetailScreen(props?: {
   );
   const { resume, startLearning } = useCourseResume(course, store, studentId);
 
+  const closeEnroll = () => {
+    setIsEnrollModalOpen(false);
+    setIsEnrollSuccess(false);
+  };
+
   return (
     <div className="sipnena-onboarding flex min-h-svh flex-col bg-[var(--sn-page-bg)] text-[var(--sn-text-main)] antialiased sm:flex-row">
-      <DesktopSidebar activeTab={activeTab} onTabChange={handleTabChange} />
-      <TabletRail activeTab={activeTab} onTabChange={handleTabChange} />
+      {!isPreview ? (
+        <>
+          <DesktopSidebar activeTab={activeTab} onTabChange={handleTabChange} />
+          <TabletRail activeTab={activeTab} onTabChange={handleTabChange} />
+        </>
+      ) : null}
 
       <div className="flex min-w-0 flex-1 flex-col pb-36 sm:pb-6">
         <CourseDetailTopBar
-          onProfileClick={() => void navigate({ to: "/me" })}
+          onProfileClick={
+            isPreview ? undefined : () => void navigate({ to: "/student/me" })
+          }
           onBack={handleBackToCourses}
           t={t}
         />
@@ -183,19 +219,9 @@ export function SipNenaCourseDetailScreen(props?: {
                         ids: allExpanded ? [] : course.modules.map((m) => m.id),
                       })
                     }
-                    onLessonClick={(lesson: LessonItem) => {
-                      if (!hasAccess) {
-                        showToast(
-                          "Teacher permission is required to open lessons in this course.",
-                        );
-                        return;
-                      }
-                      void navigate({
-                        to: "/courses/$courseId/lesson",
-                        params: { courseId: course.id },
-                        search: { lessonId: lesson.id },
-                      });
-                    }}
+                    onLessonClick={(lesson: LessonItem) =>
+                      openLesson(lesson.id)
+                    }
                     t={t}
                   />
 
@@ -214,14 +240,12 @@ export function SipNenaCourseDetailScreen(props?: {
                   studentSignedIn={Boolean(studentId)}
                   requestStatus={requestStatus}
                   resume={resume}
+                  teacherPreview={isPreview}
                   onRequestAccess={handleRequestAccess}
-                  onWatchPreview={() =>
-                    void navigate({
-                      to: "/courses/$courseId/lesson",
-                      params: { courseId: course.id },
-                    })
+                  onWatchPreview={() => openLesson()}
+                  onStartLearning={() =>
+                    isPreview ? openLesson() : startLearning()
                   }
-                  onStartLearning={startLearning}
                   onContactDesk={() => showToast(t.contactDeskMsg)}
                 />
               </div>
@@ -230,49 +254,39 @@ export function SipNenaCourseDetailScreen(props?: {
         </main>
       </div>
 
-      {course ? (
-        <CourseMobileEnrollBar
+      {!isPreview ? (
+        <CourseDetailStudentChrome
           course={course}
           t={t}
+          activeTab={activeTab}
+          onTabChange={handleTabChange}
           hasAccess={hasAccess}
           studentSignedIn={Boolean(studentId)}
           requestStatus={requestStatus}
           resume={resume}
           onRequestAccess={handleRequestAccess}
           onStartLearning={startLearning}
+          previewLesson={previewLesson}
+          isEnrollModalOpen={isEnrollModalOpen}
+          isEnrollSuccess={isEnrollSuccess}
+          statusToast={statusToast}
+          onClosePreview={() => setPreviewLesson(null)}
+          onBeginEnroll={beginEnroll}
+          onCloseEnroll={closeEnroll}
+          onConfirmJoin={confirmEnroll}
+          onStartFirstLesson={(courseId) => {
+            closeEnroll();
+            void navigate({
+              to: "/student/courses/$courseId/lesson",
+              params: { courseId },
+            });
+          }}
+          onGoToCourses={() => {
+            closeEnroll();
+            void navigate({ to: "/student/courses" });
+          }}
         />
       ) : null}
-
-      <MobileBottomNav activeTab={activeTab} onTabChange={handleTabChange} />
-
-      <CourseDetailOverlays
-        course={course}
-        t={t}
-        previewLesson={previewLesson}
-        isEnrollModalOpen={isEnrollModalOpen}
-        isEnrollSuccess={isEnrollSuccess}
-        statusToast={statusToast}
-        onClosePreview={() => setPreviewLesson(null)}
-        onBeginEnroll={beginEnroll}
-        onCloseEnroll={() => {
-          setIsEnrollModalOpen(false);
-          setIsEnrollSuccess(false);
-        }}
-        onConfirmJoin={confirmEnroll}
-        onStartFirstLesson={(courseId) => {
-          setIsEnrollModalOpen(false);
-          setIsEnrollSuccess(false);
-          void navigate({
-            to: "/courses/$courseId/lesson",
-            params: { courseId },
-          });
-        }}
-        onGoToCourses={() => {
-          setIsEnrollModalOpen(false);
-          setIsEnrollSuccess(false);
-          void navigate({ to: "/courses" });
-        }}
-      />
     </div>
   );
 }

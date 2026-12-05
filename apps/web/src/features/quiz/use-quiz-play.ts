@@ -62,11 +62,11 @@ export function useQuizPlay() {
   };
   const lessonPath = courseId
     ? {
-        to: "/courses/$courseId/lesson" as const,
+        to: "/student/courses/$courseId/lesson" as const,
         params: { courseId },
         search: lessonId ? { lessonId } : undefined,
       }
-    : { to: "/courses" as const };
+    : { to: "/student/courses" as const };
 
   const showToast = useCallback((msg: string) => {
     setToastMsg(msg);
@@ -76,10 +76,11 @@ export function useQuizPlay() {
 
   const handleNavTab = (tab: string) => {
     setActiveNav(tab);
-    if (tab === "home") void navigate({ to: "/home" });
+    if (tab === "home") void navigate({ to: "/student" });
     else if (tab === "courses" || tab === "saved")
-      void navigate({ to: "/courses" });
-    else if (tab === "me" || tab === "profile") void navigate({ to: "/me" });
+      void navigate({ to: "/student/courses" });
+    else if (tab === "me" || tab === "profile")
+      void navigate({ to: "/student/me" });
   };
 
   const handleStart = () => {
@@ -127,7 +128,7 @@ export function useQuizPlay() {
       });
     }
     showToast(t.toastCompleted);
-    void navigate({ to: "/quiz-result", search: quizSearch });
+    void navigate({ to: "/student/quiz-result", search: quizSearch });
   };
 
   return {

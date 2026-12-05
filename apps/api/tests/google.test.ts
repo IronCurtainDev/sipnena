@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { bindings, request } from "./helpers";
+import { bindings, loginAdmin, request } from "./helpers";
 
 const webClientId = "web-client.apps.googleusercontent.com";
 const mobileClientId = "mobile-client.apps.googleusercontent.com";
@@ -141,5 +141,48 @@ describe("native Google ID-token exchange", () => {
     expect(
       (await bindings.DB.prepare("SELECT id FROM session").all()).results,
     ).toEqual([]);
+  });
+
+  it("links Google sign-in to an admin-registered passwordless teacher by exact email", async () => {
+    const adminToken = await loginAdmin();
+    const teacherEmail = "nimali.teacher@gmail.com";
+    const createRes = await request(
+      "/api/auth/admin/create-user",
+      {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          authorization: `Bearer ${adminToken}`,
+        },
+        body: JSON.stringify({
+          name: "Nimali Teacher",
+          email: teacherEmail,
+          role: ["teacher", "user"],
+          data: { emailVerified: true },
+        }),
+      },
+      googleBindings,
+    );
+    expect(createRes.status, await createRes.clone().text()).toBe(200);
+    const created = (await createRes.json()) as {
+      user: { id: string; role: string; email: string };
+    };
+    expect(created.user.role).toContain("teacher");
+
+    const { issue } = await googleTokens();
+    const loginRes = await signInGoogle(
+      await issue({
+        sub: "google-teacher-sub-1",
+        email: teacherEmail,
+        name: "Nimali Teacher",
+      }),
+    );
+    expect(loginRes.status, await loginRes.clone().text()).toBe(200);
+    const signedIn = (await loginRes.json()) as {
+      user: { id: string; email: string; role: string };
+    };
+    expect(signedIn.user.id).toBe(created.user.id);
+    expect(signedIn.user.email).toBe(teacherEmail);
+    expect(signedIn.user.role).toContain("teacher");
   });
 });

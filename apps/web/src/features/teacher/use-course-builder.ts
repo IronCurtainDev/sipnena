@@ -147,7 +147,11 @@ export function useCourseBuilder(
     const quiz = store.quizzes.find((q) => q.id === quizId);
     const title = quiz?.title ?? makeLocalized("Quiz");
     const id = addLessonToUnit(course.id, pickerUnitId, "quiz", title);
-    updateLessonFields(id, { quizId, status: quiz?.status ?? "published" });
+    updateLessonFields(id, {
+      quizId,
+      status: quiz?.status ?? "published",
+      dueAt: quiz?.dueAt,
+    });
     setCreatingQuiz(false);
     setPickerUnitId(null);
     setSelectedLessonId(id);

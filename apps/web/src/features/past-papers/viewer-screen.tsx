@@ -59,7 +59,7 @@ function PastPaperViewerBody({ paper }: { paper: PastPaperItem }) {
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
-          to="/past-papers"
+          to="/student/past-papers"
           className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-[var(--sn-primary)] hover:underline"
         >
           <ArrowLeft className="h-4 w-4" />

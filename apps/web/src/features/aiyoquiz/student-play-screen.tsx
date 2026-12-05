@@ -34,7 +34,10 @@ export function StudentAiyoPlayScreen({ joinCode }: StudentPlayProps) {
 
   useEffect(() => {
     if (!ticket) {
-      void navigate({ to: "/aiyoquiz/join", search: { code: joinCode } });
+      void navigate({
+        to: "/student/aiyoquiz/join",
+        search: { code: joinCode },
+      });
     }
   }, [ticket, joinCode, navigate]);
 
@@ -112,12 +115,12 @@ export function StudentAiyoPlayScreen({ joinCode }: StudentPlayProps) {
 
   const handleRejoin = () => {
     clearAiyoPlayer();
-    void navigate({ to: "/aiyoquiz/join", search: { code: joinCode } });
+    void navigate({ to: "/student/aiyoquiz/join", search: { code: joinCode } });
   };
 
   const handleJoinOther = () => {
     clearAiyoPlayer();
-    void navigate({ to: "/aiyoquiz/join" });
+    void navigate({ to: "/student/aiyoquiz/join" });
   };
 
   if (!ticket) {

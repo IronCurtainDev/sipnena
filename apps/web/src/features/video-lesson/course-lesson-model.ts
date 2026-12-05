@@ -14,6 +14,8 @@ export interface LessonFileItem {
   id: string;
   title: string;
   meta: string;
+  url?: string;
+  fileName?: string;
 }
 
 export interface AuthoredLessonView {
@@ -35,7 +37,11 @@ export interface AuthoredLessonView {
     instructions: string;
     dueAt?: string;
     maxScore: number;
+    submissionMode?: "both" | "text_only" | "image_only";
+    attachmentName?: string;
+    attachmentUrl?: string;
   };
+  dueAt?: string;
   videoItem?: Extract<Item, { type: "video" }>;
   status?: PublishStatus;
 }

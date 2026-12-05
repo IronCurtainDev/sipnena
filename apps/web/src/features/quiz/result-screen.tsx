@@ -64,26 +64,27 @@ export function SipNenaQuizResultScreen() {
 
   const handleNavTab = (tab: string) => {
     setActiveNav(tab);
-    if (tab === "home") void navigate({ to: "/home" });
+    if (tab === "home") void navigate({ to: "/student" });
     else if (tab === "courses" || tab === "saved")
-      void navigate({ to: "/courses" });
-    else if (tab === "me" || tab === "profile") void navigate({ to: "/me" });
+      void navigate({ to: "/student/courses" });
+    else if (tab === "me" || tab === "profile")
+      void navigate({ to: "/student/me" });
   };
 
   const goLesson = (targetLessonId?: string) => {
     if (!courseId) {
-      void navigate({ to: "/courses" });
+      void navigate({ to: "/student/courses" });
       return;
     }
     void navigate({
-      to: "/courses/$courseId/lesson",
+      to: "/student/courses/$courseId/lesson",
       params: { courseId },
       search: targetLessonId ? { lessonId: targetLessonId } : undefined,
     });
   };
 
   const handleTryAgain = () => {
-    void navigate({ to: "/quiz", search: quizSearch });
+    void navigate({ to: "/student/quiz", search: quizSearch });
   };
 
   const handleNextLesson = () => {
@@ -98,7 +99,7 @@ export function SipNenaQuizResultScreen() {
       goLesson(nextId);
       return;
     }
-    void navigate({ to: "/course-completed" });
+    void navigate({ to: "/student/course-completed" });
   };
 
   const handleReviewLesson = (ref: string) => {
@@ -115,7 +116,9 @@ export function SipNenaQuizResultScreen() {
           onTryAgain={handleTryAgain}
           onNextLesson={handleNextLesson}
           onReviewLesson={handleReviewLesson}
-          onBack={() => void navigate({ to: "/quiz", search: quizSearch })}
+          onBack={() =>
+            void navigate({ to: "/student/quiz", search: quizSearch })
+          }
           onNavTab={handleNavTab}
         />
       </div>
@@ -131,12 +134,12 @@ export function SipNenaQuizResultScreen() {
         onBackToCourse={() => {
           if (courseId) {
             void navigate({
-              to: "/courses/$courseId",
+              to: "/student/courses/$courseId",
               params: { courseId },
             });
             return;
           }
-          void navigate({ to: "/courses" });
+          void navigate({ to: "/student/courses" });
         }}
         onToast={showToast}
       />

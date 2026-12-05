@@ -5,6 +5,7 @@ import { HeroBanner } from "./hero-card";
 import { ActiveLessonCard } from "./active-lesson-card";
 import { MySubjectsSection, NewCoursesSection } from "./courses-and-subjects";
 import { HomeAnnouncementsStrip } from "./announcements-strip";
+import { HomeDeadlinesStrip } from "./deadlines-strip";
 import { HomeShortcuts } from "./home-shortcuts";
 import {
   TimetableWidget,
@@ -29,7 +30,7 @@ export function SipNenaHomeScreen() {
       <ActiveLessonCard
         onContinue={(courseId, lessonId) =>
           void navigate({
-            to: "/courses/$courseId/lesson",
+            to: "/student/courses/$courseId/lesson",
             params: { courseId: courseId || "" },
             search: lessonId ? { lessonId } : undefined,
           })
@@ -37,10 +38,12 @@ export function SipNenaHomeScreen() {
       />
 
       <MobileSupportStrip
-        onJoinSession={() => void navigate({ to: "/live" })}
+        onJoinSession={() => void navigate({ to: "/student/live" })}
       />
 
       <HomeShortcuts />
+
+      <HomeDeadlinesStrip />
 
       <HomeAnnouncementsStrip />
 
@@ -54,14 +57,14 @@ export function SipNenaHomeScreen() {
               } catch {
                 // Ignore storage restrictions
               }
-              void navigate({ to: "/courses" });
+              void navigate({ to: "/student/courses" });
             }}
           />
 
           <NewCoursesSection
             onCourseClick={(courseId) => {
               void navigate({
-                to: "/courses/$courseId",
+                to: "/student/courses/$courseId",
                 params: { courseId },
               });
             }}
@@ -73,7 +76,7 @@ export function SipNenaHomeScreen() {
           className="hidden gap-3 sm:grid sm:grid-cols-2 lg:sticky lg:top-5 lg:grid-cols-1 lg:h-[calc(100svh-2.5rem)] lg:overflow-y-auto lg:content-start"
         >
           <TimetableWidget
-            onJoinSession={() => void navigate({ to: "/live" })}
+            onJoinSession={() => void navigate({ to: "/student/live" })}
           />
           <StudyTipWidget />
         </aside>

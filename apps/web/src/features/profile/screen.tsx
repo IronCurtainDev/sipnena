@@ -38,7 +38,7 @@ export function SipNenaProfileScreen() {
   const handleLogout = () => {
     showToast("Signed out. Returning to home...");
     setTimeout(() => {
-      void navigate({ to: "/home" });
+      void navigate({ to: "/student" });
     }, 1000);
   };
 

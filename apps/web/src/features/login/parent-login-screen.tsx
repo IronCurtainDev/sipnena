@@ -1,37 +1,40 @@
 import { useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { SipNenaOnboardingShell } from "@/components/layout/sipnena-auth-shell";
-import {
-  ParentGuardianMutationError,
-  loginParentGuardianAccount,
-} from "@/data/parent-guardian-mutations";
+import { GoogleIcon } from "@/components/ui/google-icon";
+import { useAction } from "@/hooks/use-action";
+import { useAppConfig } from "@/lib/api/config";
+import { readGoogleAuthError, startGoogleAuth } from "./google-auth";
 import { PARENT_LOGIN_STRINGS } from "./parent-login-strings";
 
 export function ParentLoginScreen() {
   const navigate = useNavigate();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [feedback, setFeedback] = useState<string | null>(null);
+  const action = useAction();
+  const config = useAppConfig();
+  const [feedback, setFeedback] = useState<string | null>(() =>
+    readGoogleAuthError(),
+  );
   const [ok, setOk] = useState(false);
 
   const t = PARENT_LOGIN_STRINGS;
+  const googleUnavailable =
+    config.data !== undefined && !config.data.googleEnabled;
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setFeedback(null);
-    setOk(false);
-    try {
-      loginParentGuardianAccount(email, password);
-      setOk(true);
-      setFeedback(t.successMsg);
-      setTimeout(() => {
-        void navigate({ to: "/parent" });
-      }, 500);
-    } catch (err) {
-      setFeedback(
-        err instanceof ParentGuardianMutationError ? err.message : t.genericErr,
-      );
-    }
+  const handleGoogle = () => {
+    setFeedback(t.successMsg);
+    setOk(true);
+    void action.run(async () => {
+      try {
+        await startGoogleAuth({
+          role: "parent",
+          mode: "login",
+          errorPath: "/login/parent",
+        });
+      } catch (err: unknown) {
+        setOk(false);
+        setFeedback(err instanceof Error ? err.message : t.genericErr);
+      }
+    });
   };
 
   return (
@@ -42,13 +45,15 @@ export function ParentLoginScreen() {
       onBack={() => void navigate({ to: "/login" })}
       backAria={t.backBtn}
     >
-      <form
-        onSubmit={handleSubmit}
+      <div
         className="mx-auto w-full max-w-lg space-y-5 rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-6 shadow-sm sm:p-8"
         data-testid="parent-login-form"
       >
         <div className="space-y-1">
-          <h1 className="text-2xl font-extrabold text-[var(--sn-text-main)]">
+          <h1
+            data-testid="login-heading"
+            className="text-2xl font-extrabold text-[var(--sn-text-main)]"
+          >
             {t.title}
           </h1>
           <p className="text-base text-[var(--sn-text-secondary)]">
@@ -56,32 +61,27 @@ export function ParentLoginScreen() {
           </p>
         </div>
 
-        <label className="block space-y-1.5">
-          <span className="text-sm font-bold text-[var(--sn-text-main)]">
-            {t.emailLabel}
-          </span>
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="h-12 w-full rounded-2xl border border-[var(--sn-border)] bg-white px-4 text-base outline-none focus:border-[var(--sn-primary)]"
-            autoComplete="email"
-            required
-          />
-        </label>
-        <label className="block space-y-1.5">
-          <span className="text-sm font-bold text-[var(--sn-text-main)]">
-            {t.passwordLabel}
-          </span>
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="h-12 w-full rounded-2xl border border-[var(--sn-border)] bg-white px-4 text-base outline-none focus:border-[var(--sn-primary)]"
-            autoComplete="current-password"
-            required
-          />
-        </label>
+        <button
+          type="button"
+          data-testid="google-login-submit"
+          disabled={action.pending}
+          onClick={handleGoogle}
+          className="flex min-h-[52px] w-full items-center justify-center gap-3 rounded-2xl border border-slate-300 bg-white px-5 text-sm font-bold text-slate-900 shadow-xs transition-colors hover:border-[var(--sn-primary)] hover:bg-slate-50 disabled:opacity-50 sm:text-base"
+        >
+          <GoogleIcon />
+          <span>{t.submitBtn}</span>
+        </button>
+
+        {googleUnavailable ? (
+          <p
+            role="note"
+            className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs font-medium text-amber-900"
+          >
+            Google sign-in is not configured on this server yet. Configure{" "}
+            <code>GOOGLE_CLIENT_ID</code> and <code>GOOGLE_CLIENT_SECRET</code>{" "}
+            to enable Google authentication.
+          </p>
+        ) : null}
 
         <p className="rounded-2xl bg-[var(--sn-olive)]/60 px-4 py-3 text-sm text-[var(--sn-text-secondary)]">
           {t.hint}
@@ -96,13 +96,6 @@ export function ParentLoginScreen() {
           </p>
         ) : null}
 
-        <button
-          type="submit"
-          className="inline-flex h-12 w-full items-center justify-center rounded-2xl bg-[var(--sn-primary)] text-sm font-bold text-white hover:bg-[var(--sn-primary-hover)]"
-        >
-          {t.submitBtn}
-        </button>
-
         <p className="text-center text-sm text-[var(--sn-text-muted)]">
           {t.createPrompt}{" "}
           <Link
@@ -112,7 +105,7 @@ export function ParentLoginScreen() {
             {t.createLink}
           </Link>
         </p>
-      </form>
+      </div>
     </SipNenaOnboardingShell>
   );
 }
