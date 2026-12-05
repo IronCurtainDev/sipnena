@@ -1,5 +1,4 @@
 import { useState } from "react";
-import type { AppLanguage } from "@/lib/language";
 import type { CourseLessonCopy } from "./course-lesson-copy";
 import type { LessonFileItem } from "./course-lesson-model";
 import { PlaylistNotesTab } from "./playlist-notes-tab";
@@ -10,7 +9,6 @@ import type { PlaylistSection } from "./types";
 
 interface LessonPlaylistSidebarProps {
   t: VideoLessonStrings;
-  lang: AppLanguage;
   activeLessonId: string;
   onSelectLesson: (id: string, isLocked?: boolean) => void;
   onToast?: (msg: string) => void;
@@ -22,7 +20,6 @@ interface LessonPlaylistSidebarProps {
 
 export function LessonPlaylistSidebar({
   t,
-  lang,
   activeLessonId,
   onSelectLesson,
   onToast,
@@ -129,7 +126,6 @@ export function LessonPlaylistSidebar({
                 activeLessonId={activeLessonId}
                 onSelectLesson={onSelectLesson}
                 t={t}
-                lang={lang}
               />
             ))}
           </div>

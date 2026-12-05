@@ -6,17 +6,15 @@ import {
   getGuardianById,
 } from "@/data/parent-guardian-links";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
-import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { usePrototypeState } from "@/lib/prototype-state";
 import { getParentChildStats, resolveGuardianChildren } from "./child-stats";
 import { ParentChildCard } from "./child-card";
 import { PARENT_COPY } from "./strings";
 
 export function ParentFamilyOverviewScreen() {
-  const [lang, setLang] = useSipNenaLanguage();
   const { state } = usePrototypeState();
   const { store } = useCoursesStore();
-  const copy = PARENT_COPY[lang];
+  const copy = PARENT_COPY;
   const guardianId = state.activeGuardianId || DEFAULT_ACTIVE_GUARDIAN_ID;
   const guardian = getGuardianById(state.parentGuardians, guardianId);
   const children = resolveGuardianChildren(
@@ -26,12 +24,7 @@ export function ParentFamilyOverviewScreen() {
   );
 
   return (
-    <SipNenaPortalShell
-      lang={lang}
-      onLanguageChange={setLang}
-      title={copy.pageTitle}
-      roleOverride="parent"
-    >
+    <SipNenaPortalShell title={copy.pageTitle} roleOverride="parent">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 className="text-2xl font-extrabold text-[var(--sn-text-main)]">
@@ -71,7 +64,6 @@ export function ParentFamilyOverviewScreen() {
               child={child}
               relationship={relationship}
               stats={getParentChildStats(store, child.id)}
-              lang={lang}
               copy={copy}
             />
           ))}

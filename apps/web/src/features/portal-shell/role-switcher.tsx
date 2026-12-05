@@ -5,7 +5,6 @@ import {
   setActiveTeacherId,
   type TeacherAccount,
 } from "@/data/courses";
-import type { AppLanguage } from "@/lib/language";
 import { usePrototypeState, type DemoRole } from "@/lib/prototype-state";
 import {
   applySingleTeacher,
@@ -19,13 +18,11 @@ import { TeacherPickerDialog } from "./teacher-picker-dialog";
 const ROLES: DemoRole[] = ["student", "parent", "teacher", "admin"];
 
 interface PrototypeRoleSwitcherProps {
-  lang: AppLanguage;
   activeRoleOverride?: DemoRole;
   compact?: boolean;
 }
 
 export function PrototypeRoleSwitcher({
-  lang,
   activeRoleOverride,
   compact = false,
 }: PrototypeRoleSwitcherProps) {
@@ -94,7 +91,7 @@ export function PrototypeRoleSwitcher({
                   : roleStyle.inactiveRoleBtnCls
               }`}
             >
-              {ROLE_LABELS[role][lang]}
+              {ROLE_LABELS[role]}
             </button>
           );
         })}
@@ -102,7 +99,6 @@ export function PrototypeRoleSwitcher({
 
       {pickerTeachers ? (
         <TeacherPickerDialog
-          lang={lang}
           teachers={pickerTeachers}
           selectedId={pickedId}
           onSelect={setPickedId}

@@ -2,7 +2,6 @@ import { AlertTriangle, CheckCircle2, Eye } from "lucide-react";
 import type { StudentAccount } from "@/data/courses";
 import { formatDate } from "@/lib/format";
 import { formatGrade, formatMedium } from "@/lib/i18n-common";
-import type { AppLanguage } from "@/lib/language";
 import type { StudentSummary } from "./student-overview";
 import type { AdminStudentsCopy } from "./students-strings";
 
@@ -80,12 +79,10 @@ function ViewButton({
 
 export function StudentsTable({
   copy,
-  lang,
   rows,
   onView,
 }: {
   copy: AdminStudentsCopy;
-  lang: AppLanguage;
   rows: StudentRow[];
   onView: (student: StudentAccount) => void;
 }) {
@@ -109,8 +106,8 @@ export function StudentsTable({
                 {student.email}
               </p>
               <p className="mt-0.5 text-xs text-[var(--sn-text-secondary)]">
-                {formatGrade(lang, student.grade)} ·{" "}
-                {formatMedium(lang, student.medium)}
+                {formatGrade("en", student.grade)} ·{" "}
+                {formatMedium("en", student.medium)}
               </p>
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 <RiskBadge copy={copy} atRisk={summary.atRisk} />
@@ -165,10 +162,10 @@ export function StudentsTable({
                 </td>
                 <td className="px-4 py-3 text-[var(--sn-text-secondary)]">
                   <span className="font-semibold">
-                    {formatGrade(lang, student.grade)}
+                    {formatGrade("en", student.grade)}
                   </span>
                   <span className="block text-xs">
-                    {formatMedium(lang, student.medium)}
+                    {formatMedium("en", student.medium)}
                   </span>
                 </td>
                 <td className="px-4 py-3 text-center font-bold text-[var(--sn-text-secondary)]">

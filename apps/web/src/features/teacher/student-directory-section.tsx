@@ -7,13 +7,11 @@ import {
   type StudentAccount,
 } from "@/data/courses";
 import { formatGrade, formatMedium } from "@/lib/i18n-common";
-import type { AppLanguage } from "@/lib/language";
 import { StudentDirectoryRow } from "./student-directory-row";
 
 export type StudentAccessFilter = "all" | "permitted" | "pending" | "locked";
 
 interface StudentDirectorySectionProps {
-  lang: AppLanguage;
   store: CourseStoreState;
   students: StudentAccount[];
   totalStudentCount: number;
@@ -33,7 +31,6 @@ interface StudentDirectorySectionProps {
 }
 
 export function StudentDirectorySection({
-  lang,
   store,
   students,
   totalStudentCount,
@@ -51,7 +48,7 @@ export function StudentDirectorySection({
   onSelectStudent,
   onToast,
 }: StudentDirectorySectionProps) {
-  const scopeLabel = pickLocalized(scopedCourse.title, lang);
+  const scopeLabel = pickLocalized(scopedCourse.title);
 
   return (
     <section className="space-y-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-4">
@@ -109,7 +106,7 @@ export function StudentDirectorySection({
           <option value="all">All grades</option>
           {[6, 7, 8, 9, 10, 11].map((g) => (
             <option key={g} value={g}>
-              {formatGrade(lang, g)}
+              {formatGrade("en", g)}
             </option>
           ))}
         </select>
@@ -122,7 +119,7 @@ export function StudentDirectorySection({
           <option value="all">All mediums</option>
           {(["si", "ta", "en"] as const).map((m) => (
             <option key={m} value={m}>
-              {formatMedium(lang, m)}
+              {formatMedium("en", m)}
             </option>
           ))}
         </select>
@@ -165,7 +162,6 @@ export function StudentDirectorySection({
               {students.map((student) => (
                 <StudentDirectoryRow
                   key={student.id}
-                  lang={lang}
                   store={store}
                   student={student}
                   scopedCourse={scopedCourse}

@@ -14,7 +14,6 @@ import { teacherSessionsToTimetable } from "@/features/live-schedule/sessions-fr
 import { DAY_LABELS } from "@/features/live-schedule/strings";
 import { ProgressBar } from "@/features/portal-shell/progress-bar";
 import { formatSubject } from "@/lib/i18n-common";
-import type { AppLanguage } from "@/lib/language";
 import { usePrototypeState } from "@/lib/prototype-state";
 import type { ParentChildStats } from "./child-stats";
 import { resolveLessonTitle } from "./child-stats";
@@ -52,13 +51,11 @@ export function ParentChildStatRow({
 export function ParentChildQuizPanel({
   store,
   submissions,
-  lang,
   copy,
   onViewProgress,
 }: {
   store: CourseStoreState;
   submissions: AssignmentSubmission[];
-  lang: AppLanguage;
   copy: ParentCopy;
   onViewProgress: () => void;
 }) {
@@ -84,7 +81,7 @@ export function ParentChildQuizPanel({
       ) : (
         <div className="space-y-4">
           {submissions.map((sub) => {
-            const title = resolveLessonTitle(store, sub.lessonId, lang);
+            const title = resolveLessonTitle(store, sub.lessonId);
             const pct =
               sub.score !== undefined && sub.maxScore > 0
                 ? Math.round((sub.score / sub.maxScore) * 100)
@@ -104,7 +101,9 @@ export function ParentChildQuizPanel({
                       : copy.submittedLabel}
                   </span>
                 </div>
-                {pct !== null ? <ProgressBar value={pct} label={title} /> : null}
+                {pct !== null ? (
+                  <ProgressBar value={pct} label={title} />
+                ) : null}
               </div>
             );
           })}
@@ -114,13 +113,7 @@ export function ParentChildQuizPanel({
   );
 }
 
-export function ParentChildTimetablePanel({
-  lang,
-  copy,
-}: {
-  lang: AppLanguage;
-  copy: ParentCopy;
-}) {
+export function ParentChildTimetablePanel({ copy }: { copy: ParentCopy }) {
   const { state } = usePrototypeState();
   const { store } = useCoursesStore();
   const upcoming = useMemo(
@@ -156,10 +149,10 @@ export function ParentChildTimetablePanel({
                 className="flex items-center justify-between gap-2 rounded-xl bg-[var(--sn-surface-muted)] p-3"
               >
                 <span className="text-sm font-bold text-[var(--sn-text-main)]">
-                  {DAY_LABELS[slot.day][lang]} · {slot.time}
+                  {DAY_LABELS[slot.day]} · {slot.time}
                 </span>
                 <span className="truncate text-sm text-[var(--sn-text-secondary)]">
-                  {formatSubject(lang, slot.subject)}
+                  {formatSubject("en", slot.subject)}
                 </span>
               </div>
             ))

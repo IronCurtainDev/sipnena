@@ -1,19 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
-import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { PAST_PAPERS_COPY } from "./strings";
 
 export function PastPaperNotFound() {
-  const [lang, setLang] = useSipNenaLanguage();
-  const copy = PAST_PAPERS_COPY[lang];
+  const copy = PAST_PAPERS_COPY;
   return (
-    <SipNenaPortalShell
-      lang={lang}
-      onLanguageChange={setLang}
-      title={copy.pageTitle}
-      roleOverride="student"
-    >
+    <SipNenaPortalShell title={copy.pageTitle} roleOverride="student">
       <div className="rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-8 text-center">
         <h2 className="text-lg font-extrabold text-[var(--sn-text-main)]">
           {copy.notFoundTitle}

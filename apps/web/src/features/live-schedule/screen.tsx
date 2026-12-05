@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from "react";
 import { Calendar, Radio, Video } from "lucide-react";
 import { useCoursesStore } from "@/data/courses";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
-import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { usePrototypeState } from "@/lib/prototype-state";
 import { LiveHero } from "./live-hero";
@@ -17,9 +16,8 @@ export function LiveAndScheduleScreen({
 }: {
   defaultTab?: "live" | "timetable" | "recordings";
 }) {
-  const [lang, setLang] = useSipNenaLanguage();
   const { toast, showToast } = useToastMessage();
-  const copy = LIVE_SCHEDULE_COPY[lang];
+  const copy = LIVE_SCHEDULE_COPY;
   const { state } = usePrototypeState();
   const { store } = useCoursesStore();
 
@@ -49,15 +47,12 @@ export function LiveAndScheduleScreen({
 
   return (
     <SipNenaPortalShell
-      lang={lang}
-      onLanguageChange={setLang}
       title={tab === "timetable" ? copy.timetablePageTitle : copy.livePageTitle}
       roleOverride={defaultTab === "live" ? "student" : undefined}
       toastMessage={toast}
     >
       {liveSession ? (
         <LiveHero
-          lang={lang}
           copy={copy}
           liveSession={liveSession}
           mins={mins}
@@ -67,7 +62,9 @@ export function LiveAndScheduleScreen({
             if (kind === "meeting" && liveSession.meetingUrl) {
               window.open(liveSession.meetingUrl, "_blank", "noopener");
             } else {
-              showToast(kind === "youtube" ? copy.youtubeToast : copy.zoomToast);
+              showToast(
+                kind === "youtube" ? copy.youtubeToast : copy.zoomToast,
+              );
             }
           }}
         />
@@ -110,10 +107,9 @@ export function LiveAndScheduleScreen({
       </div>
 
       {tab === "recordings" ? (
-        <RecordingCards lang={lang} copy={copy} recordings={PAST_RECORDINGS} />
+        <RecordingCards copy={copy} recordings={PAST_RECORDINGS} />
       ) : (
         <TimetableSessionCards
-          lang={lang}
           copy={copy}
           timetable={timetable}
           reminders={reminders}
@@ -133,7 +129,6 @@ export function LiveAndScheduleScreen({
       )}
 
       <LivePlayerModal
-        lang={lang}
         session={activeLiveSession}
         onClose={() => setActiveLiveSession(null)}
       />

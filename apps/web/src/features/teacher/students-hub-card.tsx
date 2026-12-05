@@ -6,28 +6,21 @@ import {
   type Course,
   type CourseStoreState,
 } from "@/data/courses";
-import {
-  formatGrade,
-  formatMedium,
-  formatSubject,
-} from "@/lib/i18n-common";
-import type { AppLanguage } from "@/lib/language";
+import { formatGrade, formatMedium, formatSubject } from "@/lib/i18n-common";
 
 interface StudentsHubCardProps {
-  lang: AppLanguage;
   store: CourseStoreState;
   course: Course;
   pendingCount: number;
 }
 
 export function StudentsHubCard({
-  lang,
   store,
   course,
   pendingCount,
 }: StudentsHubCardProps) {
   const approvedCount = enrolledStudentIdsForCourse(store, course.id).length;
-  const title = pickLocalized(course.title, lang);
+  const title = pickLocalized(course.title);
 
   return (
     <article className="flex flex-col justify-between rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5">
@@ -48,9 +41,9 @@ export function StudentsHubCard({
           {title}
         </h2>
         <p className="mt-1.5 text-sm text-[var(--sn-text-muted)]">
-          {formatGrade(lang, course.grade)} ·{" "}
-          {formatSubject(lang, course.subject)} ·{" "}
-          {formatMedium(lang, course.medium)}
+          {formatGrade("en", course.grade)} ·{" "}
+          {formatSubject("en", course.subject)} ·{" "}
+          {formatMedium("en", course.medium)}
         </p>
 
         <div className="mt-4 flex flex-wrap gap-2">

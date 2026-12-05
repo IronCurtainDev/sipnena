@@ -1,10 +1,8 @@
 import { Bookmark, CheckCircle2, XCircle } from "lucide-react";
-import type { AppLanguage } from "@/lib/language";
 import type { McqQuestionItem } from "./mock-data";
 import { PAST_PAPERS_COPY } from "./strings";
 
 interface McqSheetProps {
-  lang: AppLanguage;
   mcqs: McqQuestionItem[];
   answers: Record<string, number>;
   graded: boolean;
@@ -16,7 +14,6 @@ interface McqSheetProps {
 }
 
 export function McqAnswerSheet({
-  lang,
   mcqs,
   answers,
   graded,
@@ -26,7 +23,7 @@ export function McqAnswerSheet({
   onGrade,
   onReset,
 }: McqSheetProps) {
-  const copy = PAST_PAPERS_COPY[lang];
+  const copy = PAST_PAPERS_COPY;
   const correctCount = mcqs.filter(
     (q) => answers[q.id] === q.correctIndex,
   ).length;
@@ -66,7 +63,7 @@ export function McqAnswerSheet({
             >
               <div className="flex items-start justify-between gap-2">
                 <p className="text-sm font-bold text-[var(--sn-text-main)]">
-                  {q.number}. {q.prompt[lang]}
+                  {q.number}. {q.prompt}
                 </p>
                 <button
                   type="button"
@@ -85,7 +82,7 @@ export function McqAnswerSheet({
               </div>
 
               <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                {q.options[lang].map((opt, idx) => {
+                {q.options.map((opt, idx) => {
                   const selected = chosen === idx;
                   const highlightRight = graded && idx === q.correctIndex;
                   const highlightWrong = graded && selected && !isCorrect;
@@ -120,8 +117,7 @@ export function McqAnswerSheet({
 
               {graded && (
                 <p className="mt-2.5 rounded-xl bg-white px-3 py-2 text-xs text-[var(--sn-text-secondary)]">
-                  <strong>{copy.explanationPrefix}</strong>{" "}
-                  {q.explanation[lang]}
+                  <strong>{copy.explanationPrefix}</strong> {q.explanation}
                 </p>
               )}
             </div>

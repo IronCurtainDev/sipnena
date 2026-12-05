@@ -4,11 +4,11 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { ThemeProvider } from "./components/theme/theme-provider";
 import { queryClient } from "./lib/api/query-client";
-import { getSavedLanguage, syncDocumentLanguage } from "./lib/language";
+import { syncDocumentLanguage } from "./lib/language";
 import { router } from "./router";
 import "./styles/global.css";
 
-syncDocumentLanguage(getSavedLanguage());
+syncDocumentLanguage();
 
 if ("serviceWorker" in navigator) {
   if (import.meta.env.PROD) {

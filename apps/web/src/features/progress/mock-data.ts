@@ -1,6 +1,3 @@
-import type { AppLanguage } from "@/lib/language";
-import type { LocalizedText } from "@/lib/i18n-common";
-
 export interface SubjectProgressItem {
   subject: string;
   completedUnits: number;
@@ -10,23 +7,23 @@ export interface SubjectProgressItem {
 
 export interface QuizHistoryItem {
   id: string;
-  localizedDate: LocalizedText;
+  date: string;
   subject: string;
-  localizedTitle: LocalizedText;
+  title: string;
   score: string;
   pct: number;
-  localizedTrend: LocalizedText;
+  trend: string;
 }
 
 export interface MistakeBankQuestion {
   id: string;
   subject: string;
-  localizedSource: LocalizedText;
-  localizedPrompt: LocalizedText;
-  localizedWrongAnswer: LocalizedText;
-  localizedOptions: Record<AppLanguage, [string, string, string, string]>;
+  source: string;
+  prompt: string;
+  wrongAnswer: string;
+  options: [string, string, string, string];
   correctIndex: number;
-  localizedExplanation: LocalizedText;
+  explanation: string;
 }
 
 export const SUBJECT_PROGRESS: SubjectProgressItem[] = [];

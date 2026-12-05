@@ -2,16 +2,14 @@ import { Link } from "@tanstack/react-router";
 import { FileText, HardDrive, Trash2, Video, Wifi } from "lucide-react";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
 import { ProgressBar } from "@/features/portal-shell/progress-bar";
-import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { usePrototypeState } from "@/lib/prototype-state";
 import { DOWNLOADS_COPY, OFFLINE_CATALOG, QUALITY_OPTIONS } from "./strings";
 
 export function DownloadsScreen() {
-  const [lang, setLang] = useSipNenaLanguage();
   const { state, toggleDownload, setDataSaver } = usePrototypeState();
   const { toast, showToast } = useToastMessage();
-  const copy = DOWNLOADS_COPY[lang];
+  const copy = DOWNLOADS_COPY;
 
   const downloaded = OFFLINE_CATALOG.filter((item) =>
     state.downloadedIds.includes(item.id),
@@ -22,8 +20,6 @@ export function DownloadsScreen() {
 
   return (
     <SipNenaPortalShell
-      lang={lang}
-      onLanguageChange={setLang}
       title={copy.pageTitle}
       roleOverride="student"
       toastMessage={toast}
@@ -60,7 +56,7 @@ export function DownloadsScreen() {
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           {QUALITY_OPTIONS.map((opt) => {
             const active = state.dataSaverQuality === opt.id;
-            const label = opt.localizedLabel[lang];
+            const label = opt.label;
             return (
               <button
                 key={opt.id}
@@ -84,7 +80,7 @@ export function DownloadsScreen() {
                   </span>
                 </div>
                 <p className="mt-1 text-xs text-[var(--sn-text-muted)]">
-                  {copy.estUsagePrefix} {opt.localizedDataNote[lang]}
+                  {copy.estUsagePrefix} {opt.dataNote}
                 </p>
               </button>
             );
@@ -114,7 +110,7 @@ export function DownloadsScreen() {
             </p>
           ) : (
             downloaded.map((item) => {
-              const title = item.localizedTitle[lang];
+              const title = item.title;
               return (
                 <div
                   key={item.id}
@@ -133,8 +129,7 @@ export function DownloadsScreen() {
                         {title}
                       </p>
                       <p className="text-xs text-[var(--sn-text-muted)]">
-                        {item.localizedKind[lang]} • {item.sizeMb} MB •{" "}
-                        {copy.readyOffline}
+                        {item.kind} • {item.sizeMb} MB • {copy.readyOffline}
                       </p>
                     </div>
                   </div>

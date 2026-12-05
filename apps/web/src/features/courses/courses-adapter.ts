@@ -10,7 +10,6 @@ import {
   studentCanAccessCourse,
   type CourseStoreState,
 } from "@/data/courses";
-import type { AppLanguage } from "@/lib/language";
 import { CATALOG_EXTRA_COPY } from "./catalog-copy";
 import type { CourseItem } from "./mock-data";
 
@@ -27,11 +26,8 @@ function initialsFromName(name: string): string {
   return name.slice(0, 2).toUpperCase() || "SN";
 }
 
-export function buildCatalogCourses(
-  state: CourseStoreState,
-  lang: AppLanguage,
-): CourseItem[] {
-  const extra = CATALOG_EXTRA_COPY[lang];
+export function buildCatalogCourses(state: CourseStoreState): CourseItem[] {
+  const extra = CATALOG_EXTRA_COPY;
   const studentId = resolveActiveStudentId(state.activeStudentId);
   return state.courses
     .filter(
@@ -92,8 +88,8 @@ export function buildCatalogCourses(
           : requestStatus === "pending"
             ? idx + 5
             : idx + 10,
-        title: pickLocalized(course.title, lang),
-        desc: pickLocalized(course.description, lang),
+        title: pickLocalized(course.title),
+        desc: pickLocalized(course.description),
         unitLabel: `${course.subject} · ${extra.termWord(course.term)}`,
         mediumLabel: extra.mediumShort[course.medium],
         mediumDesktopLabel: extra.mediumNames[course.medium],
@@ -105,14 +101,10 @@ export function buildCatalogCourses(
         progressPercent: progress.percent,
         coverImageUrl: course.coverImageUrl,
         searchBlob: [
-          course.title.en,
-          course.title.si,
-          course.title.ta,
+          pickLocalized(course.title),
           course.subject,
           course.teacherName,
-          course.description.en,
-          course.description.si,
-          course.description.ta,
+          pickLocalized(course.description),
         ]
           .filter(Boolean)
           .join(" ")

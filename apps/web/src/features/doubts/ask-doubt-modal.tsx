@@ -1,11 +1,9 @@
 import { useState, type FormEvent } from "react";
 import { Camera, Clock, Send, X } from "lucide-react";
 import { formatSubject } from "@/lib/i18n-common";
-import type { AppLanguage } from "@/lib/language";
 import { DOUBTS_COPY } from "./strings";
 
 interface AskDoubtModalProps {
-  lang: AppLanguage;
   isOpen: boolean;
   defaultCourseId?: string;
   onClose: () => void;
@@ -24,13 +22,12 @@ const SAMPLE_PHOTOS: string[] = [];
 const MODAL_SUBJECTS = ["Science", "Mathematics", "ICT", "English", "History"];
 
 export function AskDoubtModal({
-  lang,
   isOpen,
   defaultCourseId = "",
   onClose,
   onSubmit,
 }: AskDoubtModalProps) {
-  const copy = DOUBTS_COPY[lang];
+  const copy = DOUBTS_COPY;
   const [subject, setSubject] = useState("Science");
   const [lessonTitle, setLessonTitle] = useState("");
   const [timestampTag, setTimestampTag] = useState("08:15");
@@ -91,7 +88,7 @@ export function AskDoubtModal({
               >
                 {MODAL_SUBJECTS.map((sub) => (
                   <option key={sub} value={sub}>
-                    {formatSubject(lang, sub)}
+                    {formatSubject("en", sub)}
                   </option>
                 ))}
               </select>

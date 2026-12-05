@@ -1,11 +1,9 @@
 import { useState } from "react";
 import { ArrowDown, ArrowUp, Copy, MoreHorizontal, Trash2 } from "lucide-react";
 import { pickLocalized, type PublishStatus, type Unit } from "@/data/courses";
-import type { AppLanguage } from "@/lib/language";
 import { BUILDER_EXTRA_COPY } from "./course-builder-strings";
 
 interface CurriculumRowMenuProps {
-  lang: AppLanguage;
   kind: "unit" | "lesson";
   itemTitle: string;
   status: PublishStatus;
@@ -23,7 +21,6 @@ interface CurriculumRowMenuProps {
 }
 
 export function CurriculumRowMenu({
-  lang,
   kind,
   itemTitle,
   status,
@@ -39,7 +36,7 @@ export function CurriculumRowMenu({
   onStatusChange,
   onDelete,
 }: CurriculumRowMenuProps) {
-  const extra = BUILDER_EXTRA_COPY[lang];
+  const extra = BUILDER_EXTRA_COPY;
   const [open, setOpen] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
 
@@ -108,7 +105,7 @@ export function CurriculumRowMenu({
               >
                 {units.map((u) => (
                   <option key={u.id} value={u.id}>
-                    {pickLocalized(u.title, lang)}
+                    {pickLocalized(u.title)}
                   </option>
                 ))}
               </select>

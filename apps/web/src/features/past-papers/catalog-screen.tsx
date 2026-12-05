@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Bookmark, Clock, FileCheck2, PlayCircle } from "lucide-react";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
-import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { formatGrade, formatMedium, formatSubject } from "@/lib/i18n-common";
 import { usePrototypeState } from "@/lib/prototype-state";
@@ -18,10 +17,9 @@ function clampGrade(value: number): number {
 }
 
 export function PastPapersCatalogScreen() {
-  const [lang, setLang] = useSipNenaLanguage();
   const { state, toggleBookmark } = usePrototypeState();
   const { toast, showToast } = useToastMessage();
-  const copy = PAST_PAPERS_COPY[lang];
+  const copy = PAST_PAPERS_COPY;
 
   const [grade, setGrade] = useState(() => clampGrade(state.grade));
   const [subject, setSubject] = useState("All");
@@ -53,8 +51,6 @@ export function PastPapersCatalogScreen() {
 
   return (
     <SipNenaPortalShell
-      lang={lang}
-      onLanguageChange={setLang}
       title={copy.pageTitle}
       roleOverride="student"
       toastMessage={toast}
@@ -79,7 +75,6 @@ export function PastPapersCatalogScreen() {
         </div>
 
         <PastPapersFilters
-          lang={lang}
           copy={copy}
           grades={GRADES}
           grade={grade}
@@ -115,7 +110,7 @@ export function PastPapersCatalogScreen() {
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {filtered.map((paper) => {
             const bookmarked = state.bookmarkedIds.includes(paper.id);
-            const paperTitle = paper.localizedTitle[lang];
+            const paperTitle = paper.title;
             const typeLabel =
               paper.paperType === "Part I MCQ"
                 ? copy.part1Label
@@ -129,10 +124,10 @@ export function PastPapersCatalogScreen() {
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex flex-wrap gap-1.5">
                       <span className="rounded-full bg-[var(--sn-primary)] px-2.5 py-0.5 text-xs font-bold text-white">
-                        {formatGrade(lang, paper.grade)}
+                        {formatGrade("en", paper.grade)}
                       </span>
                       <span className="rounded-full bg-[var(--sn-olive)] px-2.5 py-0.5 text-xs font-bold text-[var(--sn-primary)]">
-                        {formatSubject(lang, paper.subject)}
+                        {formatSubject("en", paper.subject)}
                       </span>
                       <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-700">
                         {typeLabel}
@@ -174,7 +169,7 @@ export function PastPapersCatalogScreen() {
                 </div>
                 <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
                   <span className="text-xs font-semibold text-[var(--sn-text-secondary)]">
-                    {formatMedium(lang, paper.medium)}
+                    {formatMedium("en", paper.medium)}
                   </span>
                   <Link
                     to="/past-papers/$paperId"

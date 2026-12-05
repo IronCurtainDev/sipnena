@@ -17,11 +17,10 @@ import { TestTeacherHint } from "./test-teacher-hint";
 
 interface Props {
   t: LoginStrings;
-  selectedLang: string;
   onCreateAccountClick: () => void;
 }
 
-export function LoginForm({ t, selectedLang, onCreateAccountClick }: Props) {
+export function LoginForm({ t, onCreateAccountClick }: Props) {
   const navigate = useNavigate();
   const action = useAction();
   const [email, setEmail] = useState("");
@@ -88,7 +87,6 @@ export function LoginForm({ t, selectedLang, onCreateAccountClick }: Props) {
 
   return (
     <section
-      key={selectedLang}
       aria-labelledby="login-heading"
       data-testid="sipnena-login-form"
       className="md:col-span-7 px-5 sm:px-8 lg:px-10 py-6 sm:py-8 animate-lang-switch flex flex-col justify-between"

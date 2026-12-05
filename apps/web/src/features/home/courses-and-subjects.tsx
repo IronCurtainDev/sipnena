@@ -5,14 +5,12 @@ import {
   resolveActiveStudentId,
   useCoursesStore,
 } from "@/data/courses";
-import type { AppLanguage } from "@/lib/language";
 import { HOME_SUBJECTS } from "./mock-data";
 import { HOME_STRINGS, type HomeStrings } from "./strings";
 
 export { NewCoursesSection } from "./new-courses-section";
 
 interface CoursesAndSubjectsProps {
-  lang: AppLanguage;
   onSubjectClick: (id: string) => void;
 }
 
@@ -29,11 +27,8 @@ function getChosenSubjectsFromStorage(): string[] {
   }
 }
 
-export function MySubjectsSection({
-  lang,
-  onSubjectClick,
-}: CoursesAndSubjectsProps) {
-  const t = HOME_STRINGS[lang];
+export function MySubjectsSection({ onSubjectClick }: CoursesAndSubjectsProps) {
+  const t = HOME_STRINGS;
   const { store } = useCoursesStore();
   const studentId = resolveActiveStudentId(store.activeStudentId);
   const enrolledCourses = getStudentEnrollments(store, studentId);
@@ -96,9 +91,7 @@ export function MySubjectsSection({
 
                 <div className="w-full min-w-0">
                   <div className="truncate text-xs font-bold text-[var(--sn-text-main)] sm:text-sm">
-                    <span className="sm:hidden">
-                      {lang === "en" ? sub.mobileLabel : label}
-                    </span>
+                    <span className="sm:hidden">{sub.mobileLabel}</span>
                     <span className="hidden sm:inline">{label}</span>
                   </div>
                   <div className="hidden truncate text-xs font-medium text-[var(--sn-text-muted)] sm:block">

@@ -1,5 +1,4 @@
 import { X } from "lucide-react";
-import type { AppLanguage } from "@/lib/language";
 import type { TeacherLiveSession } from "@/lib/prototype-state";
 import type { TeacherScheduleCopy } from "./schedule-strings";
 import {
@@ -8,7 +7,6 @@ import {
 } from "./schedule-session-form";
 
 interface ScheduleSessionDialogProps {
-  lang: AppLanguage;
   copy: TeacherScheduleCopy;
   initial: TeacherLiveSession | null;
   onSave: (value: SessionFormValue) => void;
@@ -16,7 +14,6 @@ interface ScheduleSessionDialogProps {
 }
 
 export function ScheduleSessionDialog({
-  lang,
   copy,
   initial,
   onSave,
@@ -55,7 +52,6 @@ export function ScheduleSessionDialog({
         </div>
         <div className="p-3 sm:p-4">
           <ScheduleSessionForm
-            lang={lang}
             copy={copy}
             initial={initial}
             onSave={onSave}

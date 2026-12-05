@@ -1,11 +1,9 @@
-import type { AppLanguage } from "@/lib/language";
 import { CourseCard } from "./course-card";
 import type { CourseItem } from "./mock-data";
 import type { CourseStrings } from "./strings.types";
 
 interface CourseCatalogGridProps {
   courses: CourseItem[];
-  lang: AppLanguage;
   savedIds: string[];
   onToggleSave: (id: string, title: string) => void;
   onOpenModal: (course: CourseItem) => void;
@@ -15,7 +13,6 @@ interface CourseCatalogGridProps {
 
 export function CourseCatalogGrid({
   courses,
-  lang,
   savedIds,
   onToggleSave,
   onOpenModal,
@@ -28,7 +25,6 @@ export function CourseCatalogGrid({
         <CourseCard
           key={course.id}
           course={course}
-          lang={lang}
           isSaved={savedIds.includes(course.id)}
           onToggleSave={onToggleSave}
           onOpenModal={onOpenModal}

@@ -12,7 +12,6 @@ import {
   type PublishStatus,
   type Unit,
 } from "@/data/courses";
-import type { AppLanguage } from "@/lib/language";
 import { BUILDER_EXTRA_COPY } from "./course-builder-strings";
 import { CurriculumRowMenu } from "./curriculum-row-menu";
 
@@ -26,14 +25,8 @@ const ICONS = {
   live: Radio,
 } as const;
 
-export function StatusPill({
-  lang,
-  status,
-}: {
-  lang: AppLanguage;
-  status: PublishStatus;
-}) {
-  const extra = BUILDER_EXTRA_COPY[lang];
+export function StatusPill({ status }: { status: PublishStatus }) {
+  const extra = BUILDER_EXTRA_COPY;
   const tone =
     status === "published"
       ? "bg-emerald-50 text-emerald-800 border-emerald-200"
@@ -56,7 +49,6 @@ export function StatusPill({
 }
 
 export function CurriculumLessonRow({
-  lang,
   lesson,
   lessonIndex,
   totalInUnit,
@@ -72,7 +64,6 @@ export function CurriculumLessonRow({
   onLessonStatus,
   onDeleteLesson,
 }: {
-  lang: AppLanguage;
   lesson: Lesson;
   lessonIndex: number;
   totalInUnit: number;
@@ -89,7 +80,7 @@ export function CurriculumLessonRow({
   onDeleteLesson: (lessonId: string) => void;
 }) {
   const Icon = ICONS[lesson.kind] ?? FileText;
-  const lessonTitle = pickLocalized(lesson.title, lang);
+  const lessonTitle = pickLocalized(lesson.title);
 
   return (
     <li
@@ -126,11 +117,10 @@ export function CurriculumLessonRow({
         <Icon className="h-4 w-4 shrink-0" />
         <span className="line-clamp-2 flex-1">{lessonTitle}</span>
         {lesson.status !== "published" ? (
-          <StatusPill lang={lang} status={lesson.status} />
+          <StatusPill status={lesson.status} />
         ) : null}
       </button>
       <CurriculumRowMenu
-        lang={lang}
         kind="lesson"
         itemTitle={lessonTitle}
         status={lesson.status}

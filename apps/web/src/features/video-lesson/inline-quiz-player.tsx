@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
-import type { AppLanguage } from "@/lib/language";
 import { SAMPLE_QUIZ_QUESTIONS } from "../quiz/mock-data";
 import type { QuizQuestion } from "../quiz/types";
 import { scorePlayableQuiz } from "./course-lesson-model";
@@ -14,7 +13,6 @@ import { QUIZ_STRINGS } from "../quiz/strings";
 
 interface InlineQuizPlayerProps {
   quizId: string;
-  lang: AppLanguage;
   onNextLesson: () => void;
   onToast: (msg: string) => void;
   onQuizCompleted?: (
@@ -28,7 +26,6 @@ interface InlineQuizPlayerProps {
 
 export function InlineQuizPlayer({
   quizId,
-  lang,
   onNextLesson,
   onToast,
   onQuizCompleted,
@@ -47,8 +44,8 @@ export function InlineQuizPlayer({
   );
   const [filter, setFilter] = useState<"all" | "review" | "correct">("all");
 
-  const tQuiz = QUIZ_STRINGS[lang];
-  const tResult = QUIZ_RESULT_STRINGS[lang];
+  const tQuiz = QUIZ_STRINGS;
+  const tResult = QUIZ_RESULT_STRINGS;
   const question = bank[currentQuestionIndex] ?? bank[0];
   if (!question) {
     return (

@@ -8,7 +8,6 @@ import type {
   Quiz,
   Unit,
 } from "./course-types";
-import { makeLocalized } from "./course-types";
 import { INITIAL_COURSE_STORE } from "./courses-seed-extra";
 import type { PrototypeState } from "@/lib/prototype-seed";
 
@@ -48,17 +47,15 @@ function mapLegacyItems(
     items.push({
       id: `${lesson.id}-lab`,
       type: "lab",
-      prompt: makeLocalized(lesson.labPrompt),
+      prompt: lesson.labPrompt,
     });
   }
   if (lesson.overviewTitle || lesson.overviewBody) {
     items.push({
       id: `${lesson.id}-txt`,
       type: "text",
-      heading: lesson.overviewTitle
-        ? makeLocalized(lesson.overviewTitle)
-        : undefined,
-      body: makeLocalized(lesson.overviewBody || ""),
+      heading: lesson.overviewTitle || undefined,
+      body: lesson.overviewBody || "",
     });
   }
   if (lesson.formula) {
@@ -72,30 +69,30 @@ function mapLegacyItems(
     items.push({
       id: `${lesson.id}-tn`,
       type: "teacherNote",
-      body: makeLocalized(lesson.educatorNote),
+      body: lesson.educatorNote,
     });
   }
   for (const r of lesson.rules ?? []) {
     items.push({
       id: r.id,
       type: "rule",
-      title: makeLocalized(r.title),
-      body: makeLocalized(r.body),
+      title: r.title,
+      body: r.body,
     });
   }
   for (const n of lesson.revisionNotes ?? []) {
     items.push({
       id: n.id,
       type: "note",
-      title: makeLocalized(n.title),
-      body: makeLocalized(n.body),
+      title: n.title,
+      body: n.body,
     });
   }
   if (lesson.tuteName) {
     items.push({
       id: `${lesson.id}-tute`,
       type: "file",
-      title: makeLocalized(lesson.tuteName),
+      title: lesson.tuteName,
       fileName: lesson.tuteName,
       url: `/files/${lesson.tuteName}`,
     });
@@ -105,7 +102,7 @@ function mapLegacyItems(
     items.push({
       id: f.id,
       type: "file",
-      title: makeLocalized(f.title),
+      title: f.title,
       fileName: f.meta || f.title,
       url: `/files/${f.id}`,
     });
@@ -129,16 +126,12 @@ export function migrateFromLegacyV1(
     const existing = coursesMap.get(c.id);
     coursesMap.set(c.id, {
       id: c.id,
-      title: existing
-        ? { ...existing.title, en: c.title, si: c.title }
-        : makeLocalized(c.title),
+      title: c.title || existing?.title || "",
       subject: c.subject || "Science",
       grade: toGrade(c.grade),
       medium: c.medium || "si",
       term: toTerm(c.term),
-      description: existing
-        ? { ...existing.description, en: c.description }
-        : makeLocalized(c.description || ""),
+      description: c.description || existing?.description || "",
       isFree: true,
       priceLkr: null,
       status: c.published ? "published" : "draft",
@@ -156,9 +149,7 @@ export function migrateFromLegacyV1(
     unitsMap.set(s.id, {
       id: s.id,
       courseId: s.courseId,
-      title: existing
-        ? { ...existing.title, en: s.title, si: s.title }
-        : makeLocalized(s.title),
+      title: s.title || existing?.title || "",
       order: s.order,
       status: existing?.status ?? "published",
       nieUnitId: existing?.nieUnitId,
@@ -176,9 +167,7 @@ export function migrateFromLegacyV1(
       unitId: l.sectionId,
       order: l.order,
       kind: l.kind,
-      title: existing
-        ? { ...existing.title, en: l.title, si: l.title }
-        : makeLocalized(l.title),
+      title: l.title || existing?.title || "",
       durationMin: parseDurationMin(l.duration),
       status: l.published ? "published" : "draft",
       isFreePreview: existing?.isFreePreview,
@@ -198,10 +187,10 @@ export function migrateFromLegacyV1(
       if (!questionsMap.has(q.id)) {
         questionsMap.set(q.id, {
           id: q.id,
-          prompt: makeLocalized(q.prompt),
-          options: q.options.map((opt) => makeLocalized(opt)),
+          prompt: q.prompt,
+          options: [...q.options],
           correctIndex: q.correctIndex,
-          explanation: makeLocalized(q.explanation),
+          explanation: q.explanation,
           subject: qz.subject || "Science",
           grade: toGrade(qz.grade),
           source: "teacher",
@@ -212,9 +201,7 @@ export function migrateFromLegacyV1(
     const existingQuiz = quizzesMap.get(qz.id);
     quizzesMap.set(qz.id, {
       id: qz.id,
-      title: existingQuiz
-        ? { ...existingQuiz.title, en: qz.title, si: qz.title }
-        : makeLocalized(qz.title),
+      title: qz.title || existingQuiz?.title || "",
       subject: qz.subject,
       grade: toGrade(qz.grade),
       courseId: qz.courseId ?? undefined,

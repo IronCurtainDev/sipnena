@@ -6,8 +6,6 @@ import {
   submitStudentAssignment,
   useCoursesStore,
 } from "@/data/courses";
-import type { AppLanguage } from "@/lib/language";
-
 interface AssignmentLessonPanelProps {
   lessonId: string;
   courseId: string;
@@ -18,69 +16,22 @@ interface AssignmentLessonPanelProps {
   submissionMode?: "both" | "text_only" | "image_only";
   attachmentName?: string;
   attachmentUrl?: string;
-  lang: AppLanguage;
   onToast: (msg: string) => void;
 }
 
-const COPY: Record<
-  AppLanguage,
-  {
-    kicker: string;
-    dueLabel: string;
-    maxScoreLabel: string;
-    answerLabel: string;
-    answerPlaceholder: string;
-    attachPhoto: string;
-    submitBtn: string;
-    updateBtn: string;
-    editAgainBtn: string;
-    submittedBanner: string;
-    gradedLabel: string;
-    teacherNoteLabel: string;
-  }
-> = {
-  en: {
-    kicker: "Lesson Assignment",
-    dueLabel: "Due",
-    maxScoreLabel: "Marks",
-    answerLabel: "Your written answer or explanation",
-    answerPlaceholder: "Write your steps, observations, or key points here...",
-    attachPhoto: "Attach notebook photo (optional)",
-    submitBtn: "Submit assignment",
-    updateBtn: "Update submission",
-    editAgainBtn: "Edit answer",
-    submittedBanner: "Submitted to your teacher",
-    gradedLabel: "Teacher Score",
-    teacherNoteLabel: "Teacher comment",
-  },
-  si: {
-    kicker: "පාඩම් පැවරුම",
-    dueLabel: "භාරදිය යුතු දිනය",
-    maxScoreLabel: "ලකුණු",
-    answerLabel: "ඔබේ පිළිතුර හෝ පැහැදිලි කිරීම",
-    answerPlaceholder: "ඔබේ පියවර, නිරීක්ෂණ හෝ සාරාංශය මෙහි ලියන්න...",
-    attachPhoto: "අභ්‍යාස පොතේ ඡායාරූපයක් එක් කරන්න (විකල්ප)",
-    submitBtn: "පැවරුම භාර දෙන්න",
-    updateBtn: "භාරදීම යාවත්කාලීන කරන්න",
-    editAgainBtn: "පිළිතුර සංස්කරණය",
-    submittedBanner: "ගුරුවරයා වෙත යොමු කරන ලදී",
-    gradedLabel: "ගුරුවරයා දුන් ලකුණු",
-    teacherNoteLabel: "ගුරුවරයාගේ සටහන",
-  },
-  ta: {
-    kicker: "பாட ஒப்படைப்பு",
-    dueLabel: "கடைசித் திகதி",
-    maxScoreLabel: "மதிப்பெண்கள்",
-    answerLabel: "உங்கள் பதில் அல்லது விளக்கம்",
-    answerPlaceholder: "உங்கள் படிகள் அல்லது சுருக்கத்தை இங்கே எழுதவும்...",
-    attachPhoto: "பயிற்சிப் புத்தகப் படம் இணைக்கவும் (விருப்பம்)",
-    submitBtn: "ஒப்படைப்பைச் சமர்ப்பி",
-    updateBtn: "சமர்ப்பிப்பைப் புதுப்பி",
-    editAgainBtn: "பதிலைத் திருத்து",
-    submittedBanner: "ஆசிரியரிடம் சமர்ப்பிக்கப்பட்டது",
-    gradedLabel: "ஆசிரியர் மதிப்பெண்",
-    teacherNoteLabel: "ஆசிரியர் கருத்து",
-  },
+const COPY = {
+  kicker: "Lesson Assignment",
+  dueLabel: "Due",
+  maxScoreLabel: "Marks",
+  answerLabel: "Your written answer or explanation",
+  answerPlaceholder: "Write your steps, observations, or key points here...",
+  attachPhoto: "Attach notebook photo (optional)",
+  submitBtn: "Submit assignment",
+  updateBtn: "Update submission",
+  editAgainBtn: "Edit answer",
+  submittedBanner: "Submitted to your teacher",
+  gradedLabel: "Teacher Score",
+  teacherNoteLabel: "Teacher comment",
 };
 
 export function AssignmentLessonPanel({
@@ -93,10 +44,9 @@ export function AssignmentLessonPanel({
   submissionMode = "both",
   attachmentName,
   attachmentUrl,
-  lang,
   onToast,
 }: AssignmentLessonPanelProps) {
-  const t = COPY[lang];
+  const t = COPY;
   const { store } = useCoursesStore();
   const studentId = resolveActiveStudentId(store.activeStudentId);
   const latestSubmission = getLatestSubmission(store, lessonId, studentId);

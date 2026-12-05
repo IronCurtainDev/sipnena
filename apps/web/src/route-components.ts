@@ -82,11 +82,6 @@ export const AcceptInvitationPage = lazyRouteComponent(
   "AcceptInvitationPage",
 );
 
-export const WelcomeLanguagePage = lazyRouteComponent(
-  () => import("./routes/welcome-language"),
-  "WelcomeLanguagePage",
-);
-
 export const SelectGradePage = lazyRouteComponent(
   () => import("./routes/onboarding-steps"),
   "SelectGradePage",

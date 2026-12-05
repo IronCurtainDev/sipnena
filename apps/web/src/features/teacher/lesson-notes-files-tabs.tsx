@@ -1,17 +1,14 @@
 import { Trash2, Upload } from "lucide-react";
-import type { Item, Lesson } from "@/data/courses";
-import type { AppLanguage } from "@/lib/language";
+import { pickLocalized, type Item, type Lesson } from "@/data/courses";
 import type { CourseContentCopy } from "./course-content-strings";
 
 export function LessonNotesAndFilesTabs({
-  editLang,
   activeTab,
   draft,
   content,
   onPatch,
   upsertSingleItem,
 }: {
-  editLang: AppLanguage;
   activeTab: "notes" | "files";
   draft: Lesson;
   content: CourseContentCopy;
@@ -30,24 +27,21 @@ export function LessonNotesAndFilesTabs({
     return (
       <div className="space-y-4">
         <label className="block space-y-1 text-sm font-bold">
-          <span>
-            {content.overviewBody} ({editLang.toUpperCase()})
-          </span>
+          <span>{content.overviewBody}</span>
           <textarea
             rows={4}
             value={
-              textItem?.type === "text" ? (textItem.body[editLang] ?? "") : ""
+              textItem?.type === "text" ? pickLocalized(textItem.body) : ""
             }
             onChange={(e) =>
               upsertSingleItem("text", {
                 id: textItem?.id ?? `txt-${draft.id}`,
                 type: "text",
                 heading:
-                  textItem?.type === "text" ? textItem.heading : draft.title,
-                body: {
-                  ...(textItem?.type === "text" ? textItem.body : {}),
-                  [editLang]: e.target.value,
-                },
+                  textItem?.type === "text"
+                    ? textItem.heading
+                    : pickLocalized(draft.title),
+                body: e.target.value,
               })
             }
             className="w-full rounded-xl border border-[var(--sn-border)] p-3 text-base"
@@ -74,24 +68,19 @@ export function LessonNotesAndFilesTabs({
         </label>
 
         <label className="block space-y-1 text-sm font-bold">
-          <span>
-            {content.educatorNote} ({editLang.toUpperCase()})
-          </span>
+          <span>{content.educatorNote}</span>
           <textarea
             rows={2}
             value={
               noteItem?.type === "teacherNote"
-                ? (noteItem.body[editLang] ?? "")
+                ? pickLocalized(noteItem.body)
                 : ""
             }
             onChange={(e) =>
               upsertSingleItem("teacherNote", {
                 id: noteItem?.id ?? `tn-${draft.id}`,
                 type: "teacherNote",
-                body: {
-                  ...(noteItem?.type === "teacherNote" ? noteItem.body : {}),
-                  [editLang]: e.target.value,
-                },
+                body: e.target.value,
               })
             }
             className="w-full rounded-xl border border-[var(--sn-border)] p-3 text-base"
@@ -111,7 +100,7 @@ export function LessonNotesAndFilesTabs({
           >
             <div>
               <p className="font-bold text-[var(--sn-text-main)]">
-                {file.title[editLang] ?? file.fileName}
+                {pickLocalized(file.title) || file.fileName}
               </p>
               <p className="text-xs text-[var(--sn-text-muted)]">
                 {file.fileName}
@@ -147,7 +136,7 @@ export function LessonNotesAndFilesTabs({
                 {
                   id: `file-${Date.now()}`,
                   type: "file",
-                  title: { en: f.name, si: f.name, ta: f.name },
+                  title: f.name,
                   fileName: f.name,
                   url: `/files/${encodeURIComponent(f.name)}`,
                   sizeKb: Math.max(10, Math.round(f.size / 1024)),

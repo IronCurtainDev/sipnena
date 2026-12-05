@@ -1,16 +1,13 @@
 import { ASSIGNMENT_GRADES, type Grade } from "@/data/courses";
 import { formatGrade } from "@/lib/i18n-common";
-import type { AppLanguage } from "@/lib/language";
 
 interface AssignmentGradeFiltersProps {
-  lang: AppLanguage;
   gradeFilter: Grade | "all";
   allGradesLabel: string;
   onChange: (next: Grade | "all") => void;
 }
 
 export function AssignmentGradeFilters({
-  lang,
   gradeFilter,
   allGradesLabel,
   onChange,
@@ -39,7 +36,7 @@ export function AssignmentGradeFilters({
               : "border border-[var(--sn-border)] bg-[var(--sn-surface)] text-[var(--sn-text-main)]"
           }`}
         >
-          {formatGrade(lang, g)}
+          {formatGrade("en", g)}
         </button>
       ))}
     </div>

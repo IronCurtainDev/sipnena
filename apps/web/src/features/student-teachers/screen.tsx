@@ -2,16 +2,14 @@ import { useMemo, useState } from "react";
 import { Search, SearchX, Users } from "lucide-react";
 import { useCoursesStore } from "@/data/courses";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
-import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { usePrototypeState } from "@/lib/prototype-state";
 import { STUDENT_TEACHERS_COPY } from "./strings";
 import { TeacherCard } from "./teacher-card";
 
 export function StudentTeachersScreen() {
-  const [lang, setLang] = useSipNenaLanguage();
   const { store } = useCoursesStore();
   const { state } = usePrototypeState();
-  const copy = STUDENT_TEACHERS_COPY[lang];
+  const copy = STUDENT_TEACHERS_COPY;
   const [search, setSearch] = useState("");
 
   const teachers = useMemo(
@@ -47,11 +45,7 @@ export function StudentTeachersScreen() {
   const filtering = query.length > 0;
 
   return (
-    <SipNenaPortalShell
-      lang={lang}
-      onLanguageChange={setLang}
-      title={copy.pageTitle}
-    >
+    <SipNenaPortalShell title={copy.pageTitle}>
       <section className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="text-2xl font-extrabold tracking-tight text-[var(--sn-primary)] sm:text-3xl">

@@ -1,5 +1,4 @@
 import { Bookmark, Clock, Play, Send, Star } from "lucide-react";
-import type { AppLanguage } from "@/lib/language";
 import { CATALOG_EXTRA_COPY } from "./catalog-copy";
 import {
   CourseAccessIcon,
@@ -11,7 +10,6 @@ import type { CourseStrings } from "./strings.types";
 
 interface CourseCardProps {
   course: CourseItem;
-  lang: AppLanguage;
   isSaved: boolean;
   onToggleSave: (id: string, title: string) => void;
   onOpenModal: (course: CourseItem) => void;
@@ -21,14 +19,13 @@ interface CourseCardProps {
 
 export function CourseCard({
   course,
-  lang,
   isSaved,
   onToggleSave,
   onOpenModal,
   onPrimaryAction,
   t,
 }: CourseCardProps) {
-  const extra = CATALOG_EXTRA_COPY[lang];
+  const extra = CATALOG_EXTRA_COPY;
   const access = getAccessPresentation(course, extra);
   const mobileTitle = course.title ?? "";
   const desktopTitle = course.title ?? mobileTitle;

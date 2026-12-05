@@ -1,150 +1,68 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, BookOpenCheck, Check, Languages } from "lucide-react";
 import { SipNenaOnboardingShell } from "@/components/layout/sipnena-auth-shell";
-import { formatGrade, type LocalizedText } from "@/lib/i18n-common";
+import { formatGrade } from "@/lib/i18n-common";
 import type { StudyMedium } from "@/lib/language-types";
-import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { usePrototypeState } from "@/lib/prototype-state";
 
 interface MediumCard {
   id: StudyMedium;
   badge: string;
-  title: LocalizedText;
-  subtitle: LocalizedText;
-  desc: LocalizedText;
-  sampleSubjects: LocalizedText;
+  title: string;
+  subtitle: string;
+  desc: string;
+  sampleSubjects: string;
 }
 
 const MEDIUMS: MediumCard[] = [
   {
     id: "si",
     badge: "සි",
-    title: {
-      en: "Sinhala Medium",
-      si: "සිංහල මාධ්‍යය",
-      ta: "சிங்கள மொழி மூலம்",
-    },
-    subtitle: {
-      en: "සිංහල මාධ්‍යය",
-      si: "ජාතික විෂය නිර්දේශය",
-      ta: "தேசிய பாடத்திட்டம்",
-    },
-    desc: {
-      en: "Video lessons, tutes, and past papers in Sinhala.",
-      si: "වීඩියෝ පාඩම්, ටියුට් සහ පසුගිය විභාග ප්‍රශ්න පත්‍ර සිංහලෙන්.",
-      ta: "சிங்களத்தில் வீடியோ பாடங்கள், குறிப்புகள் மற்றும் கடந்த வினாத்தாள்கள்.",
-    },
-    sampleSubjects: {
-      en: "Mathematics • Science • History",
-      si: "ගණිතය • විද්‍යාව • ඉතිහාසය",
-      ta: "கணிதம் • விஞ்ஞானம் • வரலாறு",
-    },
+    title: "Sinhala Medium",
+    subtitle: "සිංහල මාධ්‍යය",
+    desc: "Video lessons, tutes, and past papers in Sinhala.",
+    sampleSubjects: "Mathematics • Science • History",
   },
   {
     id: "ta",
     badge: "த",
-    title: {
-      en: "Tamil Medium",
-      si: "දෙමළ මාධ්‍යය",
-      ta: "தமிழ் மொழி மூலம்",
-    },
-    subtitle: {
-      en: "தமிழ் மொழி மூலம்",
-      si: "ජාතික විෂය නිර්දේශය",
-      ta: "தேசிய பாடத்திட்டம்",
-    },
-    desc: {
-      en: "Video lessons, tutes, and past papers in Tamil.",
-      si: "වීඩියෝ පාඩම්, ටියුට් සහ පසුගිය විභාග ප්‍රශ්න පත්‍ර දෙමළෙන්.",
-      ta: "தமிழில் வீடியோ பாடங்கள், குறிப்புகள் மற்றும் கடந்த வினாத்தாள்கள்.",
-    },
-    sampleSubjects: {
-      en: "Mathematics • Science • History",
-      si: "ගණිතය • විද්‍යාව • ඉතිහාසය",
-      ta: "கணிதம் • விஞ்ஞானம் • வரலாறு",
-    },
+    title: "Tamil Medium",
+    subtitle: "தமிழ் மொழி மூலம்",
+    desc: "Video lessons, tutes, and past papers in Tamil.",
+    sampleSubjects: "Mathematics • Science • History",
   },
   {
     id: "en",
     badge: "En",
-    title: {
-      en: "English Medium",
-      si: "ඉංග්‍රීසි මාධ්‍යය",
-      ta: "ஆங்கில மொழி மூலம்",
-    },
-    subtitle: {
-      en: "National / Bilingual",
-      si: "ජාතික / ද්විභාෂා",
-      ta: "தேசிய / இருமொழி",
-    },
-    desc: {
-      en: "Lessons, bilingual glossary, and past papers in English.",
-      si: "ඉංග්‍රීසි මාධ්‍ය පාඩම්, වචන මාලාව සහ පසුගිය ප්‍රශ්න පත්‍ර.",
-      ta: "ஆங்கிலத்தில் பாடங்கள், இருமொழி சொற்களஞ்சியம் மற்றும் வினாத்தாள்கள்.",
-    },
-    sampleSubjects: {
-      en: "Mathematics • Science • ICT",
-      si: "ගණිතය • විද්‍යාව • ICT",
-      ta: "கணிதம் • விஞ்ஞானம் • ICT",
-    },
+    title: "English Medium",
+    subtitle: "National / Bilingual",
+    desc: "Lessons, bilingual glossary, and past papers in English.",
+    sampleSubjects: "Mathematics • Science • ICT",
   },
 ];
 
 const MEDIUM_COPY = {
-  en: {
-    brandSubtitle: "School Learning App",
-    topBadgeSuffix: "Medium Selection",
-    footer: "You can switch study medium anytime from Profile settings.",
-    stepPill: "Step 3 of 4 • Study Medium",
-    olSuffix: "(G.C.E. O/L)",
-    title: "Choose your classroom study medium",
-    subtitle:
-      "All lessons include glossary terms so you can revise clearly before term tests and O/L exams.",
-    profileLink: "Or create student profile first",
-    continueBtn: "Pick Subjects",
-    langAria: "Change language",
-  },
-  si: {
-    brandSubtitle: "පාසල් ඉගෙනුම් ඇප් එක",
-    topBadgeSuffix: "මාධ්‍යය තෝරාගැනීම",
-    footer: "ඕනෑම වෙලාවක Profile සැකසුම් වලින් අධ්‍යයන මාධ්‍යය මාරු කළ හැක.",
-    stepPill: "පියවර 3 / 4 • අධ්‍යයන මාධ්‍යය",
-    olSuffix: "(අ.පො.ස. සා/පෙළ)",
-    title: "ඔබේ පාසල් අධ්‍යයන මාධ්‍යය තෝරන්න",
-    subtitle:
-      "වාර විභාග සහ සාමාන්‍ය පෙළට පෙර පැහැදිලිව පුනරීක්ෂණය කිරීමට සියලුම පාඩම්වල පාරිභාෂික වචන ඇතුළත් වේ.",
-    profileLink: "නැතහොත් පළමුව ශිෂ්‍ය ගිණුම සාදන්න",
-    continueBtn: "විෂයයන් තෝරන්න",
-    langAria: "භාෂාව මාරු කරන්න",
-  },
-  ta: {
-    brandSubtitle: "பாடசாலை கற்றல் தளம்",
-    topBadgeSuffix: "ஊடகத் தேர்வு",
-    footer:
-      "சுயவிவர அமைப்புகளில் எப்போது வேண்டுமானாலும் மொழி மூலத்தை மாற்றலாம்.",
-    stepPill: "படி 3 / 4 • கற்கும் ஊடகம்",
-    olSuffix: "(க.பொ.த. சா/த)",
-    title: "உங்கள் பாடசாலை கற்கும் மொழி மூலத்தைத் தேர்ந்தெடுக்கவும்",
-    subtitle:
-      "தவணைப் பரீட்சை மற்றும் சா/த பரீட்சைக்கு முன் தெளிவாக மீள்பார்வை செய்ய அனைத்துப் பாடங்களிலும் கலைச்சொற்கள் உள்ளன.",
-    profileLink: "அல்லது முதலில் மாணவர் கணக்கை உருவாக்குங்கள்",
-    continueBtn: "பாடங்களைத் தேர்ந்தெடுக்கவும்",
-    langAria: "மொழியை மாற்றுக",
-  },
-};
+  brandSubtitle: "School Learning App",
+  topBadgeSuffix: "Medium Selection",
+  footer: "You can switch study medium anytime from Profile settings.",
+  stepPill: "Step 3 of 4 • Study Medium",
+  olSuffix: "(G.C.E. O/L)",
+  title: "Choose your classroom study medium",
+  subtitle:
+    "All lessons include glossary terms so you can revise clearly before term tests and O/L exams.",
+  profileLink: "Or create student profile first",
+  continueBtn: "Pick Subjects",
+  langAria: "Change language",
+} as const;
 
 export function SelectMediumScreen() {
   const navigate = useNavigate();
-  const [lang, setLang] = useSipNenaLanguage();
   const { state, setMedium } = usePrototypeState();
-  const copy = MEDIUM_COPY[lang];
-  const gradeLabel = formatGrade(lang, state.grade);
+  const copy = MEDIUM_COPY;
+  const gradeLabel = formatGrade("en", state.grade);
 
   return (
     <SipNenaOnboardingShell
-      selectedLang={lang}
-      onLanguageChange={setLang}
-      langSwitcherAria={copy.langAria}
       brandSubtitle={copy.brandSubtitle}
       topBadge={`${gradeLabel} • ${copy.topBadgeSuffix}`}
       footer={copy.footer}
@@ -208,18 +126,18 @@ export function SelectMediumScreen() {
 
                 <div className="mt-4 space-y-1">
                   <p className="text-base font-extrabold text-[var(--sn-text-main)]">
-                    {m.title[lang]}
+                    {m.title}
                   </p>
                   <p className="text-xs font-semibold text-[var(--sn-primary)]">
-                    {m.subtitle[lang]}
+                    {m.subtitle}
                   </p>
                   <p className="text-xs leading-relaxed text-[var(--sn-text-muted)]">
-                    {m.desc[lang]}
+                    {m.desc}
                   </p>
                 </div>
 
                 <div className="mt-3 rounded-xl bg-white/80 px-2.5 py-1.5 text-xs font-semibold text-[var(--sn-text-secondary)]">
-                  {m.sampleSubjects[lang]}
+                  {m.sampleSubjects}
                 </div>
               </button>
             );

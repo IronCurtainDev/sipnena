@@ -12,7 +12,6 @@ import {
   formatSubject,
   TERM_NAME_MAP,
 } from "@/lib/i18n-common";
-import type { AppLanguage } from "@/lib/language";
 import { CourseCoverField } from "./course-cover-field";
 import type { TeacherCourseCopy } from "./course-strings";
 import { TEACHER_COPY } from "./strings";
@@ -21,23 +20,20 @@ const SUBJECTS = ["Science", "Mathematics", "ICT", "History"] as const;
 const MEDIUMS: Medium[] = ["si", "ta", "en"];
 
 interface CourseInfoPanelProps {
-  lang: AppLanguage;
   copy: TeacherCourseCopy;
   course: Course;
   onSave: (patch: Partial<Course>) => void;
 }
 
 export function CourseInfoPanel({
-  lang,
   copy,
   course,
   onSave,
 }: CourseInfoPanelProps) {
-  const shared = TEACHER_COPY[lang];
-  const [editLang, setEditLang] = useState<AppLanguage>(lang);
-  const [title, setTitle] = useState(pickLocalized(course.title, editLang));
+  const shared = TEACHER_COPY;
+  const [title, setTitle] = useState(pickLocalized(course.title));
   const [description, setDescription] = useState(
-    pickLocalized(course.description, editLang),
+    pickLocalized(course.description),
   );
   const [subject, setSubject] = useState(course.subject);
   const [grade, setGrade] = useState<Grade>(course.grade);
@@ -48,17 +44,11 @@ export function CourseInfoPanel({
   );
   const [coverImageUrl, setCoverImageUrl] = useState(course.coverImageUrl);
 
-  const switchLang = (next: AppLanguage) => {
-    setEditLang(next);
-    setTitle(course.title[next] ?? "");
-    setDescription(course.description[next] ?? "");
-  };
-
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     onSave({
-      title: { ...course.title, [editLang]: title.trim() },
-      description: { ...course.description, [editLang]: description.trim() },
+      title: title.trim(),
+      description: description.trim(),
       subject,
       grade,
       medium,
@@ -77,32 +67,8 @@ export function CourseInfoPanel({
       className="space-y-4 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5"
       data-testid="teacher-course-info"
     >
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-sm font-bold text-[var(--sn-text-secondary)]">
-          Language tab
-        </span>
-        <div className="flex rounded-xl border border-[var(--sn-border)] p-0.5">
-          {(["si", "ta", "en"] as const).map((code) => (
-            <button
-              key={code}
-              type="button"
-              onClick={() => switchLang(code)}
-              className={`min-h-10 rounded-lg px-3 text-xs font-bold uppercase ${
-                editLang === code
-                  ? "bg-[var(--sn-primary)] text-white"
-                  : "text-[var(--sn-text-muted)]"
-              }`}
-            >
-              {code}
-            </button>
-          ))}
-        </div>
-      </div>
-
       <label className="block space-y-1 text-sm font-bold">
-        <span>
-          {copy.titleField} ({editLang.toUpperCase()})
-        </span>
+        <span>{copy.titleField}</span>
         <input
           type="text"
           required
@@ -122,7 +88,7 @@ export function CourseInfoPanel({
           >
             {SUBJECTS.map((sub) => (
               <option key={sub} value={sub}>
-                {formatSubject(lang, sub)}
+                {formatSubject("en", sub)}
               </option>
             ))}
           </select>
@@ -136,7 +102,7 @@ export function CourseInfoPanel({
           >
             {[6, 7, 8, 9, 10, 11].map((g) => (
               <option key={g} value={g}>
-                {formatGrade(lang, g)}
+                {formatGrade("en", g)}
               </option>
             ))}
           </select>
@@ -150,7 +116,7 @@ export function CourseInfoPanel({
           >
             {MEDIUMS.map((m) => (
               <option key={m} value={m}>
-                {formatMedium(lang, m)}
+                {formatMedium("en", m)}
               </option>
             ))}
           </select>
@@ -162,9 +128,9 @@ export function CourseInfoPanel({
             onChange={(e) => setTerm(Number(e.target.value) as 1 | 2 | 3)}
             className="min-h-12 w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-2 text-base"
           >
-            <option value={1}>{TERM_NAME_MAP["Term 1"][lang]}</option>
-            <option value={2}>{TERM_NAME_MAP["Term 2"][lang]}</option>
-            <option value={3}>{TERM_NAME_MAP["Term 3"][lang]}</option>
+            <option value={1}>{TERM_NAME_MAP["Term 1"]}</option>
+            <option value={2}>{TERM_NAME_MAP["Term 2"]}</option>
+            <option value={3}>{TERM_NAME_MAP["Term 3"]}</option>
           </select>
         </label>
       </div>
@@ -191,9 +157,7 @@ export function CourseInfoPanel({
       </label>
 
       <label className="block space-y-1 text-sm font-bold">
-        <span>
-          {copy.descriptionField} ({editLang.toUpperCase()})
-        </span>
+        <span>{copy.descriptionField}</span>
         <textarea
           rows={3}
           value={description}

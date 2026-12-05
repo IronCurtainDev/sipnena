@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { MessageCircle, ShieldCheck } from "lucide-react";
-import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { LEGAL_DOCS_TRANSLATED, type LegalDocKind } from "./legal-strings";
 import { PublicPageShell } from "./public-page-shell";
@@ -9,10 +8,9 @@ import { HELP_COPY } from "./strings";
 export type { LegalDocKind } from "./legal-strings";
 
 export function LegalDocumentScreen({ kind }: { kind: LegalDocKind }) {
-  const [lang, setLang] = useSipNenaLanguage();
   const { toast, showToast } = useToastMessage();
-  const copy = HELP_COPY[lang];
-  const doc = LEGAL_DOCS_TRANSLATED[kind][lang];
+  const copy = HELP_COPY;
+  const doc = LEGAL_DOCS_TRANSLATED[kind];
 
   const tabClass = (active: boolean) =>
     `rounded-xl px-3.5 py-2 text-xs font-bold ${
@@ -22,7 +20,7 @@ export function LegalDocumentScreen({ kind }: { kind: LegalDocKind }) {
     }`;
 
   return (
-    <PublicPageShell lang={lang} onLanguageChange={setLang} toast={toast}>
+    <PublicPageShell toast={toast}>
       <div className="flex flex-wrap gap-2">
         <Link to="/help" className={tabClass(false)}>
           {copy.backHelpBtn}

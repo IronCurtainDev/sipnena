@@ -32,7 +32,9 @@ export function registerParentGuardianAccount(input: {
     throw new ParentGuardianMutationError("Valid email is required");
   }
   if (input.password.length < 8) {
-    throw new ParentGuardianMutationError("Password must be at least 8 characters");
+    throw new ParentGuardianMutationError(
+      "Password must be at least 8 characters",
+    );
   }
 
   const existing = readPrototypeState();
@@ -148,7 +150,12 @@ export function adminLinkParentToChild(input: {
     const now = new Date().toISOString();
     const requests = prev.parentLinkRequests.map((r) => {
       if (input.requestId && r.id === input.requestId) {
-        return { ...r, status: "linked" as const, resolvedAt: now, studentId: input.studentId };
+        return {
+          ...r,
+          status: "linked" as const,
+          resolvedAt: now,
+          studentId: input.studentId,
+        };
       }
       if (
         !input.requestId &&
@@ -157,12 +164,21 @@ export function adminLinkParentToChild(input: {
         (r.studentId === input.studentId ||
           r.childName.toLowerCase() === input.studentId.toLowerCase())
       ) {
-        return { ...r, status: "linked" as const, resolvedAt: now, studentId: input.studentId };
+        return {
+          ...r,
+          status: "linked" as const,
+          resolvedAt: now,
+          studentId: input.studentId,
+        };
       }
       return r;
     });
 
-    return { ...prev, parentGuardianLinks: links, parentLinkRequests: requests };
+    return {
+      ...prev,
+      parentGuardianLinks: links,
+      parentLinkRequests: requests,
+    };
   });
 }
 

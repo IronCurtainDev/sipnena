@@ -6,10 +6,8 @@ import {
   type Unit,
 } from "@/data/courses";
 import { formatGrade, formatSubject } from "@/lib/i18n-common";
-import type { AppLanguage } from "@/lib/language";
 
 export function QuizLibraryCard({
-  lang,
   quiz,
   course,
   unit,
@@ -23,7 +21,6 @@ export function QuizLibraryCard({
   onEdit,
   onAnalytics,
 }: {
-  lang: AppLanguage;
   quiz: Quiz;
   course: Course | undefined;
   unit: Unit | undefined;
@@ -44,8 +41,8 @@ export function QuizLibraryCard({
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--sn-olive)] px-3 py-1 text-xs font-bold text-[var(--sn-primary)]">
             <ClipboardList className="h-3.5 w-3.5" aria-hidden="true" />
             <span>
-              {formatGrade(lang, quiz.grade ?? 8)} ·{" "}
-              {formatSubject(lang, quiz.subject ?? "Science")}
+              {formatGrade("en", quiz.grade ?? 8)} ·{" "}
+              {formatSubject("en", quiz.subject ?? "Science")}
             </span>
           </span>
           <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
@@ -56,13 +53,13 @@ export function QuizLibraryCard({
           </span>
         </div>
         <h3 className="text-lg font-extrabold text-[var(--sn-text-main)]">
-          {pickLocalized(quiz.title, lang)}
+          {pickLocalized(quiz.title)}
         </h3>
         <p className="text-sm text-[var(--sn-text-secondary)]">
           {quiz.questionIds.length} {questionsWord} · {attemptsCount} attempts ·{" "}
           {course
-            ? `${pickLocalized(course.title, lang)}${
-                unit ? ` · ${pickLocalized(unit.title, lang)}` : ""
+            ? `${pickLocalized(course.title)}${
+                unit ? ` · ${pickLocalized(unit.title)}` : ""
               }`
             : unassignedLabel}
         </p>

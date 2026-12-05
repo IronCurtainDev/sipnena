@@ -7,7 +7,6 @@ import {
   type Grade,
 } from "@/data/courses";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
-import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { ASSIGN_COPY } from "./assignment-copy";
 import { AssignmentCreateForm } from "./assignment-create-form";
@@ -16,11 +15,9 @@ import { AssignmentMarkingPanel } from "./assignment-marking-panel";
 import { AssignmentPublishedList } from "./assignment-published-list";
 
 export function TeacherAssignmentsScreen() {
-  const lang = "en" as const;
-  const setLang = () => {};
   const { store } = useCoursesStore();
   const { toast, showToast } = useToastMessage();
-  const t = ASSIGN_COPY[lang];
+  const t = ASSIGN_COPY;
 
   const eligibleSubmissions = store.submissions.filter((sub) => {
     const lesson = store.lessons.find((l) => l.id === sub.lessonId);
@@ -78,8 +75,6 @@ export function TeacherAssignmentsScreen() {
 
   return (
     <SipNenaPortalShell
-      lang={lang}
-      onLanguageChange={setLang}
       title={t.title}
       roleOverride="teacher"
       toastMessage={toast}
@@ -111,7 +106,6 @@ export function TeacherAssignmentsScreen() {
 
       {creating ? (
         <AssignmentCreateForm
-          lang={lang}
           courses={store.courses}
           units={store.units}
           initialGrade={gradeFilter}
@@ -148,7 +142,6 @@ export function TeacherAssignmentsScreen() {
       </div>
 
       <AssignmentGradeFilters
-        lang={lang}
         gradeFilter={gradeFilter}
         allGradesLabel={t.allGrades}
         onChange={(next) => {
@@ -159,7 +152,6 @@ export function TeacherAssignmentsScreen() {
 
       {mode === "marking" ? (
         <AssignmentMarkingPanel
-          lang={lang}
           t={t}
           store={store}
           publishedCount={publishedRows.length}
@@ -175,7 +167,6 @@ export function TeacherAssignmentsScreen() {
         />
       ) : (
         <AssignmentPublishedList
-          lang={lang}
           store={store}
           rows={publishedRows}
           selectedLessonId={selectedPublishedId}

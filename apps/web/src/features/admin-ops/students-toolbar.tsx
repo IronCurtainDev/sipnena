@@ -1,7 +1,6 @@
 import { RotateCcw, Search, X } from "lucide-react";
 import type { Grade, Medium } from "@/data/courses";
 import { formatGrade, formatMedium } from "@/lib/i18n-common";
-import type { AppLanguage } from "@/lib/language";
 import type { AdminStudentsCopy } from "./students-strings";
 
 export type StudentRiskFilter = "all" | "on-track" | "at-risk";
@@ -11,7 +10,6 @@ const MEDIUMS: Medium[] = ["si", "ta", "en"];
 
 export function StudentsToolbar({
   copy,
-  lang,
   search,
   grade,
   medium,
@@ -23,7 +21,6 @@ export function StudentsToolbar({
   onReset,
 }: {
   copy: AdminStudentsCopy;
-  lang: AppLanguage;
   search: string;
   grade: string;
   medium: string;
@@ -74,7 +71,7 @@ export function StudentsToolbar({
           <option value="all">{copy.allGrades}</option>
           {GRADES.map((item) => (
             <option key={item} value={item}>
-              {formatGrade(lang, item)}
+              {formatGrade("en", item)}
             </option>
           ))}
         </select>
@@ -87,7 +84,7 @@ export function StudentsToolbar({
           <option value="all">{copy.allMediums}</option>
           {MEDIUMS.map((item) => (
             <option key={item} value={item}>
-              {formatMedium(lang, item)}
+              {formatMedium("en", item)}
             </option>
           ))}
         </select>

@@ -181,7 +181,6 @@ const loginStudentRoute = createRoute({
 const routeTree = rootRoute.addChildren([
   publicPage("/", Pages.HomePage),
   publicPage("/landing", Pages.LandingPage),
-  publicPage("/welcome-language", Pages.WelcomeLanguagePage),
   publicPage("/select-grade", Pages.SelectGradePage),
   publicPage("/select-medium", Pages.SelectMediumPage),
   redirectSearchPage("/create-account", Pages.CreateAccountPage),

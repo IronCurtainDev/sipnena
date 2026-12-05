@@ -10,13 +10,10 @@ import {
   Star,
   ArrowRight,
 } from "lucide-react";
-import type { AppLanguage } from "@/lib/language";
 import type { CompletionStrings } from "./strings.types";
 import { CompletionIllustration } from "./completion-illustration";
 
 interface MobileCompletionViewProps {
-  lang: AppLanguage;
-  onLanguageChange: (lang: AppLanguage) => void;
   strings: CompletionStrings;
   onBack: () => void;
   onProfileClick?: () => void;
@@ -26,8 +23,6 @@ interface MobileCompletionViewProps {
 }
 
 export function MobileCompletionView({
-  lang,
-  onLanguageChange,
   strings,
   onBack,
   onProfileClick,
@@ -48,43 +43,6 @@ export function MobileCompletionView({
           <ArrowLeft className="h-4 w-4" />
           <span className="max-w-[110px] truncate">{strings.headerTitle}</span>
         </button>
-
-        {/* Trilingual Pill Switcher */}
-        <div className="flex items-center rounded-full bg-slate-100 p-0.5 text-xs font-medium text-slate-600 shadow-inner">
-          <button
-            type="button"
-            onClick={() => onLanguageChange("si")}
-            className={`rounded-full px-2.5 py-1 transition-all ${
-              lang === "si"
-                ? "bg-white font-semibold text-slate-900 shadow-sm"
-                : "hover:text-slate-900"
-            }`}
-          >
-            සිංහල
-          </button>
-          <button
-            type="button"
-            onClick={() => onLanguageChange("ta")}
-            className={`rounded-full px-2 py-1 transition-all ${
-              lang === "ta"
-                ? "bg-white font-semibold text-slate-900 shadow-sm"
-                : "hover:text-slate-900"
-            }`}
-          >
-            தமிழ்
-          </button>
-          <button
-            type="button"
-            onClick={() => onLanguageChange("en")}
-            className={`rounded-full px-2 py-1 transition-all ${
-              lang === "en"
-                ? "bg-white font-semibold text-slate-900 shadow-sm"
-                : "hover:text-slate-900"
-            }`}
-          >
-            En
-          </button>
-        </div>
 
         {/* User Profile Avatar */}
         <button

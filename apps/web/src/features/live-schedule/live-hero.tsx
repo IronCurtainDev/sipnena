@@ -1,11 +1,9 @@
 import { ExternalLink, Play, Radio, Users } from "lucide-react";
 import { formatGrade, formatSubject } from "@/lib/i18n-common";
-import type { AppLanguage } from "@/lib/language";
 import type { TimetableSession } from "./mock-data";
 import type { LiveScheduleCopy } from "./strings";
 
 export function LiveHero({
-  lang,
   copy,
   liveSession,
   mins,
@@ -13,7 +11,6 @@ export function LiveHero({
   onJoin,
   onChannel,
 }: {
-  lang: AppLanguage;
   copy: LiveScheduleCopy;
   liveSession: TimetableSession;
   mins: number;
@@ -40,12 +37,11 @@ export function LiveHero({
             </span>
           </div>
           <h2 className="text-xl font-extrabold sm:text-2xl">
-            {formatGrade(lang, liveSession.grade)}{" "}
-            {formatSubject(lang, liveSession.subject)}:{" "}
-            {liveSession.localizedTopic[lang]}
+            {formatGrade("en", liveSession.grade)}{" "}
+            {formatSubject("en", liveSession.subject)}: {liveSession.topic}
           </h2>
           <p className="text-xs text-[var(--sn-cream)]/85 sm:text-sm">
-            {liveSession.teacher} • {liveSession.localizedMedium[lang]} •{" "}
+            {liveSession.teacher} • {liveSession.mediumLabel} •{" "}
             {copy.lowDataSupported}
           </p>
         </div>

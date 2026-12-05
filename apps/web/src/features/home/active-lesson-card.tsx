@@ -9,17 +9,15 @@ import {
   studentCanAccessCourse,
   useCoursesStore,
 } from "@/data/courses";
-import type { AppLanguage } from "@/lib/language";
 import { RayDiagramThumbnail } from "./thumbnails";
 import { HOME_STRINGS } from "./strings";
 
 interface ActiveLessonCardProps {
-  lang: AppLanguage;
   onContinue: (courseId?: string, lessonId?: string) => void;
 }
 
-export function ActiveLessonCard({ lang, onContinue }: ActiveLessonCardProps) {
-  const t = HOME_STRINGS[lang];
+export function ActiveLessonCard({ onContinue }: ActiveLessonCardProps) {
+  const t = HOME_STRINGS;
   const { store } = useCoursesStore();
   const studentId = resolveActiveStudentId(store.activeStudentId);
   const activeProgress = store.progress.find((p) => p.studentId === studentId);
@@ -43,14 +41,9 @@ export function ActiveLessonCard({ lang, onContinue }: ActiveLessonCardProps) {
   ) {
     return null;
   }
-  const lessonTitleText = pickLocalized(nextLesson.title, lang);
-  const courseTitleText = pickLocalized(activeCourse.title, lang);
-  const gradeBadge =
-    lang === "si"
-      ? `${activeCourse.grade} ශ්‍රේණිය`
-      : lang === "ta"
-        ? `தரம் ${activeCourse.grade}`
-        : `Grade ${activeCourse.grade}`;
+  const lessonTitleText = pickLocalized(nextLesson.title);
+  const courseTitleText = pickLocalized(activeCourse.title);
+  const gradeBadge = `Grade ${activeCourse.grade}`;
   const progressText =
     progress.total > 0
       ? `${pct}% (${progress.completed}/${progress.total})`

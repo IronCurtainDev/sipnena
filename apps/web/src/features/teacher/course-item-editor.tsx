@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Trash2 } from "lucide-react";
 import { pickLocalized, type Lesson, type Quiz } from "@/data/courses";
-import type { AppLanguage } from "@/lib/language";
 import { BUILDER_EXTRA_COPY } from "./course-builder-strings";
 import type { CourseContentCopy } from "./course-content-strings";
 import type { TeacherCourseCopy } from "./course-strings";
@@ -9,7 +8,6 @@ import { LessonEditorTabs } from "./lesson-editor-tabs";
 import type { SaveIndicator } from "./use-course-builder";
 
 interface CourseItemEditorProps {
-  lang: AppLanguage;
   copy: TeacherCourseCopy;
   content: CourseContentCopy;
   lesson: Lesson | null;
@@ -34,7 +32,6 @@ export function CourseItemEditor(props: CourseItemEditorProps) {
 }
 
 function CourseItemForm({
-  lang,
   copy,
   content,
   lesson,
@@ -44,14 +41,13 @@ function CourseItemForm({
   onOpenQuizEditor,
   onRemove,
 }: CourseItemEditorProps & { lesson: Lesson }) {
-  const extra = BUILDER_EXTRA_COPY[lang];
+  const extra = BUILDER_EXTRA_COPY;
   const [draft, setDraft] = useState<Lesson>(lesson);
   const [prevLesson, setPrevLesson] = useState<Lesson>(lesson);
   if (lesson !== prevLesson) {
     setPrevLesson(lesson);
     setDraft(lesson);
   }
-  const [editLang, setEditLang] = useState<AppLanguage>(lang);
   const [activeTab, setActiveTab] = useState<
     "basics" | "video" | "notes" | "files"
   >("basics");
@@ -110,9 +106,7 @@ function CourseItemForm({
           {content.quizSlotHeading}
         </h3>
         <p className="text-base font-bold text-[var(--sn-primary)]">
-          {quiz
-            ? pickLocalized(quiz.title, lang)
-            : pickLocalized(draft.title, lang)}
+          {quiz ? pickLocalized(quiz.title) : pickLocalized(draft.title)}
         </p>
         <p className="text-sm text-[var(--sn-text-secondary)]">
           {quiz?.questionIds.length ?? 0} {content.questionsWord}
@@ -175,28 +169,9 @@ function CourseItemForm({
             </button>
           ))}
         </div>
-
-        <div className="flex rounded-xl border border-[var(--sn-border)] p-0.5">
-          {(["si", "ta", "en"] as const).map((code) => (
-            <button
-              key={code}
-              type="button"
-              onClick={() => setEditLang(code)}
-              className={`min-h-10 rounded-lg px-2.5 text-xs font-bold uppercase ${
-                editLang === code
-                  ? "bg-[var(--sn-olive)] text-[var(--sn-primary)]"
-                  : "text-[var(--sn-text-muted)]"
-              }`}
-            >
-              {code}
-            </button>
-          ))}
-        </div>
       </div>
 
       <LessonEditorTabs
-        lang={lang}
-        editLang={editLang}
         activeTab={activeTab}
         draft={draft}
         copy={copy}

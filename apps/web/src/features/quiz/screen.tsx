@@ -7,7 +7,7 @@ export function SipNenaQuizScreen() {
   const play = useQuizPlay();
 
   if (!play.question) {
-    return <EmptyQuizView lang={play.lang} title={play.t.quizHeaderTitle} />;
+    return <EmptyQuizView title={play.t.quizHeaderTitle} />;
   }
 
   return (
@@ -15,8 +15,6 @@ export function SipNenaQuizScreen() {
       <div className="block lg:hidden">
         <MobileQuizView
           t={play.t}
-          lang={play.lang}
-          onLanguageChange={play.handleLanguageChange}
           isStarted={play.isStarted}
           onStart={play.handleStart}
           onReviewNotes={() => void play.navigate(play.lessonPath)}
@@ -36,8 +34,6 @@ export function SipNenaQuizScreen() {
 
       <DesktopQuizView
         t={play.t}
-        lang={play.lang}
-        onLanguageChange={play.handleLanguageChange}
         activeNav={play.activeNav}
         onNavTab={play.handleNavTab}
         isStarted={play.isStarted}

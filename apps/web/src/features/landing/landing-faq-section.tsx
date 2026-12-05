@@ -1,15 +1,13 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
-import type { AppLanguage } from "@/lib/language";
 import { LANDING_FAQS } from "./mock-data";
 import type { LandingStrings } from "./strings.types";
 
 interface LandingFaqSectionProps {
-  lang: AppLanguage;
   t: LandingStrings;
 }
 
-export function LandingFaqSection({ lang, t }: LandingFaqSectionProps) {
+export function LandingFaqSection({ t }: LandingFaqSectionProps) {
   const [openIds, setOpenIds] = useState<string[]>(["faq-1"]);
 
   const toggleFaq = (id: string) => {
@@ -18,17 +16,9 @@ export function LandingFaqSection({ lang, t }: LandingFaqSectionProps) {
     );
   };
 
-  const getQuestion = (faq: (typeof LANDING_FAQS)[0]) => {
-    if (lang === "si") return faq.questionSi;
-    if (lang === "ta") return faq.questionTa;
-    return faq.questionEn;
-  };
+  const getQuestion = (faq: (typeof LANDING_FAQS)[0]) => faq.questionEn;
 
-  const getAnswer = (faq: (typeof LANDING_FAQS)[0]) => {
-    if (lang === "si") return faq.answerSi;
-    if (lang === "ta") return faq.answerTa;
-    return faq.answerEn;
-  };
+  const getAnswer = (faq: (typeof LANDING_FAQS)[0]) => faq.answerEn;
 
   return (
     <section className="py-8 sm:py-12">

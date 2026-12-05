@@ -1,5 +1,4 @@
 import { ArrowUpDown, ChevronDown, Search, X } from "lucide-react";
-import type { AppLanguage } from "@/lib/language";
 import { CATALOG_EXTRA_COPY } from "./catalog-copy";
 import { GRADES, type AccessFilter, type SortOption } from "./mock-data";
 import { formatCourseString } from "./strings";
@@ -18,7 +17,6 @@ interface CourseFilterBarProps {
   onSortToggle: () => void;
   courseCount: number;
   t: CourseStrings;
-  lang: AppLanguage;
 }
 
 export function CourseFilterBar({
@@ -34,9 +32,8 @@ export function CourseFilterBar({
   onSortToggle,
   courseCount,
   t,
-  lang,
 }: CourseFilterBarProps) {
-  const extra = CATALOG_EXTRA_COPY[lang];
+  const extra = CATALOG_EXTRA_COPY;
   const accessOptions: { id: AccessFilter; label: string }[] = [
     { id: "all", label: extra.accessAll },
     { id: "unlocked", label: extra.accessUnlocked },
@@ -159,10 +156,7 @@ export function CourseFilterBar({
             </button>
             {GRADES.map((g) => {
               const active = selectedGrade === g;
-              const label =
-                lang === "si" || lang === "ta"
-                  ? `${g} ${t.gradePrefix}`
-                  : `${t.gradePrefix} ${g}`;
+              const label = `${t.gradePrefix} ${g}`;
               return (
                 <button
                   key={g}

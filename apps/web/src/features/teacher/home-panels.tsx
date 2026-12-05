@@ -8,12 +8,10 @@ import {
 } from "lucide-react";
 import { DAY_LABELS } from "@/features/live-schedule/strings";
 import { formatGrade, formatSubject } from "@/lib/i18n-common";
-import type { AppLanguage } from "@/lib/language";
 import { localizeDoubt } from "@/lib/prototype-i18n";
 import type { PrototypeDoubt, TeacherLiveSession } from "@/lib/prototype-state";
 
 type SessionsPanelProps = {
-  lang: AppLanguage;
   sessions: TeacherLiveSession[];
   title: string;
   manageLabel: string;
@@ -21,7 +19,6 @@ type SessionsPanelProps = {
 };
 
 export function TeacherSessionsPanel({
-  lang,
   sessions,
   title,
   manageLabel,
@@ -79,7 +76,7 @@ export function TeacherSessionsPanel({
               >
                 <span className="flex size-11 shrink-0 flex-col items-center justify-center rounded-xl bg-white text-[var(--sn-primary)] shadow-xs">
                   <span className="text-[10px] leading-none font-bold uppercase">
-                    {(DAY_LABELS[slot.day]?.[lang] ?? slot.day).slice(0, 3)}
+                    {(DAY_LABELS[slot.day] ?? slot.day).slice(0, 3)}
                   </span>
                   <span className="mt-0.5 text-[11px] leading-none font-black">
                     {slot.time}
@@ -90,7 +87,7 @@ export function TeacherSessionsPanel({
                     {slot.topic}
                   </p>
                   <p className="text-xs font-semibold text-[var(--sn-text-muted)]">
-                    {formatGrade(lang, slot.grade)} · {slot.channel}
+                    {formatGrade("en", slot.grade)} · {slot.channel}
                   </p>
                 </div>
                 <span className="shrink-0 rounded-full bg-[var(--sn-olive)] px-2.5 py-1 text-[11px] font-bold text-[var(--sn-primary)]">
@@ -106,7 +103,6 @@ export function TeacherSessionsPanel({
 }
 
 type DoubtsPanelProps = {
-  lang: AppLanguage;
   doubts: PrototypeDoubt[];
   title: string;
   viewAllLabel: string;
@@ -115,7 +111,6 @@ type DoubtsPanelProps = {
 };
 
 export function TeacherDoubtsPanel({
-  lang,
   doubts,
   title,
   viewAllLabel,
@@ -162,7 +157,7 @@ export function TeacherDoubtsPanel({
         ) : (
           <ul className="space-y-2.5">
             {doubts.slice(0, 3).map((doubt) => {
-              const text = localizeDoubt(doubt, lang);
+              const text = localizeDoubt(doubt);
               return (
                 <li
                   key={doubt.id}
@@ -174,7 +169,7 @@ export function TeacherDoubtsPanel({
                         {doubt.studentName}
                       </p>
                       <p className="text-[11px] font-bold text-amber-800">
-                        {formatSubject(lang, doubt.subject)}
+                        {formatSubject("en", doubt.subject)}
                       </p>
                     </div>
                     <Link

@@ -7,9 +7,9 @@ alwaysApply: false
 - Route files compose small feature components. Keep page files under 200 physical lines and other source files under 300.
 - Keep a feature's UI, queries, and mutations nearby. Add hooks only for real reusable state or behavior.
 - `features/auth` holds shared session/password primitives (`Protected`, `PasswordField`, sign-out, cooldown). `features/auth-classic` holds compact AuthLayout UI (`AuthForm`, `AuthHeading`, Google button) used by `/signup`, verify-email, and password pages.
-- SipNena onboarding lives under `features/onboarding|login|create-account` with thin route files. Prefer the shared onboarding shell + CSS tokens; keep si/ta/en string maps colocated.
+- SipNena onboarding lives under `features/onboarding|login|create-account` with thin route files. Prefer the shared onboarding shell + CSS tokens; UI copy is English-only (keep `/select-medium` for study medium).
 - Full-bleed marketing/onboarding screens may sit on `rootRoute`. Compact verify/password pages stay on `authPage` + AuthLayout. Cookie auth mutations must still use `authClient` + HttpOnly cookies.
-- Prefer Tailwind/CSS variables over inline `style=` (production CSP `style-src 'self'`). Self-host fonts used for Sinhala/Tamil (`font-src 'self'`). Honor `prefers-reduced-motion` for video and animation.
+- Prefer Tailwind/CSS variables over inline `style=` (production CSP `style-src 'self'`). Self-host fonts used for Sinhala/Tamil content (`font-src 'self'`). Honor `prefers-reduced-motion` for video and animation.
 - Utilize full usable horizontal width on portal, studio, dashboard, and library UIs: workspace `<main>` panes must use `w-full flex-1` with modest edge padding (`px-4 sm:px-6 xl:px-8`) and responsive grids (`sm:grid-cols-2`, `lg:grid-cols-3`, `2xl:grid-cols-3`/`4`) — NEVER `mx-auto max-w-*` wrappers that leave blank left/right side gutters (see `layout-width.mdc`).
 - Gate Google with `useAppConfig().googleEnabled`. Align password min length with Better Auth (8). Never fake sign-up success.
 - Use the existing TanStack Router/Query setup and central HTTP error handling. Invalidate affected queries after successful mutations; avoid routine polling.

@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { DAY_LABELS } from "@/features/live-schedule/strings";
 import { formatSubject } from "@/lib/i18n-common";
-import type { AppLanguage } from "@/lib/language";
 import type {
   TeacherLiveChannel,
   TeacherLiveDay,
@@ -31,7 +30,6 @@ export type SessionFormValue = Omit<TeacherLiveSession, "id" | "streamKey"> & {
 };
 
 interface ScheduleSessionFormProps {
-  lang: AppLanguage;
   copy: TeacherScheduleCopy;
   initial: TeacherLiveSession | null;
   onSave: (value: SessionFormValue) => void;
@@ -39,7 +37,6 @@ interface ScheduleSessionFormProps {
 }
 
 export function ScheduleSessionForm({
-  lang,
   copy,
   initial,
   onSave,
@@ -107,7 +104,7 @@ export function ScheduleSessionForm({
           >
             {DAYS.map((item) => (
               <option key={item} value={item}>
-                {DAY_LABELS[item][lang]}
+                {DAY_LABELS[item]}
               </option>
             ))}
           </select>
@@ -137,7 +134,7 @@ export function ScheduleSessionForm({
           >
             {SUBJECTS.map((item) => (
               <option key={item} value={item}>
-                {formatSubject(lang, item)}
+                {formatSubject("en", item)}
               </option>
             ))}
           </select>

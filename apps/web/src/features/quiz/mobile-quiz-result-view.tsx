@@ -9,16 +9,12 @@ import {
   User,
   X,
 } from "lucide-react";
-import { CompactLanguageSwitcher } from "@/components/app/compact-language-switcher";
-import type { AppLanguage } from "@/lib/language";
 import type { QuizResultStrings } from "./result-strings.types";
 import type { QuizResultSummary } from "./result-types";
 import { ScoreMeter } from "./score-meter";
 
 interface MobileQuizResultViewProps {
   t: QuizResultStrings;
-  lang: AppLanguage;
-  onLanguageChange: (lang: AppLanguage) => void;
   result: QuizResultSummary;
   onTryAgain: () => void;
   onNextLesson: () => void;
@@ -29,8 +25,6 @@ interface MobileQuizResultViewProps {
 
 export function MobileQuizResultView({
   t,
-  lang,
-  onLanguageChange,
   result,
   onTryAgain,
   onNextLesson,
@@ -58,10 +52,6 @@ export function MobileQuizResultView({
         </div>
 
         <div className="flex items-center gap-2">
-          <CompactLanguageSwitcher
-            selectedLang={lang}
-            onLanguageChange={onLanguageChange}
-          />
           <button
             type="button"
             onClick={() => onNavTab?.("me")}

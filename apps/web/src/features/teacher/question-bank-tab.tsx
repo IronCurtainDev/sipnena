@@ -1,19 +1,15 @@
 import { useState } from "react";
 import {
-  makeLocalized,
   pickLocalized,
   upsertQuestionInBank,
   useCoursesStore,
   type Grade,
 } from "@/data/courses";
 import { formatGrade, formatSubject } from "@/lib/i18n-common";
-import type { AppLanguage } from "@/lib/language";
 
 export function QuestionBankTab({
-  lang,
   onToast,
 }: {
-  lang: AppLanguage;
   onToast: (msg: string) => void;
 }) {
   const { store } = useCoursesStore();
@@ -29,7 +25,7 @@ export function QuestionBankTab({
     if (gradeFilter !== "all" && String(q.grade) !== gradeFilter) return false;
     const query = search.trim().toLowerCase();
     if (!query) return true;
-    return [q.prompt.en, q.prompt.si, q.prompt.ta, q.subject]
+    return [pickLocalized(q.prompt), q.subject]
       .filter(Boolean)
       .join(" ")
       .toLowerCase()
@@ -40,10 +36,10 @@ export function QuestionBankTab({
     if (!newPrompt.trim() || !newOptA.trim() || !newOptB.trim()) return;
     upsertQuestionInBank({
       id: `q-${Date.now()}`,
-      prompt: makeLocalized(newPrompt.trim()),
-      options: [makeLocalized(newOptA.trim()), makeLocalized(newOptB.trim())],
+      prompt: newPrompt.trim(),
+      options: [newOptA.trim(), newOptB.trim()],
       correctIndex: 0,
-      explanation: makeLocalized("Check textbook summary."),
+      explanation: "Check textbook summary.",
       subject: "Science",
       grade: 8 as Grade,
       source: "teacher",
@@ -83,7 +79,7 @@ export function QuestionBankTab({
           <option value="all">All Grades</option>
           {[6, 7, 8, 9, 10, 11].map((g) => (
             <option key={g} value={g}>
-              {formatGrade(lang, g)}
+              {formatGrade("en", g)}
             </option>
           ))}
         </select>
@@ -127,10 +123,10 @@ export function QuestionBankTab({
             className="rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-4"
           >
             <p className="text-xs font-bold text-[var(--sn-primary)]">
-              {formatGrade(lang, q.grade)} · {formatSubject(lang, q.subject)}
+              {formatGrade("en", q.grade)} · {formatSubject("en", q.subject)}
             </p>
             <p className="mt-1.5 text-base font-bold text-[var(--sn-text-main)]">
-              {pickLocalized(q.prompt, lang)}
+              {pickLocalized(q.prompt)}
             </p>
           </li>
         ))}

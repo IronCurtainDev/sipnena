@@ -15,12 +15,8 @@ test("parent role chooser signs in to parent portal", async ({ page }) => {
   await expect(page.getByText(/Kasun Perera/i).first()).toBeVisible();
 });
 
-test("welcome language offers student and parent register", async ({
-  page,
-}) => {
-  await page.goto("/welcome-language");
-  await page.locator("main:visible button:visible").last().click();
-  await expect(page).toHaveURL(/\/create-account$/);
+test("create account offers student and parent register", async ({ page }) => {
+  await page.goto("/create-account");
   await expect(page.getByTestId("register-role-student")).toBeVisible();
   await expect(page.getByTestId("register-role-parent")).toBeVisible();
   await expect(page.getByTestId("login-role-student")).toBeVisible();

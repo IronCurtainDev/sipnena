@@ -146,7 +146,8 @@ export const LANDING_PARENT_CHECKS: LandingParentCheckItem[] = [
     id: "p-free",
     titleEn: "Free for tuition students.",
     titleSi: "පන්ති සිසුන්ට නොමිලේ.",
-    descEn: "Teacher-shared courses stay free—no bank slips or online payments.",
+    descEn:
+      "Teacher-shared courses stay free—no bank slips or online payments.",
     descSi: "ගුරුවරයා බෙදාගන්නා පාඨමාලා නොමිලේ. අමතර ගෙවීම් අවශ්‍ය නොවේ.",
   },
   {

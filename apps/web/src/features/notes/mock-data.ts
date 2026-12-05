@@ -1,6 +1,3 @@
-import type { AppLanguage } from "@/lib/language";
-import type { LocalizedText } from "@/lib/i18n-common";
-
 export type MaterialCategory =
   | "Lesson Tutes"
   | "Short Notes"
@@ -11,15 +8,15 @@ export type MaterialCategory =
 export interface StudyMaterialItem {
   id: string;
   category: MaterialCategory;
-  localizedTitle: LocalizedText;
+  title: string;
   subject: string;
   grade: number;
-  localizedMedium: LocalizedText;
+  mediumLabel: string;
   courseId: string;
   sizeLabel: string;
   pages: number;
-  localizedSummary: LocalizedText;
-  localizedBullets: Record<AppLanguage, string[]>;
+  summary: string;
+  bullets: string[];
 }
 
 export const MATERIAL_CATEGORIES: Array<"All" | MaterialCategory> = [

@@ -1,5 +1,3 @@
-import type { AppLanguage } from "@/lib/language";
-
 export interface LocalizedQuestionData {
   id: number;
   questionNumber: number;
@@ -7,20 +5,20 @@ export interface LocalizedQuestionData {
   incidentAngle?: number;
   reflectedAngle?: number;
   showLawBadge?: boolean;
-  gradeBadge: Record<AppLanguage, string>;
-  subjectBadge: Record<AppLanguage, string>;
-  title: Record<AppLanguage, string>;
+  gradeBadge: string;
+  subjectBadge: string;
+  title: string;
   options: Array<{
     id: string;
     isCorrect: boolean;
-    text: Record<AppLanguage, string>;
-    subtext: Record<AppLanguage, string>;
+    text: string;
+    subtext: string;
   }>;
   explanation: {
-    title: Record<AppLanguage, string>;
-    body: Record<AppLanguage, string>;
+    title: string;
+    body: string;
     formula?: string;
-    textbookRef: Record<AppLanguage, string>;
+    textbookRef: string;
   };
 }
 

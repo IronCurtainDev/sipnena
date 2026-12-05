@@ -14,7 +14,6 @@ import type { CreateAccountStrings } from "./strings";
 
 interface FormProps {
   t: CreateAccountStrings;
-  selectedLang: "en" | "si" | "ta";
   onLoginClick: () => void;
   formFeedback: { type: "info" | "warning" | "success"; text: string } | null;
   setFormFeedback: (
@@ -24,7 +23,6 @@ interface FormProps {
 
 export function CreateAccountForm({
   t,
-  selectedLang,
   onLoginClick,
   formFeedback,
   setFormFeedback,
@@ -91,7 +89,6 @@ export function CreateAccountForm({
 
   return (
     <section
-      key={selectedLang}
       aria-labelledby="create-account-heading"
       className="md:col-span-7 flex flex-col justify-between px-5 py-6 animate-lang-switch sm:px-8 sm:py-8 lg:px-10"
     >
@@ -131,7 +128,6 @@ export function CreateAccountForm({
 
         <CreateAccountFields
           t={t}
-          selectedLang={selectedLang}
           firstName={firstName}
           setFirstName={setFirstName}
           selectedGrade={selectedGrade}
@@ -161,20 +157,12 @@ export function CreateAccountForm({
           </button>
         </p>
         <p className="text-xs text-slate-500">
-          {selectedLang === "si"
-            ? "සම්පූර්ණ ගිණුමක් අවශ්‍යද? "
-            : selectedLang === "ta"
-              ? "முழு கணக்கு தேவையா? "
-              : "Need full account? "}
+          Need full account?{" "}
           <Link
             to="/signup"
             className="font-semibold text-[var(--sn-primary)] hover:underline"
           >
-            {selectedLang === "si"
-              ? "මෙතැනින් ලියාපදිංචි වන්න"
-              : selectedLang === "ta"
-                ? "இங்கே பதிவு செய்யுங்கள்"
-                : "Sign up here"}
+            Sign up here
           </Link>
         </p>
       </div>

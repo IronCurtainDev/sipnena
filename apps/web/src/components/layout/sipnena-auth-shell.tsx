@@ -1,14 +1,9 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
-import { CompactLanguageSwitcher } from "@/components/app/compact-language-switcher";
 import { brand } from "@/lib/brand";
-import type { AppLanguage } from "@/lib/language";
 
 interface ShellProps {
-  selectedLang: AppLanguage;
-  onLanguageChange: (code: AppLanguage) => void;
-  langSwitcherAria: string;
   brandSubtitle: string;
   topBadge?: string;
   footer: string;
@@ -18,9 +13,6 @@ interface ShellProps {
 }
 
 export function SipNenaOnboardingShell({
-  selectedLang,
-  onLanguageChange,
-  langSwitcherAria,
   brandSubtitle,
   topBadge,
   footer,
@@ -63,12 +55,6 @@ export function SipNenaOnboardingShell({
               <span>{topBadge}</span>
             </div>
           ) : null}
-
-          <CompactLanguageSwitcher
-            selectedLang={selectedLang}
-            onLanguageChange={onLanguageChange}
-            ariaLabel={langSwitcherAria}
-          />
         </div>
       </header>
 

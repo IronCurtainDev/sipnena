@@ -1,15 +1,14 @@
 import {
   getLatestSubmission,
+  pickLocalized,
   type AssignmentSubmission,
   type CourseStoreState,
 } from "@/data/courses";
-import type { AppLanguage } from "@/lib/language";
 import type { AssignCopy } from "./assignment-copy";
 import { AssignmentDashboard } from "./assignment-dashboard";
 import { AssignmentSubmissionCard } from "./assignment-submission-card";
 
 interface AssignmentMarkingPanelProps {
-  lang: AppLanguage;
   t: AssignCopy;
   store: CourseStoreState;
   publishedCount: number;
@@ -25,7 +24,6 @@ interface AssignmentMarkingPanelProps {
 }
 
 export function AssignmentMarkingPanel({
-  lang,
   t,
   store,
   publishedCount,
@@ -42,7 +40,6 @@ export function AssignmentMarkingPanel({
   return (
     <>
       <AssignmentDashboard
-        lang={lang}
         t={t}
         publishedCount={publishedCount}
         pendingCount={pendingCount}
@@ -56,19 +53,16 @@ export function AssignmentMarkingPanel({
       {lessonFilter ? (
         <div className="flex flex-wrap items-center gap-2">
           <span className="rounded-full bg-[var(--sn-olive)] px-3 py-1 text-xs font-bold text-[var(--sn-primary)]">
-            {store.lessons.find((l) => l.id === lessonFilter)?.title.en ??
-              lessonFilter}
+            {pickLocalized(
+              store.lessons.find((l) => l.id === lessonFilter)?.title,
+            ) ?? lessonFilter}
           </span>
           <button
             type="button"
             onClick={onClearLessonFilter}
             className="min-h-9 rounded-xl border border-[var(--sn-border)] px-3 text-xs font-bold"
           >
-            {lang === "si"
-              ? "පෙරහන ඉවත් කරන්න"
-              : lang === "ta"
-                ? "வடிகட்டியை அகற்று"
-                : "Clear assignment filter"}
+            {"Clear assignment filter"}
           </button>
         </div>
       ) : null}
@@ -92,7 +86,6 @@ export function AssignmentMarkingPanel({
             return (
               <AssignmentSubmissionCard
                 key={sub.id}
-                lang={lang}
                 sub={sub}
                 studentName={stu?.name ?? sub.studentName}
                 lesson={lesson}

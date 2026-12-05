@@ -9,8 +9,7 @@ import { AdminParentLinksPending } from "./parent-links-pending";
 import { ADMIN_PARENT_LINKS_COPY } from "./parent-links-strings";
 
 export function AdminParentLinksScreen() {
-  const lang = "en" as const;
-  const copy = ADMIN_PARENT_LINKS_COPY[lang];
+  const copy = ADMIN_PARENT_LINKS_COPY;
   const { store } = useCoursesStore();
   const { state } = usePrototypeState();
 
@@ -28,14 +27,11 @@ export function AdminParentLinksScreen() {
   );
 
   return (
-    <SipNenaPortalShell
-      lang={lang}
-      onLanguageChange={() => {}}
-      title={copy.pageTitle}
-      roleOverride="admin"
-    >
+    <SipNenaPortalShell title={copy.pageTitle} roleOverride="admin">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-base text-[var(--sn-text-secondary)]">{copy.pageSub}</p>
+        <p className="text-base text-[var(--sn-text-secondary)]">
+          {copy.pageSub}
+        </p>
         <Link
           to="/admin/students"
           className="text-sm font-bold text-[var(--sn-primary)] hover:underline"

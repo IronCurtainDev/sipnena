@@ -9,7 +9,6 @@ import {
   School,
 } from "lucide-react";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
-import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { formatGrade, formatSubject, TERM_NAME_MAP } from "@/lib/i18n-common";
 import { LEADING_SCHOOLS, PROVINCES, TERM_TEST_PACKS } from "./mock-data";
@@ -27,9 +26,8 @@ const TERMS: Array<"Term 1" | "Term 2" | "Term 3"> = [
 ];
 
 export function TermTestsScreen() {
-  const [lang, setLang] = useSipNenaLanguage();
   const { toast, showToast } = useToastMessage();
-  const copy = TERM_TESTS_COPY[lang];
+  const copy = TERM_TESTS_COPY;
 
   const [activeTerm, setActiveTerm] = useState<"Term 1" | "Term 2" | "Term 3">(
     "Term 2",
@@ -60,8 +58,6 @@ export function TermTestsScreen() {
 
   return (
     <SipNenaPortalShell
-      lang={lang}
-      onLanguageChange={setLang}
       title={copy.pageTitle}
       roleOverride="student"
       toastMessage={toast}
@@ -88,7 +84,7 @@ export function TermTestsScreen() {
                     : "text-[var(--sn-text-secondary)] hover:text-[var(--sn-text-main)]"
                 }`}
               >
-                {TERM_NAME_MAP[term][lang]}
+                {TERM_NAME_MAP[term]}
               </button>
             ))}
           </div>
@@ -104,7 +100,7 @@ export function TermTestsScreen() {
             >
               {PROVINCES.map((p) => (
                 <option key={p} value={p}>
-                  {PROVINCE_LABELS[p]?.[lang] ?? p}
+                  {PROVINCE_LABELS[p] ?? p}
                 </option>
               ))}
             </select>
@@ -119,7 +115,7 @@ export function TermTestsScreen() {
             >
               {LEADING_SCHOOLS.map((s) => (
                 <option key={s} value={s}>
-                  {SCHOOL_LABELS[s]?.[lang] ?? s}
+                  {SCHOOL_LABELS[s] ?? s}
                 </option>
               ))}
             </select>
@@ -131,7 +127,7 @@ export function TermTestsScreen() {
         <div className="rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-8 text-center">
           <p className="text-sm font-bold text-[var(--sn-text-main)]">
             {copy.emptyForTermPrefix ? `${copy.emptyForTermPrefix} ` : ""}
-            {TERM_NAME_MAP[activeTerm][lang]} {copy.emptyForTermSuffix}
+            {TERM_NAME_MAP[activeTerm]} {copy.emptyForTermSuffix}
           </p>
           <button
             type="button"
@@ -141,7 +137,7 @@ export function TermTestsScreen() {
             }}
             className="mt-3 rounded-xl bg-[var(--sn-primary)] px-4 py-2 text-xs font-bold text-white"
           >
-            {copy.showAllPrefix} {TERM_NAME_MAP[activeTerm][lang]}{" "}
+            {copy.showAllPrefix} {TERM_NAME_MAP[activeTerm]}{" "}
             {copy.showAllSuffix}
           </button>
         </div>
@@ -155,7 +151,7 @@ export function TermTestsScreen() {
                 : pack.difficulty === "Standard"
                   ? "bg-amber-50 text-amber-800"
                   : "bg-emerald-50 text-emerald-700";
-            const packTitle = pack.localizedTitle[lang];
+            const packTitle = pack.title;
 
             return (
               <article
@@ -165,14 +161,14 @@ export function TermTestsScreen() {
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="rounded-full bg-[var(--sn-olive)] px-2.5 py-0.5 text-xs font-bold text-[var(--sn-primary)]">
-                      {formatGrade(lang, pack.grade)} •{" "}
-                      {formatSubject(lang, pack.subject)}
+                      {formatGrade("en", pack.grade)} •{" "}
+                      {formatSubject("en", pack.subject)}
                     </span>
                     <div className="flex items-center gap-1.5">
                       <span
                         className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${difficultyCls}`}
                       >
-                        {DIFFICULTY_LABELS[pack.difficulty][lang]}
+                        {DIFFICULTY_LABELS[pack.difficulty]}
                       </span>
                       <button
                         type="button"
@@ -199,20 +195,17 @@ export function TermTestsScreen() {
                     <p className="flex items-center gap-1.5">
                       <Award className="h-3.5 w-3.5 text-[var(--sn-primary)]" />
                       <span>
-                        {PROVINCE_LABELS[pack.province]?.[lang] ??
-                          pack.province}
+                        {PROVINCE_LABELS[pack.province] ?? pack.province}
                       </span>
                     </p>
                     <p className="flex items-center gap-1.5">
                       <School className="h-3.5 w-3.5 text-[var(--sn-primary)]" />
-                      <span>
-                        {SCHOOL_LABELS[pack.school]?.[lang] ?? pack.school}
-                      </span>
+                      <span>{SCHOOL_LABELS[pack.school] ?? pack.school}</span>
                     </p>
                     <p className="flex items-center gap-1.5">
                       <Clock className="h-3.5 w-3.5" />
                       <span>
-                        {copy.durationPrefix} {pack.localizedDuration[lang]}
+                        {copy.durationPrefix} {pack.duration}
                       </span>
                     </p>
                   </div>

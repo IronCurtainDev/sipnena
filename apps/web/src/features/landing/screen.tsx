@@ -1,10 +1,4 @@
-import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import {
-  getSavedLanguage,
-  saveLanguage,
-  type AppLanguage,
-} from "@/lib/language";
 import { LandingCtaBanner } from "./landing-cta-banner";
 import { LandingFaqSection } from "./landing-faq-section";
 import { LandingFooter } from "./landing-footer";
@@ -18,24 +12,7 @@ import { LANDING_STRINGS } from "./strings";
 
 export function SipNenaLandingScreen() {
   const navigate = useNavigate();
-  const [lang, setLang] = useState<AppLanguage>(getSavedLanguage);
-
-  const t = LANDING_STRINGS[lang];
-
-  useEffect(() => {
-    const handleSync = (e: Event) => {
-      const customEvent = e as CustomEvent<AppLanguage>;
-      if (customEvent.detail) setLang(customEvent.detail);
-    };
-    window.addEventListener("sipnena_language_change", handleSync);
-    return () =>
-      window.removeEventListener("sipnena_language_change", handleSync);
-  }, []);
-
-  const handleLanguageChange = (nextLang: AppLanguage) => {
-    setLang(nextLang);
-    saveLanguage(nextLang);
-  };
+  const t = LANDING_STRINGS;
 
   const scrollToSection = (sectionId: string) => {
     const el = document.getElementById(sectionId);
@@ -47,9 +24,7 @@ export function SipNenaLandingScreen() {
   return (
     <div className="sipnena-onboarding relative min-h-svh bg-[var(--sn-page-bg)] text-[var(--sn-text-main)] antialiased">
       <LandingNavBar
-        lang={lang}
-        onLanguageChange={handleLanguageChange}
-        onStartFree={() => void navigate({ to: "/welcome-language" })}
+        onStartFree={() => void navigate({ to: "/create-account" })}
         onLogin={() => void navigate({ to: "/login" })}
         onScrollToSection={scrollToSection}
         onExploreCourses={() => void navigate({ to: "/courses" })}
@@ -58,7 +33,7 @@ export function SipNenaLandingScreen() {
 
       <main>
         <LandingHero
-          onStartFree={() => void navigate({ to: "/welcome-language" })}
+          onStartFree={() => void navigate({ to: "/create-account" })}
           onForParents={() => scrollToSection("parents")}
           onWatchSample={() => void navigate({ to: "/lesson" })}
           t={t}
@@ -95,16 +70,15 @@ export function SipNenaLandingScreen() {
           t={t}
         />
 
-        <LandingFaqSection lang={lang} t={t} />
+        <LandingFaqSection t={t} />
 
         <LandingCtaBanner
-          onStartFree={() => void navigate({ to: "/welcome-language" })}
+          onStartFree={() => void navigate({ to: "/create-account" })}
           t={t}
         />
       </main>
 
       <LandingFooter
-        onLanguageChange={handleLanguageChange}
         onWhatsAppHelp={() => {
           window.open("https://wa.me/94771234567", "_blank");
         }}

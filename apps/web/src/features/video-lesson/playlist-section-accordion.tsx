@@ -1,5 +1,4 @@
 import { Check, Lock, Play } from "lucide-react";
-import type { AppLanguage } from "@/lib/language";
 import { formatDuration, lessonTitle, PLAYLIST_STATUS } from "./playlist-copy";
 import type { VideoLessonStrings } from "./strings";
 import type { PlaylistSection } from "./types";
@@ -11,7 +10,6 @@ interface PlaylistSectionAccordionProps {
   activeLessonId: string;
   onSelectLesson: (id: string, isLocked?: boolean) => void;
   t: VideoLessonStrings;
-  lang: AppLanguage;
 }
 
 export function PlaylistSectionAccordion({
@@ -21,11 +19,10 @@ export function PlaylistSectionAccordion({
   activeLessonId,
   onSelectLesson,
   t,
-  lang,
 }: PlaylistSectionAccordionProps) {
   const title =
     t[section.titleKey as keyof VideoLessonStrings] || section.titleKey;
-  const status = PLAYLIST_STATUS[lang];
+  const status = PLAYLIST_STATUS;
 
   return (
     <div className="border-b border-[var(--sn-border)] last:border-b-0">
@@ -48,7 +45,7 @@ export function PlaylistSectionAccordion({
           {section.lessons.map((lesson) => {
             const isActive = lesson.id === activeLessonId;
             const localizedTitle = lessonTitle(
-              lang,
+              "en",
               lesson.id,
               lesson.titleKey,
             );
@@ -60,7 +57,7 @@ export function PlaylistSectionAccordion({
                   ? status.nowPlaying
                   : lesson.iconType === "quiz"
                     ? status.quiz
-                    : formatDuration(lang, lesson.duration);
+                    : formatDuration("en", lesson.duration);
 
             return (
               <li key={lesson.id}>

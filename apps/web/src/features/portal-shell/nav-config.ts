@@ -13,7 +13,6 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
-import type { AppLanguage } from "@/lib/language";
 import type { DemoRole } from "@/lib/prototype-state";
 import { STUDENT_NAV_GROUPS } from "./student-nav";
 
@@ -22,7 +21,7 @@ export { MOBILE_TABS_BY_ROLE } from "./mobile-tabs";
 export interface PortalNavLink {
   to: string;
   icon: LucideIcon;
-  label: Record<AppLanguage, string>;
+  label: string;
   matchPrefix?: string;
   newTab?: boolean;
   /** Render at the bottom of the sidebar, above the footer card. */
@@ -30,7 +29,7 @@ export interface PortalNavLink {
 }
 
 export interface PortalNavGroup {
-  title: Record<AppLanguage, string>;
+  title: string;
   items: PortalNavLink[];
 }
 
@@ -41,186 +40,114 @@ export const ROLE_ENTRY_ROUTE: Record<DemoRole, string> = {
   admin: "/admin",
 };
 
-export const ROLE_LABELS: Record<DemoRole, Record<AppLanguage, string>> = {
-  student: { en: "Student", si: "ශිෂ්‍ය", ta: "மாணவர்" },
-  parent: { en: "Parent", si: "දෙමාපිය", ta: "பெற்றோர்" },
-  teacher: { en: "Teacher", si: "ගුරු", ta: "ஆசிரியர்" },
-  admin: { en: "Admin", si: "පරිපාලක", ta: "நிர்வாகி" },
+export const ROLE_LABELS: Record<DemoRole, string> = {
+  student: "Student",
+  parent: "Parent",
+  teacher: "Teacher",
+  admin: "Admin",
 };
 
 export const PORTAL_NAV_GROUPS: Record<DemoRole, PortalNavGroup[]> = {
   student: STUDENT_NAV_GROUPS,
   parent: [
     {
-      title: {
-        en: "Children & Progress",
-        si: "දරුවන් සහ ප්‍රගතිය",
-        ta: "பிள்ளைகள் & முன்னேற்றம்",
-      },
+      title: "Children & Progress",
       items: [
         {
           to: "/parent",
           icon: Users,
-          label: {
-            en: "My children",
-            si: "මගේ දරුවන්",
-            ta: "என் பிள்ளைகள்",
-          },
+          label: "My children",
         },
         {
           to: "/schedule",
           icon: Calendar,
-          label: {
-            en: "Tuition Timetable",
-            si: "පන්ති කාලසටහන",
-            ta: "வகுப்பு அட்டவணை",
-          },
+          label: "Tuition Timetable",
         },
         {
           to: "/help",
           icon: HelpCircle,
-          label: { en: "Parent Helpdesk", si: "දෙමාපිය උදව්", ta: "உதவி" },
+          label: "Parent Helpdesk",
         },
       ],
     },
   ],
   teacher: [
     {
-      title: {
-        en: "Tutor Studio",
-        si: "ගුරු මැදිරිය",
-        ta: "ஆசிரியர் ஸ்டுடியோ",
-      },
+      title: "Tutor Studio",
       items: [
         {
           to: "/teacher",
           icon: GraduationCap,
-          label: {
-            en: "Studio Overview",
-            si: "ගුරු මුල් පිටුව",
-            ta: "ஸ்டுடியோ முகப்பு",
-          },
+          label: "Studio Overview",
         },
         {
           to: "/teacher/courses",
           icon: Library,
-          label: {
-            en: "Courses",
-            si: "පාඨමාලා",
-            ta: "பாடநெறிகள்",
-          },
+          label: "Courses",
         },
         {
           to: "/teacher/students",
           icon: GraduationCap,
-          label: {
-            en: "Students",
-            si: "සිසුන්",
-            ta: "மாணவர்கள்",
-          },
+          label: "Students",
         },
         {
           to: "/teacher/quizzes",
           icon: ClipboardList,
-          label: {
-            en: "Quizzes",
-            si: "ප්‍රශ්නාවලි",
-            ta: "வினாடிகள்",
-          },
+          label: "Quizzes",
         },
         {
           to: "/teacher/assignments",
           icon: FileCheck2,
-          label: {
-            en: "Assignments",
-            si: "පැවරුම්",
-            ta: "ஒப்படைப்புகள்",
-          },
+          label: "Assignments",
         },
         {
           to: "/teacher/doubts",
           icon: MessageCircleQuestion,
-          label: {
-            en: "Student Doubt Queue",
-            si: "සිසු ප්‍රශ්න පෝලිම",
-            ta: "மாணவர் கேள்விகள்",
-          },
+          label: "Student Doubt Queue",
         },
         {
           to: "/teacher/schedule",
           icon: Radio,
-          label: {
-            en: "My Live Broadcasts",
-            si: "මගේ සජීවී පන්ති",
-            ta: "எனது நேரலை வகுப்புகள்",
-          },
+          label: "My Live Broadcasts",
         },
         {
           to: "/teacher/profile",
           icon: UserRound,
-          label: {
-            en: "My profile",
-            si: "මගේ පැතිකඩ",
-            ta: "என் சுயவிவரம்",
-          },
+          label: "My profile",
         },
         {
           to: "/aiyoquiz/studio",
           newTab: true,
           pinnedBottom: true,
           icon: Presentation,
-          label: {
-            en: "AiyoSlide",
-            si: "AiyoSlide",
-            ta: "AiyoSlide",
-          },
+          label: "AiyoSlide",
         },
       ],
     },
   ],
   admin: [
     {
-      title: {
-        en: "Admin Operations",
-        si: "පරිපාලක මෙහෙයුම්",
-        ta: "நிர்வாகச் செயற்பாடுகள்",
-      },
+      title: "Admin Operations",
       items: [
         {
           to: "/admin",
           icon: LayoutDashboard,
-          label: {
-            en: "Admin Home",
-            si: "පරිපාලක මුල් පිටුව",
-            ta: "நிர்வாக முகப்பு",
-          },
+          label: "Admin Home",
         },
         {
           to: "/admin/teachers",
           icon: GraduationCap,
-          label: {
-            en: "Teachers",
-            si: "ගුරුවරුන්",
-            ta: "ஆசிரியர்கள்",
-          },
+          label: "Teachers",
         },
         {
           to: "/admin/students",
           icon: Users,
-          label: {
-            en: "Students",
-            si: "සිසුන්",
-            ta: "மாணவர்கள்",
-          },
+          label: "Students",
         },
         {
           to: "/admin/links",
           icon: Users,
-          label: {
-            en: "Parent links",
-            si: "දෙමාපිය සම්බන්ධ",
-            ta: "பெற்றோர் இணைப்பு",
-          },
+          label: "Parent links",
         },
       ],
     },

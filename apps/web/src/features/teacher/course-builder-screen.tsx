@@ -3,7 +3,6 @@ import { ArrowLeft, Users } from "lucide-react";
 import { Link, Navigate, useParams } from "@tanstack/react-router";
 import { pickLocalized } from "@/data/courses";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
-import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { AssignCourseDialog } from "./assign-course-dialog";
 import { BUILDER_EXTRA_COPY } from "./course-builder-strings";
@@ -23,14 +22,12 @@ type BuilderTab = "curriculum" | "info";
 
 export function TeacherCourseBuilderScreen() {
   const { courseId } = useParams({ from: "/teacher/courses/$courseId" });
-  const lang = "en" as "en" | "si" | "ta";
-  const setLang = () => {};
   const { toast, showToast } = useToastMessage();
-  const copy = TEACHER_COURSE_COPY[lang];
-  const extra = BUILDER_EXTRA_COPY[lang];
-  const content = COURSE_CONTENT_COPY[lang];
-  const shared = TEACHER_COPY[lang];
-  const builder = useCourseBuilder(lang, courseId, copy, content, showToast);
+  const copy = TEACHER_COURSE_COPY;
+  const extra = BUILDER_EXTRA_COPY;
+  const content = COURSE_CONTENT_COPY;
+  const shared = TEACHER_COPY;
+  const builder = useCourseBuilder(courseId, copy, content, showToast);
   const [tab, setTab] = useState<BuilderTab>("curriculum");
   const [assignOpen, setAssignOpen] = useState(false);
   const [editingQuizId, setEditingQuizId] = useState<string | null>(null);
@@ -38,7 +35,7 @@ export function TeacherCourseBuilderScreen() {
 
   if (!builder.course) return <Navigate to="/teacher/courses" />;
   const course = builder.course;
-  const courseTitle = pickLocalized(course.title, lang);
+  const courseTitle = pickLocalized(course.title);
   const showCreate = Boolean(builder.pickerUnitId) && builder.creatingQuiz;
   const showPicker = Boolean(builder.pickerUnitId) && !builder.creatingQuiz;
   const editingQuiz = editingQuizId
@@ -47,14 +44,11 @@ export function TeacherCourseBuilderScreen() {
 
   return (
     <SipNenaPortalShell
-      lang={lang}
-      onLanguageChange={setLang}
       title={courseTitle}
       roleOverride="teacher"
       toastMessage={toast}
     >
       <CourseBuilderTopbar
-        lang={lang}
         copy={copy}
         courseId={course.id}
         title={courseTitle}
@@ -62,9 +56,7 @@ export function TeacherCourseBuilderScreen() {
         releaseAt={course.releaseAt}
         saveState={builder.saveState}
         counts={builder.counts}
-        onTitleChange={(t) =>
-          builder.patchCourse({ title: { ...course.title, [lang]: t } })
-        }
+        onTitleChange={(t) => builder.patchCourse({ title: t })}
         onStatusChange={(status, releaseAt) =>
           builder.patchCourse({ status, releaseAt })
         }
@@ -116,19 +108,12 @@ export function TeacherCourseBuilderScreen() {
           className="inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3 text-sm font-bold text-[var(--sn-primary)] hover:bg-[var(--sn-olive)]"
         >
           <Users className="h-4 w-4" />
-          <span>
-            {lang === "si"
-              ? "සිසුන්"
-              : lang === "ta"
-                ? "மாணவர்கள்"
-                : "Students"}
-          </span>
+          <span>{"Students"}</span>
         </Link>
       </div>
 
       {tab === "info" ? (
         <CourseInfoPanel
-          lang={lang}
           copy={copy}
           course={course}
           onSave={builder.patchCourse}
@@ -139,7 +124,6 @@ export function TeacherCourseBuilderScreen() {
             className={`${mobileEditorOpen ? "hidden lg:block" : "block"} lg:col-span-5`}
           >
             <CourseCurriculumRail
-              lang={lang}
               copy={copy}
               content={content}
               units={builder.units}
@@ -196,7 +180,6 @@ export function TeacherCourseBuilderScreen() {
 
             {showCreate && builder.pickerUnitId ? (
               <QuizCreateForm
-                lang={lang}
                 copy={shared}
                 content={content}
                 courses={[course]}
@@ -212,7 +195,6 @@ export function TeacherCourseBuilderScreen() {
               />
             ) : showPicker ? (
               <CourseQuizPicker
-                lang={lang}
                 copy={content}
                 quizzes={builder.store.quizzes}
                 onPlace={builder.placeQuiz}
@@ -220,7 +202,6 @@ export function TeacherCourseBuilderScreen() {
               />
             ) : editingQuiz ? (
               <QuizEditPanel
-                lang={lang}
                 copy={shared}
                 content={content}
                 quiz={editingQuiz}
@@ -232,7 +213,6 @@ export function TeacherCourseBuilderScreen() {
               />
             ) : (
               <CourseItemEditor
-                lang={lang}
                 copy={copy}
                 content={content}
                 lesson={builder.selectedLesson}
@@ -252,7 +232,6 @@ export function TeacherCourseBuilderScreen() {
 
       {assignOpen ? (
         <AssignCourseDialog
-          lang={lang}
           courseId={course.id}
           open={assignOpen}
           onClose={() => setAssignOpen(false)}

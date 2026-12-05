@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { GraduationCap, MessageCircle, ShieldCheck } from "lucide-react";
 import { formatGrade, formatMedium } from "@/lib/i18n-common";
-import type { AppLanguage } from "@/lib/language";
 import type { StudyMedium } from "@/lib/language-types";
 import type { DemoRole } from "@/lib/prototype-state";
 import { ROLE_ENTRY_ROUTE, type PortalNavGroup } from "./nav-config";
@@ -12,7 +11,6 @@ export { PortalMobileDrawer } from "./portal-mobile-drawer";
 
 export function PortalDesktopNav({
   activeRole,
-  lang,
   grade,
   medium,
   pathname,
@@ -20,18 +18,17 @@ export function PortalDesktopNav({
   onNavClick,
 }: {
   activeRole: DemoRole;
-  lang: AppLanguage;
   grade: number;
   medium: StudyMedium;
   pathname: string;
   navGroups: PortalNavGroup[];
   onNavClick: () => void;
 }) {
-  const labels = SHELL_NAV_LABELS[lang];
+  const labels = SHELL_NAV_LABELS;
   const theme = ROLE_VISUAL_CONFIG[activeRole];
   const isStudent = activeRole === "student";
-  const gradeLabel = formatGrade(lang, grade);
-  const mediumLabel = formatMedium(lang, medium);
+  const gradeLabel = formatGrade("en", grade);
+  const mediumLabel = formatMedium("en", medium);
   const entryRoute = ROLE_ENTRY_ROUTE[activeRole];
   const pinnedItems = navGroups
     .flatMap((group) => group.items)
@@ -55,20 +52,20 @@ export function PortalDesktopNav({
               <div
                 className={`truncate text-lg font-black leading-tight ${theme.brandTitleCls}`}
               >
-                {getBrandTitle(lang)}
+                {getBrandTitle()}
               </div>
               <div
                 className={`mt-0.5 truncate text-xs font-semibold ${theme.brandSubCls}`}
               >
                 {isStudent
                   ? `${gradeLabel} • ${mediumLabel}`
-                  : theme.personaName[lang]}
+                  : theme.personaName}
               </div>
               {!isStudent && (
                 <div
                   className={`truncate text-xs font-medium opacity-80 ${theme.brandSubCls}`}
                 >
-                  {theme.personaRoleLine[lang]}
+                  {theme.personaRoleLine}
                 </div>
               )}
             </Link>
@@ -84,18 +81,18 @@ export function PortalDesktopNav({
               <span
                 className={`shrink-0 rounded-lg px-2.5 py-1.5 text-xs font-extrabold ${theme.footerBadgeCls}`}
               >
-                {theme.footerBadge[lang]}
+                {theme.footerBadge}
               </span>
             )}
           </div>
 
           <nav className="space-y-4" aria-label="Portal sections">
             {topGroups.map((group) => (
-              <div key={group.title.en} className="space-y-1">
+              <div key={group.title} className="space-y-1">
                 <p
                   className={`px-3 text-xs font-bold uppercase tracking-wider ${theme.groupTitleCls}`}
                 >
-                  {group.title[lang]}
+                  {group.title}
                 </p>
                 {group.items.map((item) => {
                   const Icon = item.icon;
@@ -113,7 +110,7 @@ export function PortalDesktopNav({
                       }`}
                     >
                       <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      <span className="truncate">{item.label[lang]}</span>
+                      <span className="truncate">{item.label}</span>
                     </Link>
                   );
                 })}
@@ -141,7 +138,7 @@ export function PortalDesktopNav({
                     }`}
                   >
                     <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span className="truncate">{item.label[lang]}</span>
+                    <span className="truncate">{item.label}</span>
                   </Link>
                 );
               })}
@@ -160,12 +157,12 @@ export function PortalDesktopNav({
                 ) : (
                   <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                 )}
-                <span>{theme.footerTitle[lang]}</span>
+                <span>{theme.footerTitle}</span>
               </span>
               <span
                 className={`rounded-full px-2 py-0.5 text-xs font-bold ${theme.footerBadgeCls}`}
               >
-                {theme.footerBadge[lang]}
+                {theme.footerBadge}
               </span>
             </div>
             {isStudent || activeRole === "parent" ? (
@@ -179,7 +176,7 @@ export function PortalDesktopNav({
               </Link>
             ) : (
               <p className={`text-xs font-medium ${theme.brandSubCls}`}>
-                {theme.portalBadge[lang]}
+                {theme.portalBadge}
               </p>
             )}
           </div>
@@ -196,11 +193,7 @@ export function PortalDesktopNav({
             onClick={onNavClick}
             className={`text-center text-xs font-black leading-tight ${theme.tabletTextCls}`}
           >
-            {lang === "si"
-              ? "සිප්\nනැණ"
-              : lang === "ta"
-                ? "சிப்\nநென"
-                : "Sip\nNena"}
+            {"Sip\nNena"}
           </Link>
           <nav className="flex w-full flex-col gap-1">
             {[
@@ -221,9 +214,7 @@ export function PortalDesktopNav({
                   }`}
                 >
                   <Icon className="h-4 w-4" aria-hidden="true" />
-                  <span className="line-clamp-1 text-center">
-                    {item.label[lang]}
-                  </span>
+                  <span className="line-clamp-1 text-center">{item.label}</span>
                 </Link>
               );
             })}

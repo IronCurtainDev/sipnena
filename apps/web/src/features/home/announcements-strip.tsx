@@ -6,20 +6,14 @@ import {
   resolveActiveStudentId,
   useCoursesStore,
 } from "@/data/courses";
-import type { AppLanguage } from "@/lib/language";
 
-export function HomeAnnouncementsStrip({ lang }: { lang: AppLanguage }) {
+export function HomeAnnouncementsStrip() {
   const { store } = useCoursesStore();
   const studentId = resolveActiveStudentId(store.activeStudentId);
   const items = announcementsForStudent(store, studentId).slice(0, 3);
   if (items.length === 0) return null;
 
-  const title =
-    lang === "si"
-      ? "ගුරු නිවේදන"
-      : lang === "ta"
-        ? "ஆசிரியர் அறிவிப்புகள்"
-        : "From your teachers";
+  const title = "From your teachers";
 
   return (
     <section
@@ -38,11 +32,11 @@ export function HomeAnnouncementsStrip({ lang }: { lang: AppLanguage }) {
           const body = (
             <>
               <p className="text-sm font-bold text-[var(--sn-text-main)]">
-                {pickLocalized(item.message, lang)}
+                {pickLocalized(item.message)}
               </p>
               {course ? (
                 <p className="mt-0.5 text-xs text-[var(--sn-text-muted)]">
-                  {pickLocalized(course.title, lang)}
+                  {pickLocalized(course.title)}
                 </p>
               ) : null}
             </>

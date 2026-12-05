@@ -1,20 +1,17 @@
 import { ExternalLink, Radio } from "lucide-react";
 import { DAY_LABELS } from "@/features/live-schedule/strings";
 import { formatSubject } from "@/lib/i18n-common";
-import type { AppLanguage } from "@/lib/language";
 import type { TeacherLiveSession } from "@/lib/prototype-state";
 import type { StudentTeachersCopy } from "./strings";
 import { sortUpcomingSessions } from "./upcoming-sessions";
 
 interface TeacherDetailSessionsProps {
-  lang: AppLanguage;
   copy: StudentTeachersCopy;
   sessions: TeacherLiveSession[];
   onJoin: (session: TeacherLiveSession) => void;
 }
 
 export function TeacherDetailSessions({
-  lang,
   copy,
   sessions,
   onJoin,
@@ -51,8 +48,8 @@ export function TeacherDetailSessions({
                   {session.topic}
                 </p>
                 <p className="mt-0.5 truncate text-xs font-semibold text-[var(--sn-text-secondary)]">
-                  {DAY_LABELS[session.day][lang]} · {session.time} ·{" "}
-                  {formatSubject(lang, session.subject)} · {session.channel}
+                  {DAY_LABELS[session.day]} · {session.time} ·{" "}
+                  {formatSubject("en", session.subject)} · {session.channel}
                 </p>
               </div>
               <button

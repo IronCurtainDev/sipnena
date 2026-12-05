@@ -9,7 +9,6 @@ import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
 import { StudentsHubCard } from "./students-hub-card";
 
 export function StudentsHubScreen() {
-  const lang = "en" as const;
   const { store } = useCoursesStore();
   const ownedCourses = store.courses.filter(
     (c) =>
@@ -35,12 +34,7 @@ export function StudentsHubScreen() {
   );
 
   return (
-    <SipNenaPortalShell
-      lang={lang}
-      onLanguageChange={() => {}}
-      title="Students"
-      roleOverride="teacher"
-    >
+    <SipNenaPortalShell title="Students" roleOverride="teacher">
       <section className="space-y-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-cream)] p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -77,8 +71,7 @@ export function StudentsHubScreen() {
                 params={{ courseId: course.id }}
                 className="inline-flex min-h-11 items-center rounded-xl border border-amber-300 bg-white px-3.5 text-xs font-bold text-amber-950 hover:bg-amber-100"
               >
-                {pickLocalized(course.title, lang)} (
-                {pendingByCourse.get(course.id)})
+                {pickLocalized(course.title)} ({pendingByCourse.get(course.id)})
               </Link>
             ))}
           </div>
@@ -109,7 +102,6 @@ export function StudentsHubScreen() {
             {ownedCourses.map((course) => (
               <StudentsHubCard
                 key={course.id}
-                lang={lang}
                 store={store}
                 course={course}
                 pendingCount={pendingByCourse.get(course.id) ?? 0}

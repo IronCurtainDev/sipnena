@@ -1,19 +1,16 @@
 import { Link } from "@tanstack/react-router";
 import { Menu } from "lucide-react";
-import type { AppLanguage } from "@/lib/language";
 import { mobileTabGridClass } from "./mobile-tabs";
 import type { PortalNavLink } from "./nav-config";
 import type { RoleVisualConfig } from "./role-themes";
 
 export function PortalMobileBottomBar({
-  lang,
   pathname,
   mobileTabs,
   theme,
   onTabClick,
   onOpenMenu,
 }: {
-  lang: AppLanguage;
   pathname: string;
   mobileTabs: PortalNavLink[];
   theme: RoleVisualConfig;
@@ -43,7 +40,7 @@ export function PortalMobileBottomBar({
             }`}
           >
             <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span className="max-w-full truncate">{item.label[lang]}</span>
+            <span className="max-w-full truncate">{item.label}</span>
           </Link>
         );
       })}
@@ -53,9 +50,7 @@ export function PortalMobileBottomBar({
         className="flex min-h-[48px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-xs font-bold text-[var(--sn-text-muted)]"
       >
         <Menu className="h-4 w-4 shrink-0" aria-hidden="true" />
-        <span className="max-w-full truncate">
-          {lang === "si" ? "සියල්ල" : lang === "ta" ? "மேலும்" : "More"}
-        </span>
+        <span className="max-w-full truncate">{"More"}</span>
       </button>
     </nav>
   );

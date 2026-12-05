@@ -6,7 +6,6 @@ import {
   studentCanAccessCourse,
   useCoursesStore,
 } from "@/data/courses";
-import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { scorePlayableQuiz } from "@/features/video-lesson/course-lesson-model";
 import { buildPlayableQuestions } from "./build-playable-questions";
 import type { QuizRouteSearch } from "./quiz-search";
@@ -16,7 +15,6 @@ export function useQuizPlay() {
   const navigate = useNavigate();
   const search = useSearch({ strict: false }) as QuizRouteSearch;
   const { store } = useCoursesStore();
-  const [lang, handleLanguageChange] = useSipNenaLanguage();
   const [activeNav, setActiveNav] = useState("courses");
   const [isStarted, setIsStarted] = useState(false);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -25,7 +23,7 @@ export function useQuizPlay() {
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
-  const t = QUIZ_STRINGS[lang];
+  const t = QUIZ_STRINGS;
   const studentId = resolveActiveStudentId(store.activeStudentId);
 
   const resolvedQuiz = useMemo(() => {
@@ -53,8 +51,8 @@ export function useQuizPlay() {
     const source = resolvedQuiz.questionIds
       .map((id) => store.questions.find((q) => q.id === id))
       .filter((q): q is NonNullable<typeof q> => Boolean(q));
-    return buildPlayableQuestions(source, lang);
-  }, [lang, resolvedQuiz, store.questions]);
+    return buildPlayableQuestions(source);
+  }, [resolvedQuiz, store.questions]);
 
   const question = questions[currentQuestionIndex] ?? questions[0];
   const quizSearch = {
@@ -134,8 +132,6 @@ export function useQuizPlay() {
 
   return {
     navigate,
-    lang,
-    handleLanguageChange,
     t,
     activeNav,
     isStarted,

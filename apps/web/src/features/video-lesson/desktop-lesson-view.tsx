@@ -1,7 +1,5 @@
 import { ArrowLeft, Bookmark, User } from "lucide-react";
-import { CompactLanguageSwitcher } from "@/components/app/compact-language-switcher";
 import { DesktopSidebar } from "@/features/home/nav-sidebar";
-import type { AppLanguage } from "@/lib/language";
 import { AssignmentLessonPanel } from "./assignment-panel";
 import type { CourseLessonCopy } from "./course-lesson-copy";
 import {
@@ -26,8 +24,6 @@ import { VideoPlayer } from "./video-player";
 
 interface DesktopLessonViewProps {
   t: VideoLessonStrings;
-  lang: AppLanguage;
-  onLanguageChange: (lang: AppLanguage) => void;
   activeNav: string;
   onNavTab: (tab: string) => void;
   isPlaying: boolean;
@@ -56,8 +52,6 @@ interface DesktopLessonViewProps {
 
 export function DesktopLessonView({
   t,
-  lang,
-  onLanguageChange,
   activeNav,
   onNavTab,
   isPlaying,
@@ -85,23 +79,14 @@ export function DesktopLessonView({
     : activeLessonId.startsWith("quiz");
   const followQuiz = bundle ? nextQuizItem(playlist, activeLessonId) : null;
   const currentLessonTitle = currentLesson
-    ? lessonTitle(lang, currentLesson.id, currentLesson.titleKey)
+    ? lessonTitle("en", currentLesson.id, currentLesson.titleKey)
     : t.lessonTitle;
   const currentLessonNumber = currentLesson?.number ?? 4;
-  const quizDetail =
-    lang === "si"
-      ? "ප්‍රශ්න 10 · මිනිත්තු 15 පමණ"
-      : lang === "ta"
-        ? "10 கேள்விகள் · சுமார் 15 நிமிடங்கள்"
-        : "10 questions · about 15 minutes";
+  const quizDetail = "10 questions · about 15 minutes";
 
   return (
     <div className="sipnena-onboarding hidden min-h-svh flex-row bg-[var(--sn-page-bg)] lg:flex">
-      <DesktopSidebar
-        activeTab={activeNav}
-        onTabChange={onNavTab}
-        lang={lang}
-      />
+      <DesktopSidebar activeTab={activeNav} onTabChange={onNavTab} />
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex h-16 shrink-0 items-center justify-between border-b border-[var(--sn-border)] bg-[var(--sn-cream)]/95 px-6 xl:px-8">
@@ -115,10 +100,6 @@ export function DesktopLessonView({
           </button>
 
           <div className="flex items-center gap-3">
-            <CompactLanguageSwitcher
-              selectedLang={lang}
-              onLanguageChange={onLanguageChange}
-            />
             <button
               type="button"
               onClick={onToggleSave}
@@ -154,7 +135,6 @@ export function DesktopLessonView({
               ) : isQuiz ? (
                 <CourseInlineQuiz
                   activeLessonId={activeLessonId}
-                  lang={lang}
                   authored={authored}
                   bundle={bundle}
                   playlist={playlist}
@@ -173,7 +153,6 @@ export function DesktopLessonView({
                       instructions={authored.assignment.instructions}
                       dueAt={authored.assignment.dueAt}
                       maxScore={authored.assignment.maxScore}
-                      lang={lang}
                       onToast={onToast}
                     />
                   ) : authored?.kind === "lab" ? (
@@ -197,7 +176,7 @@ export function DesktopLessonView({
                     t={t}
                     lessonTitle={currentLessonTitle}
                     lessonCounter={lessonCounter(
-                      lang,
+                      "en",
                       currentLessonNumber,
                       lessons.length || 12,
                     )}
@@ -272,7 +251,6 @@ export function DesktopLessonView({
 
             <LessonPlaylistSidebar
               t={t}
-              lang={lang}
               activeLessonId={activeLessonId}
               onSelectLesson={onSelectLesson}
               onToast={onToast}

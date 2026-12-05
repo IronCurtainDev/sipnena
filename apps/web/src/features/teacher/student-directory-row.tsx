@@ -8,11 +8,9 @@ import {
   type StudentAccount,
 } from "@/data/courses";
 import { formatGrade, formatMedium } from "@/lib/i18n-common";
-import type { AppLanguage } from "@/lib/language";
 import { CourseAccessCell } from "./course-access-cell";
 
 interface StudentDirectoryRowProps {
-  lang: AppLanguage;
   store: CourseStoreState;
   student: StudentAccount;
   scopedCourse: Course;
@@ -27,7 +25,6 @@ function daysSince(iso: string | undefined): number {
 }
 
 export function StudentDirectoryRow({
-  lang,
   store,
   student,
   scopedCourse,
@@ -35,11 +32,7 @@ export function StudentDirectoryRow({
   onSelectStudent,
   onToast,
 }: StudentDirectoryRowProps) {
-  const progress = getCourseProgressPercent(
-    store,
-    student.id,
-    scopedCourse.id,
-  );
+  const progress = getCourseProgressPercent(store, student.id, scopedCourse.id);
   const attempts = getStudentQuizAttempts(store, student.id);
   const avgQuiz =
     attempts.length > 0
@@ -71,8 +64,8 @@ export function StudentDirectoryRow({
             </span>
           ) : null}
           <span className="block text-xs font-normal text-[var(--sn-text-muted)]">
-            {formatGrade(lang, student.grade)} ·{" "}
-            {formatMedium(lang, student.medium)}
+            {formatGrade("en", student.grade)} ·{" "}
+            {formatMedium("en", student.medium)}
           </span>
         </button>
       </td>
@@ -89,7 +82,6 @@ export function StudentDirectoryRow({
       </td>
       <td className="py-3 pr-4">
         <CourseAccessCell
-          lang={lang}
           store={store}
           studentId={student.id}
           course={scopedCourse}

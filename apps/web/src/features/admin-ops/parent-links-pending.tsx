@@ -39,7 +39,9 @@ export function AdminParentLinksPending({
 }: Props) {
   if (pending.length === 0) {
     return (
-      <p className="text-sm text-[var(--sn-text-secondary)]">{copy.noPending}</p>
+      <p className="text-sm text-[var(--sn-text-secondary)]">
+        {copy.noPending}
+      </p>
     );
   }
 
@@ -70,8 +72,7 @@ export function AdminParentLinksPending({
                   const sid =
                     r.studentId ||
                     students.find(
-                      (s) =>
-                        s.name.toLowerCase() === r.childName.toLowerCase(),
+                      (s) => s.name.toLowerCase() === r.childName.toLowerCase(),
                     )?.id ||
                     fallbackStudentId;
                   if (!sid) {

@@ -1,15 +1,12 @@
 import { CheckCircle2, RotateCcw, TrendingUp } from "lucide-react";
 import { formatSubject } from "@/lib/i18n-common";
-import type { AppLanguage } from "@/lib/language";
 import type { MistakeBankQuestion, QuizHistoryItem } from "./mock-data";
 import type { ProgressCopy } from "./strings";
 
 export function ProgressHistoryPanel({
-  lang,
   copy,
   items,
 }: {
-  lang: AppLanguage;
   copy: ProgressCopy;
   items: QuizHistoryItem[];
 }) {
@@ -32,16 +29,15 @@ export function ProgressHistoryPanel({
             >
               <div>
                 <span className="rounded-full bg-[var(--sn-olive)] px-2.5 py-0.5 text-xs font-bold text-[var(--sn-primary)]">
-                  {formatSubject(lang, item.subject)} •{" "}
-                  {item.localizedDate[lang]}
+                  {formatSubject("en", item.subject)} • {item.date}
                 </span>
                 <p className="mt-1 text-sm font-extrabold text-[var(--sn-text-main)]">
-                  {item.localizedTitle[lang]}
+                  {item.title}
                 </p>
               </div>
               <div className="flex items-center gap-3">
                 <span className="text-xs font-bold text-emerald-700">
-                  {item.localizedTrend[lang]}
+                  {item.trend}
                 </span>
                 <span className="rounded-xl bg-[var(--sn-surface-selected)] px-3 py-1.5 text-xs font-black text-[var(--sn-primary)]">
                   {item.score} ({item.pct}%)
@@ -56,7 +52,6 @@ export function ProgressHistoryPanel({
 }
 
 export function ProgressMistakesPanel({
-  lang,
   copy,
   items,
   retryMode,
@@ -67,7 +62,6 @@ export function ProgressMistakesPanel({
   onSelectAnswer,
   onCheckRetry,
 }: {
-  lang: AppLanguage;
   copy: ProgressCopy;
   items: MistakeBankQuestion[];
   retryMode: boolean;
@@ -107,17 +101,17 @@ export function ProgressMistakesPanel({
         <div className="space-y-3">
           {items.map((q) => {
             const chosen = retryAnswers[q.id];
-            const opts = q.localizedOptions[lang];
+            const opts = q.options;
             return (
               <article
                 key={q.id}
                 className="rounded-3xl border border-[var(--sn-border)] bg-white p-5 shadow-xs"
               >
                 <span className="rounded-full bg-[var(--sn-olive)] px-2.5 py-0.5 text-xs font-bold text-[var(--sn-primary)]">
-                  {formatSubject(lang, q.subject)} • {q.localizedSource[lang]}
+                  {formatSubject("en", q.subject)} • {q.source}
                 </span>
                 <h3 className="mt-2 text-sm font-extrabold text-[var(--sn-text-main)]">
-                  {q.localizedPrompt[lang]}
+                  {q.prompt}
                 </h3>
 
                 {retryMode ? (
@@ -149,14 +143,14 @@ export function ProgressMistakesPanel({
                     </div>
                     {retrySubmitted && (
                       <p className="rounded-xl bg-emerald-50 p-2.5 text-xs text-emerald-900">
-                        {q.localizedExplanation[lang]}
+                        {q.explanation}
                       </p>
                     )}
                   </div>
                 ) : (
                   <div className="mt-3 space-y-1.5 text-xs">
                     <p className="font-semibold text-rose-700">
-                      {copy.previousAnswerPrefix} {q.localizedWrongAnswer[lang]}
+                      {copy.previousAnswerPrefix} {q.wrongAnswer}
                     </p>
                     <p className="flex items-center gap-1 font-bold text-emerald-700">
                       <CheckCircle2 className="h-3.5 w-3.5" />
@@ -165,7 +159,7 @@ export function ProgressMistakesPanel({
                       </span>
                     </p>
                     <p className="text-[var(--sn-text-secondary)]">
-                      {q.localizedExplanation[lang]}
+                      {q.explanation}
                     </p>
                   </div>
                 )}

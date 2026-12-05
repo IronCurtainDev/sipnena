@@ -11,7 +11,6 @@ import {
   type Quiz,
 } from "@/data/courses";
 import type { QuizQuestion } from "@/features/quiz/types";
-import type { AppLanguage } from "@/lib/language";
 import type {
   AuthoredLessonView,
   CourseLessonBundle,
@@ -24,20 +23,9 @@ const LETTERS = ["A", "B", "C", "D", "E", "F"] as const;
 export function toStorePlayableQuestions(
   quiz: Quiz,
   questions: Question[],
-  lang: AppLanguage,
 ): QuizQuestion[] {
-  const gradeLabel =
-    lang === "si"
-      ? `${quiz.grade} ශ්‍රේණිය`
-      : lang === "ta"
-        ? `தரம் ${quiz.grade}`
-        : `Grade ${quiz.grade}`;
-  const explanationTitle =
-    lang === "si"
-      ? "පැහැදිලි කිරීම"
-      : lang === "ta"
-        ? "விளக்கம்"
-        : "Explanation";
+  const gradeLabel = `Grade ${quiz.grade}`;
+  const explanationTitle = "Explanation";
 
   return questions.map((q, index) => ({
     id: index + 1,
@@ -45,17 +33,17 @@ export function toStorePlayableQuestions(
     totalQuestions: questions.length,
     gradeBadge: gradeLabel,
     subjectBadge: quiz.subject ?? "Science",
-    title: pickLocalized(q.prompt, lang),
+    title: pickLocalized(q.prompt),
     diagramType: "plane_reflection",
     showDiagram: false,
     options: q.options.map((opt, optionIndex) => ({
       id: LETTERS[optionIndex] ?? "A",
-      text: pickLocalized(opt, lang),
+      text: pickLocalized(opt),
       isCorrect: optionIndex === q.correctIndex,
     })),
     explanation: {
       title: explanationTitle,
-      body: pickLocalized(q.explanation, lang),
+      body: pickLocalized(q.explanation),
     },
   }));
 }
@@ -63,7 +51,6 @@ export function toStorePlayableQuestions(
 export function buildStoreCourseLessonBundle(
   state: CourseStoreState,
   rawCourseId: string | undefined,
-  lang: AppLanguage,
   options?: { includeDrafts?: boolean },
 ): CourseLessonBundle | null {
   const course = getCourseById(state, rawCourseId);
@@ -83,7 +70,7 @@ export function buildStoreCourseLessonBundle(
 
   const playlist: PlaylistSection[] = units.map((unit, uIdx) => {
     const lessons = getLessonsForUnit(state, unit.id, { includeDrafts });
-    const unitTitle = pickLocalized(unit.title, lang, `Unit ${uIdx + 1}`);
+    const unitTitle = pickLocalized(unit.title, undefined, `Unit ${uIdx + 1}`);
     return {
       id: unit.id,
       titleKey: unitTitle,
@@ -92,7 +79,7 @@ export function buildStoreCourseLessonBundle(
       status: unit.status,
       totalDuration: String(lessons.length),
       lessons: lessons.map((lesson) => {
-        const title = pickLocalized(lesson.title, lang);
+        const title = pickLocalized(lesson.title);
         const textItem = lesson.items.find((it) => it.type === "text");
         const formulaItem = lesson.items.find((it) => it.type === "formula");
         const teacherNoteItem = lesson.items.find(
@@ -103,20 +90,20 @@ export function buildStoreCourseLessonBundle(
         const ruleItems = lesson.items
           .filter((it) => it.type === "rule")
           .map((it) => ({
-            title: pickLocalized(it.title, lang),
-            body: pickLocalized(it.body, lang),
+            title: pickLocalized(it.title),
+            body: pickLocalized(it.body),
           }));
         const noteItems = lesson.items
           .filter((it) => it.type === "note")
           .map((it) => ({
-            title: pickLocalized(it.title, lang),
-            body: pickLocalized(it.body, lang),
+            title: pickLocalized(it.title),
+            body: pickLocalized(it.body),
           }));
         const files: LessonFileItem[] = lesson.items
           .filter((it) => it.type === "file")
           .map((it) => ({
             id: it.id,
-            title: pickLocalized(it.title, lang, it.fileName),
+            title: pickLocalized(it.title, undefined, it.fileName),
             meta: it.sizeKb
               ? `PDF · ${(it.sizeKb / 1024).toFixed(1)} MB`
               : it.fileName,
@@ -140,33 +127,33 @@ export function buildStoreCourseLessonBundle(
           kind: viewKind,
           title,
           labPrompt:
-            textItem?.type === "text" ? pickLocalized(textItem.body, lang) : "",
+            textItem?.type === "text" ? pickLocalized(textItem.body) : "",
           overviewTitle:
             textItem?.type === "text"
-              ? pickLocalized(textItem.heading, lang, title)
+              ? pickLocalized(textItem.heading, undefined, title)
               : title,
           overviewBody:
-            textItem?.type === "text" ? pickLocalized(textItem.body, lang) : "",
+            textItem?.type === "text" ? pickLocalized(textItem.body) : "",
           formula:
             formulaItem?.type === "formula" ? formulaItem.latexOrText : "",
           educatorNote:
             teacherNoteItem?.type === "teacherNote"
-              ? pickLocalized(teacherNoteItem.body, lang)
+              ? pickLocalized(teacherNoteItem.body)
               : "",
           rules: ruleItems,
           revisionNotes: noteItems,
           files,
           questions:
             lesson.kind === "quiz" && quiz
-              ? toStorePlayableQuestions(quiz, questions, lang)
+              ? toStorePlayableQuestions(quiz, questions)
               : null,
-          quizTitle: quiz ? pickLocalized(quiz.title, lang) : title,
+          quizTitle: quiz ? pickLocalized(quiz.title) : title,
           quizId: quiz?.id,
           quizQuestionIds: quiz?.questionIds,
           assignment:
             assignItem?.type === "assignment"
               ? {
-                  instructions: pickLocalized(assignItem.instructions, lang),
+                  instructions: pickLocalized(assignItem.instructions),
                   dueAt: assignItem.dueAt,
                   maxScore: assignItem.maxScore ?? 10,
                 }
@@ -179,7 +166,7 @@ export function buildStoreCourseLessonBundle(
         if (lesson.kind === "quiz") {
           sidebarQuizzes.push({
             id: lesson.id,
-            title: quiz ? pickLocalized(quiz.title, lang) : title,
+            title: quiz ? pickLocalized(quiz.title) : title,
             questionCount: questions.length,
           });
         }

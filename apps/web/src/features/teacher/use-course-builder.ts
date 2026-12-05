@@ -28,7 +28,6 @@ import {
   type Quiz,
   type Unit,
 } from "@/data/courses";
-import type { AppLanguage } from "@/lib/language";
 import { BUILDER_EXTRA_COPY } from "./course-builder-strings";
 import type { CourseContentCopy } from "./course-content-strings";
 import type { TeacherCourseCopy } from "./course-strings";
@@ -37,13 +36,12 @@ import type { NewQuizInput } from "./quiz-create-form";
 export type SaveIndicator = "saved" | "saving" | "dirty";
 
 export function useCourseBuilder(
-  lang: AppLanguage,
   courseId: string,
   copy: TeacherCourseCopy,
   content: CourseContentCopy,
   showToast: (message: string) => void,
 ) {
-  const extra = BUILDER_EXTRA_COPY[lang];
+  const extra = BUILDER_EXTRA_COPY;
   const { store } = useCoursesStore();
   const [selectedLessonId, setSelectedLessonId] = useState<string | null>(null);
   const [pickerUnitId, setPickerUnitId] = useState<string | null>(null);
@@ -135,7 +133,7 @@ export function useCourseBuilder(
       kind === "lab"
         ? makeLocalized(content.labHeading)
         : kind === "assignment"
-          ? { en: "New Assignment", si: "නව පැවරුම", ta: "புதிய ஒப்படைப்பு" }
+          ? "New Assignment"
           : makeLocalized(copy.defaultLectureTitle);
     const id = addLessonToUnit(course.id, unitId, kind, title);
     setCreatingQuiz(false);
@@ -179,7 +177,7 @@ export function useCourseBuilder(
     moveOrReorderLesson(targetUnitId, [...targetIds, lessonId], lessonId);
     const targetUnit = units.find((u) => u.id === targetUnitId);
     if (targetUnit) {
-      showToast(extra.movedAnnouncement(pickLocalized(targetUnit.title, lang)));
+      showToast(extra.movedAnnouncement(pickLocalized(targetUnit.title)));
     }
   };
 

@@ -1,156 +1,97 @@
 import { Check } from "lucide-react";
-import type { LocalizedText } from "@/lib/i18n-common";
-import type { AppLanguage } from "@/lib/language";
 
 export interface OlBasketGroup {
   id: "basket1" | "basket2" | "basket3";
-  title: LocalizedText;
-  subtitle: LocalizedText;
-  options: Array<{ id: string; label: LocalizedText }>;
+  title: string;
+  subtitle: string;
+  options: Array<{ id: string; label: string }>;
 }
 
-export const OL_CORE_SUBJECTS: Array<{ id: string; label: LocalizedText }> = [
-  { id: "ol-maths", label: { en: "Mathematics", si: "ගණිතය", ta: "கணிதம்" } },
+export const OL_CORE_SUBJECTS: Array<{ id: string; label: string }> = [
+  { id: "ol-maths", label: "Mathematics" },
   {
     id: "ol-science",
-    label: { en: "Science", si: "විද්‍යාව", ta: "விஞ்ஞானம்" },
+    label: "Science",
   },
   {
     id: "ol-first",
-    label: { en: "First Language", si: "සිංහල / දෙමළ", ta: "தாய்மொழி" },
+    label: "First Language",
   },
   {
     id: "ol-english",
-    label: { en: "English Language", si: "ඉංග්‍රීසි", ta: "ஆங்கிலம்" },
+    label: "English Language",
   },
-  { id: "ol-history", label: { en: "History", si: "ඉතිහාසය", ta: "வரலாறு" } },
-  { id: "ol-religion", label: { en: "Religion", si: "ආගම", ta: "சமயம்" } },
+  { id: "ol-history", label: "History" },
+  { id: "ol-religion", label: "Religion" },
 ];
 
 export const OL_BASKET_GROUPS: OlBasketGroup[] = [
   {
     id: "basket1",
-    title: {
-      en: "Category I (Basket 1)",
-      si: "1 වන කාණ්ඩය (Basket 1)",
-      ta: "பிரிவு I (கூடை 1)",
-    },
-    subtitle: {
-      en: "Pick 1 Commerce, Civic, Geography, or 2nd Language subject",
-      si: "ව්‍යාපාර, පුරවැසි, භූගෝල හෝ දෙවන භාෂාවෙන් 1ක් තෝරන්න",
-      ta: "வணிகம், குடியியல், புவியியல் அல்லது 2ஆம் மொழியில் 1ஐத் தேர்ந்தெடுக்கவும்",
-    },
+    title: "Category I (Basket 1)",
+    subtitle: "Pick 1 Commerce, Civic, Geography, or 2nd Language subject",
     options: [
       {
         id: "commerce",
-        label: {
-          en: "Business & Accounting",
-          si: "ව්‍යාපාර හා ගිණුම්කරණය",
-          ta: "வணிகமும் கணக்கீடும்",
-        },
+        label: "Business & Accounting",
       },
       {
         id: "civic",
-        label: {
-          en: "Civic Education",
-          si: "පුරවැසි අධ්‍යාපනය",
-          ta: "குடியியல் கல்வி",
-        },
+        label: "Civic Education",
       },
       {
         id: "geography",
-        label: { en: "Geography", si: "භූගෝල විද්‍යාව", ta: "புவியியல்" },
+        label: "Geography",
       },
       {
         id: "second-lang",
-        label: {
-          en: "2nd National Language",
-          si: "දෙවන ජාතික භාෂාව",
-          ta: "2ஆம் தேசிய மொழி",
-        },
+        label: "2nd National Language",
       },
     ],
   },
   {
     id: "basket2",
-    title: {
-      en: "Category II (Basket 2)",
-      si: "2 වන කාණ්ඩය (Basket 2)",
-      ta: "பிரிவு II (கூடை 2)",
-    },
-    subtitle: {
-      en: "Pick 1 Aesthetic or Literature subject",
-      si: "සෞන්දර්ය හෝ සාහිත්‍ය විෂයකින් 1ක් තෝරන්න",
-      ta: "அழகியல் அல்லது இலக்கியப் பாடத்தில் 1ஐத் தேர்ந்தெடுக்கவும்",
-    },
+    title: "Category II (Basket 2)",
+    subtitle: "Pick 1 Aesthetic or Literature subject",
     options: [
-      { id: "art", label: { en: "Art", si: "චිත්‍ර කලාව", ta: "சித்திரம்" } },
-      { id: "dancing", label: { en: "Dancing", si: "නර්තනය", ta: "நடனம்" } },
+      { id: "art", label: "Art" },
+      { id: "dancing", label: "Dancing" },
       {
         id: "music",
-        label: { en: "Eastern / Western Music", si: "සංගීතය", ta: "சங்கீதம்" },
+        label: "Eastern / Western Music",
       },
       {
         id: "lit",
-        label: {
-          en: "Appreciation of Literature",
-          si: "සාහිත්‍ය රසාස්වාදය",
-          ta: "இலக்கிய நயம்",
-        },
+        label: "Appreciation of Literature",
       },
     ],
   },
   {
     id: "basket3",
-    title: {
-      en: "Category III (Basket 3)",
-      si: "3 වන කාණ්ඩය (Basket 3)",
-      ta: "பிரிவு III (கூடை 3)",
-    },
-    subtitle: {
-      en: "Pick 1 Technical or Practical subject",
-      si: "තාක්ෂණික හෝ ප්‍රායෝගික විෂයකින් 1ක් තෝරන්න",
-      ta: "தொழில்நுட்ப அல்லது செய்முறைப் பாடத்தில் 1ஐத் தேர்ந்தெடுக்கவும்",
-    },
+    title: "Category III (Basket 3)",
+    subtitle: "Pick 1 Technical or Practical subject",
     options: [
       {
         id: "ict",
-        label: {
-          en: "ICT",
-          si: "තොරතුරු තාක්ෂණය (ICT)",
-          ta: "தகவல் தொழிற்நுட்பம் (ICT)",
-        },
+        label: "ICT",
       },
       {
         id: "health",
-        label: {
-          en: "Health & Physical Ed.",
-          si: "සෞඛ්‍ය හා ශාරීරික අධ්‍යාපනය",
-          ta: "சுகாதாரமும் உடற்கல்வியும்",
-        },
+        label: "Health & Physical Ed.",
       },
       {
         id: "agri",
-        label: {
-          en: "Agriculture & Food Tech",
-          si: "කෘෂිකර්මය",
-          ta: "விவசாயம்",
-        },
+        label: "Agriculture & Food Tech",
       },
       {
         id: "home-ec",
-        label: {
-          en: "Home Economics",
-          si: "ගෘහ ආර්ථික විද්‍යාව",
-          ta: "மனைப்பொருளியல்",
-        },
+        label: "Home Economics",
       },
     ],
   },
 ];
 
 interface OlBasketsPickerProps {
-  lang: AppLanguage;
   baskets: { basket1: string; basket2: string; basket3: string };
   onSelectBasket: (
     basketId: "basket1" | "basket2" | "basket3",
@@ -159,18 +100,11 @@ interface OlBasketsPickerProps {
 }
 
 export function OlBasketsPicker({
-  lang,
   baskets,
   onSelectBasket,
 }: OlBasketsPickerProps) {
-  const coreTitle =
-    lang === "si"
-      ? "අනිවාර්ය ප්‍රධාන විෂයයන් (6)"
-      : lang === "ta"
-        ? "கட்டாயப் பாடங்கள் (6)"
-        : "Compulsory Core Subjects (6)";
-  const includedLabel =
-    lang === "si" ? "ඇතුළත්" : lang === "ta" ? "சேர்க்கப்பட்டது" : "Included";
+  const coreTitle = "Compulsory Core Subjects (6)";
+  const includedLabel = "Included";
 
   return (
     <div className="space-y-4">
@@ -191,7 +125,7 @@ export function OlBasketsPicker({
             >
               <Check className="h-3.5 w-3.5 shrink-0 text-[var(--sn-primary)] stroke-[2.5]" />
               <p className="truncate text-xs font-bold text-[var(--sn-text-main)]">
-                {sub.label[lang]}
+                {sub.label}
               </p>
             </div>
           ))}
@@ -206,10 +140,10 @@ export function OlBasketsPicker({
             className="rounded-2xl border border-slate-200 bg-white p-3.5"
           >
             <h3 className="text-sm font-extrabold text-[var(--sn-text-main)]">
-              {group.title[lang]}
+              {group.title}
             </h3>
             <p className="text-xs text-[var(--sn-text-muted)]">
-              {group.subtitle[lang]}
+              {group.subtitle}
             </p>
             <div className="mt-2.5 grid grid-cols-2 gap-2">
               {group.options.map((opt) => {
@@ -227,7 +161,7 @@ export function OlBasketsPicker({
                     }`}
                   >
                     <p className="truncate text-xs font-bold text-[var(--sn-text-main)]">
-                      {opt.label[lang]}
+                      {opt.label}
                     </p>
                     {isSelected && (
                       <Check className="h-3.5 w-3.5 shrink-0 text-[var(--sn-primary)] stroke-[3]" />

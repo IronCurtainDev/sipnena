@@ -8,7 +8,6 @@ import {
   type StudentAssignmentStatus,
 } from "@/data/courses";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
-import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { AssignmentLessonPanel } from "@/features/video-lesson/assignment-panel";
 import { formatGrade } from "@/lib/i18n-common";
@@ -19,10 +18,9 @@ import {
 } from "./assignment-status-copy";
 
 export function StudentAssignmentsScreen() {
-  const [lang, setLang] = useSipNenaLanguage();
   const { store } = useCoursesStore();
   const { toast, showToast } = useToastMessage();
-  const t = STUDENT_ASSIGN_COPY[lang];
+  const t = STUDENT_ASSIGN_COPY;
   const [statusFilter, setStatusFilter] = useState<
     "all" | StudentAssignmentStatus
   >("all");
@@ -47,8 +45,6 @@ export function StudentAssignmentsScreen() {
 
   return (
     <SipNenaPortalShell
-      lang={lang}
-      onLanguageChange={setLang}
       title={t.title}
       roleOverride="student"
       toastMessage={toast}
@@ -103,14 +99,13 @@ export function StudentAssignmentsScreen() {
             <div key={lesson.id} className="space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-xs font-bold uppercase tracking-wide text-[var(--sn-text-muted)]">
-                  {formatGrade(lang, course.grade)} ·{" "}
-                  {pickLocalized(course.title, lang)} ·{" "}
-                  {pickLocalized(lesson.title, lang)}
+                  {formatGrade("en", course.grade)} ·{" "}
+                  {pickLocalized(course.title)} · {pickLocalized(lesson.title)}
                 </p>
                 <span
                   className={`rounded-full px-3 py-1 text-xs font-bold ${statusBadgeClass(status)}`}
                 >
-                  {statusLabel(lang, status)}
+                  {statusLabel("en", status)}
                   {status === "graded" && submission?.score !== undefined
                     ? ` · ${submission.score}/${item.maxScore ?? 10}`
                     : ""}
@@ -122,14 +117,13 @@ export function StudentAssignmentsScreen() {
               <AssignmentLessonPanel
                 lessonId={lesson.id}
                 courseId={course.id}
-                title={pickLocalized(lesson.title, lang)}
-                instructions={pickLocalized(item.instructions, lang)}
+                title={pickLocalized(lesson.title)}
+                instructions={pickLocalized(item.instructions)}
                 dueAt={item.dueAt}
                 maxScore={item.maxScore ?? 10}
                 submissionMode={item.submissionMode}
                 attachmentName={item.attachmentName}
                 attachmentUrl={item.attachmentUrl}
-                lang={lang}
                 onToast={showToast}
               />
             </div>

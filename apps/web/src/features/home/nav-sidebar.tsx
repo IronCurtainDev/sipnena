@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { GraduationCap } from "lucide-react";
-import type { AppLanguage } from "@/lib/language";
 import { HOME_STRINGS } from "./strings";
 import {
   BookOpen,
@@ -14,7 +13,6 @@ import {
 interface DesktopSidebarProps {
   activeTab: string;
   onTabChange: (tab: string) => void;
-  lang: AppLanguage;
 }
 
 const TOP_LINKS = [
@@ -22,42 +20,42 @@ const TOP_LINKS = [
     id: "home",
     to: "/home",
     icon: Home,
-    label: { en: "Today", si: "අද", ta: "இன்று" },
+    label: "Today",
   },
   {
     id: "courses",
     to: "/courses",
     icon: BookOpen,
-    label: { en: "Subjects", si: "විෂයන්", ta: "பாடங்கள்" },
+    label: "Subjects",
   },
   {
     id: "teachers",
     to: "/teachers",
     icon: Users,
-    label: { en: "Teachers", si: "ගුරුවරු", ta: "ஆசிரியர்கள்" },
+    label: "Teachers",
   },
   {
     id: "assignments",
     to: "/assignments",
     icon: ClipboardList,
-    label: { en: "Assignments", si: "පැවරුම්", ta: "ஒப்படைப்புகள்" },
+    label: "Assignments",
   },
   {
     id: "live-ask",
     to: "/live-ask",
     icon: Radio,
-    label: { en: "Live & Ask", si: "සජීවී සහ ප්‍රශ්න", ta: "நேரலை & கேள்வி" },
+    label: "Live & Ask",
   },
   {
     id: "me",
     to: "/me",
     icon: User,
-    label: { en: "Me", si: "මම", ta: "நான்" },
+    label: "Me",
   },
 ] as const;
 
-export function DesktopSidebar({ activeTab, lang }: DesktopSidebarProps) {
-  const t = HOME_STRINGS[lang];
+export function DesktopSidebar({ activeTab }: DesktopSidebarProps) {
+  const t = HOME_STRINGS;
 
   return (
     <aside
@@ -67,7 +65,7 @@ export function DesktopSidebar({ activeTab, lang }: DesktopSidebarProps) {
       <div className="space-y-5">
         <div className="px-2 pt-2">
           <div className="truncate text-lg font-black leading-tight text-[var(--sn-text-main)]">
-            {lang === "si" ? "සිප්නැණ" : lang === "ta" ? "சிப்நென" : "SipNena"}
+            {"SipNena"}
           </div>
           <div className="truncate text-xs font-medium text-[var(--sn-text-muted)]">
             {t.brandSubtitle}
@@ -91,7 +89,7 @@ export function DesktopSidebar({ activeTab, lang }: DesktopSidebarProps) {
               >
                 <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span className="min-w-0 flex-1 leading-normal">
-                  {item.label[lang]}
+                  {item.label}
                 </span>
               </Link>
             );

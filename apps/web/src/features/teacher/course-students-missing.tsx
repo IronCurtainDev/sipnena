@@ -4,8 +4,6 @@ import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
 export function CourseStudentsMissing({ toast }: { toast?: string | null }) {
   return (
     <SipNenaPortalShell
-      lang="en"
-      onLanguageChange={() => {}}
       title="Students"
       roleOverride="teacher"
       toastMessage={toast}

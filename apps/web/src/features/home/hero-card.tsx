@@ -1,15 +1,13 @@
 import { CheckCircle2, CloudDownload } from "lucide-react";
 import { resolveActiveStudentId, useCoursesStore } from "@/data/courses";
-import type { AppLanguage } from "@/lib/language";
 import { HOME_STRINGS } from "./strings";
 
 interface HeroCardProps {
-  lang: AppLanguage;
   onToggleOffline: () => void;
 }
 
-export function HeroBanner({ lang, onToggleOffline }: HeroCardProps) {
-  const t = HOME_STRINGS[lang];
+export function HeroBanner({ onToggleOffline }: HeroCardProps) {
+  const t = HOME_STRINGS;
   const { store } = useCoursesStore();
   const studentId = resolveActiveStudentId(store.activeStudentId);
   const student = store.students.find((s) => s.id === studentId);
@@ -19,11 +17,7 @@ export function HeroBanner({ lang, onToggleOffline }: HeroCardProps) {
       ? window.localStorage.getItem("sipnena_student_name")
       : null);
   const greetingText = savedName
-    ? lang === "si"
-      ? `ආයුබෝවන්, ${savedName}`
-      : lang === "ta"
-        ? `வணக்கம், ${savedName}`
-        : `Welcome back, ${savedName}`
+    ? `Welcome back, ${savedName}`
     : t.greetingTitle;
 
   return (

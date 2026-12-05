@@ -23,13 +23,11 @@ import { TeacherCourseCard } from "./teacher-course-card";
 type StatusFilter = "all" | PublishStatus;
 
 export function TeacherCoursesLibraryScreen() {
-  const lang = "en" as const;
-  const setLang = () => {};
   const { store } = useCoursesStore();
   const { toast, showToast } = useToastMessage();
   const navigate = useNavigate();
-  const copy = TEACHER_COURSE_COPY[lang];
-  const extra = BUILDER_EXTRA_COPY[lang];
+  const copy = TEACHER_COURSE_COPY;
+  const extra = BUILDER_EXTRA_COPY;
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<StatusFilter>("all");
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -66,13 +64,9 @@ export function TeacherCoursesLibraryScreen() {
     const q = query.trim().toLowerCase();
     if (!q) return true;
     const haystack = [
-      course.title.en,
-      course.title.si,
-      course.title.ta,
+      pickLocalized(course.title),
       course.subject,
-      course.description.en,
-      course.description.si,
-      course.description.ta,
+      pickLocalized(course.description),
     ]
       .filter(Boolean)
       .join(" ")
@@ -110,8 +104,6 @@ export function TeacherCoursesLibraryScreen() {
 
   return (
     <SipNenaPortalShell
-      lang={lang}
-      onLanguageChange={setLang}
       title={copy.libraryTitle}
       roleOverride="teacher"
       toastMessage={toast}
@@ -222,7 +214,6 @@ export function TeacherCoursesLibraryScreen() {
           {filtered.map((course) => (
             <TeacherCourseCard
               key={course.id}
-              lang={lang}
               copy={copy}
               course={course}
               pendingCount={
@@ -236,15 +227,12 @@ export function TeacherCoursesLibraryScreen() {
       )}
 
       <NewCourseDialog
-        lang={lang}
         copy={copy}
         open={dialogOpen}
         onClose={() => setDialogOpen(false)}
         onCreated={(courseId) => {
           setDialogOpen(false);
-          showToast(
-            `${copy.courseCreatedToast} (${pickLocalized({ en: courseId }, lang)})`,
-          );
+          showToast(`${copy.courseCreatedToast} (${courseId})`);
           void navigate({
             to: "/teacher/courses/$courseId",
             params: { courseId },

@@ -22,10 +22,7 @@ export function isPrototypeTeacherEmail(email: string): boolean {
 }
 
 /** Attach local course-store teacher after a real Better Auth sign-in. */
-export function syncLocalTeacherPortal(
-  email: string,
-  password: string,
-): void {
+export function syncLocalTeacherPortal(email: string, password: string): void {
   try {
     loginTeacher(email, password);
     logoutStudent();

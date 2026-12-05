@@ -5,10 +5,9 @@ import type { CreateAccountStrings } from "./strings";
 
 interface Props {
   t: CreateAccountStrings;
-  selectedLang: "en" | "si" | "ta";
 }
 
-export function CreateAccountHighlightCard({ t, selectedLang }: Props) {
+export function CreateAccountHighlightCard({ t }: Props) {
   return (
     <aside
       aria-label={t.leftTitle}
@@ -30,11 +29,6 @@ export function CreateAccountHighlightCard({ t, selectedLang }: Props) {
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
               {t.leftDesc}
             </p>
-            {selectedLang === "si" && t.leftDescSinhala ? (
-              <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">
-                {t.leftDescSinhala}
-              </p>
-            ) : null}
           </div>
 
           <ul className="space-y-3 pt-1">

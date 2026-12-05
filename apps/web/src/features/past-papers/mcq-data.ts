@@ -1,13 +1,10 @@
-import type { AppLanguage } from "@/lib/language";
-import type { LocalizedText } from "@/lib/i18n-common";
-
 export interface McqQuestionItem {
   id: string;
   number: number;
-  prompt: LocalizedText;
-  options: Record<AppLanguage, [string, string, string, string]>;
+  prompt: string;
+  options: [string, string, string, string];
   correctIndex: number;
-  explanation: LocalizedText;
+  explanation: string;
 }
 
 export const DEFAULT_MCQS: McqQuestionItem[] = [];

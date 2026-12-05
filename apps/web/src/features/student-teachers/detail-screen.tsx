@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { useCoursesStore } from "@/data/courses";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
-import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { useOptionalRouteParam } from "@/lib/route-params";
 import {
@@ -16,11 +15,10 @@ import { TeacherDrawerProfile } from "./teacher-drawer-profile";
 
 export function StudentTeacherDetailScreen() {
   const teacherId = useOptionalRouteParam("teacherId");
-  const [lang, setLang] = useSipNenaLanguage();
   const { store } = useCoursesStore();
   const { state } = usePrototypeState();
   const { toast, showToast } = useToastMessage();
-  const copy = STUDENT_TEACHERS_COPY[lang];
+  const copy = STUDENT_TEACHERS_COPY;
 
   const teacher = store.teachers.find(
     (item) => item.id === teacherId && item.status === "active",
@@ -45,8 +43,6 @@ export function StudentTeacherDetailScreen() {
 
   return (
     <SipNenaPortalShell
-      lang={lang}
-      onLanguageChange={setLang}
       title={teacher?.name ?? copy.pageTitle}
       toastMessage={toast}
     >
@@ -70,18 +66,13 @@ export function StudentTeacherDetailScreen() {
           </section>
         ) : (
           <>
-            <TeacherDrawerProfile lang={lang} copy={copy} teacher={teacher} />
+            <TeacherDrawerProfile copy={copy} teacher={teacher} />
             <TeacherDetailSessions
-              lang={lang}
               copy={copy}
               sessions={sessions}
               onJoin={joinSession}
             />
-            <TeacherDetailCourses
-              lang={lang}
-              copy={copy}
-              courses={courses}
-            />
+            <TeacherDetailCourses copy={copy} courses={courses} />
           </>
         )}
       </div>

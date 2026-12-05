@@ -3,7 +3,6 @@ import { Plus } from "lucide-react";
 import {
   ASSIGNMENT_GRADES,
   addLessonToUnit,
-  makeLocalized,
   pickLocalized,
   updateLessonFields,
   type Course,
@@ -11,12 +10,10 @@ import {
   type Unit,
 } from "@/data/courses";
 import { formatGrade } from "@/lib/i18n-common";
-import type { AppLanguage } from "@/lib/language";
 import { CREATE_ASSIGNMENT_COPY } from "./assignment-copy";
 import { AssignmentPdfPicker } from "./assignment-pdf-picker";
 
 interface AssignmentCreateFormProps {
-  lang: AppLanguage;
   courses: Course[];
   units: Unit[];
   initialGrade?: Grade | "all";
@@ -25,14 +22,13 @@ interface AssignmentCreateFormProps {
 }
 
 export function AssignmentCreateForm({
-  lang,
   courses,
   units,
   initialGrade = "all",
   onCreated,
   onCancel,
 }: AssignmentCreateFormProps) {
-  const t = CREATE_ASSIGNMENT_COPY[lang];
+  const t = CREATE_ASSIGNMENT_COPY;
   const gradeEligibleCourses = courses.filter((c) => Boolean(c.grade));
   const defaultGrade: Grade | "all" =
     initialGrade !== "all"
@@ -90,7 +86,7 @@ export function AssignmentCreateForm({
       courseId,
       resolvedUnit,
       "assignment",
-      makeLocalized(title.trim()),
+      title.trim(),
     );
     updateLessonFields(lessonId, {
       status: "published",
@@ -98,7 +94,7 @@ export function AssignmentCreateForm({
         {
           id: `asg-item-${lessonId}`,
           type: "assignment",
-          instructions: makeLocalized(instructions.trim()),
+          instructions: instructions.trim(),
           maxScore: Math.max(1, Number(maxScore) || 10),
           dueAt: dueAt || undefined,
           submissionMode,
@@ -136,7 +132,7 @@ export function AssignmentCreateForm({
           >
             {ASSIGNMENT_GRADES.map((g) => (
               <option key={g} value={g}>
-                {formatGrade(lang, g)}
+                {formatGrade("en", g)}
               </option>
             ))}
           </select>
@@ -161,7 +157,7 @@ export function AssignmentCreateForm({
             ) : (
               gradeCourses.map((c) => (
                 <option key={c.id} value={c.id}>
-                  {pickLocalized(c.title, lang)}
+                  {pickLocalized(c.title)}
                 </option>
               ))
             )}
@@ -177,7 +173,7 @@ export function AssignmentCreateForm({
           >
             {courseUnits.map((u) => (
               <option key={u.id} value={u.id}>
-                {pickLocalized(u.title, lang)}
+                {pickLocalized(u.title)}
               </option>
             ))}
           </select>

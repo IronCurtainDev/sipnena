@@ -1,19 +1,13 @@
 import { useState, type FormEvent } from "react";
-import {
-  type Course,
-  type Localized,
-  type PublishStatus,
-  type Unit,
-} from "@/data/courses";
+import { type Course, type PublishStatus, type Unit } from "@/data/courses";
 import { formatGrade, formatSubject } from "@/lib/i18n-common";
-import type { AppLanguage } from "@/lib/language";
 import type { CourseContentCopy } from "./course-content-strings";
 import { QuizOptionFields } from "./quiz-option-fields";
 import { QuizPlacementFields } from "./quiz-placement-fields";
 import type { TeacherCopy } from "./strings";
 
 export interface NewQuizInput {
-  title: Localized;
+  title: string;
   subject: string;
   grade: number;
   courseId: string;
@@ -33,7 +27,6 @@ interface LockedPlacement {
 }
 
 interface QuizCreateFormProps {
-  lang: AppLanguage;
   copy: TeacherCopy;
   content: CourseContentCopy;
   courses: Course[];
@@ -44,7 +37,6 @@ interface QuizCreateFormProps {
 }
 
 export function QuizCreateForm({
-  lang,
   copy,
   content,
   courses,
@@ -83,7 +75,7 @@ export function QuizCreateForm({
     const resolvedSubject = selectedCourse?.subject ?? subject;
     const resolvedGrade = selectedCourse?.grade ?? grade;
     return {
-      title: { en: titleStr, si: titleStr, ta: titleStr, [lang]: titleStr },
+      title: titleStr,
       subject: resolvedSubject,
       grade: resolvedGrade,
       courseId,
@@ -157,14 +149,14 @@ export function QuizCreateForm({
                     : "bg-[var(--sn-olive)] text-[var(--sn-primary)]"
                 } disabled:opacity-70`}
               >
-                {formatGrade(lang, item)}
+                {formatGrade("en", item)}
               </button>
             ))}
           </div>
           {derivedFromCourse && selectedCourse ? (
             <p className="text-xs font-semibold text-[var(--sn-text-secondary)]">
-              {formatSubject(lang, selectedCourse.subject)} ·{" "}
-              {formatGrade(lang, selectedCourse.grade)}
+              {formatSubject("en", selectedCourse.subject)} ·{" "}
+              {formatGrade("en", selectedCourse.grade)}
             </p>
           ) : null}
         </fieldset>
@@ -172,7 +164,6 @@ export function QuizCreateForm({
 
       {!locked ? (
         <QuizPlacementFields
-          lang={lang}
           content={content}
           courses={courses}
           courseSections={courseSections}

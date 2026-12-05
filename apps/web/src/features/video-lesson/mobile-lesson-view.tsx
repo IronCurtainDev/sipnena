@@ -1,7 +1,5 @@
 import { useState } from "react";
 import { ArrowLeft, Bookmark, Check, User } from "lucide-react";
-import { CompactLanguageSwitcher } from "@/components/app/compact-language-switcher";
-import type { AppLanguage } from "@/lib/language";
 import { AssignmentLessonPanel } from "./assignment-panel";
 import type { CourseLessonCopy } from "./course-lesson-copy";
 import {
@@ -25,8 +23,6 @@ import { VideoPlayer } from "./video-player";
 
 interface MobileLessonViewProps {
   t: VideoLessonStrings;
-  lang: AppLanguage;
-  onLanguageChange: (lang: AppLanguage) => void;
   isDone: boolean;
   onToggleDone: () => void;
   isSaved?: boolean;
@@ -50,8 +46,6 @@ interface MobileLessonViewProps {
 
 export function MobileLessonView({
   t,
-  lang,
-  onLanguageChange,
   isDone,
   onToggleDone,
   isSaved = false,
@@ -80,15 +74,10 @@ export function MobileLessonView({
     : activeLessonId.startsWith("quiz");
   const followQuiz = bundle ? nextQuizItem(playlist, activeLessonId) : null;
   const currentTitle = currentLesson
-    ? lessonTitle(lang, currentLesson.id, currentLesson.titleKey)
+    ? lessonTitle("en", currentLesson.id, currentLesson.titleKey)
     : t.lessonTitle;
   const currentNumber = currentLesson?.number ?? 4;
-  const quizDetail =
-    lang === "si"
-      ? "ප්‍රශ්න 10 · මිනිත්තු 15 පමණ"
-      : lang === "ta"
-        ? "10 கேள்விகள் · சுமார் 15 நிமிடங்கள்"
-        : "10 questions · about 15 minutes";
+  const quizDetail = "10 questions · about 15 minutes";
 
   const tabs = [
     { id: "lessons" as const, label: t.mobileTabLessons },
@@ -113,10 +102,6 @@ export function MobileLessonView({
         </button>
 
         <div className="flex items-center gap-2">
-          <CompactLanguageSwitcher
-            selectedLang={lang}
-            onLanguageChange={onLanguageChange}
-          />
           <button
             type="button"
             onClick={() => onNavTab?.("me")}
@@ -136,7 +121,6 @@ export function MobileLessonView({
         <div className="p-4">
           <CourseInlineQuiz
             activeLessonId={activeLessonId}
-            lang={lang}
             authored={authored}
             bundle={bundle}
             playlist={playlist}
@@ -157,7 +141,6 @@ export function MobileLessonView({
                 instructions={authored.assignment.instructions}
                 dueAt={authored.assignment.dueAt}
                 maxScore={authored.assignment.maxScore}
-                lang={lang}
                 onToast={onToast}
               />
             </div>
@@ -184,7 +167,7 @@ export function MobileLessonView({
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0 space-y-1">
                 <p className="text-sm font-semibold leading-normal text-[var(--sn-text-secondary)]">
-                  {lessonCounter(lang, currentNumber, lessons.length || 12)}
+                  {lessonCounter("en", currentNumber, lessons.length || 12)}
                   {authored ? "" : ` · ${t.unitSubtitle}`}
                 </p>
                 <h1 className="text-lg font-bold leading-normal text-[var(--sn-text-main)] sm:text-xl">
@@ -276,7 +259,6 @@ export function MobileLessonView({
             {mobileTab === "lessons" && (
               <MobileLessonPlaylist
                 t={t}
-                lang={lang}
                 activeLessonId={activeLessonId}
                 onSelectLesson={onSelectLesson}
                 playlist={bundle ? playlist : undefined}

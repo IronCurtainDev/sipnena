@@ -1,12 +1,10 @@
 import { CheckCircle2, Copy, Pencil, Trash2, Video } from "lucide-react";
 import { DAY_LABELS } from "@/features/live-schedule/strings";
 import { formatGrade, formatSubject } from "@/lib/i18n-common";
-import type { AppLanguage } from "@/lib/language";
 import type { TeacherLiveSession } from "@/lib/prototype-state";
 import type { TeacherScheduleCopy } from "./schedule-strings";
 
 interface ScheduleSessionCardProps {
-  lang: AppLanguage;
   copy: TeacherScheduleCopy;
   session: TeacherLiveSession;
   onEdit: (session: TeacherLiveSession) => void;
@@ -17,7 +15,6 @@ interface ScheduleSessionCardProps {
 }
 
 export function ScheduleSessionCard({
-  lang,
   copy,
   session,
   onEdit,
@@ -30,11 +27,11 @@ export function ScheduleSessionCard({
     <article className="flex flex-col justify-between rounded-[2rem] border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 shadow-xs">
       <div>
         <p className="text-base font-bold text-[var(--sn-primary)]">
-          {DAY_LABELS[session.day][lang]} · {session.time}
+          {DAY_LABELS[session.day]} · {session.time}
         </p>
         <p className="mt-1 text-base text-[var(--sn-text-muted)]">
-          {formatGrade(lang, session.grade)} ·{" "}
-          {formatSubject(lang, session.subject)}
+          {formatGrade("en", session.grade)} ·{" "}
+          {formatSubject("en", session.subject)}
         </p>
         <h3 className="mt-3 text-lg leading-snug font-extrabold text-[var(--sn-text-main)]">
           {session.topic}

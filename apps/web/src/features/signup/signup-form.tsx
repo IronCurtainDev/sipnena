@@ -6,7 +6,6 @@ import { useAction } from "@/hooks/use-action";
 import { useAppConfig } from "@/lib/api/config";
 import { authClient, checkAuth } from "@/lib/auth/client";
 import { safeRedirect, searchParam } from "@/lib/auth/redirect";
-import type { AppLanguage } from "@/lib/language";
 import type { SignupStrings } from "./strings";
 
 function formatSignupError(raw: string, t: SignupStrings): string {
@@ -23,13 +22,7 @@ function formatSignupError(raw: string, t: SignupStrings): string {
   return raw;
 }
 
-export function SipNenaSignupForm({
-  t,
-  selectedLang,
-}: {
-  t: SignupStrings;
-  selectedLang: AppLanguage;
-}) {
+export function SipNenaSignupForm({ t }: { t: SignupStrings }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -92,7 +85,6 @@ export function SipNenaSignupForm({
 
   return (
     <section
-      key={selectedLang}
       aria-labelledby="signup-heading"
       data-testid="sipnena-signup-form"
       className="flex flex-col justify-between px-5 py-6 sm:px-8 sm:py-8 md:col-span-7 lg:px-10 animate-lang-switch"

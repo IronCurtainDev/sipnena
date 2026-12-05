@@ -1,5 +1,4 @@
 import {
-  makeLocalized,
   pickLocalized,
   type Grade,
   type Localized,
@@ -9,15 +8,15 @@ import {
 } from "@/data/courses";
 
 export interface ParsedQuizQuestion {
-  prompt: Localized;
-  options: Localized[];
+  prompt: string;
+  options: string[];
   correctIndex: number;
-  explanation: Localized;
+  explanation: string;
   difficulty: 1 | 2 | 3;
 }
 
 export interface ParsedQuizPayload {
-  title: Localized;
+  title: string;
   subject: string;
   grade: Grade;
   passMark: number;
@@ -61,19 +60,14 @@ export const SAMPLE_QUIZ_JSON = JSON.stringify(
   2,
 );
 
-function toLocalized(value: unknown): Localized | null {
+function toContentString(value: unknown): string | null {
   if (typeof value === "string") {
     const trimmed = value.trim();
-    return trimmed ? makeLocalized(trimmed) : null;
+    return trimmed || null;
   }
   if (value && typeof value === "object") {
-    const rec = value as Record<string, unknown>;
-    const en = typeof rec.en === "string" ? rec.en.trim() : "";
-    const si = typeof rec.si === "string" ? rec.si.trim() : en;
-    const ta = typeof rec.ta === "string" ? rec.ta.trim() : en;
-    if (en || si || ta) {
-      return { en: en || si || ta, si: si || en || ta, ta: ta || en || si };
-    }
+    const text = pickLocalized(value as Localized);
+    return text.trim() || null;
   }
   return null;
 }
@@ -92,16 +86,16 @@ function parseQuestion(
     return `Question ${index + 1} must be an object.`;
   }
   const q = raw as Record<string, unknown>;
-  const prompt = toLocalized(q.prompt ?? q.question);
+  const prompt = toContentString(q.prompt ?? q.question);
   if (!prompt)
     return `Question ${index + 1} is missing a "prompt" (or "question").`;
 
   if (!Array.isArray(q.options) || q.options.length < 2) {
     return `Question ${index + 1} must have at least 2 "options".`;
   }
-  const options: Localized[] = [];
+  const options: string[] = [];
   for (let i = 0; i < q.options.length; i += 1) {
-    const opt = toLocalized(q.options[i]);
+    const opt = toContentString(q.options[i]);
     if (!opt) return `Question ${index + 1}, option ${i + 1} is empty.`;
     options.push(opt);
   }
@@ -128,8 +122,7 @@ function parseQuestion(
   }
 
   const explanation =
-    toLocalized(q.explanation) ??
-    makeLocalized("Review the lesson notes for this topic.");
+    toContentString(q.explanation) ?? "Review the lesson notes for this topic.";
   const diff = q.difficulty === 1 || q.difficulty === 3 ? q.difficulty : 2;
 
   return { prompt, options, correctIndex, explanation, difficulty: diff };
@@ -162,7 +155,7 @@ export function parseQuizJsonInput(
       return { ok: false, error: `Quiz #${qi + 1} must be a JSON object.` };
     }
     const rec = item as Record<string, unknown>;
-    const title = toLocalized(rec.title);
+    const title = toContentString(rec.title);
     if (!title)
       return { ok: false, error: `Quiz #${qi + 1} is missing a "title".` };
 
@@ -202,16 +195,16 @@ export function parseQuizJsonInput(
 export function exportQuizToJson(quiz: Quiz, questions: Question[]): string {
   return JSON.stringify(
     {
-      title: pickLocalized(quiz.title, "en"),
+      title: pickLocalized(quiz.title),
       subject: quiz.subject,
       grade: quiz.grade,
       passMark: quiz.passMark,
       status: quiz.status,
       questions: questions.map((q) => ({
-        prompt: pickLocalized(q.prompt, "en"),
-        options: q.options.map((opt) => pickLocalized(opt, "en")),
+        prompt: pickLocalized(q.prompt),
+        options: q.options.map((opt) => pickLocalized(opt)),
         correctIndex: q.correctIndex,
-        explanation: pickLocalized(q.explanation, "en"),
+        explanation: pickLocalized(q.explanation),
       })),
     },
     null,

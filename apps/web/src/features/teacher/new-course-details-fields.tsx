@@ -1,11 +1,9 @@
 import { CourseCoverField } from "./course-cover-field";
 import type { TeacherCourseCopy } from "./course-strings";
 import { formatGrade, formatSubject } from "@/lib/i18n-common";
-import type { AppLanguage } from "@/lib/language";
 import type { Grade } from "@/data/courses";
 
 interface NewCourseDetailsFieldsProps {
-  lang: AppLanguage;
   copy: TeacherCourseCopy;
   grade: Grade;
   subject: string;
@@ -18,7 +16,6 @@ interface NewCourseDetailsFieldsProps {
 }
 
 export function NewCourseDetailsFields({
-  lang,
   copy,
   grade,
   subject,
@@ -37,7 +34,7 @@ export function NewCourseDetailsFields({
           type="text"
           value={titleText}
           onChange={(e) => onTitleChange(e.target.value)}
-          placeholder={`${formatGrade(lang, grade)} ${formatSubject(lang, subject)}`}
+          placeholder={`${formatGrade("en", grade)} ${formatSubject("en", subject)}`}
           className="min-h-12 w-full rounded-xl border border-[var(--sn-border)] px-3 text-base"
         />
       </label>

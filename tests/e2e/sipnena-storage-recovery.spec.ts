@@ -135,9 +135,7 @@ test("onboarding continue chain and primary student navigation render without co
     if (msg.type() === "error") errors.push(msg.text());
   });
 
-  await page.goto("/welcome-language");
-  await page.locator("main:visible button:visible").last().click();
-  await expect(page).toHaveURL(/\/create-account$/);
+  await page.goto("/create-account");
   await page.getByTestId("register-role-student").click();
   await expect(page).toHaveURL(/\/select-grade$/);
 

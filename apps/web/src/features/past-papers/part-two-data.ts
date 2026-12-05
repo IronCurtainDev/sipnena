@@ -1,13 +1,10 @@
-import type { AppLanguage } from "@/lib/language";
-import type { LocalizedText } from "@/lib/i18n-common";
-
 export interface PartTwoQuestionItem {
   id: string;
-  numberLabel: LocalizedText;
-  title: LocalizedText;
+  numberLabel: string;
+  title: string;
   marks: number;
-  prompt: LocalizedText;
-  markingScheme: Record<AppLanguage, string[]>;
+  prompt: string;
+  markingScheme: string[];
 }
 
 export const DEFAULT_PART_TWO: PartTwoQuestionItem[] = [];

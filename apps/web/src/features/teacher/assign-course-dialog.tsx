@@ -1,11 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { ShieldCheck, X } from "lucide-react";
 import { pickLocalized, useCoursesStore } from "@/data/courses";
-import type { AppLanguage } from "@/lib/language";
 import { BUILDER_EXTRA_COPY } from "./course-builder-strings";
 
 interface AssignCourseDialogProps {
-  lang: AppLanguage;
   courseId: string;
   open: boolean;
   onClose: () => void;
@@ -13,19 +11,18 @@ interface AssignCourseDialogProps {
 }
 
 export function AssignCourseDialog({
-  lang,
   courseId,
   open,
   onClose,
 }: AssignCourseDialogProps) {
-  const extra = BUILDER_EXTRA_COPY[lang];
+  const extra = BUILDER_EXTRA_COPY;
   const { store } = useCoursesStore();
 
   if (!open) return null;
 
   const targetCourse = store.courses.find((c) => c.id === courseId);
   const targetCourseTitle = targetCourse
-    ? pickLocalized(targetCourse.title, lang)
+    ? pickLocalized(targetCourse.title)
     : "this course";
 
   return (

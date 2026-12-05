@@ -18,11 +18,8 @@ import { StudentsToolbar, type StudentRiskFilter } from "./students-toolbar";
 import { ADMIN_STUDENTS_COPY } from "./students-strings";
 
 export function AdminStudentsScreen() {
-  // The admin area is English-only, regardless of the portal language.
-  const lang = "en" as const;
-  const setLang = () => {};
   const { store } = useCoursesStore();
-  const copy = ADMIN_STUDENTS_COPY[lang];
+  const copy = ADMIN_STUDENTS_COPY;
   const [search, setSearch] = useState("");
   const [grade, setGrade] = useState("all");
   const [medium, setMedium] = useState("all");
@@ -72,12 +69,7 @@ export function AdminStudentsScreen() {
   };
 
   return (
-    <SipNenaPortalShell
-      lang={lang}
-      onLanguageChange={setLang}
-      title={copy.pageTitle}
-      roleOverride="admin"
-    >
+    <SipNenaPortalShell title={copy.pageTitle} roleOverride="admin">
       <div className="flex justify-end">
         <Link
           to="/admin/links"
@@ -131,7 +123,6 @@ export function AdminStudentsScreen() {
 
       <StudentsToolbar
         copy={copy}
-        lang={lang}
         search={search}
         grade={grade}
         medium={medium}
@@ -175,14 +166,12 @@ export function AdminStudentsScreen() {
       ) : (
         <StudentsTable
           copy={copy}
-          lang={lang}
           rows={rows}
           onView={(student) => setSelectedId(student.id)}
         />
       )}
 
       <StudentDetailDrawer
-        lang={lang}
         store={store}
         student={selected}
         onClose={() => setSelectedId(null)}

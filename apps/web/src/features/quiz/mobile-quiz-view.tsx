@@ -1,14 +1,10 @@
 import { ArrowLeft, BookOpen, CheckCircle2, Clock, User } from "lucide-react";
-import { CompactLanguageSwitcher } from "@/components/app/compact-language-switcher";
-import type { AppLanguage } from "@/lib/language";
 import { QuestionCard } from "./question-card";
 import type { QuizStrings } from "./strings";
 import type { QuizQuestion } from "./types";
 
 interface MobileQuizViewProps {
   t: QuizStrings;
-  lang: AppLanguage;
-  onLanguageChange: (lang: AppLanguage) => void;
   isStarted: boolean;
   onStart: () => void;
   onReviewNotes: () => void;
@@ -24,8 +20,6 @@ interface MobileQuizViewProps {
 
 export function MobileQuizView({
   t,
-  lang,
-  onLanguageChange,
   isStarted,
   onStart,
   onReviewNotes,
@@ -58,10 +52,6 @@ export function MobileQuizView({
         </div>
 
         <div className="flex items-center gap-2">
-          <CompactLanguageSwitcher
-            selectedLang={lang}
-            onLanguageChange={onLanguageChange}
-          />
           <button
             type="button"
             onClick={() => onNavTab?.("me")}

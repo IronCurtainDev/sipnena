@@ -3,12 +3,10 @@ import type {
   CourseStoreState,
   CourseVisibility,
   Grade,
-  Localized,
   Medium,
   PublishStatus,
   Unit,
 } from "./course-types";
-import { makeLocalized } from "./course-types";
 import { updateCourseStore } from "./courses-store-core";
 import { requireActiveTeacher } from "./courses-teacher-mutations";
 
@@ -17,13 +15,13 @@ export interface CreateCourseInput {
   subject: string;
   medium: Medium;
   term: 1 | 2 | 3;
-  title: Localized;
-  description: Localized;
+  title: string;
+  description: string;
   isFree: boolean;
   priceLkr: number | null;
   teacherId?: string;
   teacherName?: string;
-  initialUnitTitles?: Localized[];
+  initialUnitTitles?: string[];
   syllabusRef?: string;
   coverImageUrl?: string;
   visibility?: CourseVisibility;
@@ -119,11 +117,7 @@ export function duplicateCourse(
       id: newCourseId,
       medium: targetMedium ?? source.medium,
       status: "draft",
-      title: {
-        en: `${source.title.en ?? ""} (Copy)`,
-        si: `${source.title.si ?? ""} (පිටපත)`,
-        ta: `${source.title.ta ?? ""} (நகல்)`,
-      },
+      title: `${source.title} (Copy)`,
       createdAt: now,
       updatedAt: now,
     };
@@ -159,18 +153,15 @@ export function duplicateCourse(
   return created ? newCourseId : null;
 }
 
-export function addUnitToCourse(courseId: string, title?: Localized): string {
+export function addUnitToCourse(courseId: string, title?: string): string {
   const unitId = `ts-${Date.now()}`;
   updateCourseStore((prev) => {
     const existing = prev.units.filter((u) => u.courseId === courseId);
     const nextOrder = existing.length;
-    const fallbackTitle = makeLocalized(`Unit ${nextOrder + 1}`);
-    fallbackTitle.si = `${nextOrder + 1} වන ඒකකය`;
-    fallbackTitle.ta = `அலகு ${nextOrder + 1}`;
     const unit: Unit = {
       id: unitId,
       courseId,
-      title: title ?? fallbackTitle,
+      title: title ?? `Unit ${nextOrder + 1}`,
       order: nextOrder,
       status: "draft",
     };
@@ -215,11 +206,7 @@ export function duplicateUnit(unitId: string): string | null {
       id: newUnitId,
       order: siblingCount,
       status: "draft",
-      title: {
-        en: `${src.title.en ?? ""} (Copy)`,
-        si: `${src.title.si ?? ""} (පිටපත)`,
-        ta: `${src.title.ta ?? ""} (நகல்)`,
-      },
+      title: `${src.title} (Copy)`,
     };
     const copiedLessons = prev.lessons
       .filter((l) => l.unitId === unitId)

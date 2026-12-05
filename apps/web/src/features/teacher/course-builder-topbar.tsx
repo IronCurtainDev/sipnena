@@ -1,13 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, CalendarClock, Eye, Users } from "lucide-react";
 import type { PublishStatus } from "@/data/courses";
-import type { AppLanguage } from "@/lib/language";
 import { BUILDER_EXTRA_COPY } from "./course-builder-strings";
 import type { TeacherCourseCopy } from "./course-strings";
 import type { SaveIndicator } from "./use-course-builder";
 
 interface CourseBuilderTopbarProps {
-  lang: AppLanguage;
   copy: TeacherCourseCopy;
   courseId: string;
   title: string;
@@ -26,7 +24,6 @@ interface CourseBuilderTopbarProps {
 }
 
 export function CourseBuilderTopbar({
-  lang,
   copy,
   courseId,
   title,
@@ -38,7 +35,7 @@ export function CourseBuilderTopbar({
   onStatusChange,
   onOpenAssign,
 }: CourseBuilderTopbarProps) {
-  const extra = BUILDER_EXTRA_COPY[lang];
+  const extra = BUILDER_EXTRA_COPY;
   const saveLabel =
     saveState === "saving"
       ? extra.savingNow

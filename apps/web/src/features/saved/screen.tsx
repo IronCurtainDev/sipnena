@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Bookmark, BookOpen, FileCheck2, FileText, Trash2 } from "lucide-react";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
-import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { formatSubject } from "@/lib/i18n-common";
 import { usePrototypeState } from "@/lib/prototype-state";
@@ -12,10 +11,9 @@ import {
 } from "./strings";
 
 export function SavedBookmarksScreen() {
-  const [lang, setLang] = useSipNenaLanguage();
   const { state, toggleBookmark } = usePrototypeState();
   const { toast, showToast } = useToastMessage();
-  const copy = SAVED_COPY[lang];
+  const copy = SAVED_COPY;
 
   const savedItems = BOOKMARKABLE_CATALOG.filter((item) =>
     state.bookmarkedIds.includes(item.id),
@@ -32,8 +30,6 @@ export function SavedBookmarksScreen() {
 
   return (
     <SipNenaPortalShell
-      lang={lang}
-      onLanguageChange={setLang}
       title={copy.pageTitle}
       roleOverride="student"
       toastMessage={toast}
@@ -80,7 +76,7 @@ export function SavedBookmarksScreen() {
               className="rounded-3xl border border-[var(--sn-border)] bg-white p-5 shadow-xs"
             >
               <h3 className="text-sm font-extrabold uppercase tracking-wider text-[var(--sn-primary)]">
-                {formatSubject(lang, subject)} ({items.length})
+                {formatSubject("en", subject)} ({items.length})
               </h3>
               <div className="mt-3 space-y-2.5">
                 {items.map((item) => {
@@ -90,7 +86,7 @@ export function SavedBookmarksScreen() {
                       : item.kindKey === "note"
                         ? FileText
                         : BookOpen;
-                  const title = item.localizedTitle[lang];
+                  const title = item.title;
                   return (
                     <div
                       key={item.id}
@@ -102,7 +98,7 @@ export function SavedBookmarksScreen() {
                         </span>
                         <div className="min-w-0">
                           <span className="text-xs font-bold uppercase text-[var(--sn-text-muted)]">
-                            {item.localizedType[lang]}
+                            {item.type}
                           </span>
                           <p className="truncate text-xs font-extrabold text-[var(--sn-text-main)] sm:text-sm">
                             {title}

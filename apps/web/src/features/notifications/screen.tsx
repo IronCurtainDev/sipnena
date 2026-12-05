@@ -7,30 +7,25 @@ import {
   MessageSquareReply,
   Radio,
 } from "lucide-react";
-import {
-  resolveActiveStudentId,
-  useCoursesStore,
-} from "@/data/courses";
+import { resolveActiveStudentId, useCoursesStore } from "@/data/courses";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
-import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { usePrototypeState } from "@/lib/prototype-state";
 import { announcementsAsNotifications } from "./announcements-as-notifs";
 import { NOTIF_COPY, NOTIFICATIONS, type NotifCategory } from "./strings";
 
 export function NotificationsScreen() {
-  const [lang, setLang] = useSipNenaLanguage();
   const { state, update } = usePrototypeState();
   const { store } = useCoursesStore();
   const { toast, showToast } = useToastMessage();
-  const copy = NOTIF_COPY[lang];
+  const copy = NOTIF_COPY;
   const [category, setCategory] = useState<NotifCategory>("all");
   const studentId = resolveActiveStudentId(store.activeStudentId);
 
   const feed = useMemo(() => {
-    const fromStore = announcementsAsNotifications(store, studentId, lang);
+    const fromStore = announcementsAsNotifications(store, studentId);
     return [...fromStore, ...NOTIFICATIONS];
-  }, [lang, store, studentId]);
+  }, [store, studentId]);
 
   const filtered = feed.filter((n) =>
     category === "all" ? true : n.category === category,
@@ -45,12 +40,7 @@ export function NotificationsScreen() {
   };
 
   return (
-    <SipNenaPortalShell
-      lang={lang}
-      onLanguageChange={setLang}
-      title={copy.pageTitle}
-      toastMessage={toast}
-    >
+    <SipNenaPortalShell title={copy.pageTitle} toastMessage={toast}>
       <section className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-[var(--sn-border)] bg-white p-5 shadow-xs">
         <div className="flex flex-wrap gap-1.5">
           {(
@@ -89,11 +79,7 @@ export function NotificationsScreen() {
       <div className="space-y-3">
         {filtered.length === 0 ? (
           <p className="rounded-2xl border border-dashed border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 text-sm text-[var(--sn-text-secondary)]">
-            {lang === "si"
-              ? "තවම දැනුම්දීම් නැත."
-              : lang === "ta"
-                ? "இன்னும் அறிவிப்புகள் இல்லை."
-                : "No notifications yet."}
+            {"No notifications yet."}
           </p>
         ) : (
           filtered.map((n) => {
@@ -129,17 +115,17 @@ export function NotificationsScreen() {
                   <div>
                     <div className="flex items-center gap-2">
                       <h3 className="text-sm font-extrabold text-[var(--sn-text-main)]">
-                        {n.localizedTitle[lang]}
+                        {n.title}
                       </h3>
                       {!isRead && (
                         <span className="h-2 w-2 rounded-full bg-rose-600" />
                       )}
                     </div>
                     <p className="mt-0.5 text-xs text-[var(--sn-text-secondary)]">
-                      {n.localizedBody[lang]}
+                      {n.body}
                     </p>
                     <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-[var(--sn-text-muted)]">
-                      <Bell className="h-3 w-3" /> {n.localizedTime[lang]}
+                      <Bell className="h-3 w-3" /> {n.time}
                     </p>
                   </div>
                 </div>

@@ -1,7 +1,5 @@
 import { ArrowLeft, User } from "lucide-react";
-import { CompactLanguageSwitcher } from "@/components/app/compact-language-switcher";
 import { DesktopSidebar } from "@/features/home/nav-sidebar";
-import type { AppLanguage } from "@/lib/language";
 import { OverviewView } from "./overview-view";
 import { QuizCardView } from "./quiz-card-view";
 import type { QuizStrings } from "./strings";
@@ -9,8 +7,6 @@ import type { QuizQuestion } from "./types";
 
 interface DesktopQuizViewProps {
   t: QuizStrings;
-  lang: AppLanguage;
-  onLanguageChange: (lang: AppLanguage) => void;
   activeNav: string;
   onNavTab: (tab: string) => void;
   isStarted: boolean;
@@ -27,8 +23,6 @@ interface DesktopQuizViewProps {
 
 export function DesktopQuizView({
   t,
-  lang,
-  onLanguageChange,
   activeNav,
   onNavTab,
   isStarted,
@@ -44,11 +38,7 @@ export function DesktopQuizView({
 }: DesktopQuizViewProps) {
   return (
     <div className="hidden lg:flex min-h-svh flex-row bg-slate-50">
-      <DesktopSidebar
-        activeTab={activeNav}
-        onTabChange={onNavTab}
-        lang={lang}
-      />
+      <DesktopSidebar activeTab={activeNav} onTabChange={onNavTab} />
 
       <div className="flex min-w-0 flex-1 flex-col pb-16">
         {/* Top Header Bar */}
@@ -58,10 +48,6 @@ export function DesktopQuizView({
           </div>
 
           <div className="flex items-center gap-3">
-            <CompactLanguageSwitcher
-              selectedLang={lang}
-              onLanguageChange={onLanguageChange}
-            />
             <button
               type="button"
               onClick={() => onNavTab("me")}

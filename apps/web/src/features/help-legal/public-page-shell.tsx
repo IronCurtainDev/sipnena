@@ -1,49 +1,23 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { GraduationCap } from "lucide-react";
-import { CompactLanguageSwitcher } from "@/components/app/compact-language-switcher";
-import type { AppLanguage } from "@/lib/language";
 import { HELP_COPY } from "./strings";
 
-const PUBLIC_COPY: Record<
-  AppLanguage,
-  { brand: string; home: string; help: string; skip: string }
-> = {
-  en: {
-    brand: "SipNena",
-    home: "Home",
-    help: "Help & FAQ",
-    skip: "Skip to content",
-  },
-  si: {
-    brand: "සිප්නැණ",
-    home: "මුල් පිටුව",
-    help: "උදව් සහ FAQ",
-    skip: "ප්‍රධාන අන්තර්ගතයට යන්න",
-  },
-  ta: {
-    brand: "சிப்நென",
-    home: "முகப்பு",
-    help: "உதவி & FAQ",
-    skip: "முதன்மை உள்ளடக்கத்திற்குச் செல்",
-  },
-};
+const PUBLIC_COPY = {
+  brand: "SipNena",
+  home: "Home",
+  help: "Help & FAQ",
+  skip: "Skip to content",
+} as const;
 
 interface PublicPageShellProps {
-  lang: AppLanguage;
-  onLanguageChange: (lang: AppLanguage) => void;
   toast?: string | null;
   children: ReactNode;
 }
 
-export function PublicPageShell({
-  lang,
-  onLanguageChange,
-  toast,
-  children,
-}: PublicPageShellProps) {
-  const copy = HELP_COPY[lang];
-  const pub = PUBLIC_COPY[lang];
+export function PublicPageShell({ toast, children }: PublicPageShellProps) {
+  const copy = HELP_COPY;
+  const pub = PUBLIC_COPY;
 
   return (
     <div className="sipnena-onboarding flex min-h-svh flex-col bg-[var(--sn-cream)] text-[var(--sn-text-main)] antialiased">
@@ -71,12 +45,6 @@ export function PublicPageShell({
           </Link>
 
           <div className="flex shrink-0 items-center gap-2">
-            <CompactLanguageSwitcher
-              selectedLang={lang}
-              onLanguageChange={onLanguageChange}
-              size="sm"
-              showLabel={false}
-            />
             <Link
               to="/"
               className="rounded-xl border border-[var(--sn-border)] bg-white px-3 py-2 text-xs font-bold text-[var(--sn-text-main)]"

@@ -1,23 +1,21 @@
-import { pickLocalized, type Localized } from "@/data/courses";
-import type { AppLanguage } from "@/lib/language";
+import { pickLocalized } from "@/data/courses";
 import type { CourseContentCopy } from "./course-content-strings";
 
 interface SimpleCourse {
   id: string;
-  title: string | Localized;
+  title: string;
 }
 
 interface SimpleSection {
   id: string;
-  title: string | Localized;
+  title: string;
 }
 
-function readTitle(title: string | Localized, lang: AppLanguage): string {
-  return typeof title === "string" ? title : pickLocalized(title, lang);
+function readTitle(title: string): string {
+  return pickLocalized(title);
 }
 
 interface QuizPlacementFieldsProps {
-  lang?: AppLanguage;
   content: CourseContentCopy;
   courses: SimpleCourse[];
   courseSections: SimpleSection[];
@@ -29,7 +27,6 @@ interface QuizPlacementFieldsProps {
 }
 
 export function QuizPlacementFields({
-  lang = "en",
   content,
   courses,
   courseSections,
@@ -55,7 +52,7 @@ export function QuizPlacementFields({
             <option value="">{content.chooseCourse}</option>
             {courses.map((course) => (
               <option key={course.id} value={course.id}>
-                {readTitle(course.title, lang)}
+                {readTitle(course.title)}
               </option>
             ))}
           </select>
@@ -78,7 +75,7 @@ export function QuizPlacementFields({
             <option value="">{content.chooseSection}</option>
             {courseSections.map((section) => (
               <option key={section.id} value={section.id}>
-                {readTitle(section.title, lang)}
+                {readTitle(section.title)}
               </option>
             ))}
           </select>

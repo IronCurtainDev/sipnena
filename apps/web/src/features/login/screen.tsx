@@ -1,39 +1,12 @@
-import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { SipNenaOnboardingShell } from "@/components/layout/sipnena-auth-shell";
-import {
-  getSavedLanguage,
-  saveLanguage,
-  type AppLanguage,
-} from "@/lib/language";
 import { LoginHighlightCard } from "./highlight-card";
 import { LoginForm } from "./login-form";
 import { LOGIN_STRINGS } from "./strings";
 
 export function SipNenaLoginScreen() {
   const navigate = useNavigate();
-  const [selectedLang, setSelectedLang] =
-    useState<AppLanguage>(getSavedLanguage);
-
-  useEffect(() => {
-    const handleSync = (e: Event) => {
-      const customEvent = e as CustomEvent<AppLanguage>;
-      if (customEvent.detail) {
-        setSelectedLang(customEvent.detail);
-      }
-    };
-    window.addEventListener("sipnena_language_change", handleSync);
-    return () => {
-      window.removeEventListener("sipnena_language_change", handleSync);
-    };
-  }, []);
-
-  const t = LOGIN_STRINGS[selectedLang] || LOGIN_STRINGS.en;
-
-  const handleLanguageChange = (code: AppLanguage) => {
-    setSelectedLang(code);
-    saveLanguage(code);
-  };
+  const t = LOGIN_STRINGS;
 
   const handleBack = () => {
     void navigate({ to: "/login" });
@@ -41,9 +14,6 @@ export function SipNenaLoginScreen() {
 
   return (
     <SipNenaOnboardingShell
-      selectedLang={selectedLang}
-      onLanguageChange={handleLanguageChange}
-      langSwitcherAria={t.langSwitcherAria}
       brandSubtitle={t.brandSubtitle}
       topBadge={t.topBadge}
       footer={t.pageBottomFooter}
@@ -54,7 +24,6 @@ export function SipNenaLoginScreen() {
         <LoginHighlightCard t={t} />
         <LoginForm
           t={t}
-          selectedLang={selectedLang}
           onCreateAccountClick={() => void navigate({ to: "/create-account" })}
         />
       </div>

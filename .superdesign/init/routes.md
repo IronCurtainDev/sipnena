@@ -6,7 +6,7 @@ Router: `apps/web/src/router.tsx` (TanStack Router, lazyRouteComponent).
 
 | Path                 | Component                                                                     |
 | -------------------- | ----------------------------------------------------------------------------- |
-| `/welcome-language`  | `apps/web/src/routes/welcome-language.tsx` → `SipNenaLanguageSetupScreen`     |
+| `/create-account`    | English-only entry (former `/welcome-language` removed)                       |
 | `/create-account`    | `apps/web/src/routes/create-account.tsx` → `CreateAccountScreen`              |
 | `/login`             | `apps/web/src/routes/login.tsx` → `SipNenaLoginScreen`                        |
 | `/preparing-courses` | `apps/web/src/routes/preparing-courses.tsx` → `PreparingCoursesLoadingScreen` |
@@ -19,4 +19,4 @@ Router: `apps/web/src/router.tsx` (TanStack Router, lazyRouteComponent).
 
 `/account`, `/files`, `/admin`, `/organizations`, …
 
-Home `/` currently redirects signed-out users (to be `/welcome-language`).
+Home `/` currently redirects signed-out users toward `/create-account` / landing CTAs.

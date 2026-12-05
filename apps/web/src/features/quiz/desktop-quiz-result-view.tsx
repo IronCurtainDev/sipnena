@@ -7,9 +7,7 @@ import {
   RotateCcw,
   User,
 } from "lucide-react";
-import { CompactLanguageSwitcher } from "@/components/app/compact-language-switcher";
 import { DesktopSidebar } from "@/features/home/nav-sidebar";
-import type { AppLanguage } from "@/lib/language";
 import { QuestionBreakdown } from "./question-breakdown";
 import { ResultSidebarWidgets } from "./result-sidebar-widgets";
 import type { QuizResultStrings } from "./result-strings.types";
@@ -18,8 +16,6 @@ import { ScoreMeter } from "./score-meter";
 
 interface DesktopQuizResultViewProps {
   t: QuizResultStrings;
-  lang: AppLanguage;
-  onLanguageChange: (lang: AppLanguage) => void;
   activeNav: string;
   onNavTab: (tab: string) => void;
   result: QuizResultSummary;
@@ -32,8 +28,6 @@ interface DesktopQuizResultViewProps {
 
 export function DesktopQuizResultView({
   t,
-  lang,
-  onLanguageChange,
   activeNav,
   onNavTab,
   result,
@@ -47,11 +41,7 @@ export function DesktopQuizResultView({
 
   return (
     <div className="hidden min-h-svh flex-row bg-slate-50 lg:flex">
-      <DesktopSidebar
-        activeTab={activeNav}
-        onTabChange={onNavTab}
-        lang={lang}
-      />
+      <DesktopSidebar activeTab={activeNav} onTabChange={onNavTab} />
 
       <div className="flex min-w-0 flex-1 flex-col pb-20">
         <header className="flex h-16 shrink-0 items-center justify-between border-b border-slate-200 bg-white px-8">
@@ -60,10 +50,6 @@ export function DesktopQuizResultView({
           </div>
 
           <div className="flex items-center gap-3">
-            <CompactLanguageSwitcher
-              selectedLang={lang}
-              onLanguageChange={onLanguageChange}
-            />
             <button
               type="button"
               onClick={() => onNavTab("me")}

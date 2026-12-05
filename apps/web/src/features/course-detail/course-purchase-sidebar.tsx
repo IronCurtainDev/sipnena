@@ -8,14 +8,12 @@ import {
   Play,
 } from "lucide-react";
 import type { CourseAccessRequestStatus } from "@/data/courses";
-import type { AppLanguage } from "@/lib/language";
 import type { CourseDetailData } from "./mock-data";
 import type { CourseDetailStrings } from "./strings.types";
 import type { CourseResume } from "./use-course-resume";
 
 interface CoursePurchaseSidebarProps {
   course: CourseDetailData;
-  lang: AppLanguage;
   t: CourseDetailStrings;
   hasAccess: boolean;
   studentSignedIn: boolean;
@@ -36,7 +34,6 @@ function resumeProgressText(resume: CourseResume, t: CourseDetailStrings) {
 
 export function CoursePurchaseSidebar({
   course,
-  lang,
   t,
   hasAccess,
   studentSignedIn,
@@ -201,13 +198,7 @@ export function CoursePurchaseSidebar({
                 className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] px-3 text-xs font-bold text-[var(--sn-primary)] hover:bg-[var(--sn-sage)]"
               >
                 <FileText className="h-3.5 w-3.5" />
-                <span>
-                  {lang === "si"
-                    ? "පාඨමාලා ටියුට්"
-                    : lang === "ta"
-                      ? "பாடக் குறிப்புகள்"
-                      : "Course Tutes"}
-                </span>
+                <span>{"Course Tutes"}</span>
               </Link>
               <Link
                 to="/courses/$courseId/qa"
@@ -215,13 +206,7 @@ export function CoursePurchaseSidebar({
                 className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] px-3 text-xs font-bold text-[var(--sn-primary)] hover:bg-[var(--sn-sage)]"
               >
                 <MessageCircleQuestion className="h-3.5 w-3.5" />
-                <span>
-                  {lang === "si"
-                    ? "පාඨමාලා Q&A"
-                    : lang === "ta"
-                      ? "பாடக் கேள்விகள்"
-                      : "Course Q&A"}
-                </span>
+                <span>{"Course Q&A"}</span>
               </Link>
             </div>
           </div>

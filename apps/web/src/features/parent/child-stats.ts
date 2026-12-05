@@ -9,8 +9,6 @@ import {
   type GuardianRelationship,
   type ParentGuardianLink,
 } from "@/data/parent-guardian-links";
-import type { AppLanguage } from "@/lib/language";
-
 export interface ParentChildStats {
   enrolledCourses: number;
   lessonsCompleted: number;
@@ -55,9 +53,8 @@ export function resolveGuardianChildren(
 export function resolveLessonTitle(
   store: CourseStoreState,
   lessonId: string,
-  lang: AppLanguage,
 ): string {
   const lesson = store.lessons.find((l) => l.id === lessonId);
   if (!lesson) return lessonId;
-  return pickLocalized(lesson.title, lang) || lessonId;
+  return pickLocalized(lesson.title) || lessonId;
 }

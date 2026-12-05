@@ -1,8 +1,7 @@
 import {
-  makeLocalized,
+  pickLocalized,
   type Class,
   type Grade,
-  type Localized,
   type Medium,
   type Progress,
   type PublishStatus,
@@ -15,24 +14,11 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value && typeof value === "object" && !Array.isArray(value));
 }
 
-export function ensureLocalized(value: unknown, fallback = ""): Localized {
-  if (typeof value === "string") return makeLocalized(value || fallback);
-  if (!isRecord(value)) return makeLocalized(fallback);
-  const hasEn = typeof value.en === "string";
-  const hasSi = typeof value.si === "string";
-  const hasTa = typeof value.ta === "string";
-  if (!hasEn && !hasSi && !hasTa) return makeLocalized(fallback);
-  const en = hasEn ? (value.en as string) : "";
-  const si = hasSi ? (value.si as string) : "";
-  const ta = hasTa ? (value.ta as string) : "";
-  // Keep explicit empty strings (teacher cleared the title). Only fill
-  // missing locale keys from siblings / fallback — never resurrect cleared text.
-  const best = si || en || ta || fallback;
-  return {
-    si: hasSi ? si : best,
-    ta: hasTa ? ta : best,
-    en: hasEn ? en : best,
-  };
+/** Normalize plain string or legacy { en, si, ta } maps from localStorage. */
+export function ensureLocalized(value: unknown, fallback = ""): string {
+  if (typeof value === "string") return value || fallback;
+  if (!isRecord(value)) return fallback;
+  return pickLocalized(value, "en", fallback);
 }
 
 export function toGrade(value: unknown): Grade {

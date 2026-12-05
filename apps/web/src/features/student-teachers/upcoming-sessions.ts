@@ -1,7 +1,4 @@
-import type {
-  TeacherLiveDay,
-  TeacherLiveSession,
-} from "@/lib/prototype-state";
+import type { TeacherLiveDay, TeacherLiveSession } from "@/lib/prototype-state";
 
 const DAY_ORDER: TeacherLiveDay[] = [
   "Mon",

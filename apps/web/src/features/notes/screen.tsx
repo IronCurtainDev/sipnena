@@ -15,7 +15,6 @@ import {
   useCoursesStore,
 } from "@/data/courses";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
-import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { formatGrade, formatSubject } from "@/lib/i18n-common";
 import { usePrototypeState } from "@/lib/prototype-state";
@@ -37,10 +36,9 @@ export function NotesAndMaterialsScreen({
 }) {
   const { courseId } = useParams({ strict: false });
   const { store } = useCoursesStore();
-  const [lang, setLang] = useSipNenaLanguage();
   const { state, toggleBookmark, toggleDownload } = usePrototypeState();
   const { toast, showToast } = useToastMessage();
-  const copy = NOTES_COPY[lang];
+  const copy = NOTES_COPY;
   const studentId = resolveActiveStudentId(store.activeStudentId);
   const courseAccessDenied =
     courseScoped &&
@@ -65,7 +63,7 @@ export function NotesAndMaterialsScreen({
 
   const handleToggleDownload = (item: StudyMaterialItem) => {
     const exists = state.downloadedIds.includes(item.id);
-    const title = item.localizedTitle[lang];
+    const title = item.title;
     toggleDownload(item.id);
     showToast(
       exists
@@ -83,8 +81,6 @@ export function NotesAndMaterialsScreen({
   if (courseAccessDenied) {
     return (
       <SipNenaPortalShell
-        lang={lang}
-        onLanguageChange={setLang}
         title={copy.courseMaterialsTitle}
         roleOverride="student"
       >
@@ -109,8 +105,6 @@ export function NotesAndMaterialsScreen({
 
   return (
     <SipNenaPortalShell
-      lang={lang}
-      onLanguageChange={setLang}
       title={courseScoped ? copy.courseMaterialsTitle : copy.pageTitle}
       roleOverride="student"
       toastMessage={toast}
@@ -162,7 +156,7 @@ export function NotesAndMaterialsScreen({
           >
             {SUBJECT_FILTER_KEYS.map((sub) => (
               <option key={sub} value={sub}>
-                {formatSubject(lang, sub)}
+                {formatSubject("en", sub)}
               </option>
             ))}
           </select>
@@ -180,7 +174,7 @@ export function NotesAndMaterialsScreen({
                   : "border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] text-[var(--sn-text-secondary)] hover:bg-[var(--sn-sage)]"
               }`}
             >
-              {CATEGORY_LABELS[cat][lang]}
+              {CATEGORY_LABELS[cat]}
             </button>
           ))}
         </div>
@@ -190,7 +184,7 @@ export function NotesAndMaterialsScreen({
         {materials.map((item) => {
           const downloaded = state.downloadedIds.includes(item.id);
           const bookmarked = state.bookmarkedIds.includes(item.id);
-          const title = item.localizedTitle[lang];
+          const title = item.title;
 
           return (
             <article
@@ -201,11 +195,11 @@ export function NotesAndMaterialsScreen({
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex flex-wrap gap-1.5">
                     <span className="rounded-full bg-[var(--sn-olive)] px-2.5 py-0.5 text-xs font-bold text-[var(--sn-primary)]">
-                      {CATEGORY_LABELS[item.category][lang]}
+                      {CATEGORY_LABELS[item.category]}
                     </span>
                     <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-700">
-                      {formatGrade(lang, item.grade)} •{" "}
-                      {formatSubject(lang, item.subject)}
+                      {formatGrade("en", item.grade)} •{" "}
+                      {formatSubject("en", item.subject)}
                     </span>
                   </div>
                   <button
@@ -233,13 +227,13 @@ export function NotesAndMaterialsScreen({
                       {title}
                     </h3>
                     <p className="mt-0.5 text-xs text-[var(--sn-text-muted)]">
-                      {item.localizedMedium[lang]} • {item.pages}{" "}
-                      {copy.pagesWord} • {item.sizeLabel}
+                      {item.mediumLabel} • {item.pages} {copy.pagesWord} •{" "}
+                      {item.sizeLabel}
                     </p>
                   </div>
                 </div>
                 <p className="mt-2.5 text-xs leading-relaxed text-[var(--sn-text-secondary)]">
-                  {item.localizedSummary[lang]}
+                  {item.summary}
                 </p>
               </div>
 
@@ -280,7 +274,6 @@ export function NotesAndMaterialsScreen({
       </div>
 
       <MaterialPreviewModal
-        lang={lang}
         item={previewItem}
         isDownloaded={
           previewItem ? state.downloadedIds.includes(previewItem.id) : false

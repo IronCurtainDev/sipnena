@@ -1,14 +1,13 @@
 import { useState, type FormEvent } from "react";
 import { Library } from "lucide-react";
 import {
-  makeLocalized,
+  pickLocalized,
   saveQuizRecord,
   useCoursesStore,
   type Grade,
   type Question,
   type Quiz,
 } from "@/data/courses";
-import type { AppLanguage } from "@/lib/language";
 import type { CourseContentCopy } from "./course-content-strings";
 import {
   QuizBankAttachPanel,
@@ -19,7 +18,6 @@ import { QuizQuestionEditor } from "./quiz-question-editor";
 import type { TeacherCopy } from "./strings";
 
 interface QuizEditPanelProps {
-  lang?: AppLanguage;
   copy: TeacherCopy;
   content: CourseContentCopy;
   quiz: Quiz;
@@ -28,7 +26,6 @@ interface QuizEditPanelProps {
 }
 
 export function QuizEditPanel({
-  lang = "en",
   content,
   quiz,
   onSave,
@@ -36,7 +33,6 @@ export function QuizEditPanel({
 }: QuizEditPanelProps) {
   const { store } = useCoursesStore();
   const initialMap = new Map(store.questions.map((q) => [q.id, q]));
-  const [editLang, setEditLang] = useState<AppLanguage>(lang);
   const [draftQuiz, setDraftQuiz] = useState<Quiz>(quiz);
   const [questions, setQuestions] = useState<Question[]>(() =>
     quiz.questionIds
@@ -54,15 +50,10 @@ export function QuizEditPanel({
   const addNewQuestion = () => {
     const q: Question = {
       id: `q-${Date.now()}`,
-      prompt: makeLocalized(""),
-      options: [
-        makeLocalized(""),
-        makeLocalized(""),
-        makeLocalized(""),
-        makeLocalized(""),
-      ],
+      prompt: "",
+      options: ["", "", "", ""],
       correctIndex: 0,
-      explanation: makeLocalized(""),
+      explanation: "",
       subject: draftQuiz.subject ?? "Science",
       grade: (draftQuiz.grade as Grade) ?? 8,
       source: "teacher",
@@ -80,9 +71,9 @@ export function QuizEditPanel({
     next.splice(idx + 1, 0, {
       ...src,
       id: `q-${Date.now()}`,
-      prompt: { ...src.prompt },
-      options: src.options.map((o) => ({ ...o })),
-      explanation: { ...src.explanation },
+      prompt: pickLocalized(src.prompt),
+      options: [...src.options],
+      explanation: pickLocalized(src.explanation),
     });
     setQuestions(next);
     setActiveIdx(idx + 1);
@@ -144,9 +135,9 @@ export function QuizEditPanel({
     }
     const invalid = questions.some(
       (q) =>
-        !(q.prompt.en || q.prompt.si || q.prompt.ta)?.trim() ||
-        !(q.options[0]?.en || q.options[0]?.si || q.options[0]?.ta)?.trim() ||
-        !(q.options[1]?.en || q.options[1]?.si || q.options[1]?.ta)?.trim(),
+        !pickLocalized(q.prompt).trim() ||
+        !pickLocalized(q.options[0]).trim() ||
+        !pickLocalized(q.options[1]).trim(),
     );
     if (invalid) {
       setValidationError(
@@ -168,30 +159,13 @@ export function QuizEditPanel({
       className="space-y-4 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5"
       data-testid="teacher-quiz-edit"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--sn-border)] pb-3">
+      <div className="border-b border-[var(--sn-border)] pb-3">
         <h3 className="text-lg font-bold text-[var(--sn-text-main)]">
           {content.editQuestions} ({questions.length})
         </h3>
-        <div className="flex rounded-xl border border-[var(--sn-border)] p-0.5">
-          {(["si", "ta", "en"] as const).map((code) => (
-            <button
-              key={code}
-              type="button"
-              onClick={() => setEditLang(code)}
-              className={`min-h-10 rounded-lg px-2.5 text-xs font-bold uppercase ${
-                editLang === code
-                  ? "bg-[var(--sn-primary)] text-white"
-                  : "text-[var(--sn-text-muted)]"
-              }`}
-            >
-              {code}
-            </button>
-          ))}
-        </div>
       </div>
 
       <QuizSettingsFields
-        editLang={editLang}
         draftQuiz={draftQuiz}
         maxPassMark={questions.length}
         onChange={setDraftQuiz}
@@ -211,7 +185,6 @@ export function QuizEditPanel({
         </button>
         {bankOpen ? (
           <QuizBankAttachPanel
-            editLang={editLang}
             bankQuestions={store.questions}
             attachedIds={attachedIds}
             onAttach={(q) => {
@@ -224,7 +197,6 @@ export function QuizEditPanel({
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         <QuizQuestionRail
-          editLang={editLang}
           questions={questions}
           activeIdx={activeIdx}
           onSelect={setActiveIdx}
@@ -237,7 +209,6 @@ export function QuizEditPanel({
         <div className="lg:col-span-8">
           {activeQuestion ? (
             <QuizQuestionEditor
-              editLang={editLang}
               question={activeQuestion}
               onChange={(updated) =>
                 setQuestions((prev) =>

@@ -1,10 +1,8 @@
 import { ChevronDown, Eye } from "lucide-react";
-import type { AppLanguage } from "@/lib/language";
 import type { PartTwoQuestionItem } from "./mock-data";
 import { PAST_PAPERS_COPY } from "./strings";
 
 interface PartTwoSectionProps {
-  lang: AppLanguage;
   questions: PartTwoQuestionItem[];
   openSchemes: Record<string, boolean>;
   showAllSchemes: boolean;
@@ -13,14 +11,13 @@ interface PartTwoSectionProps {
 }
 
 export function PartTwoSection({
-  lang,
   questions,
   openSchemes,
   showAllSchemes,
   onToggleOne,
   onToggleAll,
 }: PartTwoSectionProps) {
-  const copy = PAST_PAPERS_COPY[lang];
+  const copy = PAST_PAPERS_COPY;
 
   return (
     <section className="rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 shadow-xs">
@@ -53,14 +50,14 @@ export function PartTwoSection({
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="rounded-full bg-[var(--sn-surface-muted)] px-2.5 py-0.5 text-xs font-bold text-[var(--sn-primary)]">
-                  {q.numberLabel[lang]} • {q.marks} {copy.marksWord}
+                  {q.numberLabel} • {q.marks} {copy.marksWord}
                 </span>
                 <h3 className="text-sm font-extrabold text-[var(--sn-text-main)]">
-                  {q.title[lang]}
+                  {q.title}
                 </h3>
               </div>
               <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-[var(--sn-text-secondary)]">
-                {q.prompt[lang]}
+                {q.prompt}
               </p>
 
               <button
@@ -83,7 +80,7 @@ export function PartTwoSection({
                     {copy.schemePointsTitle}
                   </p>
                   <ul className="mt-2 list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-emerald-950">
-                    {q.markingScheme[lang].map((point) => (
+                    {q.markingScheme.map((point) => (
                       <li key={point}>{point}</li>
                     ))}
                   </ul>

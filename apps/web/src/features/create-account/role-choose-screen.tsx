@@ -1,12 +1,6 @@
-import { useEffect, useState } from "react";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { GraduationCap, Users } from "lucide-react";
 import { SipNenaOnboardingShell } from "@/components/layout/sipnena-auth-shell";
-import {
-  getSavedLanguage,
-  saveLanguage,
-  type AppLanguage,
-} from "@/lib/language";
 import { RoleChoiceCard } from "./role-choice-card";
 import {
   ROLE_CHOOSE_STRINGS,
@@ -20,20 +14,8 @@ interface Props {
 export function CreateAccountRoleChooseScreen({ mode = "register" }: Props) {
   const navigate = useNavigate();
   const search = useSearch({ strict: false }) as { redirect?: string };
-  const [selectedLang, setSelectedLang] =
-    useState<AppLanguage>(getSavedLanguage);
 
-  useEffect(() => {
-    const handleSync = (e: Event) => {
-      const customEvent = e as CustomEvent<AppLanguage>;
-      if (customEvent.detail) setSelectedLang(customEvent.detail);
-    };
-    window.addEventListener("sipnena_language_change", handleSync);
-    return () =>
-      window.removeEventListener("sipnena_language_change", handleSync);
-  }, []);
-
-  const t = ROLE_CHOOSE_STRINGS[selectedLang] || ROLE_CHOOSE_STRINGS.en;
+  const t = ROLE_CHOOSE_STRINGS;
   const isLogin = mode === "login";
   const studentSignInSearch = search.redirect
     ? { redirect: search.redirect }
@@ -41,18 +23,12 @@ export function CreateAccountRoleChooseScreen({ mode = "register" }: Props) {
 
   return (
     <SipNenaOnboardingShell
-      selectedLang={selectedLang}
-      onLanguageChange={(code) => {
-        setSelectedLang(code);
-        saveLanguage(code);
-      }}
-      langSwitcherAria={t.langSwitcherAria}
       brandSubtitle={t.brandSubtitle}
       topBadge={isLogin ? t.loginTopBadge : t.topBadge}
       footer={t.footer}
       onBack={() => {
         if (window.history.length > 1) window.history.back();
-        else void navigate({ to: "/welcome-language" });
+        else void navigate({ to: "/create-account" });
       }}
       backAria={t.backBtn}
     >

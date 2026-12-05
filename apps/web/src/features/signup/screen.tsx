@@ -2,14 +2,12 @@ import { useNavigate } from "@tanstack/react-router";
 import { BookOpen, Check, ShieldCheck, Smartphone } from "lucide-react";
 import { AnimatedStudentsScene } from "@/components/app/animated-students-scene";
 import { SipNenaOnboardingShell } from "@/components/layout/sipnena-auth-shell";
-import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { SipNenaSignupForm } from "./signup-form";
 import { SIGNUP_STRINGS } from "./strings";
 
 export function SipNenaSignupScreen() {
   const navigate = useNavigate();
-  const [lang, setLang] = useSipNenaLanguage();
-  const t = SIGNUP_STRINGS[lang];
+  const t = SIGNUP_STRINGS;
 
   const handleBack = () => {
     if (window.history.length > 1) {
@@ -39,9 +37,6 @@ export function SipNenaSignupScreen() {
 
   return (
     <SipNenaOnboardingShell
-      selectedLang={lang}
-      onLanguageChange={setLang}
-      langSwitcherAria={t.langSwitcherAria}
       brandSubtitle={t.brandSubtitle}
       topBadge={t.topBadge}
       footer={t.pageBottomFooter}
@@ -95,7 +90,7 @@ export function SipNenaSignupScreen() {
           </div>
         </aside>
 
-        <SipNenaSignupForm t={t} selectedLang={lang} />
+        <SipNenaSignupForm t={t} />
       </div>
     </SipNenaOnboardingShell>
   );

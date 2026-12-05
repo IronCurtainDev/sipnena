@@ -10,7 +10,6 @@ import {
   type Lesson,
 } from "@/data/courses";
 import { formatGrade } from "@/lib/i18n-common";
-import type { AppLanguage } from "@/lib/language";
 import type { AssignCopy } from "./assignment-copy";
 
 interface PublishedRow {
@@ -20,7 +19,6 @@ interface PublishedRow {
 }
 
 interface AssignmentPublishedListProps {
-  lang: AppLanguage;
   store: CourseStoreState;
   rows: PublishedRow[];
   selectedLessonId: string | null;
@@ -31,7 +29,6 @@ interface AssignmentPublishedListProps {
 }
 
 export function AssignmentPublishedList({
-  lang,
   store,
   rows,
   selectedLessonId,
@@ -69,11 +66,11 @@ export function AssignmentPublishedList({
                 className="min-w-0 flex-1 text-left"
               >
                 <h2 className="text-lg font-bold text-[var(--sn-primary)]">
-                  {pickLocalized(lesson.title, lang)}
+                  {pickLocalized(lesson.title)}
                 </h2>
                 <p className="mt-1 text-sm text-[var(--sn-text-muted)]">
-                  {formatGrade(lang, course.grade)} ·{" "}
-                  {pickLocalized(course.title, lang)}
+                  {formatGrade("en", course.grade)} ·{" "}
+                  {pickLocalized(course.title)}
                 </p>
                 <p className="mt-2 flex flex-wrap gap-3 text-xs font-semibold text-[var(--sn-text-secondary)]">
                   <span>

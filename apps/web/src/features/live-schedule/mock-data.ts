@@ -1,14 +1,12 @@
-import type { LocalizedText } from "@/lib/i18n-common";
-
 export interface TimetableSession {
   id: string;
   day: "Mon" | "Tue" | "Wed" | "Thu" | "Fri" | "Sat" | "Sun";
   time: string;
   subject: string;
   grade: number;
-  localizedTopic: LocalizedText;
+  topic: string;
   teacher: string;
-  localizedMedium: LocalizedText;
+  mediumLabel: string;
   channel: "Zoom Live" | "YouTube Live" | "Microsoft Teams";
   isLiveNow?: boolean;
   meetingUrl?: string;
@@ -16,12 +14,12 @@ export interface TimetableSession {
 
 export interface RecordedSession {
   id: string;
-  localizedTitle: LocalizedText;
+  title: string;
   subject: string;
   teacher: string;
   grade: number;
-  localizedRecordedOn: LocalizedText;
-  localizedDuration: LocalizedText;
+  recordedOn: string;
+  duration: string;
 }
 
 export const WEEKLY_TIMETABLE: TimetableSession[] = [];

@@ -1,32 +1,13 @@
 import type { TeacherAccount } from "@/data/courses";
-import type { AppLanguage } from "@/lib/language";
 
-const COPY: Record<
-  AppLanguage,
-  { title: string; sub: string; cancel: string; confirm: string }
-> = {
-  en: {
-    title: "Choose teacher account",
-    sub: "Pick which registered teacher you are acting as.",
-    cancel: "Cancel",
-    confirm: "Continue",
-  },
-  si: {
-    title: "ගුරු ගිණුම තෝරන්න",
-    sub: "ඔබ ක්‍රියා කරන ගුරුවරයා තෝරන්න.",
-    cancel: "අවලංගු",
-    confirm: "ඉදිරියට",
-  },
-  ta: {
-    title: "ஆசிரியர் கணக்கைத் தேர்ந்தெடுக்கவும்",
-    sub: "நீங்கள் செயல்படும் ஆசிரியரைத் தேர்ந்தெடுக்கவும்.",
-    cancel: "ரத்து",
-    confirm: "தொடரவும்",
-  },
-};
+const COPY = {
+  title: "Choose teacher account",
+  sub: "Pick which registered teacher you are acting as.",
+  cancel: "Cancel",
+  confirm: "Continue",
+} as const;
 
 interface TeacherPickerDialogProps {
-  lang: AppLanguage;
   teachers: TeacherAccount[];
   selectedId: string | null;
   onSelect: (id: string) => void;
@@ -35,14 +16,13 @@ interface TeacherPickerDialogProps {
 }
 
 export function TeacherPickerDialog({
-  lang,
   teachers,
   selectedId,
   onSelect,
   onConfirm,
   onCancel,
 }: TeacherPickerDialogProps) {
-  const copy = COPY[lang];
+  const copy = COPY;
   return (
     <div
       className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center"

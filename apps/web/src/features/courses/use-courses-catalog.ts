@@ -6,7 +6,6 @@ import {
   TeacherMutationError,
   useCoursesStore,
 } from "@/data/courses";
-import type { AppLanguage } from "@/lib/language";
 import { CATALOG_EXTRA_COPY } from "./catalog-copy";
 import { filterAndSortCatalogCourses } from "./catalog-filtering";
 import { buildCatalogCourses } from "./courses-adapter";
@@ -25,10 +24,7 @@ function getInitialGradeFilter(): string {
   }
 }
 
-export function useCoursesCatalog(
-  lang: AppLanguage,
-  showToast: (msg: string) => void,
-) {
+export function useCoursesCatalog(showToast: (msg: string) => void) {
   const navigate = useNavigate();
   const { store } = useCoursesStore();
   const [selectedGrade, setSelectedGrade] = useState(getInitialGradeFilter);
@@ -41,14 +37,11 @@ export function useCoursesCatalog(
     null,
   );
 
-  const t = COURSES_STRINGS[lang];
-  const extra = CATALOG_EXTRA_COPY[lang];
+  const t = COURSES_STRINGS;
+  const extra = CATALOG_EXTRA_COPY;
   const studentId = resolveActiveStudentId(store.activeStudentId);
 
-  const catalogCourses = useMemo(
-    () => buildCatalogCourses(store, lang),
-    [store, lang],
-  );
+  const catalogCourses = useMemo(() => buildCatalogCourses(store), [store]);
   const unlockedCount = useMemo(
     () => catalogCourses.filter((c) => c.hasAccess).length,
     [catalogCourses],

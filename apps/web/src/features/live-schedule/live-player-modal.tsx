@@ -1,20 +1,17 @@
 import { Link } from "@tanstack/react-router";
 import { Radio, X } from "lucide-react";
-import type { AppLanguage } from "@/lib/language";
 import type { TimetableSession } from "./mock-data";
 import { LIVE_SCHEDULE_COPY } from "./strings";
 
 export function LivePlayerModal({
-  lang,
   session,
   onClose,
 }: {
-  lang: AppLanguage;
   session: TimetableSession | null;
   onClose: () => void;
 }) {
   if (!session) return null;
-  const copy = LIVE_SCHEDULE_COPY[lang];
+  const copy = LIVE_SCHEDULE_COPY;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs">
@@ -25,7 +22,7 @@ export function LivePlayerModal({
               {copy.liveStreamBadge}
             </span>
             <p className="truncate text-sm font-extrabold text-[var(--sn-text-main)]">
-              {session.localizedTopic[lang]}
+              {session.topic}
             </p>
           </div>
           <button

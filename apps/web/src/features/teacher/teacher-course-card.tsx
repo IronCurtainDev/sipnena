@@ -15,12 +15,10 @@ import {
   formatSubject,
   TERM_NAME_MAP,
 } from "@/lib/i18n-common";
-import type { AppLanguage } from "@/lib/language";
 import { BUILDER_EXTRA_COPY } from "./course-builder-strings";
 import type { TeacherCourseCopy } from "./course-strings";
 
 interface TeacherCourseCardProps {
-  lang: AppLanguage;
   copy: TeacherCourseCopy;
   course: Course;
   pendingCount?: number;
@@ -29,14 +27,13 @@ interface TeacherCourseCardProps {
 }
 
 export function TeacherCourseCard({
-  lang,
   copy,
   course,
   pendingCount = 0,
   onDuplicate,
   onDelete,
 }: TeacherCourseCardProps) {
-  const extra = BUILDER_EXTRA_COPY[lang];
+  const extra = BUILDER_EXTRA_COPY;
   const { store } = useCoursesStore();
   const counts = getCourseStatusCounts(store, course.id);
   const accessCount = enrolledStudentIdsForCourse(store, course.id).length;
@@ -113,12 +110,12 @@ export function TeacherCourseCard({
           params={{ courseId: course.id }}
           className="block text-lg font-extrabold leading-snug text-[var(--sn-primary)] hover:underline"
         >
-          {pickLocalized(course.title, lang)}
+          {pickLocalized(course.title)}
         </Link>
         <p className="mt-1.5 text-sm text-[var(--sn-text-muted)]">
-          {formatGrade(lang, course.grade)} ·{" "}
-          {formatSubject(lang, course.subject)} ·{" "}
-          {formatMedium(lang, course.medium)} · {TERM_NAME_MAP[termKey][lang]}
+          {formatGrade("en", course.grade)} ·{" "}
+          {formatSubject("en", course.subject)} ·{" "}
+          {formatMedium("en", course.medium)} · {TERM_NAME_MAP[termKey]}
         </p>
 
         <div className="mt-4 flex flex-wrap gap-2">
@@ -148,7 +145,7 @@ export function TeacherCourseCard({
           >
             {(["si", "ta", "en"] as const).map((m) => (
               <option key={m} value={m}>
-                {formatMedium(lang, m)}
+                {formatMedium("en", m)}
               </option>
             ))}
           </select>

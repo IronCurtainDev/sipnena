@@ -1,14 +1,12 @@
-import type { LocalizedText } from "@/lib/i18n-common";
-import type { AppLanguage } from "@/lib/language";
 import type { DemoRole } from "@/lib/prototype-state";
 
 export interface RoleVisualConfig {
-  portalBadge: LocalizedText;
-  personaName: LocalizedText;
-  personaShort: LocalizedText;
-  personaRoleLine: LocalizedText;
-  footerTitle: LocalizedText;
-  footerBadge: LocalizedText;
+  portalBadge: string;
+  personaName: string;
+  personaShort: string;
+  personaRoleLine: string;
+  footerTitle: string;
+  footerBadge: string;
   pageBgCls: string;
   sidebarBgCls: string;
   sidebarBorderCls: string;
@@ -31,24 +29,12 @@ export interface RoleVisualConfig {
 
 export const ROLE_VISUAL_CONFIG: Record<DemoRole, RoleVisualConfig> = {
   student: {
-    portalBadge: {
-      en: "Student Space",
-      si: "ශිෂ්‍ය අවකාශය",
-      ta: "மாணவர் தளம்",
-    },
-    personaName: {
-      en: "Student",
-      si: "ශිෂ්‍ය",
-      ta: "மாணவர்",
-    },
-    personaShort: { en: "Student", si: "ශිෂ්‍ය", ta: "மாணவர்" },
-    personaRoleLine: {
-      en: "Student Account",
-      si: "ශිෂ්‍ය ගිණුම",
-      ta: "மாணவர் கணக்கு",
-    },
-    footerTitle: { en: "SipNena 2026", si: "SipNena 2026", ta: "SipNena 2026" },
-    footerBadge: { en: "Term 2", si: "2 වන වාරය", ta: "2ஆம் தவணை" },
+    portalBadge: "Student Space",
+    personaName: "Student",
+    personaShort: "Student",
+    personaRoleLine: "Student Account",
+    footerTitle: "SipNena 2026",
+    footerBadge: "Term 2",
     pageBgCls: "bg-[var(--sn-page-bg)]",
     sidebarBgCls: "bg-[var(--sn-surface)]",
     sidebarBorderCls: "border-[var(--sn-border)]",
@@ -71,32 +57,12 @@ export const ROLE_VISUAL_CONFIG: Record<DemoRole, RoleVisualConfig> = {
     tabletTextCls: "text-[var(--sn-primary)]",
   },
   parent: {
-    portalBadge: {
-      en: "Parent / Guardian Portal",
-      si: "දෙමාපිය / භාරකරු ද්වාරය",
-      ta: "பெற்றோர் / பாதுகாவலர் தளம்",
-    },
-    personaName: {
-      en: "Parent / Guardian",
-      si: "දෙමාපිය / භාරකරු",
-      ta: "பெற்றோர் / பாதுகாவலர்",
-    },
-    personaShort: { en: "Parent", si: "දෙමාපිය", ta: "பெற்றோர்" },
-    personaRoleLine: {
-      en: "Guardian Account",
-      si: "භාරකරු ගිණුම",
-      ta: "பாதுகாவலர் கணக்கு",
-    },
-    footerTitle: {
-      en: "Guardian Desk",
-      si: "දෙමාපිය සහාය",
-      ta: "பெற்றோர் சேவை",
-    },
-    footerBadge: {
-      en: "Linked kids",
-      si: "සම්බන්ධිත",
-      ta: "இணைப்புகள்",
-    },
+    portalBadge: "Parent / Guardian Portal",
+    personaName: "Parent / Guardian",
+    personaShort: "Parent",
+    personaRoleLine: "Guardian Account",
+    footerTitle: "Guardian Desk",
+    footerBadge: "Linked kids",
     pageBgCls: "bg-[var(--sn-page-bg)]",
     sidebarBgCls: "bg-[var(--sn-surface)]",
     sidebarBorderCls: "border-[var(--sn-border)]",
@@ -119,28 +85,12 @@ export const ROLE_VISUAL_CONFIG: Record<DemoRole, RoleVisualConfig> = {
     tabletTextCls: "text-[var(--sn-primary)]",
   },
   teacher: {
-    portalBadge: {
-      en: "Teacher / Tutor Studio",
-      si: "ගුරු මැදිරිය",
-      ta: "ஆசிரியர் ஸ்டுடியோ",
-    },
-    personaName: {
-      en: "Teacher",
-      si: "ගුරුවරයා",
-      ta: "ஆசிரியர்",
-    },
-    personaShort: { en: "Teacher", si: "ගුරු", ta: "ஆசிரியர்" },
-    personaRoleLine: {
-      en: "Teacher Account",
-      si: "ගුරු ගිණුම",
-      ta: "ஆசிரியர் கணக்கு",
-    },
-    footerTitle: {
-      en: "Tutor Panel",
-      si: "ලියාපදිංචි ගුරු",
-      ta: "ஆசிரியர் குழு",
-    },
-    footerBadge: { en: "Verified", si: "තහවුරුයි", ta: "சரிபார்த்தல்" },
+    portalBadge: "Teacher / Tutor Studio",
+    personaName: "Teacher",
+    personaShort: "Teacher",
+    personaRoleLine: "Teacher Account",
+    footerTitle: "Tutor Panel",
+    footerBadge: "Verified",
     pageBgCls: "bg-[var(--sn-page-bg)]",
     sidebarBgCls: "bg-[var(--sn-surface)]",
     sidebarBorderCls: "border-[var(--sn-border)]",
@@ -163,28 +113,12 @@ export const ROLE_VISUAL_CONFIG: Record<DemoRole, RoleVisualConfig> = {
     tabletTextCls: "text-[var(--sn-primary)]",
   },
   admin: {
-    portalBadge: {
-      en: "Admin Operations Desk",
-      si: "පරිපාලක මෙහෙයුම් මධ්‍යස්ථානය",
-      ta: "நிர்வாகச் செயற்பாட்டு மையம்",
-    },
-    personaName: {
-      en: "Admin",
-      si: "පරිපාලක",
-      ta: "நிர்வாகி",
-    },
-    personaShort: { en: "Ops Desk", si: "පරිපාලක", ta: "நிர்வாகம்" },
-    personaRoleLine: {
-      en: "Operations Desk",
-      si: "මෙහෙයුම් මධ්‍යස්ථානය",
-      ta: "செயற்பாட்டு மையம்",
-    },
-    footerTitle: {
-      en: "Verification SLA",
-      si: "තහවුරු කිරීමේ කාලය",
-      ta: "சரிபார்ப்பு நேரம்",
-    },
-    footerBadge: { en: "15 mins", si: "මිනි. 15", ta: "15 நிமி." },
+    portalBadge: "Admin Operations Desk",
+    personaName: "Admin",
+    personaShort: "Ops Desk",
+    personaRoleLine: "Operations Desk",
+    footerTitle: "Verification SLA",
+    footerBadge: "15 mins",
     pageBgCls: "bg-slate-100/80",
     sidebarBgCls: "bg-[#111827] text-white",
     sidebarBorderCls: "border-slate-800",
@@ -206,8 +140,6 @@ export const ROLE_VISUAL_CONFIG: Record<DemoRole, RoleVisualConfig> = {
   },
 };
 
-export function getBrandTitle(lang: AppLanguage): string {
-  if (lang === "si") return "සිප්නැණ";
-  if (lang === "ta") return "சிப்நென";
+export function getBrandTitle(): string {
   return "SipNena";
 }

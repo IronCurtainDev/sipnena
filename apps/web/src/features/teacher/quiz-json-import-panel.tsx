@@ -12,7 +12,6 @@ import {
   type PublishStatus,
   type Unit,
 } from "@/data/courses";
-import type { AppLanguage } from "@/lib/language";
 import {
   parseQuizJsonInput,
   SAMPLE_QUIZ_JSON,
@@ -20,7 +19,6 @@ import {
 } from "./quiz-json-parser";
 
 interface QuizJsonImportPanelProps {
-  lang: AppLanguage;
   courses: Course[];
   sections: Unit[];
   onImport: (
@@ -35,7 +33,6 @@ interface QuizJsonImportPanelProps {
 }
 
 export function QuizJsonImportPanel({
-  lang,
   courses,
   sections,
   onImport,
@@ -150,7 +147,7 @@ export function QuizJsonImportPanel({
             <option value="">Unassigned</option>
             {courses.map((c) => (
               <option key={c.id} value={c.id}>
-                {pickLocalized(c.title, lang)}
+                {pickLocalized(c.title)}
               </option>
             ))}
           </select>
@@ -166,7 +163,7 @@ export function QuizJsonImportPanel({
             <option value="">Unassigned</option>
             {courseSections.map((s) => (
               <option key={s.id} value={s.id}>
-                {pickLocalized(s.title, lang)}
+                {pickLocalized(s.title)}
               </option>
             ))}
           </select>
@@ -210,8 +207,8 @@ export function QuizJsonImportPanel({
           <ul className="mt-2 space-y-1 text-xs text-[var(--sn-text-secondary)]">
             {parsed.quizzes.map((q, idx) => (
               <li key={idx}>
-                • <strong>{pickLocalized(q.title, lang)}</strong> — {q.subject},
-                Grade {q.grade} ({q.questions.length} questions, pass mark{" "}
+                • <strong>{pickLocalized(q.title)}</strong> — {q.subject}, Grade{" "}
+                {q.grade} ({q.questions.length} questions, pass mark{" "}
                 {q.passMark})
               </li>
             ))}

@@ -1,26 +1,23 @@
 import { Link } from "@tanstack/react-router";
 import { BookOpen } from "lucide-react";
 import { resolveActiveStudentId, useCoursesStore } from "@/data/courses";
-import type { AppLanguage } from "@/lib/language";
 import { CATALOG_EXTRA_COPY } from "./catalog-copy";
 import { EmptyCoursesIllustration } from "./empty-illustration";
 import type { CourseStrings } from "./strings.types";
 
 interface EmptyCatalogViewProps {
-  lang: AppLanguage;
   t: CourseStrings;
   kind: "none" | "filtered";
   onResetFilters?: () => void;
 }
 
 export function EmptyCatalogView({
-  lang,
   t,
   kind,
   onResetFilters,
 }: EmptyCatalogViewProps) {
   const isFiltered = kind === "filtered";
-  const extra = CATALOG_EXTRA_COPY[lang];
+  const extra = CATALOG_EXTRA_COPY;
   const { store } = useCoursesStore();
   const studentId = resolveActiveStudentId(store.activeStudentId);
   return (

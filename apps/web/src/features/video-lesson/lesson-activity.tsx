@@ -1,4 +1,3 @@
-import type { AppLanguage } from "@/lib/language";
 import type { CourseLessonCopy } from "./course-lesson-copy";
 import {
   nextItemId,
@@ -34,7 +33,6 @@ export function LabPanel({
 
 export function CourseInlineQuiz({
   activeLessonId,
-  lang,
   authored,
   bundle,
   playlist,
@@ -44,7 +42,6 @@ export function CourseInlineQuiz({
   onToast,
 }: {
   activeLessonId: string;
-  lang: AppLanguage;
   authored?: AuthoredLessonView;
   bundle?: CourseLessonBundle;
   playlist: PlaylistSection[];
@@ -62,7 +59,6 @@ export function CourseInlineQuiz({
     <InlineQuizPlayer
       key={activeLessonId}
       quizId={activeLessonId}
-      lang={lang}
       questions={
         authored?.kind === "quiz" ? (authored.questions ?? []) : undefined
       }

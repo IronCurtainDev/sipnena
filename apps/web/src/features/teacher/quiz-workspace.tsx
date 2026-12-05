@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import {
   addLessonToUnit,
-  makeLocalized,
   pickLocalized,
   saveQuizRecord,
   updateLessonFields,
@@ -12,7 +11,6 @@ import {
   type Question,
   type Quiz,
 } from "@/data/courses";
-import type { AppLanguage } from "@/lib/language";
 import { buildQuizPaperHtml, printHtmlDocument } from "./quiz-print";
 import { COURSE_CONTENT_COPY } from "./course-content-strings";
 import { QuestionBankTab } from "./question-bank-tab";
@@ -28,7 +26,6 @@ type ScreenMode = "list" | "create" | "import" | "edit" | "analytics";
 export type QuizWorkspaceTab = "quizzes" | "bank";
 
 interface QuizWorkspaceProps {
-  lang: AppLanguage;
   initialTab?: QuizWorkspaceTab;
   showToast: (message: string) => void;
   /** Hide inner quizzes/bank switch when parent owns those tabs. */
@@ -36,14 +33,13 @@ interface QuizWorkspaceProps {
 }
 
 export function QuizWorkspace({
-  lang,
   initialTab = "quizzes",
   showToast,
   embedTab,
 }: QuizWorkspaceProps) {
   const { store } = useCoursesStore();
-  const copy = TEACHER_COPY[lang];
-  const content = COURSE_CONTENT_COPY[lang];
+  const copy = TEACHER_COPY;
+  const content = COURSE_CONTENT_COPY;
   const [tab, setTab] = useState<QuizWorkspaceTab>(embedTab ?? initialTab);
   const [mode, setMode] = useState<ScreenMode>("list");
   const [editingQuizId, setEditingQuizId] = useState<string | null>(null);
@@ -77,10 +73,10 @@ export function QuizWorkspace({
     const quizId = `tq-${Date.now()}`;
     const question: Question = {
       id: qId,
-      prompt: makeLocalized(input.prompt),
-      options: input.options.map((opt) => makeLocalized(opt)),
+      prompt: input.prompt,
+      options: [...input.options],
       correctIndex: input.correctIndex,
-      explanation: makeLocalized(input.explanation),
+      explanation: input.explanation,
       subject: input.subject,
       grade: (input.grade as Grade) || 8,
       source: "teacher",
@@ -116,10 +112,8 @@ export function QuizWorkspace({
     const questions = quiz.questionIds
       .map((id) => store.questions.find((q) => q.id === id))
       .filter((q): q is Question => Boolean(q));
-    printHtmlDocument(
-      buildQuizPaperHtml({ quiz, questions, lang, includeAnswers }),
-    );
-    showToast(`Print dialog opened for ${pickLocalized(quiz.title, lang)}`);
+    printHtmlDocument(buildQuizPaperHtml({ quiz, questions, includeAnswers }));
+    showToast(`Print dialog opened for ${pickLocalized(quiz.title)}`);
   };
 
   const handleImportJson = (
@@ -176,7 +170,7 @@ export function QuizWorkspace({
 
   const exportQuiz = (quiz: Quiz) => {
     downloadQuizJson(quiz, store.questions);
-    showToast(`Exported ${pickLocalized(quiz.title, lang)} as JSON`);
+    showToast(`Exported ${pickLocalized(quiz.title)} as JSON`);
   };
 
   return (
@@ -217,12 +211,11 @@ export function QuizWorkspace({
       ) : null}
 
       {activeTab === "bank" && mode === "list" ? (
-        <QuestionBankTab lang={lang} onToast={showToast} />
+        <QuestionBankTab onToast={showToast} />
       ) : null}
 
       {mode === "create" ? (
         <QuizCreateForm
-          lang={lang}
           copy={copy}
           content={content}
           courses={store.courses}
@@ -234,7 +227,6 @@ export function QuizWorkspace({
 
       {mode === "import" ? (
         <QuizJsonImportPanel
-          lang={lang}
           courses={store.courses}
           sections={store.units}
           onImport={handleImportJson}
@@ -244,7 +236,6 @@ export function QuizWorkspace({
 
       {mode === "edit" && editingQuiz ? (
         <QuizEditPanel
-          lang={lang}
           copy={copy}
           content={content}
           quiz={editingQuiz}
@@ -257,16 +248,11 @@ export function QuizWorkspace({
       ) : null}
 
       {mode === "analytics" && analyticsQuizId ? (
-        <QuizAnalyticsPanel
-          lang={lang}
-          quizId={analyticsQuizId}
-          onClose={backToList}
-        />
+        <QuizAnalyticsPanel quizId={analyticsQuizId} onClose={backToList} />
       ) : null}
 
       {mode === "list" && activeTab === "quizzes" ? (
         <QuizListSection
-          lang={lang}
           copy={copy}
           content={content}
           filteredQuizzes={filteredQuizzes}

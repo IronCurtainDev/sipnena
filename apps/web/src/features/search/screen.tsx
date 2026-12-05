@@ -10,8 +10,6 @@ import {
   Sparkles,
 } from "lucide-react";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
-import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
-import type { AppLanguage } from "@/lib/language";
 import { usePrototypeState } from "@/lib/prototype-state";
 import {
   SEARCH_CATALOG,
@@ -20,32 +18,14 @@ import {
   type SearchCategory,
 } from "./strings";
 
-const TOPIC_CHIPS: Record<AppLanguage, string[]> = {
-  en: [
-    "Light & Mirrors",
-    "Quadratic",
-    "Maths 2023",
-    "Photosynthesis",
-    "Newton",
-    "Logic Gates",
-  ],
-  si: [
-    "ආලෝකය (Alokaya)",
-    "වර්ගජ සමීකරණ",
-    "ගණිතය 2023",
-    "ප්‍රභාසංශ්ලේෂණය",
-    "නිව්ටන්",
-    "තර්ක ද්වාර",
-  ],
-  ta: [
-    "ஒளி & ஆடிகள்",
-    "இருபடிச் சமன்பாடு",
-    "கணிதம் 2023",
-    "ஒளித்தொகுப்பு",
-    "நியூட்டன்",
-    "தர்க்க வாயில்கள்",
-  ],
-};
+const TOPIC_CHIPS = [
+  "Light & Mirrors",
+  "Quadratic",
+  "Maths 2023",
+  "Photosynthesis",
+  "Newton",
+  "Logic Gates",
+] as const;
 
 const TABS: SearchCategory[] = [
   "All",
@@ -56,9 +36,8 @@ const TABS: SearchCategory[] = [
 ];
 
 export function GlobalSearchScreen() {
-  const [lang, setLang] = useSipNenaLanguage();
   const { state, update } = usePrototypeState();
-  const copy = SEARCH_COPY[lang];
+  const copy = SEARCH_COPY;
   const [query, setQuery] = useState("");
   const [tab, setTab] = useState<SearchCategory>("All");
 
@@ -67,10 +46,10 @@ export function GlobalSearchScreen() {
     return SEARCH_CATALOG.filter((item) => {
       if (tab !== "All" && item.category !== tab) return false;
       if (!q) return true;
-      const hay = `${item.localizedTitle.en} ${item.localizedTitle.si} ${item.localizedTitle.ta} ${item.localizedSubtitle[lang]} ${item.keywords}`;
+      const hay = `${item.title} ${item.subtitle} ${item.keywords}`;
       return hay.toLowerCase().includes(q);
     });
-  }, [lang, query, tab]);
+  }, [query, tab]);
 
   const applyTopic = (term: string) => {
     const clean = term.split(" (")[0] ?? term;
@@ -85,12 +64,7 @@ export function GlobalSearchScreen() {
   };
 
   return (
-    <SipNenaPortalShell
-      lang={lang}
-      onLanguageChange={setLang}
-      title={copy.pageTitle}
-      roleOverride="student"
-    >
+    <SipNenaPortalShell title={copy.pageTitle} roleOverride="student">
       <section className="rounded-3xl border border-[var(--sn-border)] bg-white p-5 shadow-xs">
         <div className="relative">
           <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--sn-text-muted)]" />
@@ -115,7 +89,7 @@ export function GlobalSearchScreen() {
                   : "bg-[var(--sn-surface-muted)] text-[var(--sn-text-secondary)]"
               }`}
             >
-              {SEARCH_CATEGORY_LABELS[item][lang]}
+              {SEARCH_CATEGORY_LABELS[item]}
             </button>
           ))}
         </div>
@@ -158,7 +132,7 @@ export function GlobalSearchScreen() {
               <span>{copy.popularTopics}</span>
             </p>
             <div className="mt-2 flex flex-wrap gap-1.5">
-              {TOPIC_CHIPS[lang].map((topic) => (
+              {TOPIC_CHIPS.map((topic) => (
                 <button
                   key={topic}
                   type="button"
@@ -200,13 +174,13 @@ export function GlobalSearchScreen() {
                 </span>
                 <div className="min-w-0">
                   <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700">
-                    {SEARCH_CATEGORY_LABELS[item.category][lang]}
+                    {SEARCH_CATEGORY_LABELS[item.category]}
                   </span>
                   <h3 className="mt-1 text-sm font-extrabold text-[var(--sn-text-main)]">
-                    {item.localizedTitle[lang]}
+                    {item.title}
                   </h3>
                   <p className="mt-0.5 text-xs text-[var(--sn-text-muted)]">
-                    {item.localizedSubtitle[lang]}
+                    {item.subtitle}
                   </p>
                 </div>
               </Link>

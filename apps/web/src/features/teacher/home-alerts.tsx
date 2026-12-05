@@ -6,16 +6,13 @@ import {
   TriangleAlert,
 } from "lucide-react";
 import type { CourseAccessRequest, StudentAccount } from "@/data/courses";
-import type { AppLanguage } from "@/lib/language";
 
 interface TeacherHomeAlertsProps {
-  lang: AppLanguage;
   pendingAccessRequests: CourseAccessRequest[];
   atRiskStudents: StudentAccount[];
 }
 
 export function TeacherHomeAlerts({
-  lang,
   pendingAccessRequests,
   atRiskStudents,
 }: TeacherHomeAlertsProps) {
@@ -71,11 +68,7 @@ export function TeacherHomeAlerts({
                 </span>
                 <div>
                   <h3 className="text-sm font-extrabold text-amber-950">
-                    {lang === "si"
-                      ? `උදව් අවශ්‍ය සිසුන් (${atRiskStudents.length})`
-                      : lang === "ta"
-                        ? `உதவி தேவைப்படும் மாணவர்கள் (${atRiskStudents.length})`
-                        : `Students who need help (${atRiskStudents.length})`}
+                    {`Students who need help (${atRiskStudents.length})`}
                   </h3>
                   <p className="mt-0.5 text-xs text-amber-900/75">
                     Low scores or no recent activity.
@@ -86,11 +79,7 @@ export function TeacherHomeAlerts({
                 to="/teacher/students"
                 className="inline-flex items-center gap-1 text-xs font-bold text-[#0B3B3C] hover:underline"
               >
-                {lang === "si"
-                  ? "සියලු සිසුන් බලන්න"
-                  : lang === "ta"
-                    ? "அனைத்து மாணவர்களையும் காண்க"
-                    : "View students"}
+                {"View students"}
                 <ArrowUpRight className="size-3.5" aria-hidden />
               </Link>
             </div>

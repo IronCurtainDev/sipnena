@@ -1,9 +1,7 @@
 import { pickLocalized, type Quiz } from "@/data/courses";
-import type { AppLanguage } from "@/lib/language";
 import type { CourseContentCopy } from "./course-content-strings";
 
 interface CourseQuizPickerProps {
-  lang: AppLanguage;
   copy: CourseContentCopy;
   quizzes: Quiz[];
   onPlace: (quizId: string) => void;
@@ -11,7 +9,6 @@ interface CourseQuizPickerProps {
 }
 
 export function CourseQuizPicker({
-  lang,
   copy,
   quizzes,
   onPlace,
@@ -52,7 +49,7 @@ export function CourseQuizPicker({
             >
               <div>
                 <p className="text-base font-bold text-[var(--sn-text-main)]">
-                  {pickLocalized(quiz.title, lang)}
+                  {pickLocalized(quiz.title)}
                 </p>
                 <p className="text-base text-[var(--sn-text-secondary)]">
                   {quiz.questionIds.length} {copy.questionsWord}

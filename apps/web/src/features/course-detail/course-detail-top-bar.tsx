@@ -1,20 +1,14 @@
 import { ArrowLeft, User } from "lucide-react";
-import type { AppLanguage } from "@/lib/language";
-import { CompactLanguageSwitcher } from "@/components/app/compact-language-switcher";
 import { PrototypeRoleSwitcher } from "@/features/portal-shell/role-switcher";
 import type { CourseDetailStrings } from "./strings.types";
 
 interface CourseDetailTopBarProps {
-  lang: AppLanguage;
-  onLanguageChange: (l: AppLanguage) => void;
   onProfileClick: () => void;
   onBack?: () => void;
   t: CourseDetailStrings;
 }
 
 export function CourseDetailTopBar({
-  lang,
-  onLanguageChange,
   onProfileClick,
   onBack,
   t,
@@ -40,12 +34,6 @@ export function CourseDetailTopBar({
         </div>
 
         <div className="flex items-center gap-2">
-          <CompactLanguageSwitcher
-            selectedLang={lang}
-            onLanguageChange={onLanguageChange}
-            size="sm"
-          />
-
           <button
             type="button"
             onClick={onProfileClick}
@@ -63,15 +51,10 @@ export function CourseDetailTopBar({
           <div className="hidden xl:inline-flex items-center rounded-full bg-[var(--sn-surface-muted)] px-3.5 py-1.5 text-sm font-semibold text-[var(--sn-text-secondary)]">
             {t.topContextPill}
           </div>
-          <PrototypeRoleSwitcher lang={lang} activeRoleOverride="student" />
+          <PrototypeRoleSwitcher activeRoleOverride="student" />
         </div>
 
         <div className="flex items-center gap-3">
-          <CompactLanguageSwitcher
-            selectedLang={lang}
-            onLanguageChange={onLanguageChange}
-          />
-
           <button
             type="button"
             onClick={onProfileClick}

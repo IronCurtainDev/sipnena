@@ -9,7 +9,6 @@ import {
   enrollActiveStudentInCourse,
   grantStudentCourseAccess,
   loadCourseStoreState,
-  makeLocalized,
   revokeStudentCourseAccess,
   setActiveStudentId,
   setActiveTeacherId,
@@ -62,8 +61,8 @@ describe("teacher course access permissions", () => {
       subject: "Science",
       medium: "en",
       term: 2,
-      title: makeLocalized("Grade 8 Light"),
-      description: makeLocalized("Optics"),
+      title: "Grade 8 Light",
+      description: "Optics",
       isFree: true,
       priceLkr: null,
       visibility: "assigned",
@@ -76,8 +75,8 @@ describe("teacher course access permissions", () => {
       subject: "Mathematics",
       medium: "en",
       term: 2,
-      title: makeLocalized("Grade 8 Algebra"),
-      description: makeLocalized("Equations"),
+      title: "Grade 8 Algebra",
+      description: "Equations",
       isFree: true,
       priceLkr: null,
     });
@@ -103,7 +102,7 @@ describe("teacher course access permissions", () => {
 
     // The assigned course stays hidden; the public course is listed for everyone.
     setActiveStudentId(stu1);
-    const beforeCatalog = buildCatalogCourses(loadCourseStoreState(), "en");
+    const beforeCatalog = buildCatalogCourses(loadCourseStoreState());
     expect(beforeCatalog.map((c) => c.id)).toEqual([courseB]);
     expect(beforeCatalog.every((c) => !c.isAssigned)).toBe(true);
     expect(() => enrollActiveStudentInCourse(courseA)).toThrow(
@@ -133,7 +132,7 @@ describe("teacher course access permissions", () => {
 
     // Amaya can enroll in courseA, not courseB
     setActiveStudentId(stu1);
-    const amayaCatalog = buildCatalogCourses(loadCourseStoreState(), "en");
+    const amayaCatalog = buildCatalogCourses(loadCourseStoreState());
     expect(amayaCatalog.find((c) => c.id === courseA)?.isAssigned).toBe(true);
     expect(amayaCatalog.find((c) => c.id === courseB)?.isAssigned).toBe(false);
     expect(() => enrollActiveStudentInCourse(courseA)).not.toThrow();
@@ -155,9 +154,7 @@ describe("teacher course access permissions", () => {
     );
     setActiveStudentId(stu1);
     expect(
-      buildCatalogCourses(loadCourseStoreState(), "en").every(
-        (c) => !c.isAssigned,
-      ),
+      buildCatalogCourses(loadCourseStoreState()).every((c) => !c.isAssigned),
     ).toBe(true);
   });
 
@@ -197,8 +194,8 @@ describe("teacher course access permissions", () => {
       subject: "Science",
       medium: "si",
       term: 2,
-      title: makeLocalized("Science Class"),
-      description: makeLocalized(""),
+      title: "Science Class",
+      description: "",
       isFree: true,
       priceLkr: null,
     });

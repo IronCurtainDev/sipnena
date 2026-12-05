@@ -8,13 +8,10 @@ import {
   LogOut,
 } from "lucide-react";
 import { getActiveStudent } from "@/data/courses";
-import type { AppLanguage } from "@/lib/language";
 import { AvatarIcon } from "./avatar-icon";
 import type { ProfileStrings } from "./strings.types";
 
 interface ProfileViewProps {
-  lang: AppLanguage;
-  onLanguageChange: (lang: AppLanguage) => void;
   strings: ProfileStrings;
   avatarId: string;
   currentGrade: string;
@@ -24,8 +21,6 @@ interface ProfileViewProps {
 }
 
 export function ProfileView({
-  lang,
-  onLanguageChange,
   strings,
   avatarId,
   currentGrade,
@@ -37,27 +32,12 @@ export function ProfileView({
   const displayName = activeStudent?.name || strings.studentName;
   const email = activeStudent?.email;
 
-  const t =
-    lang === "si"
-      ? {
-          settingsTitle: "ගිණුම් සැකසුම්",
-          settingsSub: "ඔබේ ගිණුම සහ මනාප",
-          helpSub: "උදව් මධ්‍යස්ථානයට යන්න",
-          logout: "ලොග් වීමෙන් ඉවත් වන්න",
-        }
-      : lang === "ta"
-        ? {
-            settingsTitle: "கணக்கு அமைப்புகள்",
-            settingsSub: "உங்கள் கணக்கு மற்றும் விருப்பங்கள்",
-            helpSub: "உதவி மையத்திற்குச் செல்",
-            logout: "வெளியேறு",
-          }
-        : {
-            settingsTitle: "Account settings",
-            settingsSub: "Your account and preferences",
-            helpSub: "Go to help centre",
-            logout: "Log out",
-          };
+  const t = {
+    settingsTitle: "Account settings",
+    settingsSub: "Your account and preferences",
+    helpSub: "Go to help centre",
+    logout: "Log out",
+  };
 
   return (
     <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
@@ -95,7 +75,7 @@ export function ProfileView({
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--sn-surface-muted)] px-3 py-1.5 text-xs font-bold text-[var(--sn-text-main)]">
             <Globe className="h-3.5 w-3.5 text-[var(--sn-primary)]" />
-            {lang === "si" ? "සිංහල" : lang === "ta" ? "தமிழ்" : "English"}
+            English
           </span>
         </div>
       </section>
@@ -112,32 +92,6 @@ export function ProfileView({
         </div>
 
         <div className="divide-y divide-[var(--sn-border)]">
-          <div className="flex items-center justify-between gap-3 px-4 py-3">
-            <div className="flex min-w-0 items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--sn-surface-selected)] text-[var(--sn-primary)]">
-                <Globe className="h-5 w-5" />
-              </span>
-              <div className="min-w-0">
-                <p className="text-sm font-bold text-[var(--sn-text-main)]">
-                  {strings.settingLanguageTitle}
-                </p>
-                <p className="truncate text-xs text-[var(--sn-text-muted)]">
-                  {strings.settingLanguageSub}
-                </p>
-              </div>
-            </div>
-            <select
-              aria-label="Language selector"
-              value={lang}
-              onChange={(e) => onLanguageChange(e.target.value as AppLanguage)}
-              className="shrink-0 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] px-2.5 py-2 text-xs font-bold text-[var(--sn-text-main)] focus:outline-none"
-            >
-              <option value="si">සිං (SI)</option>
-              <option value="ta">த (TA)</option>
-              <option value="en">EN</option>
-            </select>
-          </div>
-
           <button
             type="button"
             onClick={onOpenGradeDialog}

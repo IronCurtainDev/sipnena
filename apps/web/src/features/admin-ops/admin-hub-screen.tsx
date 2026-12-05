@@ -37,14 +37,11 @@ const apiTools = [
 ];
 
 export function AdminHubScreen() {
-  // The admin area is English-only, regardless of the portal language.
-  const lang = "en" as const;
-  const setLang = () => {};
   const { store } = useCoursesStore();
   const session = authClient.useSession();
   const access = useAccess();
-  const copy = ADMIN_HUB_COPY[lang];
-  const studentCopy = ADMIN_STUDENTS_COPY[lang];
+  const copy = ADMIN_HUB_COPY;
+  const studentCopy = ADMIN_STUDENTS_COPY;
   const teacherCount = store.teachers.length;
   const studentCount = store.students.length;
 
@@ -79,12 +76,7 @@ export function AdminHubScreen() {
     : [];
 
   return (
-    <SipNenaPortalShell
-      lang={lang}
-      onLanguageChange={setLang}
-      title={copy.pageTitle}
-      roleOverride="admin"
-    >
+    <SipNenaPortalShell title={copy.pageTitle} roleOverride="admin">
       <section className="rounded-3xl bg-[#111827] p-5 text-white shadow-sm sm:p-6">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/20 px-3 py-1 text-xs font-bold text-amber-300">
           <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />

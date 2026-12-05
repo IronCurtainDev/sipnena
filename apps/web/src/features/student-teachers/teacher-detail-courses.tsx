@@ -3,17 +3,14 @@ import { Link } from "@tanstack/react-router";
 import { BookOpen } from "lucide-react";
 import { pickLocalized, type Course } from "@/data/courses";
 import { formatGrade, formatSubject } from "@/lib/i18n-common";
-import type { AppLanguage } from "@/lib/language";
 import type { StudentTeachersCopy } from "./strings";
 
 interface TeacherDetailCoursesProps {
-  lang: AppLanguage;
   copy: StudentTeachersCopy;
   courses: Course[];
 }
 
 export function TeacherDetailCourses({
-  lang,
   copy,
   courses,
 }: TeacherDetailCoursesProps) {
@@ -55,7 +52,7 @@ export function TeacherDetailCourses({
               <option value="all">{copy.allSubjects}</option>
               {subjectOptions.map((subject) => (
                 <option key={subject} value={subject}>
-                  {formatSubject(lang, subject)}
+                  {formatSubject("en", subject)}
                 </option>
               ))}
             </select>
@@ -76,11 +73,11 @@ export function TeacherDetailCourses({
             >
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-extrabold text-[var(--sn-text-main)]">
-                  {pickLocalized(course.title, lang)}
+                  {pickLocalized(course.title)}
                 </p>
                 <p className="mt-0.5 truncate text-xs font-semibold text-[var(--sn-text-secondary)]">
-                  {formatSubject(lang, course.subject)} ·{" "}
-                  {formatGrade(lang, course.grade)}
+                  {formatSubject("en", course.subject)} ·{" "}
+                  {formatGrade("en", course.grade)}
                 </p>
               </div>
               <Link

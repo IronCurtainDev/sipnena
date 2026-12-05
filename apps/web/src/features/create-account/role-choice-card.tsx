@@ -31,9 +31,7 @@ export function RoleChoiceCard({
   return (
     <div
       className={`flex min-h-28 flex-col gap-3 rounded-3xl border border-[var(--sn-border)] p-5 ${
-        emphasize
-          ? "bg-[var(--sn-olive)]/50"
-          : "bg-[var(--sn-surface)]"
+        emphasize ? "bg-[var(--sn-olive)]/50" : "bg-[var(--sn-surface)]"
       }`}
     >
       <div className="flex flex-col gap-2 text-left">

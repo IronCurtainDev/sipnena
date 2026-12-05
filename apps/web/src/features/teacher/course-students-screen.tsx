@@ -22,7 +22,6 @@ import { StudentsHeader } from "./students-header";
 export function CourseStudentsScreen() {
   const courseId = useOptionalRouteParam("courseId");
   const navigate = useNavigate();
-  const lang = "en" as const;
   const { store } = useCoursesStore();
   const { toast, showToast } = useToastMessage();
   const [accessFilter, setAccessFilter] = useState<StudentAccessFilter>("all");
@@ -56,7 +55,8 @@ export function CourseStudentsScreen() {
   const pendingStudentIds = new Set(pendingRequests.map((r) => r.studentId));
 
   const visibleStudents = store.students.filter((stu) => {
-    if (gradeFilter !== "all" && String(stu.grade) !== gradeFilter) return false;
+    if (gradeFilter !== "all" && String(stu.grade) !== gradeFilter)
+      return false;
     if (mediumFilter !== "all" && stu.medium !== mediumFilter) return false;
     const q = query.trim().toLowerCase();
     if (
@@ -85,14 +85,11 @@ export function CourseStudentsScreen() {
 
   return (
     <SipNenaPortalShell
-      lang={lang}
-      onLanguageChange={() => {}}
-      title={pickLocalized(scopedCourse.title, lang)}
+      title={pickLocalized(scopedCourse.title)}
       roleOverride="teacher"
       toastMessage={toast}
     >
       <StudentsHeader
-        lang={lang}
         store={store}
         scopedCourse={scopedCourse}
         pendingCount={pendingRequests.length}
@@ -114,7 +111,7 @@ export function CourseStudentsScreen() {
         >
           {ownedCourses.map((course) => (
             <option key={course.id} value={course.id}>
-              {pickLocalized(course.title, lang)}
+              {pickLocalized(course.title)}
             </option>
           ))}
         </select>
@@ -127,19 +124,14 @@ export function CourseStudentsScreen() {
       </div>
 
       <div className="mt-4 space-y-4">
-        <CourseAnnounceForm
-          courseId={scopedCourse.id}
-          onToast={showToast}
-        />
+        <CourseAnnounceForm courseId={scopedCourse.id} onToast={showToast} />
         <AccessRequestsPanel
-          lang={lang}
           requests={store.accessRequests ?? []}
           ownedCourses={[scopedCourse]}
           students={store.students}
           onToast={showToast}
         />
         <StudentDirectorySection
-          lang={lang}
           store={store}
           students={visibleStudents}
           totalStudentCount={store.students.length}
@@ -158,7 +150,6 @@ export function CourseStudentsScreen() {
           onToast={showToast}
         />
         <StudentHeatmap
-          lang={lang}
           store={store}
           students={heatmapStudents}
           units={units}
@@ -167,7 +158,6 @@ export function CourseStudentsScreen() {
       </div>
 
       <StudentDetailDrawer
-        lang={lang}
         student={selectedStudent}
         store={store}
         onClose={() => setSelectedStudentId(null)}

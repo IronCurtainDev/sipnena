@@ -10,11 +10,9 @@ import {
   type Lesson,
 } from "@/data/courses";
 import { formatGrade } from "@/lib/i18n-common";
-import type { AppLanguage } from "@/lib/language";
 import type { AssignCopy } from "./assignment-copy";
 
 interface AssignmentSubmissionCardProps {
-  lang: AppLanguage;
   sub: AssignmentSubmission;
   studentName: string;
   lesson: Lesson;
@@ -24,7 +22,6 @@ interface AssignmentSubmissionCardProps {
 }
 
 export function AssignmentSubmissionCard({
-  lang,
   sub,
   studentName,
   lesson,
@@ -49,9 +46,8 @@ export function AssignmentSubmissionCard({
             {studentName}
           </h2>
           <p className="text-sm text-[var(--sn-text-muted)]">
-            {formatGrade(lang, course.grade)} ·{" "}
-            {pickLocalized(course.title, lang)} ·{" "}
-            {pickLocalized(lesson.title, lang)}
+            {formatGrade("en", course.grade)} · {pickLocalized(course.title)} ·{" "}
+            {pickLocalized(lesson.title)}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -87,7 +83,7 @@ export function AssignmentSubmissionCard({
               <span className="font-bold text-[var(--sn-primary)]">
                 {t.promptLabel}:{" "}
               </span>
-              {pickLocalized(assignItem.instructions, lang)}
+              {pickLocalized(assignItem.instructions)}
             </div>
           ) : null}
 

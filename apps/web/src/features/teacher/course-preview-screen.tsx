@@ -1,9 +1,7 @@
 import { useState } from "react";
 import { Link, useParams } from "@tanstack/react-router";
 import { ArrowLeft, Monitor, Smartphone } from "lucide-react";
-import { CompactLanguageSwitcher } from "@/components/app/compact-language-switcher";
 import { SipNenaCourseDetailScreen } from "@/features/course-detail/screen";
-import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { SipNenaVideoLessonScreen } from "@/features/video-lesson/screen";
 import { BUILDER_EXTRA_COPY } from "./course-builder-strings";
 
@@ -11,8 +9,7 @@ export function TeacherCoursePreviewScreen() {
   const { courseId } = useParams({
     from: "/teacher/courses/$courseId/preview",
   });
-  const [lang, setLang] = useSipNenaLanguage();
-  const extra = BUILDER_EXTRA_COPY[lang];
+  const extra = BUILDER_EXTRA_COPY;
   const [includeDrafts, setIncludeDrafts] = useState(true);
   const [viewMode, setViewMode] = useState<"lesson" | "course">("lesson");
   const [viewport, setViewport] = useState<"desktop" | "phone">("desktop");
@@ -101,11 +98,6 @@ export function TeacherCoursePreviewScreen() {
                 <span>390px</span>
               </button>
             </div>
-
-            <CompactLanguageSwitcher
-              selectedLang={lang}
-              onLanguageChange={setLang}
-            />
           </div>
         </div>
       </div>

@@ -1,11 +1,9 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { BookOpen, ChevronRight, LogIn } from "lucide-react";
-import type { AppLanguage } from "@/lib/language";
 import { CATALOG_EXTRA_COPY } from "./catalog-copy";
 import type { CourseStrings } from "./strings.types";
 
 interface CourseHeroProps {
-  lang: AppLanguage;
   t: CourseStrings;
   courseCount: number;
   unlockedCount: number;
@@ -14,14 +12,13 @@ interface CourseHeroProps {
 }
 
 export function CourseHero({
-  lang,
   t,
   courseCount,
   unlockedCount,
   pendingCount,
   studentSignedIn,
 }: CourseHeroProps) {
-  const extra = CATALOG_EXTRA_COPY[lang];
+  const extra = CATALOG_EXTRA_COPY;
   return (
     <section
       aria-label={t.breadcrumbCurrent}

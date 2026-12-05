@@ -9,10 +9,8 @@ import {
   type StudentAccount,
 } from "@/data/courses";
 import { formatGrade, formatMedium } from "@/lib/i18n-common";
-import type { AppLanguage } from "@/lib/language";
 
 interface AccessRequestsPanelProps {
-  lang: AppLanguage;
   requests: CourseAccessRequest[];
   ownedCourses: Course[];
   students: StudentAccount[];
@@ -37,7 +35,6 @@ function formatRequestTime(iso: string): string {
 }
 
 export function AccessRequestsPanel({
-  lang,
   requests,
   ownedCourses,
   students,
@@ -99,7 +96,7 @@ export function AccessRequestsPanel({
           const course = courseById.get(req.courseId);
           const student = studentById.get(req.studentId);
           const courseTitle = course
-            ? pickLocalized(course.title, lang)
+            ? pickLocalized(course.title)
             : req.courseId;
           const dateLabel = formatRequestTime(req.requestedAt);
 
@@ -121,8 +118,8 @@ export function AccessRequestsPanel({
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[var(--sn-text-muted)]">
                   {student ? (
                     <span>
-                      {formatGrade(lang, student.grade)} ·{" "}
-                      {formatMedium(lang, student.medium)}
+                      {formatGrade("en", student.grade)} ·{" "}
+                      {formatMedium("en", student.medium)}
                     </span>
                   ) : null}
                   <span className="font-semibold text-[var(--sn-primary)]">

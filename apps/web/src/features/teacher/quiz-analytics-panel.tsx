@@ -5,61 +5,26 @@ import {
   pickLocalized,
   useCoursesStore,
 } from "@/data/courses";
-import type { AppLanguage } from "@/lib/language";
-
 interface QuizAnalyticsPanelProps {
-  lang: AppLanguage;
   quizId: string;
   onClose: () => void;
 }
 
-const COPY: Record<
-  AppLanguage,
-  {
-    title: string;
-    attempts: string;
-    avgScore: string;
-    passRate: string;
-    hardestFirst: string;
-    noAttempts: string;
-    correctPct: string;
-  }
-> = {
-  en: {
-    title: "Quiz Analytics",
-    attempts: "Attempts",
-    avgScore: "Avg score",
-    passRate: "Pass rate",
-    hardestFirst: "Questions sorted by difficulty (lowest % correct first)",
-    noAttempts: "No student attempts recorded yet for this quiz.",
-    correctPct: "% correct",
-  },
-  si: {
-    title: "ප්‍රශ්නාවලි විශ්ලේෂණය",
-    attempts: "උත්සාහයන්",
-    avgScore: "සාමාන්‍ය ලකුණු",
-    passRate: "සමත් ප්‍රතිශතය",
-    hardestFirst: "අඩුම නිවැරදි ප්‍රතිශතය ඇති ප්‍රශ්න ඉහළින්",
-    noAttempts: "මෙම ප්‍රශ්නාවලිය සඳහා තවම සිසු උත්සාහයන් නැත.",
-    correctPct: "% නිවැරදි",
-  },
-  ta: {
-    title: "வினாடி பகுப்பாய்வு",
-    attempts: "முயற்சிகள்",
-    avgScore: "சராசரி மதிப்பெண்",
-    passRate: "தேர்ச்சி விகிதம்",
-    hardestFirst: "குறைந்த சரியான விடை கொண்ட கேள்விகள் முதலில்",
-    noAttempts: "இந்த வினாடிக்கு இன்னும் மாணவர் முயற்சிகள் இல்லை.",
-    correctPct: "% சரி",
-  },
-};
+const COPY = {
+  title: "Quiz Analytics",
+  attempts: "Attempts",
+  avgScore: "Avg score",
+  passRate: "Pass rate",
+  hardestFirst: "Questions sorted by difficulty (lowest % correct first)",
+  noAttempts: "No student attempts recorded yet for this quiz.",
+  correctPct: "% correct",
+} as const;
 
 export function QuizAnalyticsPanel({
-  lang,
   quizId,
   onClose,
 }: QuizAnalyticsPanelProps) {
-  const t = COPY[lang];
+  const t = COPY;
   const { store } = useCoursesStore();
   const { quiz, questions } = getQuizWithQuestions(store, quizId);
 
@@ -117,7 +82,7 @@ export function QuizAnalyticsPanel({
             <span>{t.title}</span>
           </p>
           <h3 className="mt-1 text-xl font-bold text-[var(--sn-text-main)]">
-            {pickLocalized(quiz.title, lang)}
+            {pickLocalized(quiz.title)}
           </h3>
         </div>
         <button
@@ -179,7 +144,7 @@ export function QuizAnalyticsPanel({
                   }`}
                 >
                   <span className="text-sm font-semibold text-[var(--sn-text-main)]">
-                    {pickLocalized(question.prompt, lang)}
+                    {pickLocalized(question.prompt)}
                   </span>
                   <span
                     className={`shrink-0 rounded-full px-3 py-1 text-xs font-extrabold ${

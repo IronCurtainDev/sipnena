@@ -29,12 +29,9 @@ import { ADMIN_TEACHERS_COPY } from "./teachers-strings";
 import { AdminStatCard } from "./admin-stat-card";
 
 export function AdminTeachersScreen() {
-  // The admin area is English-only, regardless of the portal language.
-  const lang = "en" as const;
-  const setLang = () => {};
   const { store } = useCoursesStore();
   const { toast, showToast } = useToastMessage();
-  const copy = ADMIN_TEACHERS_COPY[lang];
+  const copy = ADMIN_TEACHERS_COPY;
   const [dialog, setDialog] = useState<"create" | TeacherAccount | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState("");
@@ -94,8 +91,6 @@ export function AdminTeachersScreen() {
 
   return (
     <SipNenaPortalShell
-      lang={lang}
-      onLanguageChange={setLang}
       title={copy.pageTitle}
       roleOverride="admin"
       toastMessage={toast}

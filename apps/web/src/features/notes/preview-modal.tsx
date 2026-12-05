@@ -1,10 +1,8 @@
 import { Bookmark, Check, Download, FileText, X } from "lucide-react";
-import type { AppLanguage } from "@/lib/language";
 import type { StudyMaterialItem } from "./mock-data";
 import { CATEGORY_LABELS, NOTES_COPY } from "./strings";
 
 interface MaterialPreviewModalProps {
-  lang: AppLanguage;
   item: StudyMaterialItem | null;
   isDownloaded: boolean;
   isBookmarked: boolean;
@@ -14,7 +12,6 @@ interface MaterialPreviewModalProps {
 }
 
 export function MaterialPreviewModal({
-  lang,
   item,
   isDownloaded,
   isBookmarked,
@@ -23,8 +20,8 @@ export function MaterialPreviewModal({
   onToggleBookmark,
 }: MaterialPreviewModalProps) {
   if (!item) return null;
-  const copy = NOTES_COPY[lang];
-  const itemTitle = item.localizedTitle[lang];
+  const copy = NOTES_COPY;
+  const itemTitle = item.title;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
@@ -41,8 +38,8 @@ export function MaterialPreviewModal({
             </span>
             <div>
               <span className="rounded-full bg-[var(--sn-surface-selected)] px-2.5 py-0.5 text-xs font-bold text-[var(--sn-primary)]">
-                {CATEGORY_LABELS[item.category][lang]} • {item.pages}{" "}
-                {copy.pagesWord} • {item.sizeLabel}
+                {CATEGORY_LABELS[item.category]} • {item.pages} {copy.pagesWord}{" "}
+                • {item.sizeLabel}
               </span>
               <h3
                 id="material-preview-title"
@@ -69,7 +66,7 @@ export function MaterialPreviewModal({
               {copy.docPreviewPrefix} {item.pages}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-[var(--sn-text-secondary)]">
-              {item.localizedSummary[lang]}
+              {item.summary}
             </p>
 
             <div className="mt-4 space-y-2 border-t border-slate-100 pt-3">
@@ -77,7 +74,7 @@ export function MaterialPreviewModal({
                 {copy.highlightsHeading}
               </p>
               <ul className="list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-[var(--sn-text-main)]">
-                {item.localizedBullets[lang].map((line) => (
+                {item.bullets.map((line) => (
                   <li key={line}>{line}</li>
                 ))}
               </ul>

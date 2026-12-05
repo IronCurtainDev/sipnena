@@ -2,21 +2,16 @@ import { useMemo } from "react";
 import { Calendar, Lightbulb } from "lucide-react";
 import { useCoursesStore } from "@/data/courses";
 import { sessionsForToday } from "@/features/live-schedule/sessions-from-store";
-import type { AppLanguage } from "@/lib/language";
 import { usePrototypeState } from "@/lib/prototype-state";
 import { formatSubject } from "@/lib/i18n-common";
 import { HOME_STRINGS } from "./strings";
 
 interface TimetableProgressProps {
-  lang: AppLanguage;
   onJoinSession?: (id: string) => void;
 }
 
-export function TimetableWidget({
-  lang,
-  onJoinSession,
-}: TimetableProgressProps) {
-  const t = HOME_STRINGS[lang];
+export function TimetableWidget({ onJoinSession }: TimetableProgressProps) {
+  const t = HOME_STRINGS;
   const { state } = usePrototypeState();
   const { store } = useCoursesStore();
   const slots = useMemo(
@@ -43,17 +38,13 @@ export function TimetableWidget({
       <div className="space-y-2">
         {slots.length === 0 ? (
           <p className="rounded-xl border border-dashed border-[var(--sn-border)] bg-[var(--sn-surface-muted)] p-4 text-sm text-[var(--sn-text-secondary)]">
-            {lang === "si"
-              ? "අද සජීවී පන්ති නැත."
-              : lang === "ta"
-                ? "இன்று நேரலை வகுப்புகள் இல்லை."
-                : "No live sessions scheduled yet."}
+            No live sessions scheduled yet.
           </p>
         ) : null}
         {slots.map((slot, idx) => {
           const isNext = idx === 0;
-          const title = slot.localizedTopic[lang];
-          const subtitle = `${formatSubject(lang, slot.subject)} • ${slot.teacher}`;
+          const title = slot.topic;
+          const subtitle = `${formatSubject("en", slot.subject)} • ${slot.teacher}`;
 
           return (
             <button
@@ -98,8 +89,8 @@ export function TimetableWidget({
   );
 }
 
-export function StudyTipWidget({ lang }: { lang: AppLanguage }) {
-  const t = HOME_STRINGS[lang];
+export function StudyTipWidget() {
+  const t = HOME_STRINGS;
 
   return (
     <div className="flex items-start gap-3 rounded-2xl border border-amber-200/80 bg-amber-50/80 p-4">
@@ -118,11 +109,8 @@ export function StudyTipWidget({ lang }: { lang: AppLanguage }) {
 }
 
 /** Compact next-session for phones (aside is desktop/tablet). */
-export function MobileSupportStrip({
-  lang,
-  onJoinSession,
-}: TimetableProgressProps) {
-  const t = HOME_STRINGS[lang];
+export function MobileSupportStrip({ onJoinSession }: TimetableProgressProps) {
+  const t = HOME_STRINGS;
   const { state } = usePrototypeState();
   const { store } = useCoursesStore();
   const slots = useMemo(
@@ -148,14 +136,14 @@ export function MobileSupportStrip({
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
             <span className="truncate text-xs font-bold text-[var(--sn-text-main)]">
-              {next.localizedTopic[lang]}
+              {next.topic}
             </span>
             <span className="shrink-0 text-xs font-bold text-[var(--sn-primary)]">
               {t.nextSlotLabel}
             </span>
           </div>
           <p className="truncate text-xs text-[var(--sn-text-muted)]">
-            {formatSubject(lang, next.subject)} • {next.teacher}
+            {formatSubject("en", next.subject)} • {next.teacher}
           </p>
         </div>
       </button>

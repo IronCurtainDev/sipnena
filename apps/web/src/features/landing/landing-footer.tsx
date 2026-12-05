@@ -1,19 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { MessageCircle } from "lucide-react";
-import type { AppLanguage } from "@/lib/language";
 import type { LandingStrings } from "./strings.types";
 
 interface LandingFooterProps {
-  onLanguageChange: (lang: AppLanguage) => void;
   onWhatsAppHelp: () => void;
   t: LandingStrings;
 }
 
-export function LandingFooter({
-  onLanguageChange,
-  onWhatsAppHelp,
-  t,
-}: LandingFooterProps) {
+export function LandingFooter({ onWhatsAppHelp, t }: LandingFooterProps) {
   return (
     <footer className="border-t border-[var(--sn-border)] bg-[var(--sn-surface)] py-10 sm:py-12">
       <div className="mx-auto max-w-6xl space-y-6 px-4 sm:px-6">
@@ -30,36 +24,8 @@ export function LandingFooter({
               {t.footerTagline}
             </p>
           </button>
-
-          {/* Language selector in footer */}
-          <div className="flex items-center gap-3 text-xs font-semibold text-[var(--sn-text-secondary)]">
-            <button
-              type="button"
-              onClick={() => onLanguageChange("si")}
-              className="hover:text-[var(--sn-primary)]"
-            >
-              සිංහල
-            </button>
-            <span>•</span>
-            <button
-              type="button"
-              onClick={() => onLanguageChange("ta")}
-              className="hover:text-[var(--sn-primary)]"
-            >
-              தமிழ்
-            </button>
-            <span>•</span>
-            <button
-              type="button"
-              onClick={() => onLanguageChange("en")}
-              className="hover:text-[var(--sn-primary)]"
-            >
-              English
-            </button>
-          </div>
         </div>
 
-        {/* WhatsApp Contact Hotline */}
         <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-100 pt-5 sm:flex-row">
           <button
             type="button"
@@ -89,22 +55,14 @@ export function LandingFooter({
               to="/help"
               className="hover:text-[var(--sn-primary)] hover:underline"
             >
-              {t.brandName === "සිප්නැණ"
-                ? "උදව් සහ FAQ"
-                : t.brandName === "சிப்நென"
-                  ? "உதவி & FAQ"
-                  : "Help & FAQ"}
+              Help & FAQ
             </Link>
             <span>•</span>
             <Link
               to="/parent"
               className="hover:text-[var(--sn-primary)] hover:underline"
             >
-              {t.brandName === "සිප්නැණ"
-                ? "දෙමාපිය පුවරුව"
-                : t.brandName === "சிப்நென"
-                  ? "பெற்றோர் பகுதி"
-                  : "Parent Portal"}
+              Parent Portal
             </Link>
             <span>•</span>
             <Link
@@ -118,11 +76,7 @@ export function LandingFooter({
               to="/admin"
               className="hover:text-[var(--sn-primary)] hover:underline"
             >
-              {t.brandName === "සිප්නැණ"
-                ? "පරිපාලක පුවරුව"
-                : t.brandName === "சிப்நென"
-                  ? "நிர்வாகி பகுதி"
-                  : "Admin Ops"}
+              Admin Ops
             </Link>
           </div>
         </div>

@@ -5,7 +5,6 @@ import {
   resolveActiveStudentId,
   useCoursesStore,
 } from "@/data/courses";
-import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { formatGrade, formatSubject } from "@/lib/i18n-common";
 import { CertificateModal } from "./certificate-modal";
 import { DesktopCompletionView } from "./desktop-completion-view";
@@ -16,14 +15,13 @@ import { COMPLETION_STRINGS } from "./strings";
 export function CourseCompletionScreen() {
   const navigate = useNavigate();
   const { store } = useCoursesStore();
-  const [lang, handleLanguageChange] = useSipNenaLanguage();
   const [activeNav, setActiveNav] = useState("courses");
   const [isCertificateOpen, setIsCertificateOpen] = useState(false);
   const [isRatingOpen, setIsRatingOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   const t = useMemo(() => {
-    const base = COMPLETION_STRINGS[lang];
+    const base = COMPLETION_STRINGS;
     const studentName =
       typeof window !== "undefined"
         ? window.localStorage.getItem("sipnena_student_name") || "Student"
@@ -42,32 +40,22 @@ export function CourseCompletionScreen() {
     if (!course) {
       return {
         ...base,
-        greetingBilingual:
-          lang === "si"
-            ? `සුබ පැතුම්, ${studentName}!`
-            : lang === "ta"
-              ? `வாழ்த்துகள், ${studentName}!`
-              : `Great job, ${studentName}!`,
-        studentName: `${studentName} (${formatGrade(lang, grade)})`,
+        greetingBilingual: `Great job, ${studentName}!`,
+        studentName: `${studentName} (${formatGrade("en", grade)})`,
         courseTitle: base.finishTitle,
       };
     }
-    const courseTitle = pickLocalized(course.title, lang);
-    const subjectGrade = `${formatSubject(lang, course.subject)} • ${formatGrade(lang, course.grade)}`;
+    const courseTitle = pickLocalized(course.title);
+    const subjectGrade = `${formatSubject("en", course.subject)} • ${formatGrade("en", course.grade)}`;
     return {
       ...base,
       pillSubjectGrade: subjectGrade,
-      greetingBilingual:
-        lang === "si"
-          ? `සුබ පැතුම්, ${studentName}!`
-          : lang === "ta"
-            ? `வாழ்த்துகள், ${studentName}!`
-            : `Great job, ${studentName}!`,
+      greetingBilingual: `Great job, ${studentName}!`,
       courseTitle,
-      studentName: `${studentName} (${formatGrade(lang, course.grade)})`,
+      studentName: `${studentName} (${formatGrade("en", course.grade)})`,
       certificateSubtitle: courseTitle,
     };
-  }, [lang, store.activeStudentId, store.courses, store.progress]);
+  }, [store.activeStudentId, store.courses, store.progress]);
 
   const showToast = (msg: string) => {
     setToastMsg(msg);
@@ -107,8 +95,6 @@ export function CourseCompletionScreen() {
       {/* Mobile View */}
       <div className="block lg:hidden">
         <MobileCompletionView
-          lang={lang}
-          onLanguageChange={handleLanguageChange}
           strings={t}
           onBack={handleBack}
           onProfileClick={() => handleNavTab("me")}
@@ -121,8 +107,6 @@ export function CourseCompletionScreen() {
       {/* Desktop View */}
       <div className="hidden lg:block">
         <DesktopCompletionView
-          lang={lang}
-          onLanguageChange={handleLanguageChange}
           strings={t}
           activeNav={activeNav}
           onNavTab={handleNavTab}

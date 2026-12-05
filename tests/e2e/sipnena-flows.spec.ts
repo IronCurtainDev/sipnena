@@ -68,7 +68,7 @@ async function auditLayout(
   ).toBeGreaterThanOrEqual(44);
 }
 
-test("P0 & P3 nav gating, language sync, Admin Hub, Signup hygiene, and layout audit", async ({
+test("P0 & P3 nav gating, English-only UI, Admin Hub, Signup hygiene, and layout audit", async ({
   page,
 }) => {
   const pageErrors: string[] = [];
@@ -80,11 +80,9 @@ test("P0 & P3 nav gating, language sync, Admin Hub, Signup hygiene, and layout a
 
   await page.goto("/signup");
   await expect(page.getByTestId("sipnena-signup-form")).toBeVisible();
-  expect(await page.locator("html").getAttribute("lang")).toBe("si");
-  await page.getByRole("button", { name: "தமிழ் (த)" }).first().click();
-  expect(await page.locator("html").getAttribute("lang")).toBe("ta");
-  await page.getByRole("button", { name: "English (En)" }).first().click();
   expect(await page.locator("html").getAttribute("lang")).toBe("en");
+  await expect(page.getByRole("button", { name: "සිංහල (සි)" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "தமிழ் (த)" })).toHaveCount(0);
   const signupText = await page.locator("body").innerText();
   expect(signupText).not.toMatch(/API key|team owner/i);
 
@@ -149,7 +147,6 @@ test("P1 Teacher 3-step course creation, preview, publish, student player, and P
   page.on("pageerror", (e) => errors.push(e.message));
 
   await page.goto("/teacher/courses");
-  await page.getByRole("button", { name: "English (En)" }).first().click();
 
   await page.getByTestId("teacher-new-course").click();
   await page.getByRole("button", { name: "Cancel" }).click();
@@ -197,7 +194,6 @@ test("P1 Teacher 3-step course creation, preview, publish, student player, and P
   await expect(page.getByText("Audio + Slides Mode")).toBeVisible();
 
   await page.goto("/teacher/assignments");
-  await page.getByRole("button", { name: "English (En)" }).first().click();
   await expect(page.getByRole("button", { name: /^Marking/i })).toBeVisible();
 
   await page.goto("/teacher/students");
@@ -217,7 +213,6 @@ test("P2 Multi-question Quiz Builder, Analytics, Bank & P3 Rewards Leaderboard",
   page.on("pageerror", (e) => errors.push(e.message));
 
   await page.goto("/teacher/quizzes");
-  await page.getByRole("button", { name: "English (En)" }).first().click();
   await expect(page).toHaveURL(/\/teacher\/quizzes/);
   await expect(page.getByTestId("teacher-quizzes")).toBeVisible();
   await expect(page.getByTestId("teacher-quiz-list")).toBeVisible();

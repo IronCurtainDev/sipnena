@@ -3,19 +3,17 @@ import type {
   Item,
   ItemKind,
   Lesson,
-  Localized,
   PublishStatus,
   Question,
   Quiz,
 } from "./course-types";
-import { makeLocalized } from "./course-types";
 import { updateCourseStore } from "./courses-store-core";
 
 export function addLessonToUnit(
   courseId: string,
   unitId: string,
   kind: ItemKind = "video",
-  title?: Localized,
+  title?: string,
 ): string {
   const lessonId = `tl-${Date.now()}`;
   updateCourseStore((prev) => {
@@ -26,11 +24,8 @@ export function addLessonToUnit(
             {
               id: `item-${lessonId}-a`,
               type: "assignment",
-              instructions: {
-                en: "Complete the task and upload a photo or typed answer.",
-                si: "පැවරුම සම්පූර්ණ කර ඡායාරූපයක් හෝ පිළිතුරක් යොමු කරන්න.",
-                ta: "பணியை முடித்து படம் அல்லது பதிலைச் சமர்ப்பிக்கவும்.",
-              },
+              instructions:
+                "Complete the task and upload a photo or typed answer.",
               maxScore: 10,
             },
           ]
@@ -41,11 +36,7 @@ export function addLessonToUnit(
       unitId,
       order: existing.length,
       kind,
-      title: title ?? {
-        en: `Lesson ${existing.length + 1}`,
-        si: `පාඩම ${existing.length + 1}`,
-        ta: `பாடம் ${existing.length + 1}`,
-      },
+      title: title ?? `Lesson ${existing.length + 1}`,
       durationMin: 12,
       status: "draft",
       items,
@@ -102,11 +93,7 @@ export function duplicateLesson(lessonId: string): string | null {
       id: newId,
       order: siblingCount,
       status: "draft",
-      title: {
-        en: `${src.title.en ?? ""} (Copy)`,
-        si: `${src.title.si ?? ""} (පිටපත)`,
-        ta: `${src.title.ta ?? ""} (நகல்)`,
-      },
+      title: `${src.title} (Copy)`,
     };
     return { ...prev, lessons: [...prev.lessons, copy] };
   });
@@ -170,7 +157,7 @@ export function saveQuizRecord(
 }
 
 export function createInlineCourseQuiz(input: {
-  title: Localized;
+  title: string;
   subject: string;
   grade: number;
   courseId: string;
@@ -189,10 +176,10 @@ export function createInlineCourseQuiz(input: {
   const quizId = `tq-${Date.now()}`;
   const question: Question = {
     id: qId,
-    prompt: makeLocalized(input.prompt),
-    options: input.options.map((opt) => makeLocalized(opt)),
+    prompt: input.prompt,
+    options: [...input.options],
     correctIndex: input.correctIndex,
-    explanation: makeLocalized(input.explanation),
+    explanation: input.explanation,
     subject: input.subject,
     grade: safeGrade,
     source: "teacher",
@@ -218,5 +205,5 @@ export function createInlineCourseQuiz(input: {
     input.title,
   );
   updateLessonFields(lessonId, { quizId, status });
-  return lessonId;
+  return quizId;
 }

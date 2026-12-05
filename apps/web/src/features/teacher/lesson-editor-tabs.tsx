@@ -1,5 +1,10 @@
-import type { Item, ItemKind, Lesson, PublishStatus } from "@/data/courses";
-import type { AppLanguage } from "@/lib/language";
+import {
+  pickLocalized,
+  type Item,
+  type ItemKind,
+  type Lesson,
+  type PublishStatus,
+} from "@/data/courses";
 import { isYoutubeUrl } from "@/lib/youtube";
 import { BUILDER_EXTRA_COPY } from "./course-builder-strings";
 import type { CourseContentCopy } from "./course-content-strings";
@@ -8,8 +13,6 @@ import { LessonNotesAndFilesTabs } from "./lesson-notes-files-tabs";
 import { useYoutubeDuration } from "./use-youtube-duration";
 
 interface LessonEditorTabsProps {
-  lang: AppLanguage;
-  editLang: AppLanguage;
   activeTab: "basics" | "video" | "notes" | "files";
   draft: Lesson;
   copy: TeacherCourseCopy;
@@ -18,15 +21,13 @@ interface LessonEditorTabsProps {
 }
 
 export function LessonEditorTabs({
-  lang,
-  editLang,
   activeTab,
   draft,
   copy,
   content,
   onPatch,
 }: LessonEditorTabsProps) {
-  const extra = BUILDER_EXTRA_COPY[lang];
+  const extra = BUILDER_EXTRA_COPY;
   const videoItem = draft.items.find((it) => it.type === "video");
   const assignItem = draft.items.find((it) => it.type === "assignment");
   const vidUrl = videoItem?.type === "video" ? videoItem.url : "";
@@ -45,7 +46,6 @@ export function LessonEditorTabs({
   if (activeTab === "notes" || activeTab === "files") {
     return (
       <LessonNotesAndFilesTabs
-        editLang={editLang}
         activeTab={activeTab}
         draft={draft}
         content={content}
@@ -59,15 +59,13 @@ export function LessonEditorTabs({
     return (
       <div className="space-y-4">
         <label className="block space-y-1 text-sm font-bold">
-          <span>
-            {copy.titleField} ({editLang.toUpperCase()})
-          </span>
+          <span>{copy.titleField}</span>
           <input
             type="text"
-            value={draft.title[editLang] ?? ""}
+            value={pickLocalized(draft.title)}
             onChange={(e) =>
               onPatch({
-                title: { ...draft.title, [editLang]: e.target.value },
+                title: e.target.value,
               })
             }
             className="min-h-12 w-full rounded-xl border border-[var(--sn-border)] px-3 text-base"
@@ -137,24 +135,19 @@ export function LessonEditorTabs({
         {draft.kind === "assignment" ? (
           <div className="space-y-3 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] p-4">
             <label className="block space-y-1 text-sm font-bold">
-              <span>Assignment instructions ({editLang.toUpperCase()})</span>
+              <span>Assignment instructions</span>
               <textarea
                 rows={3}
                 value={
                   assignItem?.type === "assignment"
-                    ? (assignItem.instructions[editLang] ?? "")
+                    ? pickLocalized(assignItem.instructions)
                     : ""
                 }
                 onChange={(e) =>
                   upsertSingleItem("assignment", {
                     id: assignItem?.id ?? `assign-${draft.id}`,
                     type: "assignment",
-                    instructions: {
-                      ...(assignItem?.type === "assignment"
-                        ? assignItem.instructions
-                        : {}),
-                      [editLang]: e.target.value,
-                    },
+                    instructions: e.target.value,
                     dueAt:
                       assignItem?.type === "assignment"
                         ? assignItem.dueAt
@@ -182,8 +175,8 @@ export function LessonEditorTabs({
                     type: "assignment",
                     instructions:
                       assignItem?.type === "assignment"
-                        ? assignItem.instructions
-                        : {},
+                        ? pickLocalized(assignItem.instructions)
+                        : "",
                     dueAt:
                       assignItem?.type === "assignment"
                         ? assignItem.dueAt

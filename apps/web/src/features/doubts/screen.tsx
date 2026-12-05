@@ -14,7 +14,6 @@ import {
   useCoursesStore,
 } from "@/data/courses";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
-import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { formatGrade, formatSubject } from "@/lib/i18n-common";
 import { localizeDoubt } from "@/lib/prototype-i18n";
@@ -31,10 +30,9 @@ export function DoubtsAndQaScreen({
 }) {
   const { courseId } = useParams({ strict: false });
   const { store } = useCoursesStore();
-  const [lang, setLang] = useSipNenaLanguage();
   const { state, addDoubt, upvoteDoubt } = usePrototypeState();
   const { toast, showToast } = useToastMessage();
-  const copy = DOUBTS_COPY[lang];
+  const copy = DOUBTS_COPY;
   const studentId = resolveActiveStudentId(store.activeStudentId);
   const courseAccessDenied =
     courseScoped &&
@@ -59,12 +57,7 @@ export function DoubtsAndQaScreen({
 
   if (courseAccessDenied) {
     return (
-      <SipNenaPortalShell
-        lang={lang}
-        onLanguageChange={setLang}
-        title={copy.courseQaTitle}
-        roleOverride="student"
-      >
+      <SipNenaPortalShell title={copy.courseQaTitle} roleOverride="student">
         <div className="rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-8 text-center">
           <h2 className="text-lg font-extrabold text-[var(--sn-text-main)]">
             Course Access Required
@@ -86,8 +79,6 @@ export function DoubtsAndQaScreen({
 
   return (
     <SipNenaPortalShell
-      lang={lang}
-      onLanguageChange={setLang}
       title={courseScoped ? copy.courseQaTitle : copy.pageTitle}
       roleOverride="student"
       toastMessage={toast}
@@ -144,7 +135,7 @@ export function DoubtsAndQaScreen({
                     : "bg-[var(--sn-surface-muted)] text-[var(--sn-text-secondary)]"
                 }`}
               >
-                {formatSubject(lang, s)}
+                {formatSubject("en", s)}
               </button>
             ))}
           </div>
@@ -176,7 +167,7 @@ export function DoubtsAndQaScreen({
 
       <div className="space-y-4">
         {filteredDoubts.map((d) => {
-          const text = localizeDoubt(d, lang);
+          const text = localizeDoubt(d);
 
           return (
             <article
@@ -186,8 +177,8 @@ export function DoubtsAndQaScreen({
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="rounded-full bg-[var(--sn-olive)] px-2.5 py-0.5 text-xs font-bold text-[var(--sn-primary)]">
-                    {formatSubject(lang, d.subject)} •{" "}
-                    {formatGrade(lang, d.grade)}
+                    {formatSubject("en", d.subject)} •{" "}
+                    {formatGrade("en", d.grade)}
                   </span>
                   <span
                     className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
@@ -261,7 +252,6 @@ export function DoubtsAndQaScreen({
       </div>
 
       <AskDoubtModal
-        lang={lang}
         isOpen={isAskOpen}
         defaultCourseId={courseId}
         onClose={() => setIsAskOpen(false)}

@@ -1,5 +1,4 @@
 import { Play, Send, X } from "lucide-react";
-import type { AppLanguage } from "@/lib/language";
 import { CATALOG_EXTRA_COPY } from "./catalog-copy";
 import {
   CourseAccessIcon,
@@ -10,7 +9,6 @@ import type { CourseStrings } from "./strings.types";
 
 interface CourseModalProps {
   course: CourseItem | null;
-  lang: AppLanguage;
   onClose: () => void;
   onBeginLesson: (course: CourseItem) => void;
   onRequestAccess: (course: CourseItem) => void;
@@ -19,7 +17,6 @@ interface CourseModalProps {
 
 export function CourseModal({
   course,
-  lang,
   onClose,
   onBeginLesson,
   onRequestAccess,
@@ -27,7 +24,7 @@ export function CourseModal({
 }: CourseModalProps) {
   if (!course) return null;
 
-  const extra = CATALOG_EXTRA_COPY[lang];
+  const extra = CATALOG_EXTRA_COPY;
   const access = getAccessPresentation(course, extra);
   const title = course.title ?? "";
   const desc = course.desc ?? "";

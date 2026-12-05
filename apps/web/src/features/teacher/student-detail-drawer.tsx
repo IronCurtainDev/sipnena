@@ -7,17 +7,14 @@ import {
   type CourseStoreState,
   type StudentAccount,
 } from "@/data/courses";
-import type { AppLanguage } from "@/lib/language";
 
 interface StudentDetailDrawerProps {
-  lang: AppLanguage;
   student: StudentAccount | null;
   store: CourseStoreState;
   onClose: () => void;
 }
 
 export function StudentDetailDrawer({
-  lang,
   student,
   store,
   onClose,
@@ -77,7 +74,7 @@ export function StudentDetailDrawer({
                   key={l.id}
                   className="rounded-xl border border-[var(--sn-border)] px-3 py-2 font-semibold"
                 >
-                  {pickLocalized(l.title, lang)}
+                  {pickLocalized(l.title)}
                 </li>
               ))}
             </ul>
@@ -104,7 +101,7 @@ export function StudentDetailDrawer({
                   >
                     <div className="flex items-center justify-between font-bold">
                       <span>
-                        {quiz ? pickLocalized(quiz.title, lang) : att.quizId}
+                        {quiz ? pickLocalized(quiz.title) : att.quizId}
                       </span>
                       <span
                         className={

@@ -1,14 +1,12 @@
-import type { LocalizedText } from "@/lib/i18n-common";
-
 export interface TermTestPack {
   id: string;
   term: "Term 1" | "Term 2" | "Term 3";
-  localizedTitle: LocalizedText;
+  title: string;
   subject: string;
   grade: number;
   province: string;
   school: string;
-  localizedDuration: LocalizedText;
+  duration: string;
   difficulty: "Easy" | "Standard" | "Challenging";
   completed: boolean;
   paperLinkId: string;

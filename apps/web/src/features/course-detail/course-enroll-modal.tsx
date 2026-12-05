@@ -1,4 +1,3 @@
-import type { AppLanguage } from "@/lib/language";
 import { CourseEnrollStepJoin } from "./course-enroll-step-join";
 import { CourseEnrollStepSuccess } from "./course-enroll-step-success";
 import type { CourseDetailData } from "./mock-data";
@@ -8,7 +7,6 @@ interface CourseEnrollModalProps {
   isOpen: boolean;
   isSuccess: boolean;
   course: CourseDetailData;
-  lang: AppLanguage;
   t: CourseDetailStrings;
   onClose: () => void;
   onConfirmJoin: () => void;
@@ -20,7 +18,6 @@ export function CourseEnrollModal({
   isOpen,
   isSuccess,
   course,
-  lang,
   t,
   onClose,
   onConfirmJoin,
@@ -45,7 +42,6 @@ export function CourseEnrollModal({
         {!isSuccess ? (
           <CourseEnrollStepJoin
             course={course}
-            lang={lang}
             t={t}
             onClose={onClose}
             onConfirmJoin={onConfirmJoin}

@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Image as ImageIcon, Send } from "lucide-react";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
-import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { formatGrade, formatSubject } from "@/lib/i18n-common";
 import { localizeDoubt } from "@/lib/prototype-i18n";
@@ -10,10 +9,9 @@ import { TEACHER_COPY } from "./strings";
 
 export function TeacherDoubtsScreen() {
   const lang = "en" as const;
-  const setLang = () => {};
   const { state, replyToDoubt } = usePrototypeState();
   const { toast, showToast } = useToastMessage();
-  const copy = TEACHER_COPY[lang];
+  const copy = TEACHER_COPY;
 
   const [filter, setFilter] = useState<"pending" | "answered" | "all">(
     "pending",
@@ -34,8 +32,6 @@ export function TeacherDoubtsScreen() {
 
   return (
     <SipNenaPortalShell
-      lang={lang}
-      onLanguageChange={setLang}
       title={copy.doubtsPageTitle}
       roleOverride="teacher"
       toastMessage={toast}
@@ -65,7 +61,7 @@ export function TeacherDoubtsScreen() {
 
       <div className="rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-5">
         {visible.map((d) => {
-          const text = localizeDoubt(d, lang);
+          const text = localizeDoubt(d);
           return (
             <article
               key={d.id}

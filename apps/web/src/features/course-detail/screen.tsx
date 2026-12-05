@@ -8,7 +8,6 @@ import {
 } from "@/data/courses";
 import { MobileBottomNav, TabletRail } from "@/features/home/nav-bars";
 import { DesktopSidebar } from "@/features/home/nav-sidebar";
-import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { useOptionalRouteParam } from "@/lib/route-params";
 import { buildCourseDetailFromStore } from "./course-detail-adapter";
 import { CourseBreadcrumbBar } from "./course-breadcrumb-bar";
@@ -33,7 +32,6 @@ export function SipNenaCourseDetailScreen(props?: {
   const navigate = useNavigate();
   const routeCourseId = useOptionalRouteParam("courseId");
   const { store } = useCoursesStore();
-  const [lang, handleLanguageChange] = useSipNenaLanguage();
   const [activeTab, setActiveTab] = useState("courses");
   const [isSaved, setIsSaved] = useState(false);
   const [isDescExpanded, setIsDescExpanded] = useState(false);
@@ -46,15 +44,15 @@ export function SipNenaCourseDetailScreen(props?: {
   const [isEnrollSuccess, setIsEnrollSuccess] = useState(false);
   const [statusToast, setStatusToast] = useState<string | null>(null);
 
-  const t = COURSE_DETAIL_STRINGS[lang];
+  const t = COURSE_DETAIL_STRINGS;
   const targetCourseId = props?.courseIdOverride ?? routeCourseId;
   const studentId = resolveActiveStudentId(store.activeStudentId);
   const builtCourse = useMemo(
     () =>
-      buildCourseDetailFromStore(store, targetCourseId, lang, {
+      buildCourseDetailFromStore(store, targetCourseId, {
         includeDrafts: props?.teacherPreview ? props.includeDrafts : false,
       }),
-    [store, targetCourseId, lang, props?.includeDrafts, props?.teacherPreview],
+    [store, targetCourseId, props?.includeDrafts, props?.teacherPreview],
   );
   const course =
     builtCourse &&
@@ -111,21 +109,11 @@ export function SipNenaCourseDetailScreen(props?: {
 
   return (
     <div className="sipnena-onboarding flex min-h-svh flex-col bg-[var(--sn-page-bg)] text-[var(--sn-text-main)] antialiased sm:flex-row">
-      <DesktopSidebar
-        activeTab={activeTab}
-        onTabChange={handleTabChange}
-        lang={lang}
-      />
-      <TabletRail
-        activeTab={activeTab}
-        onTabChange={handleTabChange}
-        lang={lang}
-      />
+      <DesktopSidebar activeTab={activeTab} onTabChange={handleTabChange} />
+      <TabletRail activeTab={activeTab} onTabChange={handleTabChange} />
 
       <div className="flex min-w-0 flex-1 flex-col pb-36 sm:pb-6">
         <CourseDetailTopBar
-          lang={lang}
-          onLanguageChange={handleLanguageChange}
           onProfileClick={() => void navigate({ to: "/me" })}
           onBack={handleBackToCourses}
           t={t}
@@ -221,7 +209,6 @@ export function SipNenaCourseDetailScreen(props?: {
 
                 <CoursePurchaseSidebar
                   course={course}
-                  lang={lang}
                   t={t}
                   hasAccess={hasAccess}
                   studentSignedIn={Boolean(studentId)}
@@ -256,15 +243,10 @@ export function SipNenaCourseDetailScreen(props?: {
         />
       ) : null}
 
-      <MobileBottomNav
-        activeTab={activeTab}
-        onTabChange={handleTabChange}
-        lang={lang}
-      />
+      <MobileBottomNav activeTab={activeTab} onTabChange={handleTabChange} />
 
       <CourseDetailOverlays
         course={course}
-        lang={lang}
         t={t}
         previewLesson={previewLesson}
         isEnrollModalOpen={isEnrollModalOpen}

@@ -10,7 +10,6 @@ import {
   useCoursesStore,
 } from "@/data/courses";
 import { MobileBottomNav } from "@/features/home/nav-bars";
-import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { useMinWidth } from "@/hooks/use-min-width";
 import { COURSE_LESSON_COPY } from "./course-lesson-copy";
 import { DesktopLessonView } from "./desktop-lesson-view";
@@ -32,7 +31,6 @@ export function SipNenaVideoLessonScreen(props?: {
   const navigate = useNavigate();
   const { courseId: paramCourseId } = useParams({ strict: false });
   const { store } = useCoursesStore();
-  const [lang, handleLanguageChange] = useSipNenaLanguage();
 
   const includeDrafts = props?.teacherPreview
     ? (props.includeDrafts ?? true)
@@ -41,10 +39,10 @@ export function SipNenaVideoLessonScreen(props?: {
 
   const bundle = useMemo(
     () =>
-      buildStoreCourseLessonBundle(store, targetCourseId, lang, {
+      buildStoreCourseLessonBundle(store, targetCourseId, {
         includeDrafts,
       }),
-    [store, targetCourseId, lang, includeDrafts],
+    [store, targetCourseId, includeDrafts],
   );
 
   const initialQueryLessonId =
@@ -82,8 +80,8 @@ export function SipNenaVideoLessonScreen(props?: {
     resolvedCourseId,
   ).includes(resolvedLessonId);
 
-  const t = VIDEO_LESSON_STRINGS[lang];
-  const lessonCopy = COURSE_LESSON_COPY[lang];
+  const t = VIDEO_LESSON_STRINGS;
+  const lessonCopy = COURSE_LESSON_COPY;
 
   const showToast = useCallback((msg: string) => {
     setToastMsg(msg);
@@ -211,8 +209,6 @@ export function SipNenaVideoLessonScreen(props?: {
       {isDesktop ? (
         <DesktopLessonView
           t={t}
-          lang={lang}
-          onLanguageChange={handleLanguageChange}
           activeNav={activeNav}
           onNavTab={handleNavTab}
           isPlaying={isPlaying}
@@ -235,8 +231,6 @@ export function SipNenaVideoLessonScreen(props?: {
         <>
           <MobileLessonView
             t={t}
-            lang={lang}
-            onLanguageChange={handleLanguageChange}
             isDone={isDone}
             onToggleDone={handleToggleDone}
             isSaved={isSaved}
@@ -252,11 +246,7 @@ export function SipNenaVideoLessonScreen(props?: {
             onQuizCompleted={handleQuizCompleted}
             onToast={showToast}
           />
-          <MobileBottomNav
-            activeTab={activeNav}
-            onTabChange={handleNavTab}
-            lang={lang}
-          />
+          <MobileBottomNav activeTab={activeNav} onTabChange={handleNavTab} />
         </>
       )}
 

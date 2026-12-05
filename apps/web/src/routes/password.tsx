@@ -1,52 +1,13 @@
-import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { SipNenaOnboardingShell } from "@/components/layout/sipnena-auth-shell";
-import {
-  getSavedLanguage,
-  saveLanguage,
-  type AppLanguage,
-} from "@/lib/language";
 import { ForgotPasswordForm } from "@/features/password-recovery/forgot-form";
 import { ResetPasswordForm } from "@/features/password-recovery/reset-form";
 import { PasswordRecoveryHighlightCard } from "@/features/password-recovery/highlight-card";
-import {
-  PASSWORD_STRINGS,
-  type PasswordStrings,
-} from "@/features/password-recovery/strings";
-
-function usePasswordLanguage(): [
-  AppLanguage,
-  (lang: AppLanguage) => void,
-  PasswordStrings,
-] {
-  const [selectedLang, setSelectedLang] =
-    useState<AppLanguage>(getSavedLanguage);
-
-  useEffect(() => {
-    const handleSync = (e: Event) => {
-      const customEvent = e as CustomEvent<AppLanguage>;
-      if (customEvent.detail) {
-        setSelectedLang(customEvent.detail);
-      }
-    };
-    window.addEventListener("sipnena_language_change", handleSync);
-    return () => {
-      window.removeEventListener("sipnena_language_change", handleSync);
-    };
-  }, []);
-
-  const handleLanguageChange = (code: AppLanguage) => {
-    setSelectedLang(code);
-    saveLanguage(code);
-  };
-
-  const t = PASSWORD_STRINGS[selectedLang] || PASSWORD_STRINGS.en;
-  return [selectedLang, handleLanguageChange, t];
-}
+import { PASSWORD_STRINGS } from "@/features/password-recovery/strings";
 
 export function ForgotPasswordPage() {
   const navigate = useNavigate();
-  const [selectedLang, handleLanguageChange, t] = usePasswordLanguage();
+  const t = PASSWORD_STRINGS.en;
 
   const handleBack = () => {
     if (window.history.length > 1) {
@@ -58,9 +19,6 @@ export function ForgotPasswordPage() {
 
   return (
     <SipNenaOnboardingShell
-      selectedLang={selectedLang}
-      onLanguageChange={handleLanguageChange}
-      langSwitcherAria={t.langSwitcherAria}
       brandSubtitle={t.brandSubtitle}
       topBadge={t.topBadge}
       footer={t.pageBottomFooter}
@@ -79,7 +37,7 @@ export function ForgotPasswordPage() {
 
 export function ResetPasswordPage() {
   const navigate = useNavigate();
-  const [selectedLang, handleLanguageChange, t] = usePasswordLanguage();
+  const t = PASSWORD_STRINGS.en;
 
   const handleBack = () => {
     void navigate({ to: "/login" });
@@ -87,9 +45,6 @@ export function ResetPasswordPage() {
 
   return (
     <SipNenaOnboardingShell
-      selectedLang={selectedLang}
-      onLanguageChange={handleLanguageChange}
-      langSwitcherAria={t.langSwitcherAria}
       brandSubtitle={t.brandSubtitle}
       topBadge={t.topBadge}
       footer={t.pageBottomFooter}

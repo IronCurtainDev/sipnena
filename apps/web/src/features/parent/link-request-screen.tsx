@@ -2,27 +2,20 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { DEFAULT_ACTIVE_GUARDIAN_ID } from "@/data/parent-guardian-links";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
-import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { usePrototypeState } from "@/lib/prototype-state";
 import { ParentLinkRequestForm } from "./link-request-form";
 import { PARENT_LINK_REQUEST_COPY } from "./link-request-strings";
 
 export function ParentLinkRequestScreen() {
-  const [lang, setLang] = useSipNenaLanguage();
   const { state } = usePrototypeState();
-  const copy = PARENT_LINK_REQUEST_COPY[lang];
+  const copy = PARENT_LINK_REQUEST_COPY;
   const guardianId = state.activeGuardianId || DEFAULT_ACTIVE_GUARDIAN_ID;
   const myRequests = state.parentLinkRequests.filter(
     (r) => r.guardianId === guardianId,
   );
 
   return (
-    <SipNenaPortalShell
-      lang={lang}
-      onLanguageChange={setLang}
-      title={copy.pageTitle}
-      roleOverride="parent"
-    >
+    <SipNenaPortalShell title={copy.pageTitle} roleOverride="parent">
       <div className="flex flex-wrap items-center gap-3">
         <Link
           to="/parent"

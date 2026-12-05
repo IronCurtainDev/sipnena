@@ -7,12 +7,10 @@ import {
   resolveActiveStudentId,
   useCoursesStore,
 } from "@/data/courses";
-import type { AppLanguage } from "@/lib/language";
 import { CourseThumbnail } from "./thumbnails";
 import { HOME_STRINGS } from "./strings";
 
 interface NewCoursesSectionProps {
-  lang: AppLanguage;
   onCourseClick: (id: string) => void;
 }
 
@@ -28,35 +26,17 @@ function getSavedStudentGrade(): string {
   }
 }
 
-export function NewCoursesSection({
-  lang,
-  onCourseClick,
-}: NewCoursesSectionProps) {
-  const t = HOME_STRINGS[lang];
+export function NewCoursesSection({ onCourseClick }: NewCoursesSectionProps) {
+  const t = HOME_STRINGS;
   const { store } = useCoursesStore();
   const studentGrade = getSavedStudentGrade();
-  const sectionHeading =
-    lang === "si"
-      ? `${studentGrade} ශ්‍රේණියට අලුත් පාඩම්`
-      : lang === "ta"
-        ? `தரம் ${studentGrade} க்கான புதிய பாடங்கள்`
-        : `New for Grade ${studentGrade}`;
+  const sectionHeading = `New for Grade ${studentGrade}`;
   const mediumMap: Record<"si" | "ta" | "en", string> = {
     si: t.mediumSinhala,
-    ta:
-      lang === "si"
-        ? "දෙමළ මාධ්‍යය"
-        : lang === "ta"
-          ? "தமிழ் மொழி"
-          : "Tamil Medium",
+    ta: "Tamil Medium",
     en: t.mediumEnglish,
   };
-  const assignedBadge =
-    lang === "si"
-      ? "ගුරුවරයාගෙන්"
-      : lang === "ta"
-        ? "ஆசிரியரிடமிருந்து"
-        : "From my teacher";
+  const assignedBadge = "From my teacher";
 
   const studentId = resolveActiveStudentId(store.activeStudentId);
   const courses = store.courses
@@ -100,7 +80,7 @@ export function NewCoursesSection({
         id: c.id,
         thumbId,
         coverImageUrl: c.coverImageUrl,
-        title: pickLocalized(c.title, lang),
+        title: pickLocalized(c.title),
         subject: c.subject,
         teacher: c.teacherName ?? "SipNena Mentor",
         lessonsCount: lessons.length || 1,
@@ -131,11 +111,7 @@ export function NewCoursesSection({
 
       {courses.length === 0 ? (
         <p className="rounded-2xl border border-dashed border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 text-sm text-[var(--sn-text-secondary)]">
-          {lang === "si"
-            ? "ඔබගේ ගුරුවරයා ඔබට ප්‍රවේශය ලබා දෙන පාඨමාලා මෙහි දිස්වනු ඇත."
-            : lang === "ta"
-              ? "உங்கள் ஆசிரியர் அனுமதிக்கும் பாடங்கள் இங்கே தோன்றும்."
-              : "Courses your teacher grants you access to will appear here."}
+          {"Courses your teacher grants you access to will appear here."}
         </p>
       ) : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">

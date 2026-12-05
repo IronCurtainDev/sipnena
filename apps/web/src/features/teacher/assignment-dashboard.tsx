@@ -1,8 +1,6 @@
-import type { AppLanguage } from "@/lib/language";
 import type { AssignCopy } from "./assignment-copy";
 
 interface AssignmentDashboardProps {
-  lang: AppLanguage;
   t: AssignCopy;
   publishedCount: number;
   pendingCount: number;
@@ -14,7 +12,6 @@ interface AssignmentDashboardProps {
 }
 
 export function AssignmentDashboard({
-  lang,
   t,
   publishedCount,
   pendingCount,
@@ -49,11 +46,7 @@ export function AssignmentDashboard({
         </div>
         <div className="rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-4">
           <p className="text-xs font-bold text-[var(--sn-text-muted)]">
-            {lang === "si"
-              ? "සාමාන්‍ය ලකුණු"
-              : lang === "ta"
-                ? "சராசரி மதிப்பெண்"
-                : "Average score"}
+            Average score
           </p>
           <p className="mt-1 text-2xl font-black text-[var(--sn-text-main)]">
             {gradedCount > 0 ? avgScore : "—"}
@@ -79,13 +72,7 @@ export function AssignmentDashboard({
                 : "border border-[var(--sn-border)] bg-[var(--sn-surface)] text-[var(--sn-text-main)]"
             }`}
           >
-            {id === "all"
-              ? lang === "si"
-                ? `සියල්ල (${label})`
-                : lang === "ta"
-                  ? `அனைத்தும் (${label})`
-                  : `All (${label})`
-              : label}
+            {id === "all" ? `All (${label})` : label}
           </button>
         ))}
       </div>

@@ -1,17 +1,10 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Check, CheckCircle2, Loader2 } from "lucide-react";
-import { CompactLanguageSwitcher } from "@/components/app/compact-language-switcher";
-import {
-  getSavedLanguage,
-  saveLanguage,
-  type AppLanguage,
-} from "@/lib/language";
 import { PREPARING_STEPS } from "./preparing-data";
 import { PreparingCardSidebar } from "./preparing-card-sidebar";
 
 interface Props {
-  selectedLang?: AppLanguage;
   targetRoute?: string;
   onComplete?: () => void;
 }
@@ -32,12 +25,10 @@ function getInitialChosenSubjects(): string[] {
 }
 
 export function PreparingCoursesLoadingScreen({
-  selectedLang: propLang,
   targetRoute = "/home",
   onComplete,
 }: Props) {
   const navigate = useNavigate();
-  const [lang, setLang] = useState<AppLanguage>(propLang || getSavedLanguage);
   const [currentStep, setCurrentStep] = useState(0);
   const [progress, setProgress] = useState(12);
   const [isReady, setIsReady] = useState(false);
@@ -89,31 +80,15 @@ export function PreparingCoursesLoadingScreen({
             SipNena
           </span>
           <span className="text-xs text-[var(--sn-text-muted)] font-medium hidden min-[480px]:block">
-            {lang === "si"
-              ? "පාසල් ඉගෙනුම් ඇප් එක"
-              : lang === "ta"
-                ? "பள்ளி கல்விச் செயலி"
-                : "School Learning App"}
+            School Learning App
           </span>
         </div>
-
-        <CompactLanguageSwitcher
-          selectedLang={lang}
-          onLanguageChange={(newLang) => {
-            setLang(newLang);
-            saveLanguage(newLang);
-          }}
-          size="sm"
-        />
       </header>
 
       {/* Main Container */}
       <main className="flex-1 w-full max-w-4xl mx-auto px-4 py-6 sm:py-10 flex items-center justify-center">
         <div className="w-full grid grid-cols-1 md:grid-cols-12 gap-6 bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden p-6 sm:p-8 animate-page-enter">
-          <PreparingCardSidebar
-            lang={lang}
-            chosenSubjectIds={chosenSubjectIds}
-          />
+          <PreparingCardSidebar chosenSubjectIds={chosenSubjectIds} />
 
           <div className="md:col-span-7 flex flex-col justify-between space-y-6">
             <div className="space-y-4">
@@ -121,45 +96,19 @@ export function PreparingCoursesLoadingScreen({
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--sn-sage)] text-[var(--sn-primary)] text-xs font-semibold">
                   <Check className="w-3.5 h-3.5 text-amber-500" />
                   <span>
-                    {isReady
-                      ? lang === "si"
-                        ? "සියල්ල සූදානම්!"
-                        : lang === "ta"
-                          ? "எல்லாம் தயார்!"
-                          : "Setup Complete!"
-                      : lang === "si"
-                        ? "ඔබ වෙනුවෙන්ම සූදානම් කෙරේ"
-                        : lang === "ta"
-                          ? "உங்களுக்காகத் தயாரிக்கப்படுகிறது"
-                          : "Preparing your study space"}
+                    {isReady ? "Setup Complete!" : "Preparing your study space"}
                   </span>
                 </div>
 
                 <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight leading-snug">
                   {isReady
-                    ? lang === "si"
-                      ? "ඔබේ පාඩම් සැලැස්ම සූදානම්!"
-                      : lang === "ta"
-                        ? "உங்கள் கற்றல் திட்டம் தயார்!"
-                        : "Your lessons are ready!"
-                    : lang === "si"
-                      ? "ඔබේ පාඩම් සූදානම් කරමින් පවතී..."
-                      : lang === "ta"
-                        ? "உங்கள் பாடங்கள் தயாராகின்றன..."
-                        : "Getting your lessons ready..."}
+                    ? "Your lessons are ready!"
+                    : "Getting your lessons ready..."}
                 </h1>
                 <p className="text-xs sm:text-sm text-slate-500">
                   {isReady
-                    ? lang === "si"
-                      ? "කෙටි සටහන් සහ ප්‍රශ්න පත්‍ර සාර්ථකව සැකසිණි."
-                      : lang === "ta"
-                        ? "குறிப்புகள் மற்றும் வினாத்தாள்கள் தயாராக உள்ளன."
-                        : "Short notes and practice exercises are ready."
-                    : lang === "si"
-                      ? "කරුණාකර තත්පර කිහිපයක් රැඳී සිටින්න..."
-                      : lang === "ta"
-                        ? "தயவுசெய்து சிறிது நேரம் காத்திருக்கவும்..."
-                        : "Please wait a few seconds..."}
+                    ? "Short notes and practice exercises are ready."
+                    : "Please wait a few seconds..."}
                 </p>
               </div>
 
@@ -191,7 +140,7 @@ export function PreparingCoursesLoadingScreen({
                   const isCurrent = idx === currentStep && !isReady;
                   return (
                     <div
-                      key={step.en}
+                      key={step}
                       className={`flex items-start gap-3 p-2.5 rounded-xl transition-all duration-300 ${
                         isDone
                           ? "bg-emerald-50/70 text-emerald-900 border border-emerald-100"
@@ -215,7 +164,7 @@ export function PreparingCoursesLoadingScreen({
                       )}
                       <div className="min-w-0 flex-1">
                         <span className="text-xs sm:text-sm font-semibold leading-snug block">
-                          {step[lang]}
+                          {step}
                         </span>
                       </div>
                     </div>
@@ -233,26 +182,14 @@ export function PreparingCoursesLoadingScreen({
                   className="w-full min-h-[48px] rounded-xl font-bold flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white transition-all shadow-sm active:scale-[0.99] cursor-pointer animate-page-enter"
                 >
                   <CheckCircle2 className="w-5 h-5" />
-                  <span>
-                    {lang === "si"
-                      ? "පාඩම් ආරම්භ කරමු!"
-                      : lang === "ta"
-                        ? "கற்கத் தொடங்குவோம்!"
-                        : "Start Learning Now!"}
-                  </span>
+                  <span>Start Learning Now!</span>
                   <ArrowRight className="w-4 h-4 ml-1" />
                 </button>
               ) : (
                 <div className="space-y-2">
                   <div className="flex items-center justify-center gap-2 py-1.5 text-xs font-medium text-slate-500">
                     <Loader2 className="w-4 h-4 animate-spin text-[var(--sn-primary)]" />
-                    <span>
-                      {lang === "si"
-                        ? "කෙටි සටහන් සහ අභ්‍යාස ගොනු සූදානම් වෙමින් පවතී..."
-                        : lang === "ta"
-                          ? "சுருக்கக் குறிப்புகள் தயாராகின்றன..."
-                          : "Finalizing short notes & exercises..."}
-                    </span>
+                    <span>Finalizing short notes & exercises...</span>
                   </div>
                   <div className="text-center">
                     <button
@@ -260,11 +197,7 @@ export function PreparingCoursesLoadingScreen({
                       onClick={handleFinish}
                       className="text-xs font-semibold text-[var(--sn-primary)] hover:underline"
                     >
-                      {lang === "si"
-                        ? "ඉදිරියට යන්න (Skip)"
-                        : lang === "ta"
-                          ? "முகப்புக்குச் செல்ல (Skip)"
-                          : "Skip setup & go to Home"}
+                      Skip setup & go to Home
                     </button>
                   </div>
                 </div>
@@ -276,11 +209,8 @@ export function PreparingCoursesLoadingScreen({
 
       {/* Footer */}
       <footer className="py-4 text-center text-xs text-slate-500">
-        {lang === "si"
-          ? "ශ්‍රී ලාංකික පාසල් සිසුන් වෙනුවෙන්මයි (6–11 ශ්‍රේණි) • සරල සහ නිදහස් ඉගෙනුම"
-          : lang === "ta"
-            ? "இலங்கை பாடசாலை மாணவர்களுக்காக (தரம் 6–11) • எளிதாகவும் கவனமாகவும் கற்க"
-            : "Made for Sri Lankan School Students (Grades 6–11) • Easy & Focused Learning"}
+        Made for Sri Lankan School Students (Grades 6–11) • Easy & Focused
+        Learning
       </footer>
     </div>
   );

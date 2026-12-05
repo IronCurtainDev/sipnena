@@ -1,11 +1,6 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { SipNenaOnboardingShell } from "@/components/layout/sipnena-auth-shell";
-import {
-  getSavedLanguage,
-  saveLanguage,
-  type AppLanguage,
-} from "@/lib/language";
 import { usePrototypeState } from "@/lib/prototype-state";
 import { DEFAULT_SELECTED_SUBJECTS } from "./config";
 import { PickSubjectsHighlightCard } from "./highlight-card";
@@ -15,8 +10,6 @@ import { PICK_SUBJECTS_STRINGS, type PickSubjectsStrings } from "./strings";
 export function PickSubjectsScreen() {
   const navigate = useNavigate();
   const { state, setGrade, update } = usePrototypeState();
-  const [selectedLang, setSelectedLang] =
-    useState<AppLanguage>(getSavedLanguage);
 
   const [selectedSubjects, setSelectedSubjects] = useState<
     Record<string, boolean>
@@ -28,26 +21,7 @@ export function PickSubjectsScreen() {
     return init;
   });
 
-  useEffect(() => {
-    const handleSync = (e: Event) => {
-      const customEvent = e as CustomEvent<AppLanguage>;
-      if (customEvent.detail) {
-        setSelectedLang(customEvent.detail);
-      }
-    };
-    window.addEventListener("sipnena_language_change", handleSync);
-    return () => {
-      window.removeEventListener("sipnena_language_change", handleSync);
-    };
-  }, []);
-
-  const t: PickSubjectsStrings =
-    PICK_SUBJECTS_STRINGS[selectedLang] || PICK_SUBJECTS_STRINGS.en;
-
-  const handleLanguageChange = (code: AppLanguage) => {
-    setSelectedLang(code);
-    saveLanguage(code);
-  };
+  const t: PickSubjectsStrings = PICK_SUBJECTS_STRINGS;
 
   const handleBack = () => {
     void navigate({ to: "/select-medium" });
@@ -97,9 +71,6 @@ export function PickSubjectsScreen() {
 
   return (
     <SipNenaOnboardingShell
-      selectedLang={selectedLang}
-      onLanguageChange={handleLanguageChange}
-      langSwitcherAria={t.langSwitcherAria}
       brandSubtitle={t.brandSubtitle}
       topBadge={t.topBadge}
       footer={t.footerText}
@@ -110,7 +81,6 @@ export function PickSubjectsScreen() {
         <PickSubjectsHighlightCard t={t} />
         <PickSubjectsContent
           t={t}
-          lang={selectedLang}
           grade={state.grade}
           onChangeGrade={setGrade}
           olBaskets={state.olBaskets}

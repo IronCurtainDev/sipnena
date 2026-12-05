@@ -1,35 +1,34 @@
 import { Plus, Trash2 } from "lucide-react";
-import type { Localized, Question } from "@/data/courses";
-import type { AppLanguage } from "@/lib/language";
+import { pickLocalized, type Question } from "@/data/courses";
 
 interface QuizQuestionEditorProps {
-  editLang: AppLanguage;
   question: Question;
   onChange: (next: Question) => void;
 }
 
 const OPTION_LETTERS = ["A", "B", "C", "D", "E", "F"] as const;
 
-function hasText(loc: Localized | undefined, code: AppLanguage): boolean {
-  return Boolean(loc?.[code]?.trim());
+export function isQuestionContentIncomplete(q: Question): boolean {
+  const prompt = pickLocalized(q.prompt);
+  if (!prompt.trim()) return true;
+  if (!pickLocalized(q.options[0])?.trim()) return true;
+  if (!pickLocalized(q.options[1])?.trim()) return true;
+  return false;
 }
 
-export function isQuestionMissingTranslations(q: Question): boolean {
-  return (
-    !hasText(q.prompt, "si") ||
-    !hasText(q.prompt, "ta") ||
-    !hasText(q.prompt, "en")
-  );
-}
+/** @deprecated Use isQuestionContentIncomplete */
+export const isQuestionMissingTranslations = isQuestionContentIncomplete;
 
 export function QuizQuestionEditor({
-  editLang,
   question,
   onChange,
 }: QuizQuestionEditorProps) {
+  const promptText = pickLocalized(question.prompt);
+  const explanationText = pickLocalized(question.explanation);
+
   const updateOption = (idx: number, value: string) => {
     const nextOptions = question.options.map((opt, i) =>
-      i === idx ? { ...opt, [editLang]: value } : opt,
+      i === idx ? value : opt,
     );
     onChange({ ...question, options: nextOptions });
   };
@@ -38,7 +37,7 @@ export function QuizQuestionEditor({
     if (question.options.length >= 6) return;
     onChange({
       ...question,
-      options: [...question.options, { si: "", ta: "", en: "" }],
+      options: [...question.options, ""],
     });
   };
 
@@ -59,15 +58,15 @@ export function QuizQuestionEditor({
   return (
     <div className="space-y-4">
       <label className="block space-y-1 text-sm font-bold">
-        <span>Question prompt ({editLang.toUpperCase()})</span>
+        <span>Question prompt</span>
         <textarea
           rows={3}
           required
-          value={question.prompt[editLang] ?? ""}
+          value={promptText}
           onChange={(e) =>
             onChange({
               ...question,
-              prompt: { ...question.prompt, [editLang]: e.target.value },
+              prompt: e.target.value,
             })
           }
           className="w-full rounded-xl border border-[var(--sn-border)] p-3 text-base"
@@ -107,9 +106,9 @@ export function QuizQuestionEditor({
             <input
               type="text"
               required={idx < 2}
-              value={opt[editLang] ?? ""}
+              value={pickLocalized(opt)}
               onChange={(e) => updateOption(idx, e.target.value)}
-              placeholder={`Option ${OPTION_LETTERS[idx]} (${editLang.toUpperCase()})`}
+              placeholder={`Option ${OPTION_LETTERS[idx]}`}
               className="min-h-11 flex-1 rounded-xl border border-[var(--sn-border)] px-3 text-base"
             />
             {question.options.length > 2 ? (
@@ -127,17 +126,14 @@ export function QuizQuestionEditor({
       </div>
 
       <label className="block space-y-1 text-sm font-bold">
-        <span>Explanation ({editLang.toUpperCase()})</span>
+        <span>Explanation</span>
         <textarea
           rows={2}
-          value={question.explanation[editLang] ?? ""}
+          value={explanationText}
           onChange={(e) =>
             onChange({
               ...question,
-              explanation: {
-                ...question.explanation,
-                [editLang]: e.target.value,
-              },
+              explanation: e.target.value,
             })
           }
           className="w-full rounded-xl border border-[var(--sn-border)] p-3 text-base"

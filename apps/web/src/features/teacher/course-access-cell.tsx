@@ -9,10 +9,8 @@ import {
   type Course,
   type CourseStoreState,
 } from "@/data/courses";
-import type { AppLanguage } from "@/lib/language";
 
 interface CourseAccessCellProps {
-  lang: AppLanguage;
   store: CourseStoreState;
   studentId: string;
   course: Course;
@@ -21,7 +19,6 @@ interface CourseAccessCellProps {
 }
 
 export function CourseAccessCell({
-  lang,
   store,
   studentId,
   course,
@@ -30,7 +27,7 @@ export function CourseAccessCell({
 }: CourseAccessCellProps) {
   const [confirmRevoke, setConfirmRevoke] = useState(false);
   const hasAccess = studentHasCourseAccess(store, course.id, studentId);
-  const title = pickLocalized(course.title, lang);
+  const title = pickLocalized(course.title);
 
   const applyGrant = () => {
     try {

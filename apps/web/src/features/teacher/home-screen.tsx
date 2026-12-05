@@ -20,12 +20,10 @@ import { TEACHER_COPY } from "./strings";
 const DAY_ORDER = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] as const;
 
 export function TeacherStudioHomeScreen() {
-  const lang = "en" as "en" | "si" | "ta";
-  const setLang = () => {};
   const { state } = usePrototypeState();
   const { store } = useCoursesStore();
-  const copy = TEACHER_COPY[lang];
-  const extra = TEACHER_EXTRA_COPY[lang];
+  const copy = TEACHER_COPY;
+  const extra = TEACHER_EXTRA_COPY;
   const [nowMs] = useState(() => Date.now());
 
   const pendingDoubts = state.doubts.filter((d) => d.status === "pending");
@@ -71,12 +69,7 @@ export function TeacherStudioHomeScreen() {
     : 0;
 
   return (
-    <SipNenaPortalShell
-      lang={lang}
-      onLanguageChange={setLang}
-      title={copy.homeTitle}
-      roleOverride="teacher"
-    >
+    <SipNenaPortalShell title={copy.homeTitle} roleOverride="teacher">
       <div className="space-y-5">
         {!activeTeacher ? <TeacherHomeNoAccountBanner /> : null}
 
@@ -99,21 +92,18 @@ export function TeacherStudioHomeScreen() {
         />
 
         <TeacherHomeAlerts
-          lang={lang}
           pendingAccessRequests={pendingAccessRequests}
           atRiskStudents={atRiskStudents}
         />
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <TeacherSessionsPanel
-            lang={lang}
             sessions={tutorSessions}
             title={extra.upcomingClassesTitle}
             manageLabel={extra.manageScheduleLink}
             emptyLabel={extra.emptyHeading}
           />
           <TeacherDoubtsPanel
-            lang={lang}
             doubts={pendingDoubts}
             title={extra.pendingInboxTitle}
             viewAllLabel={extra.viewAllDoubtsLink}

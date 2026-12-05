@@ -1,5 +1,4 @@
 import {
-  DEFAULT_ACTIVE_GUARDIAN_ID,
   SEED_PARENT_GUARDIAN_LINKS,
   SEED_PARENT_GUARDIANS,
 } from "./parent-guardian-seed";
@@ -65,9 +64,7 @@ export function getCoGuardiansForChild(
     )
     .map((l) => {
       const guardian = getGuardianById(guardians, l.guardianId);
-      return guardian
-        ? { guardian, relationship: l.relationship }
-        : null;
+      return guardian ? { guardian, relationship: l.relationship } : null;
     })
     .filter(
       (

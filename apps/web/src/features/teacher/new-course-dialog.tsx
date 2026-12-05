@@ -2,7 +2,6 @@ import { useState } from "react";
 import { X } from "lucide-react";
 import {
   createCourseWithUnits,
-  makeLocalized,
   TeacherMutationError,
   type CourseVisibility,
   type Grade,
@@ -14,14 +13,12 @@ import {
   formatSubject,
   TERM_NAME_MAP,
 } from "@/lib/i18n-common";
-import type { AppLanguage } from "@/lib/language";
 import { BUILDER_EXTRA_COPY } from "./course-builder-strings";
 import { NewCourseDetailsFields } from "./new-course-details-fields";
 import type { TeacherCourseCopy } from "./course-strings";
 import { TEACHER_COPY } from "./strings";
 
 interface NewCourseDialogProps {
-  lang: AppLanguage;
   copy: TeacherCourseCopy;
   open: boolean;
   onClose: () => void;
@@ -33,18 +30,17 @@ const GRADES: Grade[] = [6, 7, 8, 9, 10, 11];
 const MEDIUMS: Medium[] = ["si", "ta", "en"];
 
 export function NewCourseDialog({
-  lang,
   copy,
   open,
   onClose,
   onCreated,
 }: NewCourseDialogProps) {
-  const extra = BUILDER_EXTRA_COPY[lang];
-  const shared = TEACHER_COPY[lang];
+  const extra = BUILDER_EXTRA_COPY;
+  const shared = TEACHER_COPY;
   const [step, setStep] = useState<0 | 1>(0);
   const [grade, setGrade] = useState<Grade>(8);
   const [subject, setSubject] = useState("Science");
-  const [medium, setMedium] = useState<Medium>(lang);
+  const [medium, setMedium] = useState<Medium>("en");
   const [term, setTerm] = useState<1 | 2 | 3>(2);
   const [visibility, setVisibility] = useState<CourseVisibility>("public");
   const [titleText, setTitleText] = useState("");
@@ -56,15 +52,15 @@ export function NewCourseDialog({
   const handleSubmit = () => {
     const cleanTitle =
       titleText.trim() ||
-      `${formatGrade(lang, grade)} ${formatSubject(lang, subject)}`;
+      `${formatGrade("en", grade)} ${formatSubject("en", subject)}`;
     try {
       const courseId = createCourseWithUnits({
         grade,
         subject,
         medium,
         term,
-        title: { ...makeLocalized(cleanTitle), [lang]: cleanTitle },
-        description: makeLocalized(descText.trim()),
+        title: cleanTitle,
+        description: descText.trim(),
         isFree: true,
         priceLkr: null,
         visibility,
@@ -128,7 +124,7 @@ export function NewCourseDialog({
               >
                 {GRADES.map((g) => (
                   <option key={g} value={g}>
-                    {formatGrade(lang, g)}
+                    {formatGrade("en", g)}
                   </option>
                 ))}
               </select>
@@ -142,7 +138,7 @@ export function NewCourseDialog({
               >
                 {SUBJECTS.map((s) => (
                   <option key={s} value={s}>
-                    {formatSubject(lang, s)}
+                    {formatSubject("en", s)}
                   </option>
                 ))}
               </select>
@@ -156,21 +152,21 @@ export function NewCourseDialog({
               >
                 {MEDIUMS.map((m) => (
                   <option key={m} value={m}>
-                    {formatMedium(lang, m)}
+                    {formatMedium("en", m)}
                   </option>
                 ))}
               </select>
             </label>
             <label className="space-y-1 text-sm font-bold">
-              <span>{TERM_NAME_MAP[termKey][lang]}</span>
+              <span>{TERM_NAME_MAP[termKey]}</span>
               <select
                 value={term}
                 onChange={(e) => setTerm(Number(e.target.value) as 1 | 2 | 3)}
                 className="min-h-12 w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 text-base"
               >
-                <option value={1}>{TERM_NAME_MAP["Term 1"][lang]}</option>
-                <option value={2}>{TERM_NAME_MAP["Term 2"][lang]}</option>
-                <option value={3}>{TERM_NAME_MAP["Term 3"][lang]}</option>
+                <option value={1}>{TERM_NAME_MAP["Term 1"]}</option>
+                <option value={2}>{TERM_NAME_MAP["Term 2"]}</option>
+                <option value={3}>{TERM_NAME_MAP["Term 3"]}</option>
               </select>
             </label>
             <label className="space-y-1 text-sm font-bold">
@@ -189,7 +185,6 @@ export function NewCourseDialog({
           </div>
         ) : (
           <NewCourseDetailsFields
-            lang={lang}
             copy={copy}
             grade={grade}
             subject={subject}

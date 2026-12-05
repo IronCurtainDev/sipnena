@@ -1,7 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { resolveActiveStudentId, useCoursesStore } from "@/data/courses";
-import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { DesktopQuizResultView } from "./desktop-quiz-result-view";
 import { MobileQuizResultView } from "./mobile-quiz-result-view";
 import { getQuizResultMock } from "./result-mock-data";
@@ -17,11 +16,10 @@ export function SipNenaQuizResultScreen() {
   const navigate = useNavigate();
   const search = useSearch({ strict: false }) as QuizRouteSearch;
   const { store } = useCoursesStore();
-  const [lang, handleLanguageChange] = useSipNenaLanguage();
   const [activeNav, setActiveNav] = useState("courses");
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
-  const t = QUIZ_RESULT_STRINGS[lang];
+  const t = QUIZ_RESULT_STRINGS;
   const studentId = resolveActiveStudentId(store.activeStudentId);
 
   const resolved = useMemo(() => {
@@ -44,15 +42,10 @@ export function SipNenaQuizResultScreen() {
 
   const result = useMemo(() => {
     if (resolved?.quiz && resolved.attempt) {
-      return buildQuizResultFromAttempt(
-        store,
-        resolved.quiz,
-        resolved.attempt,
-        lang,
-      );
+      return buildQuizResultFromAttempt(store, resolved.quiz, resolved.attempt);
     }
-    return getQuizResultMock(lang, false);
-  }, [lang, resolved, store]);
+    return getQuizResultMock(false);
+  }, [resolved, store]);
 
   const courseId = resolved?.courseId || search.courseId || "";
   const lessonId = resolved?.lessonId || search.lessonId || "";
@@ -99,9 +92,8 @@ export function SipNenaQuizResultScreen() {
       goLesson(lessonId || undefined);
       return;
     }
-    const nextId = courseId && lessonId
-      ? nextLessonAfter(store, courseId, lessonId)
-      : null;
+    const nextId =
+      courseId && lessonId ? nextLessonAfter(store, courseId, lessonId) : null;
     if (nextId) {
       goLesson(nextId);
       return;
@@ -119,8 +111,6 @@ export function SipNenaQuizResultScreen() {
       <div className="block lg:hidden">
         <MobileQuizResultView
           t={t}
-          lang={lang}
-          onLanguageChange={handleLanguageChange}
           result={result}
           onTryAgain={handleTryAgain}
           onNextLesson={handleNextLesson}
@@ -132,8 +122,6 @@ export function SipNenaQuizResultScreen() {
 
       <DesktopQuizResultView
         t={t}
-        lang={lang}
-        onLanguageChange={handleLanguageChange}
         activeNav={activeNav}
         onNavTab={handleNavTab}
         result={result}

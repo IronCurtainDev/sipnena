@@ -5,10 +5,8 @@ import {
   type StudentAccount,
   type Unit,
 } from "@/data/courses";
-import type { AppLanguage } from "@/lib/language";
 
 interface StudentHeatmapProps {
-  lang: AppLanguage;
   store: CourseStoreState;
   students: StudentAccount[];
   units: Unit[];
@@ -16,7 +14,6 @@ interface StudentHeatmapProps {
 }
 
 export function StudentHeatmap({
-  lang,
   store,
   students,
   units,
@@ -27,11 +24,7 @@ export function StudentHeatmap({
   return (
     <section className="space-y-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-4">
       <h2 className="text-lg font-bold text-[var(--sn-text-main)]">
-        {lang === "si"
-          ? "ඒකක සම්පූර්ණ කිරීමේ වගුව"
-          : lang === "ta"
-            ? "அலகு நிறைவு அட்டவணை"
-            : "Unit Completion Heatmap"}
+        {"Unit Completion Heatmap"}
       </h2>
       <div className="overflow-x-auto pb-2">
         <table className="min-w-full border-separate border-spacing-1 text-left text-xs">
@@ -45,9 +38,7 @@ export function StudentHeatmap({
                   key={u.id}
                   className="min-w-[110px] px-2 py-2 font-bold text-[var(--sn-text-muted)]"
                 >
-                  <span className="line-clamp-2">
-                    {pickLocalized(u.title, lang)}
-                  </span>
+                  <span className="line-clamp-2">{pickLocalized(u.title)}</span>
                 </th>
               ))}
             </tr>

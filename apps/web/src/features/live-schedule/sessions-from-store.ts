@@ -1,5 +1,4 @@
 import type { CourseStoreState } from "@/data/courses";
-import type { LocalizedText } from "@/lib/i18n-common";
 import type {
   TeacherLiveChannel,
   TeacherLiveDay,
@@ -23,13 +22,7 @@ function todayDay(now = new Date()): TeacherLiveDay {
   return DAY_ORDER[jsDay === 0 ? 6 : jsDay - 1]!;
 }
 
-function localizePlain(text: string): LocalizedText {
-  return { en: text, si: text, ta: text };
-}
-
-function mapChannel(
-  channel: TeacherLiveChannel,
-): TimetableSession["channel"] {
+function mapChannel(channel: TeacherLiveChannel): TimetableSession["channel"] {
   if (channel === "YouTube Live") return "YouTube Live";
   if (channel === "Zoom Live") return "Zoom Live";
   return "Microsoft Teams";
@@ -44,17 +37,16 @@ export function teacherSessionsToTimetable(
   const upcoming = sortUpcomingSessions(sessions, now);
   return upcoming.map((session, index) => {
     const teacher =
-      store.teachers.find((t) => t.id === session.teacherId)?.name ??
-      "Teacher";
+      store.teachers.find((t) => t.id === session.teacherId)?.name ?? "Teacher";
     return {
       id: session.id,
       day: session.day,
       time: session.time,
       subject: session.subject,
       grade: session.grade,
-      localizedTopic: localizePlain(session.topic),
+      topic: session.topic,
       teacher,
-      localizedMedium: localizePlain(session.mediumLabel),
+      mediumLabel: session.mediumLabel,
       channel: mapChannel(session.channel),
       isLiveNow: session.day === today && index === 0,
       meetingUrl: session.meetingUrl,

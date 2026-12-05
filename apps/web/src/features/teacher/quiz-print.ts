@@ -1,5 +1,4 @@
 import { pickLocalized, type Question, type Quiz } from "@/data/courses";
-import type { AppLanguage } from "@/lib/language";
 
 function escapeHtml(value: string): string {
   return value
@@ -16,11 +15,10 @@ function optionLetter(index: number): string {
 export function buildQuizPaperHtml(input: {
   quiz: Quiz;
   questions: Question[];
-  lang: AppLanguage;
   includeAnswers?: boolean;
 }): string {
-  const { quiz, questions, lang, includeAnswers = false } = input;
-  const title = pickLocalized(quiz.title, lang);
+  const { quiz, questions, includeAnswers = false } = input;
+  const title = pickLocalized(quiz.title);
   const meta = [
     "Quiz Paper",
     quiz.subject ?? "",
@@ -31,27 +29,27 @@ export function buildQuizPaperHtml(input: {
 
   const questionBlocks = questions
     .map((q, i) => {
-      const prompt = escapeHtml(pickLocalized(q.prompt, lang));
+      const prompt = escapeHtml(pickLocalized(q.prompt));
       const options = q.options
         .map(
           (opt, oi) =>
-            `<li><strong>${optionLetter(oi)}.</strong> ${escapeHtml(pickLocalized(opt, lang))}</li>`,
+            `<li><strong>${optionLetter(oi)}.</strong> ${escapeHtml(pickLocalized(opt))}</li>`,
         )
         .join("");
       const answer =
         includeAnswers && q.options[q.correctIndex]
-          ? `<p class="answer"><strong>Answer:</strong> ${optionLetter(q.correctIndex)}. ${escapeHtml(pickLocalized(q.options[q.correctIndex], lang))}</p>`
+          ? `<p class="answer"><strong>Answer:</strong> ${optionLetter(q.correctIndex)}. ${escapeHtml(pickLocalized(q.options[q.correctIndex]))}</p>`
           : "";
       const explanation =
-        includeAnswers && pickLocalized(q.explanation, lang)
-          ? `<p class="note">${escapeHtml(pickLocalized(q.explanation, lang))}</p>`
+        includeAnswers && pickLocalized(q.explanation)
+          ? `<p class="note">${escapeHtml(pickLocalized(q.explanation))}</p>`
           : "";
       return `<section class="q"><h2>Q${i + 1}. ${prompt}</h2><ol class="opts">${options}</ol>${answer}${explanation}</section>`;
     })
     .join("");
 
   return `<!DOCTYPE html>
-<html lang="${lang}">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <title>${escapeHtml(title)}</title>

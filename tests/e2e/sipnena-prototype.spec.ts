@@ -1,66 +1,43 @@
 import { expect, test } from "@playwright/test";
 
-test("SipNena renders full Sinhala and Tamil UI without English bleed", async ({
+test("SipNena UI is English-only with no language switcher", async ({
   page,
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (err) => errors.push(err.message));
 
-  const siChecks: Array<[string, string, string]> = [
-    ["/past-papers", "පසුගිය ප්‍රශ්න පත්‍ර", "Open Paper Viewer"],
-    ["/term-tests", "පළාත් සහ ප්‍රමුඛ පාසල් වාර විභාග", "Term Test Packs"],
-    ["/notes", "පාඩම් ටියුට්, කෙටි සටහන්", "Categorized Revision Library"],
-    ["/live", "දැන් සජීවීව", "LIVE NOW"],
-    ["/doubts", "ගැටළුවක් අසන්න", "Ask a Doubt"],
-    ["/billing", "සක්‍රිය මාසික පන්ති කාඩ්පත්", "Active Monthly Class Cards"],
-    ["/payment-status", "තහවුරු කිරීමට නියමිතයි", "Pending Verification"],
-    ["/parent", "මගේ දරුවන්", "Weekly Watch Time"],
-    ["/teacher", "ගුරු මැදිරිය", "Active Students"],
-    ["/admin", "පරිපාලක සහ මෙහෙයුම් මධ්‍යස්ථානය", "Admin & Operations Desk"],
-    ["/search", "මෑත සෙවුම්", "Recent Searches"],
-    ["/progress", "වැරදි පිළිතුරු බැංකුව", "Syllabus Completion"],
-    ["/saved", "පුනරීක්ෂණ සුරැකි දෑ", "Revision Bookmarks"],
-    ["/downloads", "නොබැඳි ගබඩාව", "Offline Storage"],
-    ["/notifications", "දැනුම්දීම් මධ්‍යස්ථානය", "Mark all as read"],
-    ["/help", "නිතර අසන ප්‍රශ්න", "Frequently Asked Questions"],
+  const enChecks: Array<[string, string | RegExp]> = [
+    ["/past-papers", /Past papers/i],
+    ["/term-tests", /Term Test/i],
+    ["/notes", /Notes|Revision/i],
+    ["/live", /LIVE NOW|Live/i],
+    ["/doubts", /Ask a Doubt|Doubts/i],
+    ["/parent", /Parent|Guardian/i],
+    ["/teacher", /Teacher|Tutor/i],
+    ["/admin", /Admin/i],
+    ["/search", /Search|Recent/i],
+    ["/progress", /Progress|Mistake/i],
+    ["/saved", /Saved|Bookmark/i],
+    ["/downloads", /Download|Offline/i],
+    ["/notifications", /Notification/i],
+    ["/help", /Frequently Asked Questions|Help/i],
   ];
 
   await page.goto("/select-grade");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "ශ්‍රේණිය",
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(/Grade/i);
+  await expect(page.getByRole("button", { name: /සිංහල|தமிழ்/i })).toHaveCount(
+    0,
   );
-  for (const [route, expectedSi, forbiddenEn] of siChecks) {
+
+  for (const [route, expectedEn] of enChecks) {
     await page.goto(route);
-    await expect(page.getByText(expectedSi).first()).toBeVisible();
-    await expect(page.getByText(forbiddenEn, { exact: true })).toHaveCount(0);
-  }
-
-  await page.goto("/past-papers");
-  await page.getByRole("button", { name: "தமிழ் (த)" }).click();
-
-  const taChecks: Array<[string, string, string]> = [
-    ["/past-papers", "கடந்த வினாத்தாள்கள்", "Open Paper Viewer"],
-    ["/term-tests", "மாகாண மற்றும் முன்னணி பாடசாலைத் தவணை", "Term Test Packs"],
-    ["/notes", "வகைப்படுத்தப்பட்ட மீள்பார்வை நூலகம்", "Preview PDF"],
-    ["/live", "இப்போது நேரலை", "LIVE NOW"],
-    ["/doubts", "கேள்வி கேட்கவும்", "Ask a Doubt"],
-    ["/billing", "செயலில் உள்ள மாதாந்த வகுப்பு அட்டைகள்", "Apply Voucher"],
-    ["/payment-status", "சரிபார்ப்பு நிலுவையில்", "Pending Verification"],
-    ["/parent", "என் பிள்ளைகள்", "Weekly Watch Time"],
-    ["/teacher", "ஆசிரியர் ஸ்டுடியோ", "MCQ Quiz Builder"],
-    ["/admin", "நிர்வாகம் & செயற்பாட்டு மையம்", "Admin & Operations Desk"],
-    ["/search", "சமீபத்திய தேடல்கள்", "Recent Searches"],
-    ["/progress", "தவறுகள் வங்கி", "Mistake Bank (3)"],
-    ["/saved", "மீள்பார்வை சேமிப்புகள்", "Revision Bookmarks"],
-    ["/downloads", "ஆஃப்லைன் சேமிப்பகம்", "Offline Storage"],
-    ["/notifications", "அறிவிப்புகள் மையம்", "Mark all as read"],
-    ["/help", "அடிக்கடி கேட்கப்படும் கேள்விகள்", "Frequently Asked Questions"],
-  ];
-
-  for (const [route, expectedTa, forbiddenEn] of taChecks) {
-    await page.goto(route);
-    await expect(page.getByText(expectedTa).first()).toBeVisible();
-    await expect(page.getByText(forbiddenEn, { exact: true })).toHaveCount(0);
+    await expect(page.getByText(expectedEn).first()).toBeVisible();
+    await expect(page.getByRole("button", { name: "සිංහල (සි)" })).toHaveCount(
+      0,
+    );
+    await expect(page.getByRole("button", { name: "தமிழ் (த)" })).toHaveCount(
+      0,
+    );
   }
 
   expect(errors).toEqual([]);
@@ -73,7 +50,6 @@ test("SipNena Grade 6-11 onboarding, O/L baskets, and curriculum flows", async (
   page.on("pageerror", (err) => errors.push(err.message));
 
   await page.goto("/select-grade");
-  await page.getByRole("button", { name: "English (En)" }).click();
   await page.getByTestId("grade-card-11").click();
   await page.getByRole("button", { name: /Continue to Medium/i }).click();
   await expect(page).toHaveURL(/\/select-medium/);
@@ -154,7 +130,6 @@ test("SipNena checkout bank slip, parent/teacher portals & utilities", async ({
   page.on("pageerror", (err) => errors.push(err.message));
 
   await page.goto("/checkout");
-  await page.getByRole("button", { name: "English (En)" }).click();
   await expect(
     page.getByRole("tab", { name: /Bank Deposit \/ Slip Upload/i }),
   ).toBeVisible();
@@ -221,12 +196,11 @@ test("SipNena checkout bank slip, parent/teacher portals & utilities", async ({
   await page.goto("/teacher/courses");
   await expect(
     page.getByRole("heading", {
-      name: /My Courses|මගේ පාඨමාලා|என் பாடநெறிகள்/i,
+      name: /My Courses/i,
     }),
   ).toBeVisible();
   await expect(page.getByTestId("teacher-new-course")).toBeVisible();
   await expect(page.getByTestId("teacher-course-list")).toBeVisible();
-  await page.getByRole("button", { name: "English (En)" }).first().click();
   await page.getByTestId("teacher-new-course").click();
   await page.getByRole("dialog").getByRole("button", { name: "Next" }).click();
   await page

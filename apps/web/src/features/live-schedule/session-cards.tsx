@@ -1,19 +1,16 @@
 import { Bell, Play } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { formatGrade, formatSubject } from "@/lib/i18n-common";
-import type { AppLanguage } from "@/lib/language";
 import type { RecordedSession, TimetableSession } from "./mock-data";
 import { DAY_LABELS, type LiveScheduleCopy } from "./strings";
 
 export function TimetableSessionCards({
-  lang,
   copy,
   timetable,
   reminders,
   onToggleReminder,
   onOpenSession,
 }: {
-  lang: AppLanguage;
   copy: LiveScheduleCopy;
   timetable: TimetableSession[];
   reminders: string[];
@@ -32,7 +29,7 @@ export function TimetableSessionCards({
     <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
       {timetable.map((slot) => {
         const reminded = reminders.includes(slot.id);
-        const dayLabel = DAY_LABELS[slot.day][lang];
+        const dayLabel = DAY_LABELS[slot.day];
         return (
           <article
             key={slot.id}
@@ -48,15 +45,15 @@ export function TimetableSessionCards({
                   {dayLabel} • {slot.time}
                 </span>
                 <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-[var(--sn-primary)]">
-                  {formatGrade(lang, slot.grade)} •{" "}
-                  {formatSubject(lang, slot.subject)}
+                  {formatGrade("en", slot.grade)} •{" "}
+                  {formatSubject("en", slot.subject)}
                 </span>
               </div>
               <h3 className="mt-2.5 text-sm font-extrabold text-[var(--sn-text-main)]">
-                {slot.localizedTopic[lang]}
+                {slot.topic}
               </h3>
               <p className="mt-0.5 text-xs text-[var(--sn-text-muted)]">
-                {slot.teacher} • {slot.localizedMedium[lang]} • {slot.channel}
+                {slot.teacher} • {slot.mediumLabel} • {slot.channel}
               </p>
             </div>
 
@@ -90,11 +87,9 @@ export function TimetableSessionCards({
 }
 
 export function RecordingCards({
-  lang,
   copy,
   recordings,
 }: {
-  lang: AppLanguage;
   copy: LiveScheduleCopy;
   recordings: RecordedSession[];
 }) {
@@ -115,15 +110,14 @@ export function RecordingCards({
         >
           <div>
             <span className="rounded-full bg-[var(--sn-olive)] px-2.5 py-0.5 text-xs font-bold text-[var(--sn-primary)]">
-              {formatGrade(lang, rec.grade)} •{" "}
-              {formatSubject(lang, rec.subject)}
+              {formatGrade("en", rec.grade)} •{" "}
+              {formatSubject("en", rec.subject)}
             </span>
             <h3 className="mt-2.5 text-base font-extrabold text-[var(--sn-text-main)]">
-              {rec.localizedTitle[lang]}
+              {rec.title}
             </h3>
             <p className="mt-1 text-xs text-[var(--sn-text-muted)]">
-              {rec.teacher} • {rec.localizedRecordedOn[lang]} •{" "}
-              {rec.localizedDuration[lang]}
+              {rec.teacher} • {rec.recordedOn} • {rec.duration}
             </p>
           </div>
           <div className="mt-4 border-t border-slate-100 pt-3">

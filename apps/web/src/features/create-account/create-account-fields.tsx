@@ -4,7 +4,6 @@ import type { CreateAccountStrings } from "./strings";
 
 interface Props {
   t: CreateAccountStrings;
-  selectedLang: "en" | "si" | "ta";
   firstName: string;
   setFirstName: (v: string) => void;
   selectedGrade: number;
@@ -25,7 +24,6 @@ interface Props {
 
 export function CreateAccountFields({
   t,
-  selectedLang,
   firstName,
   setFirstName,
   selectedGrade,
@@ -76,7 +74,6 @@ export function CreateAccountFields({
         gradeLabel={t.gradeLabel}
         olBadge={t.olBadge}
         gradeItem={t.gradeItem}
-        selectedLang={selectedLang}
       />
 
       <div>

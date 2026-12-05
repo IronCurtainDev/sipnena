@@ -1,16 +1,13 @@
 import type { TeacherAccount } from "@/data/courses";
 import { formatSubject } from "@/lib/i18n-common";
-import type { AppLanguage } from "@/lib/language";
 import type { StudentTeachersCopy } from "./strings";
 
 interface TeacherDrawerProfileProps {
-  lang: AppLanguage;
   copy: StudentTeachersCopy;
   teacher: TeacherAccount;
 }
 
 export function TeacherDrawerProfile({
-  lang,
   copy,
   teacher,
 }: TeacherDrawerProfileProps) {
@@ -59,7 +56,7 @@ export function TeacherDrawerProfile({
                 key={subject}
                 className="rounded-full border border-[var(--sn-border)] bg-white px-2.5 py-1 text-xs font-bold text-[var(--sn-primary)]"
               >
-                {formatSubject(lang, subject)}
+                {formatSubject("en", subject)}
               </span>
             ))
           )}

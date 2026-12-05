@@ -1,37 +1,20 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { SipNenaOnboardingShell } from "@/components/layout/sipnena-auth-shell";
 import {
   ParentGuardianMutationError,
   loginParentGuardianAccount,
 } from "@/data/parent-guardian-mutations";
-import {
-  getSavedLanguage,
-  saveLanguage,
-  type AppLanguage,
-} from "@/lib/language";
 import { PARENT_LOGIN_STRINGS } from "./parent-login-strings";
 
 export function ParentLoginScreen() {
   const navigate = useNavigate();
-  const [selectedLang, setSelectedLang] =
-    useState<AppLanguage>(getSavedLanguage);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [feedback, setFeedback] = useState<string | null>(null);
   const [ok, setOk] = useState(false);
 
-  useEffect(() => {
-    const handleSync = (e: Event) => {
-      const customEvent = e as CustomEvent<AppLanguage>;
-      if (customEvent.detail) setSelectedLang(customEvent.detail);
-    };
-    window.addEventListener("sipnena_language_change", handleSync);
-    return () =>
-      window.removeEventListener("sipnena_language_change", handleSync);
-  }, []);
-
-  const t = PARENT_LOGIN_STRINGS[selectedLang] || PARENT_LOGIN_STRINGS.en;
+  const t = PARENT_LOGIN_STRINGS;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -46,21 +29,13 @@ export function ParentLoginScreen() {
       }, 500);
     } catch (err) {
       setFeedback(
-        err instanceof ParentGuardianMutationError
-          ? err.message
-          : t.genericErr,
+        err instanceof ParentGuardianMutationError ? err.message : t.genericErr,
       );
     }
   };
 
   return (
     <SipNenaOnboardingShell
-      selectedLang={selectedLang}
-      onLanguageChange={(code) => {
-        setSelectedLang(code);
-        saveLanguage(code);
-      }}
-      langSwitcherAria={t.langSwitcherAria}
       brandSubtitle={t.brandSubtitle}
       topBadge={t.topBadge}
       footer={t.footer}
@@ -76,7 +51,9 @@ export function ParentLoginScreen() {
           <h1 className="text-2xl font-extrabold text-[var(--sn-text-main)]">
             {t.title}
           </h1>
-          <p className="text-base text-[var(--sn-text-secondary)]">{t.subtitle}</p>
+          <p className="text-base text-[var(--sn-text-secondary)]">
+            {t.subtitle}
+          </p>
         </div>
 
         <label className="block space-y-1.5">

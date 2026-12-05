@@ -23,11 +23,9 @@ function sortSessions(sessions: TeacherLiveSession[]) {
 }
 
 export function TeacherScheduleScreen() {
-  const lang = "en" as const;
-  const setLang = () => {};
   const { state, update } = usePrototypeState();
   const { toast, showToast } = useToastMessage();
-  const copy = TEACHER_EXTRA_COPY[lang];
+  const copy = TEACHER_EXTRA_COPY;
   const [editingId, setEditingId] = useState<string | null>(null);
 
   const activeTeacher = getActiveTeacher();
@@ -134,8 +132,6 @@ export function TeacherScheduleScreen() {
 
   return (
     <SipNenaPortalShell
-      lang={lang}
-      onLanguageChange={setLang}
       title={copy.schedulePageTitle}
       roleOverride="teacher"
       toastMessage={toast}
@@ -184,7 +180,6 @@ export function TeacherScheduleScreen() {
             {sessions.map((session) => (
               <ScheduleSessionCard
                 key={session.id}
-                lang={lang}
                 copy={copy}
                 session={session}
                 onEdit={(item) => setEditingId(item.id)}
@@ -201,7 +196,6 @@ export function TeacherScheduleScreen() {
       {dialogOpen ? (
         <ScheduleSessionDialog
           key={editingId}
-          lang={lang}
           copy={copy}
           initial={editingSession}
           onSave={saveSession}

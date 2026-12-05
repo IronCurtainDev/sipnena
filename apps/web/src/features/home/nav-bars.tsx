@@ -1,7 +1,5 @@
 import { Bell, BookOpen, Home, Radio, Search, User } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import type { AppLanguage } from "@/lib/language";
-import { CompactLanguageSwitcher } from "@/components/app/compact-language-switcher";
 import { isDemoModeEnabled } from "@/features/portal-shell/demo-mode";
 import { PrototypeRoleSwitcher } from "@/features/portal-shell/role-switcher";
 import { ROLE_VISUAL_CONFIG } from "@/features/portal-shell/role-themes";
@@ -12,7 +10,6 @@ import { HOME_STRINGS } from "./strings";
 interface NavProps {
   activeTab: string;
   onTabChange: (tab: string) => void;
-  lang: AppLanguage;
 }
 
 const COMPACT_LINKS = [
@@ -20,29 +17,29 @@ const COMPACT_LINKS = [
     id: "home",
     to: "/home",
     icon: Home,
-    label: { en: "Today", si: "අද", ta: "இன்று" },
+    label: "Today",
   },
   {
     id: "courses",
     to: "/courses",
     icon: BookOpen,
-    label: { en: "Subjects", si: "විෂයන්", ta: "பாடங்கள்" },
+    label: "Subjects",
   },
   {
     id: "live-ask",
     to: "/live-ask",
     icon: Radio,
-    label: { en: "Live", si: "සජීවී", ta: "நேரலை" },
+    label: "Live",
   },
   {
     id: "me",
     to: "/me",
     icon: User,
-    label: { en: "Me", si: "මම", ta: "நான்" },
+    label: "Me",
   },
 ] as const;
 
-export function TabletRail({ activeTab, lang }: NavProps) {
+export function TabletRail({ activeTab }: NavProps) {
   return (
     <aside
       aria-label="Primary tablet navigation"
@@ -72,7 +69,7 @@ export function TabletRail({ activeTab, lang }: NavProps) {
               >
                 <Icon className="h-5 w-5" aria-hidden="true" />
                 <span className="line-clamp-1 text-center leading-tight">
-                  {item.label[lang]}
+                  {item.label}
                 </span>
               </Link>
             );
@@ -89,7 +86,7 @@ export function TabletRail({ activeTab, lang }: NavProps) {
   );
 }
 
-export function MobileBottomNav({ activeTab, lang }: NavProps) {
+export function MobileBottomNav({ activeTab }: NavProps) {
   return (
     <nav
       aria-label="Primary mobile navigation"
@@ -110,7 +107,7 @@ export function MobileBottomNav({ activeTab, lang }: NavProps) {
             }`}
           >
             <Icon className="h-5 w-5" aria-hidden="true" />
-            <span className="max-w-full truncate">{item.label[lang]}</span>
+            <span className="max-w-full truncate">{item.label}</span>
           </Link>
         );
       })}
@@ -118,24 +115,13 @@ export function MobileBottomNav({ activeTab, lang }: NavProps) {
   );
 }
 
-export function HomeTopBar({
-  lang,
-  onLanguageChange,
-  onProfileClick,
-}: {
-  lang: AppLanguage;
-  onLanguageChange: (l: AppLanguage) => void;
-  onProfileClick: () => void;
-}) {
-  const t = HOME_STRINGS[lang];
+export function HomeTopBar({ onProfileClick }: { onProfileClick: () => void }) {
+  const t = HOME_STRINGS;
   const studentTheme = ROLE_VISUAL_CONFIG.student;
   const demo = isDemoModeEnabled();
   const { state } = usePrototypeState();
   const activeStudent = getActiveStudent();
-  const displayName =
-    activeStudent?.name ||
-    state.studentName ||
-    (lang === "si" ? "ශිෂ්‍ය" : lang === "ta" ? "மாணவர்" : "Student");
+  const displayName = activeStudent?.name || state.studentName || "Student";
   const displayInitial = displayName.trim().charAt(0).toUpperCase() || "S";
   const shortName =
     displayName.length > 14 ? `${displayName.slice(0, 12)}…` : displayName;
@@ -147,7 +133,7 @@ export function HomeTopBar({
           <span
             className={`rounded-full px-2 py-0.5 text-xs font-extrabold ${studentTheme.badgePillCls}`}
           >
-            {studentTheme.portalBadge[lang]}
+            {studentTheme.portalBadge}
           </span>
           <h1 className="text-base font-bold tracking-tight text-[var(--sn-text-main)]">
             {t.mobileHeaderTitle}
@@ -157,19 +143,11 @@ export function HomeTopBar({
         <div className="flex items-center gap-1.5">
           <Link
             to="/search"
-            aria-label={
-              lang === "si" ? "සොයන්න" : lang === "ta" ? "தேடு" : "Search"
-            }
+            aria-label={"Search"}
             className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] text-[var(--sn-text-main)]"
           >
             <Search className="h-4 w-4" />
           </Link>
-          <CompactLanguageSwitcher
-            selectedLang={lang}
-            onLanguageChange={onLanguageChange}
-            ariaLabel={t.langGroupAria}
-            size="sm"
-          />
           <button
             type="button"
             onClick={onProfileClick}
@@ -183,11 +161,7 @@ export function HomeTopBar({
 
       {demo ? (
         <div className="border-t border-[var(--sn-border)] bg-emerald-50/70 px-4 py-1.5 sm:hidden">
-          <PrototypeRoleSwitcher
-            lang={lang}
-            activeRoleOverride="student"
-            compact
-          />
+          <PrototypeRoleSwitcher activeRoleOverride="student" compact />
         </div>
       ) : null}
 
@@ -196,45 +170,30 @@ export function HomeTopBar({
           <span
             className={`rounded-full px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wide ${studentTheme.badgePillCls}`}
           >
-            {studentTheme.portalBadge[lang]}
+            {studentTheme.portalBadge}
           </span>
           <div className="hidden items-center gap-2 rounded-full border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] px-3 py-1 text-xs font-semibold text-[var(--sn-text-secondary)] xl:inline-flex">
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--sn-primary)]" />
             <span>{t.topContextPill}</span>
           </div>
-          {demo ? (
-            <PrototypeRoleSwitcher lang={lang} activeRoleOverride="student" />
-          ) : null}
+          {demo ? <PrototypeRoleSwitcher activeRoleOverride="student" /> : null}
         </div>
 
         <div className="flex items-center gap-2">
           <Link
             to="/search"
-            aria-label={
-              lang === "si" ? "සොයන්න" : lang === "ta" ? "தேடு" : "Search"
-            }
+            aria-label={"Search"}
             className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] text-[var(--sn-text-main)] hover:bg-[var(--sn-sage)]"
           >
             <Search className="h-4 w-4" />
           </Link>
           <Link
             to="/notifications"
-            aria-label={
-              lang === "si"
-                ? "දැනුම්දීම්"
-                : lang === "ta"
-                  ? "அறிவிப்புகள்"
-                  : "Notifications"
-            }
+            aria-label={"Notifications"}
             className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] text-[var(--sn-text-main)] hover:bg-[var(--sn-sage)]"
           >
             <Bell className="h-4 w-4" />
           </Link>
-          <CompactLanguageSwitcher
-            selectedLang={lang}
-            onLanguageChange={onLanguageChange}
-            ariaLabel={t.langGroupAria}
-          />
 
           <button
             type="button"

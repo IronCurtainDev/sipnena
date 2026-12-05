@@ -1,5 +1,4 @@
 import { useState } from "react";
-import type { AppLanguage } from "@/lib/language";
 import { PLAYLIST_STATUS } from "./playlist-copy";
 import { PlaylistSectionAccordion } from "./playlist-section-accordion";
 import type { VideoLessonStrings } from "./strings";
@@ -7,7 +6,6 @@ import type { PlaylistSection } from "./types";
 
 interface MobileLessonPlaylistProps {
   t: VideoLessonStrings;
-  lang: AppLanguage;
   activeLessonId: string;
   onSelectLesson: (id: string, isLocked?: boolean) => void;
   playlist?: PlaylistSection[];
@@ -16,7 +14,6 @@ interface MobileLessonPlaylistProps {
 
 export function MobileLessonPlaylist({
   t,
-  lang,
   activeLessonId,
   onSelectLesson,
   playlist = [],
@@ -33,7 +30,7 @@ export function MobileLessonPlaylist({
       : initial;
   });
 
-  const status = PLAYLIST_STATUS[lang];
+  const status = PLAYLIST_STATUS;
 
   const toggleSection = (id: string) => {
     setOpenSectionIds((prev) =>
@@ -81,7 +78,6 @@ export function MobileLessonPlaylist({
             activeLessonId={activeLessonId}
             onSelectLesson={onSelectLesson}
             t={t}
-            lang={lang}
           />
         ))}
       </div>

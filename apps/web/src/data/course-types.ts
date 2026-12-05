@@ -1,19 +1,22 @@
-export type Lang = "si" | "ta" | "en";
-export type Localized = Partial<Record<Lang, string>>;
 export type Medium = "si" | "ta" | "en";
 export type Grade = 6 | 7 | 8 | 9 | 10 | 11;
 export type PublishStatus = "draft" | "scheduled" | "published";
 /** Public courses are listed for everyone; assigned courses are hidden unless the teacher adds the student. */
 export type CourseVisibility = "public" | "assigned";
 
+/** @deprecated Prefer plain string fields; kept for sanitize of old localStorage. */
+export type Lang = Medium;
+/** @deprecated Prefer plain string fields; kept for sanitize of old localStorage. */
+export type Localized = Partial<Record<Lang, string>>;
+
 export interface Course {
   id: string;
-  title: Localized;
+  title: string;
   subject: string;
   grade: Grade;
   medium: Medium;
   term: 1 | 2 | 3;
-  description: Localized;
+  description: string;
   isFree: boolean;
   priceLkr: number | null;
   status: PublishStatus;
@@ -34,7 +37,7 @@ export interface Course {
 export interface Unit {
   id: string;
   courseId: string;
-  title: Localized;
+  title: string;
   order: number;
   status: PublishStatus;
   releaseAt?: string;
@@ -50,27 +53,27 @@ export type Item =
       type: "video";
       url: string;
       renditions?: { q: "240p" | "360p" | "720p"; url: string }[];
-      captions?: Partial<Record<Lang, string>>;
+      captions?: string;
       estimatedMb?: number;
     }
-  | { id: string; type: "text"; heading?: Localized; body: Localized }
+  | { id: string; type: "text"; heading?: string; body: string }
   | { id: string; type: "formula"; latexOrText: string }
-  | { id: string; type: "rule"; title: Localized; body: Localized }
-  | { id: string; type: "note"; title: Localized; body: Localized }
+  | { id: string; type: "rule"; title: string; body: string }
+  | { id: string; type: "note"; title: string; body: string }
   | {
       id: string;
       type: "file";
-      title: Localized;
+      title: string;
       fileName: string;
       url: string;
       sizeKb?: number;
     }
-  | { id: string; type: "teacherNote"; body: Localized }
-  | { id: string; type: "lab"; prompt: Localized }
+  | { id: string; type: "teacherNote"; body: string }
+  | { id: string; type: "lab"; prompt: string }
   | {
       id: string;
       type: "assignment";
-      instructions: Localized;
+      instructions: string;
       dueAt?: string;
       maxScore?: number;
       submissionMode?: "both" | "text_only" | "image_only";
@@ -84,7 +87,7 @@ export interface Lesson {
   unitId: string;
   order: number;
   kind: ItemKind;
-  title: Localized;
+  title: string;
   durationMin?: number;
   status: PublishStatus;
   releaseAt?: string;
@@ -95,7 +98,7 @@ export interface Lesson {
 
 export interface Quiz {
   id: string;
-  title: Localized;
+  title: string;
   subject?: string;
   grade?: Grade;
   courseId?: string;
@@ -109,10 +112,10 @@ export interface Quiz {
 
 export interface Question {
   id: string;
-  prompt: Localized;
-  options: Localized[];
+  prompt: string;
+  options: string[];
   correctIndex: number;
-  explanation: Localized;
+  explanation: string;
   subject: string;
   grade: Grade;
   nieUnitId?: string;
@@ -219,7 +222,7 @@ export interface ClassAnnouncement {
   id: string;
   classId: string;
   courseId?: string;
-  message: Localized;
+  message: string;
   createdAt: string;
 }
 
@@ -259,24 +262,20 @@ export interface CourseStoreState {
   leaderboardOptIn: boolean;
 }
 
+/** Collapse legacy Localized maps or pass through plain strings. */
 export function pickLocalized(
   value: Localized | string | undefined,
-  lang: Lang,
+  _lang?: Lang,
   fallback = "",
 ): string {
   if (!value) return fallback;
   if (typeof value === "string") return value || fallback;
-  return (
-    value[lang]?.trim() ||
-    value.si?.trim() ||
-    value.en?.trim() ||
-    value.ta?.trim() ||
-    fallback
-  );
+  return value.en?.trim() || value.si?.trim() || value.ta?.trim() || fallback;
 }
 
-export function makeLocalized(text: string): Localized {
-  return { si: text, ta: text, en: text };
+/** Identity helper kept so call sites can migrate off Localized gradually. */
+export function makeLocalized(text: string): string {
+  return text;
 }
 
 export function isReleasedToStudent(

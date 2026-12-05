@@ -1,12 +1,10 @@
 import { ChevronDown, Filter } from "lucide-react";
 import { formatGrade, formatMedium, formatSubject } from "@/lib/i18n-common";
-import type { AppLanguage } from "@/lib/language";
 import type { PastPapersCopy } from "./strings";
 
 const YEARS = ["all", "2025", "2024", "2023", "2022", "2021", "2019", "2016"];
 
 interface PastPapersFiltersProps {
-  lang: AppLanguage;
   copy: PastPapersCopy;
   grades: readonly number[];
   grade: number;
@@ -28,7 +26,6 @@ const selectClass =
   "w-full min-h-11 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 py-2 text-sm font-semibold text-[var(--sn-text-main)]";
 
 export function PastPapersFilters({
-  lang,
   copy,
   grades,
   grade,
@@ -66,7 +63,7 @@ export function PastPapersFilters({
                     : "border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] text-[var(--sn-text-main)]"
                 }`}
               >
-                {formatGrade(lang, value)}
+                {formatGrade("en", value)}
               </button>
             );
           })}
@@ -84,7 +81,7 @@ export function PastPapersFilters({
         >
           {subjects.map((item) => (
             <option key={item} value={item}>
-              {formatSubject(lang, item)}
+              {formatSubject("en", item)}
             </option>
           ))}
         </select>
@@ -126,9 +123,9 @@ export function PastPapersFilters({
               className={selectClass}
             >
               <option value="all">{copy.allMediums}</option>
-              <option value="si">{formatMedium(lang, "si")}</option>
-              <option value="ta">{formatMedium(lang, "ta")}</option>
-              <option value="en">{formatMedium(lang, "en")}</option>
+              <option value="si">{formatMedium("en", "si")}</option>
+              <option value="ta">{formatMedium("en", "ta")}</option>
+              <option value="en">{formatMedium("en", "en")}</option>
             </select>
           </label>
           <label className="block text-xs font-bold text-[var(--sn-text-secondary)]">

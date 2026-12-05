@@ -1,4 +1,3 @@
-import type { AppLanguage } from "@/lib/language";
 import { CourseEnrollModal } from "./course-enroll-modal";
 import { CoursePreviewModal } from "./course-preview-modal";
 import type { CourseDetailData, LessonItem } from "./mock-data";
@@ -6,7 +5,6 @@ import type { CourseDetailStrings } from "./strings.types";
 
 interface CourseDetailOverlaysProps {
   course: CourseDetailData | null;
-  lang: AppLanguage;
   t: CourseDetailStrings;
   previewLesson: LessonItem | null;
   isEnrollModalOpen: boolean;
@@ -23,7 +21,6 @@ interface CourseDetailOverlaysProps {
 /** Renders the lesson preview dialog, enrollment flow modal, and transient status toast. */
 export function CourseDetailOverlays({
   course,
-  lang,
   t,
   previewLesson,
   isEnrollModalOpen,
@@ -53,7 +50,6 @@ export function CourseDetailOverlays({
           isOpen={isEnrollModalOpen}
           isSuccess={isEnrollSuccess}
           course={course}
-          lang={lang}
           t={t}
           onClose={onCloseEnroll}
           onConfirmJoin={onConfirmJoin}

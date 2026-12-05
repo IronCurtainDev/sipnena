@@ -8,22 +8,19 @@ import {
   type CourseStoreState,
 } from "@/data/courses";
 import { formatGrade, formatMedium, formatSubject } from "@/lib/i18n-common";
-import type { AppLanguage } from "@/lib/language";
 
 interface StudentsHeaderProps {
-  lang: AppLanguage;
   store: CourseStoreState;
   scopedCourse: Course;
   pendingCount: number;
 }
 
 export function StudentsHeader({
-  lang,
   store,
   scopedCourse,
   pendingCount,
 }: StudentsHeaderProps) {
-  const courseTitle = pickLocalized(scopedCourse.title, lang);
+  const courseTitle = pickLocalized(scopedCourse.title);
   const counts = getCourseStatusCounts(store, scopedCourse.id);
   const approvedCount = enrolledStudentIdsForCourse(
     store,
@@ -62,9 +59,9 @@ export function StudentsHeader({
             </span>
           </div>
           <p className="mt-1 text-sm text-[var(--sn-text-secondary)]">
-            {formatGrade(lang, scopedCourse.grade)} ·{" "}
-            {formatSubject(lang, scopedCourse.subject)} ·{" "}
-            {formatMedium(lang, scopedCourse.medium)} · {counts.totalLessons}{" "}
+            {formatGrade("en", scopedCourse.grade)} ·{" "}
+            {formatSubject("en", scopedCourse.subject)} ·{" "}
+            {formatMedium("en", scopedCourse.medium)} · {counts.totalLessons}{" "}
             lectures · {approvedCount} approved · {pendingCount} waiting
           </p>
         </div>

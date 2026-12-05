@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import type { StudentAccount } from "@/data/courses";
 import type { GuardianRelationship } from "@/data/parent-guardian-links";
 import { formatGrade, formatMedium } from "@/lib/i18n-common";
-import type { AppLanguage } from "@/lib/language";
 import type { ParentChildStats } from "./child-stats";
 import type { ParentCopy } from "./strings";
 
@@ -10,7 +9,6 @@ interface ChildCardProps {
   child: StudentAccount;
   relationship: GuardianRelationship;
   stats: ParentChildStats;
-  lang: AppLanguage;
   copy: ParentCopy;
 }
 
@@ -18,7 +16,6 @@ export function ParentChildCard({
   child,
   relationship,
   stats,
-  lang,
   copy,
 }: ChildCardProps) {
   return (
@@ -38,10 +35,10 @@ export function ParentChildCard({
           </h3>
           <div className="mt-0.5 flex flex-wrap items-center gap-2">
             <p className="text-sm font-medium text-[var(--sn-text-secondary)]">
-              {formatGrade(lang, child.grade)}
+              {formatGrade("en", child.grade)}
               {child.grade >= 10 ? copy.olBadge : ""}
               {" · "}
-              {formatMedium(lang, child.medium)}
+              {formatMedium("en", child.medium)}
             </p>
             <span className="inline-flex items-center rounded-full bg-[var(--sn-olive)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[var(--sn-primary)]">
               {copy.relationship[relationship]}

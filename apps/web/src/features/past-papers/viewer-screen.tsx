@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "@tanstack/react-router";
 import { ArrowLeft, Clock, Pause, Play, RotateCcw } from "lucide-react";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
-import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { usePrototypeState } from "@/lib/prototype-state";
 import { McqAnswerSheet } from "./mcq-sheet";
@@ -18,10 +17,9 @@ function formatClock(totalSeconds: number): string {
 }
 
 function PastPaperViewerBody({ paper }: { paper: PastPaperItem }) {
-  const [lang, setLang] = useSipNenaLanguage();
   const { state, toggleBookmark } = usePrototypeState();
   const { toast, showToast } = useToastMessage();
-  const copy = PAST_PAPERS_COPY[lang];
+  const copy = PAST_PAPERS_COPY;
   const showMcq = paper.paperType === "Part I MCQ" && paper.mcqs.length > 0;
   const showPartTwo =
     paper.paperType === "Part II Structured & Essay" &&
@@ -55,9 +53,7 @@ function PastPaperViewerBody({ paper }: { paper: PastPaperItem }) {
 
   return (
     <SipNenaPortalShell
-      lang={lang}
-      onLanguageChange={setLang}
-      title={paper.localizedTitle[lang]}
+      title={paper.title}
       roleOverride="student"
       toastMessage={toast}
     >
@@ -139,7 +135,6 @@ function PastPaperViewerBody({ paper }: { paper: PastPaperItem }) {
 
       {showMcq ? (
         <McqAnswerSheet
-          lang={lang}
           mcqs={paper.mcqs}
           answers={answers}
           graded={graded}
@@ -165,7 +160,6 @@ function PastPaperViewerBody({ paper }: { paper: PastPaperItem }) {
 
       {showPartTwo ? (
         <PartTwoSection
-          lang={lang}
           questions={paper.partTwo}
           openSchemes={openSchemes}
           showAllSchemes={showAllSchemes}

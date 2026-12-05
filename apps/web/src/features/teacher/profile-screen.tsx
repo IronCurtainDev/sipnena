@@ -9,11 +9,9 @@ import { TeacherProfileDetails } from "./teacher-profile-details";
 import { TEACHER_PROFILE_COPY } from "./profile-strings";
 
 export function TeacherProfileScreen() {
-  const lang = "en" as const;
-  const setLang = () => {};
   const { store } = useCoursesStore();
   const { toast, showToast } = useToastMessage();
-  const copy = TEACHER_PROFILE_COPY[lang];
+  const copy = TEACHER_PROFILE_COPY;
   const teacher = store.teachers.find((t) => t.id === store.activeTeacherId);
 
   const handleLogout = () => {
@@ -24,8 +22,6 @@ export function TeacherProfileScreen() {
 
   return (
     <SipNenaPortalShell
-      lang={lang}
-      onLanguageChange={setLang}
       title={copy.pageTitle}
       roleOverride="teacher"
       toastMessage={toast}

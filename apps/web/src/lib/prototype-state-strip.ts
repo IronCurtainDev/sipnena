@@ -29,20 +29,16 @@ const SEED_SEARCHES = new Set([
 ]);
 
 /** Remove legacy demo rows from an already-persisted prototype state. */
-export function stripPrototypeSeedData(
-  state: PrototypeState,
-): PrototypeState {
+export function stripPrototypeSeedData(state: PrototypeState): PrototypeState {
   const hasSeed =
     SEED_STUDENT_NAMES.has(state.studentName) ||
     state.activeChildId === "kasun" ||
     state.activeChildId === "nethmi" ||
     state.bankSlips.some(
-      (s) =>
-        SEED_SLIP_IDS.has(s.id) || SEED_STUDENT_NAMES.has(s.studentName),
+      (s) => SEED_SLIP_IDS.has(s.id) || SEED_STUDENT_NAMES.has(s.studentName),
     ) ||
     state.doubts.some(
-      (d) =>
-        SEED_DOUBT_IDS.has(d.id) || SEED_STUDENT_NAMES.has(d.studentName),
+      (d) => SEED_DOUBT_IDS.has(d.id) || SEED_STUDENT_NAMES.has(d.studentName),
     ) ||
     state.teacherCourses.some((c) => SEED_TEACHER_COURSE_IDS.has(c.id)) ||
     state.bookmarkedIds.some((id) => SEED_BOOKMARK_IDS.has(id)) ||
@@ -73,16 +69,15 @@ export function stripPrototypeSeedData(
     ),
     recentSearches: state.recentSearches.filter((s) => !SEED_SEARCHES.has(s)),
     bankSlips: state.bankSlips.filter(
-      (s) =>
-        !SEED_SLIP_IDS.has(s.id) && !SEED_STUDENT_NAMES.has(s.studentName),
+      (s) => !SEED_SLIP_IDS.has(s.id) && !SEED_STUDENT_NAMES.has(s.studentName),
     ),
     doubts: state.doubts.filter(
       (d) =>
         !SEED_DOUBT_IDS.has(d.id) && !SEED_STUDENT_NAMES.has(d.studentName),
     ),
     teacherCourses,
-    teacherCourseSections: state.teacherCourseSections.filter((s) =>
-      Boolean(s.courseId) && keepCourse(s.courseId),
+    teacherCourseSections: state.teacherCourseSections.filter(
+      (s) => Boolean(s.courseId) && keepCourse(s.courseId),
     ),
     teacherLessons: state.teacherLessons.filter(
       (l) => Boolean(l.courseId) && keepCourse(l.courseId),

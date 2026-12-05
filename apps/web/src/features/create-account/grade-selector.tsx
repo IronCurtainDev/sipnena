@@ -8,7 +8,6 @@ interface Props {
   gradeLabel: string;
   olBadge: string;
   gradeItem: string;
-  selectedLang: "en" | "si" | "ta";
 }
 
 export function GradeSelector({
@@ -17,21 +16,15 @@ export function GradeSelector({
   gradeLabel,
   olBadge,
   gradeItem,
-  selectedLang,
 }: Props) {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const getGradeText = (grade: number) =>
-    selectedLang === "si" ? `${grade} ${gradeItem}` : `${gradeItem} ${grade}`;
+  const getGradeText = (grade: number) => `${gradeItem} ${grade}`;
 
   const getGradeCategory = (grade: number) => {
     if (grade >= 10) return olBadge;
-    return selectedLang === "si"
-      ? "6–9 ශ්‍රේණි"
-      : selectedLang === "ta"
-        ? "தரம் 6–9"
-        : "Grades 6–9";
+    return "Grades 6–9";
   };
 
   useEffect(() => {

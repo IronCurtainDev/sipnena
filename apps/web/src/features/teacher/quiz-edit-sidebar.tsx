@@ -5,16 +5,13 @@ import {
   type Question,
   type Quiz,
 } from "@/data/courses";
-import type { AppLanguage } from "@/lib/language";
-import { isQuestionMissingTranslations } from "./quiz-question-editor";
+import { isQuestionContentIncomplete } from "./quiz-question-editor";
 
 export function QuizSettingsFields({
-  editLang,
   draftQuiz,
   maxPassMark,
   onChange,
 }: {
-  editLang: AppLanguage;
   draftQuiz: Quiz;
   maxPassMark: number;
   onChange: (next: Quiz) => void;
@@ -22,14 +19,14 @@ export function QuizSettingsFields({
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
       <label className="space-y-1 text-sm font-bold sm:col-span-2">
-        <span>Quiz title ({editLang.toUpperCase()})</span>
+        <span>Quiz title</span>
         <input
           type="text"
-          value={draftQuiz.title[editLang] ?? ""}
+          value={pickLocalized(draftQuiz.title)}
           onChange={(e) =>
             onChange({
               ...draftQuiz,
-              title: { ...draftQuiz.title, [editLang]: e.target.value },
+              title: e.target.value,
             })
           }
           className="min-h-11 w-full rounded-xl border border-[var(--sn-border)] px-3 text-base"
@@ -72,7 +69,6 @@ export function QuizSettingsFields({
 }
 
 export function QuizQuestionRail({
-  editLang,
   questions,
   activeIdx,
   onSelect,
@@ -81,7 +77,6 @@ export function QuizQuestionRail({
   onRemove,
   onAdd,
 }: {
-  editLang: AppLanguage;
   questions: Question[];
   activeIdx: number;
   onSelect: (idx: number) => void;
@@ -108,11 +103,11 @@ export function QuizQuestionRail({
           >
             <span className="mr-1">Q{idx + 1}.</span>
             <span className="line-clamp-1">
-              {pickLocalized(q.prompt, editLang, "Untitled")}
+              {pickLocalized(q.prompt, undefined, "Untitled")}
             </span>
-            {isQuestionMissingTranslations(q) ? (
+            {isQuestionContentIncomplete(q) ? (
               <span
-                title="Missing translation in si/ta/en"
+                title="Missing prompt or options"
                 className="ml-1 inline-block h-2 w-2 rounded-full bg-amber-500"
               />
             ) : null}
@@ -165,12 +160,10 @@ export function QuizQuestionRail({
 }
 
 export function QuizBankAttachPanel({
-  editLang,
   bankQuestions,
   attachedIds,
   onAttach,
 }: {
-  editLang: AppLanguage;
   bankQuestions: Question[];
   attachedIds: Set<string>;
   onAttach: (question: Question) => void;
@@ -190,9 +183,7 @@ export function QuizBankAttachPanel({
               onClick={() => onAttach(q)}
               className="flex min-h-11 items-center justify-between gap-2 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 py-2 text-left text-xs font-semibold hover:bg-[var(--sn-olive)]"
             >
-              <span className="line-clamp-2">
-                {pickLocalized(q.prompt, editLang)}
-              </span>
+              <span className="line-clamp-2">{pickLocalized(q.prompt)}</span>
               <Plus className="h-4 w-4 shrink-0 text-[var(--sn-primary)]" />
             </button>
           ))}

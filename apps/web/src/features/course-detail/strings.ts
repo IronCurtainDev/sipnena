@@ -1,14 +1,7 @@
-import type { AppLanguage } from "@/lib/language";
 import { STRINGS_EN } from "./strings.en";
-import { STRINGS_SI } from "./strings.si";
-import { STRINGS_TA } from "./strings.ta";
 import type { CourseDetailStrings } from "./strings.types";
 
-export const COURSE_DETAIL_STRINGS: Record<AppLanguage, CourseDetailStrings> = {
-  en: STRINGS_EN,
-  si: STRINGS_SI,
-  ta: STRINGS_TA,
-};
+export const COURSE_DETAIL_STRINGS: CourseDetailStrings = STRINGS_EN;
 
 export function formatCourseDetailString(
   template: string,

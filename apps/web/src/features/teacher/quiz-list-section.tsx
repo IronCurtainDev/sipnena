@@ -1,7 +1,6 @@
 import { FileDown, FileJson, Plus } from "lucide-react";
 import { useCoursesStore, type Quiz } from "@/data/courses";
 import { formatGrade, formatSubject } from "@/lib/i18n-common";
-import type { AppLanguage } from "@/lib/language";
 import { COURSE_CONTENT_COPY } from "./course-content-strings";
 import { QuizLibraryCard } from "./quiz-library-card";
 import { TEACHER_COPY } from "./strings";
@@ -10,7 +9,6 @@ const GRADES = [6, 7, 8, 9, 10, 11] as const;
 const SUBJECTS = ["All", "Science", "Mathematics", "ICT", "History"] as const;
 
 export function QuizListSection({
-  lang,
   copy,
   content,
   filteredQuizzes,
@@ -26,9 +24,8 @@ export function QuizListSection({
   onPrint,
   onExportJson,
 }: {
-  lang: AppLanguage;
-  copy: (typeof TEACHER_COPY)[AppLanguage];
-  content: (typeof COURSE_CONTENT_COPY)[AppLanguage];
+  copy: typeof TEACHER_COPY;
+  content: typeof COURSE_CONTENT_COPY;
   filteredQuizzes: Quiz[];
   store: ReturnType<typeof useCoursesStore>["store"];
   gradeFilter: "all" | number;
@@ -73,7 +70,7 @@ export function QuizListSection({
                       : "bg-[var(--sn-olive)] text-[var(--sn-primary)]"
                   }`}
                 >
-                  {formatGrade(lang, grade)}
+                  {formatGrade("en", grade)}
                 </button>
               ))}
             </div>
@@ -89,7 +86,7 @@ export function QuizListSection({
                 <option key={subject} value={subject}>
                   {subject === "All"
                     ? copy.allSubjectsFilter
-                    : formatSubject(lang, subject)}
+                    : formatSubject("en", subject)}
                 </option>
               ))}
             </select>
@@ -126,7 +123,6 @@ export function QuizListSection({
           {filteredQuizzes.map((quiz) => (
             <div key={quiz.id} className="space-y-2">
               <QuizLibraryCard
-                lang={lang}
                 quiz={quiz}
                 course={store.courses.find((c) => c.id === quiz.courseId)}
                 unit={store.units.find((u) => u.id === quiz.unitId)}

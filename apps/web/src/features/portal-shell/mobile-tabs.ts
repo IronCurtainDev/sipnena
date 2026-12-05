@@ -26,61 +26,61 @@ export const MOBILE_TABS_BY_ROLE: Record<DemoRole, PortalNavLink[]> = {
     {
       to: "/parent",
       icon: Users,
-      label: { en: "Children", si: "දරුවන්", ta: "பிள்ளைகள்" },
+      label: "Children",
     },
     {
       to: "/progress",
       icon: BarChart3,
-      label: { en: "Progress", si: "ප්‍රගතිය", ta: "முன்னேற்றம்" },
+      label: "Progress",
     },
     {
       to: "/schedule",
       icon: Calendar,
-      label: { en: "Schedule", si: "කාලසටහන", ta: "அட்டவணை" },
+      label: "Schedule",
     },
     {
       to: "/help",
       icon: HelpCircle,
-      label: { en: "Help", si: "උදව්", ta: "உதவி" },
+      label: "Help",
     },
   ],
   teacher: [
     {
       to: "/teacher",
       icon: GraduationCap,
-      label: { en: "Studio", si: "මැදිරිය", ta: "முகப்பு" },
+      label: "Studio",
     },
     {
       to: "/teacher/courses",
       icon: Library,
-      label: { en: "Courses", si: "පාඨමාලා", ta: "பாடநெறி" },
+      label: "Courses",
     },
     {
       to: "/teacher/quizzes",
       icon: ClipboardList,
-      label: { en: "Quizzes", si: "ප්‍රශ්නාවලි", ta: "வினாடிகள்" },
+      label: "Quizzes",
     },
     {
       to: "/teacher/doubts",
       icon: MessageCircleQuestion,
-      label: { en: "Doubts", si: "ගැටලු", ta: "கேள்விகள்" },
+      label: "Doubts",
     },
   ],
   admin: [
     {
       to: "/admin",
       icon: LayoutDashboard,
-      label: { en: "Admin", si: "පරිපාලක", ta: "நிர்வாகம்" },
+      label: "Admin",
     },
     {
       to: "/admin/teachers",
       icon: GraduationCap,
-      label: { en: "Teachers", si: "ගුරු", ta: "ஆசிரியர்" },
+      label: "Teachers",
     },
     {
       to: "/admin/students",
       icon: Users,
-      label: { en: "Students", si: "සිසුන්", ta: "மாணவர்" },
+      label: "Students",
     },
   ],
 };

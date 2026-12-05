@@ -7,7 +7,6 @@ import {
   getLinkForGuardianChild,
 } from "@/data/parent-guardian-links";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
-import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { formatGrade, formatMedium } from "@/lib/i18n-common";
 import { usePrototypeState } from "@/lib/prototype-state";
 import { getParentChildStats } from "./child-stats";
@@ -22,17 +21,12 @@ import { PARENT_COPY } from "./strings";
 export function ParentChildDetailScreen() {
   const { studentId } = useParams({ strict: false });
   const navigate = useNavigate();
-  const [lang, setLang] = useSipNenaLanguage();
   const { state, update } = usePrototypeState();
   const { store } = useCoursesStore();
-  const copy = PARENT_COPY[lang];
+  const copy = PARENT_COPY;
   const guardianId = state.activeGuardianId || DEFAULT_ACTIVE_GUARDIAN_ID;
   const link = studentId
-    ? getLinkForGuardianChild(
-        state.parentGuardianLinks,
-        guardianId,
-        studentId,
-      )
+    ? getLinkForGuardianChild(state.parentGuardianLinks, guardianId, studentId)
     : undefined;
   const student = store.students.find((s) => s.id === studentId);
 
@@ -47,12 +41,7 @@ export function ParentChildDetailScreen() {
 
   if (!student || !link) {
     return (
-      <SipNenaPortalShell
-        lang={lang}
-        onLanguageChange={setLang}
-        title={copy.pageTitle}
-        roleOverride="parent"
-      >
+      <SipNenaPortalShell title={copy.pageTitle} roleOverride="parent">
         <Link
           to="/parent"
           className="inline-flex h-12 items-center gap-2 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-4 text-sm font-bold text-[var(--sn-text-main)]"
@@ -79,12 +68,7 @@ export function ParentChildDetailScreen() {
   };
 
   return (
-    <SipNenaPortalShell
-      lang={lang}
-      onLanguageChange={setLang}
-      title={student.name}
-      roleOverride="parent"
-    >
+    <SipNenaPortalShell title={student.name} roleOverride="parent">
       <div className="flex flex-wrap items-center gap-3">
         <Link
           to="/parent"
@@ -113,10 +97,10 @@ export function ParentChildDetailScreen() {
               </span>
             </div>
             <p className="text-sm font-medium text-[var(--sn-text-secondary)]">
-              {formatGrade(lang, student.grade)}
+              {formatGrade("en", student.grade)}
               {student.grade >= 10 ? copy.olBadge : ""}
               {" · "}
-              {formatMedium(lang, student.medium)}
+              {formatMedium("en", student.medium)}
             </p>
           </div>
         </div>
@@ -136,11 +120,10 @@ export function ParentChildDetailScreen() {
         <ParentChildQuizPanel
           store={store}
           submissions={submissions}
-          lang={lang}
           copy={copy}
           onViewProgress={openProgress}
         />
-        <ParentChildTimetablePanel lang={lang} copy={copy} />
+        <ParentChildTimetablePanel copy={copy} />
       </div>
     </SipNenaPortalShell>
   );

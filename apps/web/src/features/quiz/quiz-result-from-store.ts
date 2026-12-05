@@ -5,7 +5,6 @@ import {
   type Quiz,
   type QuizAttemptRecord,
 } from "@/data/courses";
-import type { AppLanguage } from "@/lib/language";
 import type { QuestionResultItem, QuizResultSummary } from "./result-types";
 
 function letterAnswersToIndexes(answers: number[]): number[] {
@@ -42,7 +41,6 @@ export function buildQuizResultFromAttempt(
   store: CourseStoreState,
   quiz: Quiz,
   attempt: QuizAttemptRecord,
-  lang: AppLanguage,
 ): QuizResultSummary {
   const questions = quiz.questionIds
     .map((id) => store.questions.find((q) => q.id === id))
@@ -54,15 +52,13 @@ export function buildQuizResultFromAttempt(
     return {
       id: idx + 1,
       questionNumber: idx + 1,
-      title: pickLocalized(q.prompt, lang),
+      title: pickLocalized(q.prompt),
       topicTitle: q.subject,
       isCorrect,
       userAnswer:
-        chosenIndex >= 0
-          ? pickLocalized(q.options[chosenIndex] ?? {}, lang)
-          : "",
-      correctAnswer: pickLocalized(q.options[q.correctIndex] ?? {}, lang),
-      teacherTip: pickLocalized(q.explanation, lang),
+        chosenIndex >= 0 ? pickLocalized(q.options[chosenIndex] ?? {}) : "",
+      correctAnswer: pickLocalized(q.options[q.correctIndex] ?? {}),
+      teacherTip: pickLocalized(q.explanation),
       lessonRef: "",
       marks: isCorrect ? 1 : 0,
     };
@@ -71,12 +67,7 @@ export function buildQuizResultFromAttempt(
     quiz.passMark > 0
       ? Math.ceil((quiz.passMark / 100) * Math.max(1, questions.length))
       : Math.max(1, Math.ceil(questions.length / 2));
-  const tip =
-    lang === "si"
-      ? "වැරදි පිළිතුරු නැවත ඉගෙන ගෙන උත්සාහ කරන්න."
-      : lang === "ta"
-        ? "தவறான பதில்களை மீண்டும் படித்து முயற்சிக்கவும்."
-        : "Review wrong answers and try again.";
+  const tip = "Review wrong answers and try again.";
   return {
     score: attempt.score,
     totalQuestions: attempt.total || questions.length,
@@ -84,7 +75,7 @@ export function buildQuizResultFromAttempt(
     isPassed: attempt.score >= passScore,
     timeSpent: "—",
     attemptsUsed: 1,
-    unitTitle: pickLocalized(quiz.title, lang),
+    unitTitle: pickLocalized(quiz.title),
     scienceTip: tip,
     questions: items,
   };

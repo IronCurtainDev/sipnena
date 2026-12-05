@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
-import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { GradeDialog } from "./grade-dialog";
 import { PasswordDialog } from "./password-dialog";
 import { ProfileView } from "./profile-view";
@@ -18,7 +17,6 @@ function getSavedStorageItem(key: string, fallback: string): string {
 
 export function SipNenaProfileScreen() {
   const navigate = useNavigate();
-  const [lang, handleLanguageChange] = useSipNenaLanguage();
   const [avatarId] = useState<string>(() =>
     getSavedStorageItem("sipnena_avatar_id", "student"),
   );
@@ -30,7 +28,7 @@ export function SipNenaProfileScreen() {
   const [isPasswordOpen, setIsPasswordOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
-  const t = PROFILE_STRINGS[lang];
+  const t = PROFILE_STRINGS;
 
   const showToast = (msg: string) => {
     setToastMsg(msg);
@@ -46,15 +44,11 @@ export function SipNenaProfileScreen() {
 
   return (
     <SipNenaPortalShell
-      lang={lang}
-      onLanguageChange={handleLanguageChange}
       title={t.pageTitle}
       roleOverride="student"
       toastMessage={toastMsg}
     >
       <ProfileView
-        lang={lang}
-        onLanguageChange={handleLanguageChange}
         strings={t}
         avatarId={avatarId}
         currentGrade={currentGrade}

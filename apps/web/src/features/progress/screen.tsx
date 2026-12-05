@@ -9,7 +9,6 @@ import {
 } from "@/data/courses";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
 import { ProgressBar } from "@/features/portal-shell/progress-bar";
-import { useSipNenaLanguage } from "@/features/portal-shell/use-sipnena-lang";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { formatSubject } from "@/lib/i18n-common";
 import {
@@ -27,10 +26,9 @@ export function ProgressAndMistakesScreen({
 }: {
   defaultTab?: "overview" | "history" | "mistakes";
 }) {
-  const [lang, setLang] = useSipNenaLanguage();
   const { store } = useCoursesStore();
   const { toast, showToast } = useToastMessage();
-  const copy = PROGRESS_COPY[lang];
+  const copy = PROGRESS_COPY;
   const studentId = resolveActiveStudentId(store.activeStudentId);
 
   const subjectProgress = useMemo(() => {
@@ -88,8 +86,6 @@ export function ProgressAndMistakesScreen({
 
   return (
     <SipNenaPortalShell
-      lang={lang}
-      onLanguageChange={setLang}
       title={copy.pageTitle}
       roleOverride="student"
       toastMessage={toast}
@@ -137,7 +133,7 @@ export function ProgressAndMistakesScreen({
           ) : (
             <div className="space-y-4">
               {subjectProgress.map((item) => {
-                const subName = formatSubject(lang, item.subject);
+                const subName = formatSubject("en", item.subject);
                 return (
                   <div key={item.subject} className="space-y-1.5">
                     <div className="flex items-center justify-between text-xs font-bold">
@@ -159,12 +155,11 @@ export function ProgressAndMistakesScreen({
       )}
 
       {tab === "history" && (
-        <ProgressHistoryPanel lang={lang} copy={copy} items={historyItems} />
+        <ProgressHistoryPanel copy={copy} items={historyItems} />
       )}
 
       {tab === "mistakes" && (
         <ProgressMistakesPanel
-          lang={lang}
           copy={copy}
           items={mistakeItems}
           retryMode={retryMode}

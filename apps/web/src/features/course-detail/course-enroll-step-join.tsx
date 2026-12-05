@@ -6,14 +6,12 @@ import {
   Play,
   X,
 } from "lucide-react";
-import type { AppLanguage } from "@/lib/language";
 import { OpticsRayDiagramThumbnail } from "./course-enroll-graphics";
 import type { CourseDetailData } from "./mock-data";
 import type { CourseDetailStrings } from "./strings.types";
 
 interface StepJoinProps {
   course: CourseDetailData;
-  lang: AppLanguage;
   t: CourseDetailStrings;
   onClose: () => void;
   onConfirmJoin: () => void;
@@ -21,7 +19,6 @@ interface StepJoinProps {
 
 export function CourseEnrollStepJoin({
   course,
-  lang,
   t,
   onClose,
   onConfirmJoin,
@@ -89,9 +86,7 @@ export function CourseEnrollStepJoin({
                 {t.course100FreeTitle}
               </span>
               <span className="text-xs font-semibold text-emerald-800 sm:text-sm">
-                {lang === "ta"
-                  ? t.course100FreeSubtitleTa
-                  : t.course100FreeSubtitleSi}
+                {t.course100FreeSubtitleSi}
               </span>
             </div>
             <p className="pt-0.5 text-xs leading-relaxed text-slate-600">

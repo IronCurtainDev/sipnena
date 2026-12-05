@@ -6,7 +6,6 @@ import {
   type PublishStatus,
   type Unit,
 } from "@/data/courses";
-import type { AppLanguage } from "@/lib/language";
 import { BUILDER_EXTRA_COPY } from "./course-builder-strings";
 import type { CourseContentCopy } from "./course-content-strings";
 import type { TeacherCourseCopy } from "./course-strings";
@@ -14,7 +13,6 @@ import { CurriculumRowMenu } from "./curriculum-row-menu";
 import { CurriculumLessonRow, StatusPill } from "./curriculum-unit-row";
 
 interface CourseCurriculumRailProps {
-  lang: AppLanguage;
   copy: TeacherCourseCopy;
   content: CourseContentCopy;
   units: Unit[];
@@ -46,7 +44,6 @@ interface CourseCurriculumRailProps {
 
 export function CourseCurriculumRail(props: CourseCurriculumRailProps) {
   const {
-    lang,
     copy,
     content,
     units,
@@ -56,7 +53,7 @@ export function CourseCurriculumRail(props: CourseCurriculumRailProps) {
     onAddUnit,
     onRenameUnit,
   } = props;
-  const extra = BUILDER_EXTRA_COPY[lang];
+  const extra = BUILDER_EXTRA_COPY;
   const [dragPayload, setDragPayload] = useState<{
     kind: "unit" | "lesson";
     id: string;
@@ -93,10 +90,7 @@ export function CourseCurriculumRail(props: CourseCurriculumRailProps) {
         </p>
       ) : (
         units.map((unit, unitIndex) => {
-          const unitTitle =
-            typeof unit.title === "object"
-              ? (unit.title[lang] ?? "")
-              : pickLocalized(unit.title, lang);
+          const unitTitle = pickLocalized(unit.title);
           const unitLessons = lessons
             .filter((l) => l.unitId === unit.id)
             .sort((a, b) => a.order - b.order);
@@ -149,9 +143,8 @@ export function CourseCurriculumRail(props: CourseCurriculumRailProps) {
                   placeholder={copy.sectionTitlePlaceholder}
                   className="min-w-0 flex-1 rounded-lg bg-[var(--sn-olive)]/70 px-2.5 py-2 text-sm font-bold text-[var(--sn-primary)] outline-none focus:ring-2 focus:ring-[var(--sn-primary)]"
                 />
-                <StatusPill lang={lang} status={unit.status} />
+                <StatusPill status={unit.status} />
                 <CurriculumRowMenu
-                  lang={lang}
                   kind="unit"
                   itemTitle={unitTitle}
                   status={unit.status}
@@ -170,7 +163,6 @@ export function CourseCurriculumRail(props: CourseCurriculumRailProps) {
                 {unitLessons.map((lesson, lessonIndex) => (
                   <CurriculumLessonRow
                     key={lesson.id}
-                    lang={lang}
                     lesson={lesson}
                     lessonIndex={lessonIndex}
                     totalInUnit={unitLessons.length}
@@ -199,9 +191,7 @@ export function CourseCurriculumRail(props: CourseCurriculumRailProps) {
                       ids.splice(lessonIndex, 0, dragPayload.id);
                       props.onReorderLessons(unit.id, ids, dragPayload.id);
                       setAnnouncement(
-                        extra.movedAnnouncement(
-                          pickLocalized(lesson.title, lang),
-                        ),
+                        extra.movedAnnouncement(pickLocalized(lesson.title)),
                       );
                       setDragPayload(null);
                     }}
