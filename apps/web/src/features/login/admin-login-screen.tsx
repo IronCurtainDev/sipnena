@@ -2,9 +2,12 @@ import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Eye, EyeOff, ShieldCheck } from "lucide-react";
 import { SipNenaOnboardingShell } from "@/components/layout/sipnena-auth-shell";
+import { getMyAccess } from "@/features/access/api";
+import { adminAreaPermissions } from "@/features/access/use-access";
 import { useAction } from "@/hooks/use-action";
 import { queryClient } from "@/lib/api/query-client";
 import { authClient, checkAuth } from "@/lib/auth/client";
+import { hasRole } from "@/lib/auth/roles";
 import { safeRedirect, searchParam } from "@/lib/auth/redirect";
 import { brand } from "@/lib/brand";
 
@@ -35,6 +38,20 @@ export function AdminLoginScreen() {
             callbackURL,
           }),
         );
+        const { data: session } = await authClient.getSession();
+        const isAdmin = hasRole(session?.user.role, "admin");
+        if (!isAdmin) {
+          const access = await getMyAccess();
+          const granted = new Set(access.permissions);
+          if (
+            !adminAreaPermissions.some((permission) => granted.has(permission))
+          ) {
+            await authClient.signOut();
+            queryClient.clear();
+            setErrorMsg("This account is not an administrator.");
+            return;
+          }
+        }
         queryClient.clear();
         window.location.assign(destination);
       } catch (err: unknown) {
@@ -79,8 +96,11 @@ export function AdminLoginScreen() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             autoComplete="email"
+            inputMode="email"
+            spellCheck={false}
             required
-            className="h-12 w-full rounded-2xl border border-[var(--sn-border)] bg-white px-4 text-base outline-none focus:border-[var(--sn-primary)]"
+            placeholder="admin@school.edu"
+            className="h-12 w-full rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-4 text-base text-[var(--sn-text-main)] caret-[var(--sn-text-main)] placeholder:text-[var(--sn-text-muted)] outline-none transition-[border-color,box-shadow] focus:border-[var(--sn-primary)] focus:shadow-[0_0_0_3px_rgb(1_71_46_/0.12)]"
           />
         </label>
 
@@ -96,13 +116,14 @@ export function AdminLoginScreen() {
               onChange={(e) => setPassword(e.target.value)}
               autoComplete="current-password"
               required
-              className="h-12 w-full rounded-2xl border border-[var(--sn-border)] bg-white pl-4 pr-11 text-base outline-none focus:border-[var(--sn-primary)]"
+              placeholder="Enter your password"
+              className="h-12 w-full rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] pl-4 pr-11 text-base text-[var(--sn-text-main)] caret-[var(--sn-text-main)] placeholder:text-[var(--sn-text-muted)] outline-none transition-[border-color,box-shadow] focus:border-[var(--sn-primary)] focus:shadow-[0_0_0_3px_rgb(1_71_46_/0.12)]"
             />
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
               aria-label={showPassword ? "Hide password" : "Show password"}
-              className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-xl text-slate-500 hover:text-slate-800"
+              className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-xl text-[var(--sn-text-secondary)] hover:bg-[var(--sn-olive)] hover:text-[var(--sn-text-main)]"
             >
               {showPassword ? (
                 <EyeOff className="h-4 w-4" />
@@ -113,7 +134,7 @@ export function AdminLoginScreen() {
           </div>
         </label>
 
-        <div className="flex items-center gap-2.5 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-olive)]/60 p-3 text-xs text-slate-700">
+        <div className="flex items-center gap-2.5 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-olive)]/60 p-3 text-xs text-[var(--sn-text-secondary)]">
           <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--sn-primary)]" />
           <span>
             Teachers register in Admin and sign in with Google using the exact

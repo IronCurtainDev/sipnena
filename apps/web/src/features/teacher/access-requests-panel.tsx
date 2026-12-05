@@ -1,19 +1,12 @@
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Check, Clock, X } from "lucide-react";
-import {
-  approveCourseAccessRequest,
-  pickLocalized,
-  rejectCourseAccessRequest,
-  TeacherMutationError,
-  type Course,
-  type CourseAccessRequest,
-  type StudentAccount,
-} from "@/data/courses";
-import { formatGrade, formatMedium } from "@/lib/i18n-common";
+import type { Course, CourseAccessRequest } from "@repo/contracts";
+import { decideCourseAccessRequest } from "./api-courses-ops";
+import { teacherKeys } from "./teacher-query-keys";
 
 interface AccessRequestsPanelProps {
   requests: CourseAccessRequest[];
   ownedCourses: Course[];
-  students: StudentAccount[];
   onToast: (msg: string) => void;
 }
 
@@ -37,41 +30,56 @@ function formatRequestTime(iso: string): string {
 export function AccessRequestsPanel({
   requests,
   ownedCourses,
-  students,
   onToast,
 }: AccessRequestsPanelProps) {
+  const queryClient = useQueryClient();
   const courseById = new Map(ownedCourses.map((c) => [c.id, c]));
-  const studentById = new Map(students.map((s) => [s.id, s]));
 
   const pending = [...requests]
     .filter((r) => courseById.has(r.courseId) && r.status === "pending")
     .sort((a, b) => b.requestedAt.localeCompare(a.requestedAt));
 
+  const decideMutation = useMutation({
+    mutationFn: ({
+      requestId,
+      courseId,
+      decision,
+    }: {
+      requestId: string;
+      courseId: string;
+      decision: "approved" | "rejected";
+    }) => decideCourseAccessRequest(requestId, { courseId, decision }),
+    onSuccess: async (_data, vars) => {
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: teacherKeys.accessRequests(vars.courseId),
+        }),
+        queryClient.invalidateQueries({
+          queryKey: teacherKeys.enrollments(vars.courseId),
+        }),
+      ]);
+    },
+  });
+
   if (pending.length === 0) return null;
 
-  const handleApprove = (req: CourseAccessRequest) => {
+  const handleDecision = async (
+    req: CourseAccessRequest,
+    decision: "approved" | "rejected",
+  ) => {
     try {
-      approveCourseAccessRequest(req.id);
-      onToast(`Approved access for ${req.studentName}`);
-    } catch (err) {
+      await decideMutation.mutateAsync({
+        requestId: req.id,
+        courseId: req.courseId,
+        decision,
+      });
       onToast(
-        err instanceof TeacherMutationError
-          ? err.message
-          : "Could not approve request.",
+        decision === "approved"
+          ? `Approved access for ${req.studentName}`
+          : `Rejected access for ${req.studentName}`,
       );
-    }
-  };
-
-  const handleReject = (req: CourseAccessRequest) => {
-    try {
-      rejectCourseAccessRequest(req.id);
-      onToast(`Rejected access for ${req.studentName}`);
-    } catch (err) {
-      onToast(
-        err instanceof TeacherMutationError
-          ? err.message
-          : "Could not reject request.",
-      );
+    } catch {
+      onToast("Could not update access request.");
     }
   };
 
@@ -94,10 +102,7 @@ export function AccessRequestsPanel({
       <div className="grid grid-cols-1 gap-2 2xl:grid-cols-2">
         {pending.map((req) => {
           const course = courseById.get(req.courseId);
-          const student = studentById.get(req.studentId);
-          const courseTitle = course
-            ? pickLocalized(course.title)
-            : req.courseId;
+          const courseTitle = course ? course.title : req.courseId;
           const dateLabel = formatRequestTime(req.requestedAt);
 
           return (
@@ -116,12 +121,6 @@ export function AccessRequestsPanel({
                   {req.studentName}
                 </p>
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[var(--sn-text-muted)]">
-                  {student ? (
-                    <span>
-                      {formatGrade("en", student.grade)} ·{" "}
-                      {formatMedium("en", student.medium)}
-                    </span>
-                  ) : null}
                   <span className="font-semibold text-[var(--sn-primary)]">
                     {courseTitle}
                   </span>
@@ -131,16 +130,18 @@ export function AccessRequestsPanel({
               <div className="flex shrink-0 items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => handleApprove(req)}
-                  className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[var(--sn-primary)] px-3 text-xs font-bold text-white hover:bg-[var(--sn-primary-hover)]"
+                  disabled={decideMutation.isPending}
+                  onClick={() => void handleDecision(req, "approved")}
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[var(--sn-primary)] px-3 text-xs font-bold text-white hover:bg-[var(--sn-primary-hover)] disabled:opacity-50"
                 >
                   <Check className="h-4 w-4" />
                   Approve
                 </button>
                 <button
                   type="button"
-                  onClick={() => handleReject(req)}
-                  className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-red-200 bg-red-50 px-3 text-xs font-bold text-red-700 hover:bg-red-100"
+                  disabled={decideMutation.isPending}
+                  onClick={() => void handleDecision(req, "rejected")}
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-red-200 bg-red-50 px-3 text-xs font-bold text-red-700 hover:bg-red-100 disabled:opacity-50"
                 >
                   <X className="h-4 w-4" />
                   Reject

@@ -23,6 +23,8 @@ interface QuizEditPanelProps {
   quiz: Quiz;
   onSave: (next: Quiz) => void;
   onCancel: () => void;
+  bankQuestions?: Question[];
+  persistQuiz?: (quiz: Quiz, questions: Question[]) => void | Promise<void>;
 }
 
 export function QuizEditPanel({
@@ -30,9 +32,12 @@ export function QuizEditPanel({
   quiz,
   onSave,
   onCancel,
+  bankQuestions,
+  persistQuiz,
 }: QuizEditPanelProps) {
   const { store } = useCoursesStore();
-  const initialMap = new Map(store.questions.map((q) => [q.id, q]));
+  const bank = bankQuestions ?? store.questions;
+  const initialMap = new Map(bank.map((q) => [q.id, q]));
   const [draftQuiz, setDraftQuiz] = useState<Quiz>(quiz);
   const [questions, setQuestions] = useState<Question[]>(() =>
     quiz.questionIds
@@ -116,11 +121,15 @@ export function QuizEditPanel({
       ...draftQuiz,
       questionIds: finalQuestions.map((q) => q.id),
     };
-    saveQuizRecord(
-      updatedQuiz,
-      finalQuestions.filter((q) => !clones[q.id]),
-      clones,
-    );
+    if (persistQuiz) {
+      void persistQuiz(updatedQuiz, finalQuestions);
+    } else {
+      saveQuizRecord(
+        updatedQuiz,
+        finalQuestions.filter((q) => !clones[q.id]),
+        clones,
+      );
+    }
     setSharedPromptOpen(false);
     onSave(updatedQuiz);
   };
@@ -185,7 +194,7 @@ export function QuizEditPanel({
         </button>
         {bankOpen ? (
           <QuizBankAttachPanel
-            bankQuestions={store.questions}
+            bankQuestions={bank}
             attachedIds={attachedIds}
             onAttach={(q) => {
               setQuestions((p) => [...p, q]);

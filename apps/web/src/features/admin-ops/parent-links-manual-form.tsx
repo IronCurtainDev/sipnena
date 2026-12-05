@@ -116,7 +116,7 @@ export function AdminParentLinksManualForm({
             type="submit"
             disabled={parentMutation.isPending}
             data-testid="admin-new-parent-submit"
-            className="inline-flex h-11 items-center justify-center rounded-xl bg-[#111827] px-4 text-xs font-bold text-amber-300 hover:bg-slate-800 disabled:opacity-50"
+            className="inline-flex h-11 items-center justify-center rounded-xl bg-[var(--sn-primary)] px-4 text-xs font-bold text-white hover:opacity-90 disabled:opacity-50"
           >
             {parentMutation.isPending ? "Adding…" : "Save parent account"}
           </button>

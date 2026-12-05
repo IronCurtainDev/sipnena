@@ -1,7 +1,6 @@
 import {
   pickLocalized,
   type Grade,
-  type Localized,
   type PublishStatus,
   type Question,
   type Quiz,
@@ -66,7 +65,7 @@ function toContentString(value: unknown): string | null {
     return trimmed || null;
   }
   if (value && typeof value === "object") {
-    const text = pickLocalized(value as Localized);
+    const text = pickLocalized(value);
     return text.trim() || null;
   }
   return null;
@@ -143,14 +142,14 @@ export function parseQuizJsonInput(
     return { ok: false, error: `Invalid JSON: ${msg}` };
   }
 
-  const items = Array.isArray(parsed) ? parsed : [parsed];
+  const items: unknown[] = Array.isArray(parsed) ? parsed : [parsed];
   if (items.length === 0) {
     return { ok: false, error: "JSON array is empty." };
   }
 
   const quizzes: ParsedQuizPayload[] = [];
   for (let qi = 0; qi < items.length; qi += 1) {
-    const item = items[qi];
+    const item: unknown = items[qi];
     if (!item || typeof item !== "object") {
       return { ok: false, error: `Quiz #${qi + 1} must be a JSON object.` };
     }

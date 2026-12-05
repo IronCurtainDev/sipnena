@@ -3,5 +3,7 @@ export * from "./admin-ops";
 export * from "./aiyoquiz";
 export * from "./audit";
 export * from "./auth.generated";
+export * from "./courses";
+export * from "./courses-ops";
 export * from "./files";
 export * from "./idempotency";

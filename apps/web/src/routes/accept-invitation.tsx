@@ -1,4 +1,4 @@
-import { Link, useParams } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { MailOpen } from "lucide-react";
 import { Feedback } from "@/components/app/feedback";
@@ -15,11 +15,10 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useAction } from "@/hooks/use-action";
 import { queryClient } from "@/lib/api/query-client";
 import { authClient, checkAuth } from "@/lib/auth/client";
+import { useOptionalRouteParam } from "@/lib/route-params";
 
 export function AcceptInvitationPage() {
-  const { invitationId } = useParams({
-    from: "/app/accept-invitation/$invitationId",
-  });
+  const invitationId = useOptionalRouteParam("invitationId") ?? "";
   const action = useAction();
   const { data: session } = authClient.useSession();
   const invitation = useQuery({

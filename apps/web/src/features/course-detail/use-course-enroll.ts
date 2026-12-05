@@ -1,12 +1,11 @@
 import { useCallback } from "react";
 import { useNavigate } from "@tanstack/react-router";
+import { authClient } from "@/lib/auth/client";
 import {
-  enrollActiveStudentInCourse,
-  getActiveStudent,
-  isStudentEnrolled,
-  requestCourseAccess,
-  StudentMutationError,
-} from "@/data/courses";
+  useAccessRequestMutation,
+  useSelfEnrollMutation,
+  useStudentEnrollments,
+} from "@/features/student/use-student-courses";
 
 /** Opens enroll modal, or redirects to create-account when unsigned. */
 export function useCourseEnroll(
@@ -16,57 +15,70 @@ export function useCourseEnroll(
   setSuccess: (ok: boolean) => void,
 ) {
   const navigate = useNavigate();
+  const { data: session } = authClient.useSession();
+  const enrollments = useStudentEnrollments();
+  const selfEnroll = useSelfEnrollMutation();
+  const accessRequest = useAccessRequestMutation();
 
   const beginEnroll = useCallback(() => {
     if (!courseId) return;
-    const student = getActiveStudent();
-    if (!student) {
+    if (!session?.user) {
       void navigate({
         to: "/create-account",
         search: { redirect: `/student/courses/${courseId}` },
       });
       return;
     }
-    if (isStudentEnrolled(student.id, courseId)) {
+    const enrolled = (enrollments.data?.data ?? []).some(
+      (row) => row.courseId === courseId,
+    );
+    if (enrolled) {
       setModal(true);
       setSuccess(true);
       return;
     }
     setModal(true);
     setSuccess(false);
-  }, [courseId, navigate, setModal, setSuccess]);
+  }, [
+    courseId,
+    enrollments.data?.data,
+    navigate,
+    session?.user,
+    setModal,
+    setSuccess,
+  ]);
 
   const confirmEnroll = useCallback(() => {
     if (!courseId) return;
-    try {
-      enrollActiveStudentInCourse(courseId);
-      setSuccess(true);
-    } catch (err) {
-      if (err instanceof StudentMutationError) {
-        showToast(err.message);
-        if (err.message.toLowerCase().includes("create an account")) {
+    void selfEnroll
+      .mutateAsync(courseId)
+      .then(() => setSuccess(true))
+      .catch((err: unknown) => {
+        const message =
+          err instanceof Error
+            ? err.message
+            : "Could not enroll in this course.";
+        showToast(message);
+        if (message.toLowerCase().includes("sign in")) {
           void navigate({
             to: "/create-account",
             search: { redirect: `/student/courses/${courseId}` },
           });
         }
-      }
-    }
-  }, [courseId, navigate, setSuccess, showToast]);
+      });
+  }, [courseId, navigate, selfEnroll, setSuccess, showToast]);
 
   const handleRequestAccess = useCallback(() => {
     if (!courseId) return;
-    try {
-      requestCourseAccess(courseId);
-      showToast("Access request sent to the teacher.");
-    } catch (err) {
-      showToast(
-        err instanceof StudentMutationError
-          ? err.message
-          : "Could not send access request.",
-      );
-    }
-  }, [courseId, showToast]);
+    void accessRequest
+      .mutateAsync(courseId)
+      .then(() => showToast("Access request sent to the teacher."))
+      .catch((err: unknown) => {
+        showToast(
+          err instanceof Error ? err.message : "Could not send access request.",
+        );
+      });
+  }, [accessRequest, courseId, showToast]);
 
   return { beginEnroll, confirmEnroll, handleRequestAccess };
 }

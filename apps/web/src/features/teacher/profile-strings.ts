@@ -28,20 +28,22 @@ export interface TeacherProfileCopy {
   passwordSame: string;
   errorGeneric: string;
   logoutBtn: string;
+  savedToast: string;
 }
 
 export const TEACHER_PROFILE_COPY: TeacherProfileCopy = {
   pageTitle: "My profile",
   heading: "Teacher profile",
-  sub: "Your account details are managed by an admin. You can change your sign-in password here.",
+  sub: "Update your teaching profile. Email stays on your sign-in account.",
   noTeacherTitle: "No teacher account selected",
   noTeacherDesc:
-    "Ask an admin to create your teacher account, then sign in on /login with that email and password.",
+    "Ask an admin to create your teacher account, then sign in with Google on /login/teacher.",
   disabledTitle: "This teacher is disabled",
   disabledDesc: "Ask an admin to re-enable your account before signing in.",
   detailsHeading: "Account details",
   readOnlyNote:
-    "Name, email, subjects, phone, bio, and initials can only be changed by an admin. Contact your admin to update them.",
+    "Email is managed by your sign-in account. Name, subjects, phone, and bio can be updated here.",
+  savedToast: "Profile saved.",
   nameLabel: "Display name",
   emailLabel: "Email",
   subjectsLabel: "Subjects",

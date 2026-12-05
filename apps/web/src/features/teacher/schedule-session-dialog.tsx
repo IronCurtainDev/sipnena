@@ -1,5 +1,5 @@
 import { X } from "lucide-react";
-import type { TeacherLiveSession } from "@/lib/prototype-state";
+import type { CourseLiveSession } from "@repo/contracts";
 import type { TeacherScheduleCopy } from "./schedule-strings";
 import {
   ScheduleSessionForm,
@@ -8,7 +8,7 @@ import {
 
 interface ScheduleSessionDialogProps {
   copy: TeacherScheduleCopy;
-  initial: TeacherLiveSession | null;
+  initial: CourseLiveSession | null;
   onSave: (value: SessionFormValue) => void;
   onClose: () => void;
 }

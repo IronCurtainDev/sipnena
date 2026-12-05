@@ -1,95 +1,86 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { Plus, Radio } from "lucide-react";
-import { getActiveTeacher } from "@/data/courses";
+import type { CourseLiveSession } from "@repo/contracts";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import {
-  usePrototypeState,
-  type TeacherLiveSession,
-} from "@/lib/prototype-state";
+  createCourseLiveSession,
+  deleteCourseLiveSession,
+  listCourseLiveSessions,
+  updateCourseLiveSession,
+} from "./api-courses-learning";
 import { TEACHER_EXTRA_COPY } from "./schedule-strings";
 import { ScheduleSessionCard } from "./schedule-session-card";
 import { ScheduleSessionDialog } from "./schedule-session-dialog";
 import type { SessionFormValue } from "./schedule-session-form";
+import { teacherKeys } from "./teacher-query-keys";
+import { useTeacherMe } from "./use-teacher-me";
 
-const DAY_ORDER = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] as const;
-
-function sortSessions(sessions: TeacherLiveSession[]) {
-  return [...sessions].sort((a, b) => {
-    const dayDiff = DAY_ORDER.indexOf(a.day) - DAY_ORDER.indexOf(b.day);
-    if (dayDiff !== 0) return dayDiff;
-    return a.time.localeCompare(b.time);
-  });
+function sortSessions(sessions: CourseLiveSession[]) {
+  return [...sessions].sort((a, b) => a.startsAt.localeCompare(b.startsAt));
 }
 
 export function TeacherScheduleScreen() {
-  const { state, update } = usePrototypeState();
   const { toast, showToast } = useToastMessage();
   const copy = TEACHER_EXTRA_COPY;
+  const me = useTeacherMe();
+  const active = Boolean(me.data?.status === "active");
   const [editingId, setEditingId] = useState<string | null>(null);
 
-  const activeTeacher = getActiveTeacher();
-  const sessions = sortSessions(
-    state.teacherLiveSessions.filter((session) =>
-      activeTeacher ? session.teacherId === activeTeacher.id : true,
-    ),
+  const sessionsQuery = useQuery({
+    queryKey: teacherKeys.liveSessions(),
+    queryFn: () => listCourseLiveSessions(null, { limit: 50 }),
+    enabled: active,
+  });
+
+  const sessions = useMemo(
+    () => sortSessions(sessionsQuery.data?.data ?? []),
+    [sessionsQuery.data?.data],
   );
+
   const editingSession =
     editingId && editingId !== "new"
       ? (sessions.find((item) => item.id === editingId) ?? null)
       : null;
   const dialogOpen = editingId !== null;
 
-  const saveSession = (value: SessionFormValue) => {
-    const teacherId =
-      value.teacherId ||
-      editingSession?.teacherId ||
-      activeTeacher?.id ||
-      "tt-test-default";
-    update((prev) => {
+  const saveMutation = useMutation({
+    mutationFn: async (value: SessionFormValue) => {
       if (value.id) {
-        return {
-          ...prev,
-          teacherLiveSessions: prev.teacherLiveSessions.map((item) =>
-            item.id === value.id
-              ? {
-                  ...item,
-                  ...value,
-                  id: value.id,
-                  teacherId,
-                  streamKey: value.streamKey ?? item.streamKey,
-                }
-              : item,
-          ),
-        };
+        return updateCourseLiveSession(value.id, {
+          title: value.title,
+          startsAt: value.startsAt,
+          meetingUrl: value.meetingUrl ?? null,
+          notes: value.notes ?? null,
+          courseId: value.courseId ?? null,
+        });
       }
-      const id = `live-${Date.now()}`;
-      return {
-        ...prev,
-        teacherLiveSessions: [
-          {
-            id,
-            teacherId,
-            day: value.day,
-            time: value.time,
-            subject: value.subject,
-            grade: value.grade,
-            topic: value.topic,
-            mediumLabel: value.mediumLabel,
-            channel: value.channel,
-            meetingUrl: value.meetingUrl,
-            materialsReady: value.materialsReady,
-            streamKey: `sn-demo-${id.slice(-6)}`,
-          },
-          ...prev.teacherLiveSessions,
-        ],
-      };
-    });
-    setEditingId(null);
-    showToast(copy.sessionSavedToast);
-  };
+      return createCourseLiveSession({
+        title: value.title,
+        startsAt: value.startsAt,
+        meetingUrl: value.meetingUrl ?? null,
+        notes: value.notes ?? null,
+        courseId: value.courseId ?? null,
+      });
+    },
+    onSuccess: async () => {
+      await sessionsQuery.refetch();
+      setEditingId(null);
+      showToast(copy.sessionSavedToast);
+    },
+    onError: () => showToast("Could not save session."),
+  });
 
-  const openMeeting = (session: TeacherLiveSession) => {
+  const deleteMutation = useMutation({
+    mutationFn: (sessionId: string) => deleteCourseLiveSession(sessionId),
+    onSuccess: async () => {
+      await sessionsQuery.refetch();
+      showToast(copy.sessionDeletedToast);
+    },
+  });
+
+  const openMeeting = (session: CourseLiveSession) => {
     if (!session.meetingUrl) {
       showToast(copy.meetingUrlMissing);
       return;
@@ -98,36 +89,10 @@ export function TeacherScheduleScreen() {
     showToast(copy.meetingOpenedToast);
   };
 
-  const deleteSession = (session: TeacherLiveSession) => {
+  const deleteSession = (session: CourseLiveSession) => {
     if (!window.confirm(copy.deleteConfirm)) return;
-    update((prev) => ({
-      ...prev,
-      teacherLiveSessions: prev.teacherLiveSessions.filter(
-        (item) => item.id !== session.id,
-      ),
-    }));
+    void deleteMutation.mutateAsync(session.id);
     if (editingId === session.id) setEditingId(null);
-    showToast(copy.sessionDeletedToast);
-  };
-
-  const toggleReady = (session: TeacherLiveSession) => {
-    update((prev) => ({
-      ...prev,
-      teacherLiveSessions: prev.teacherLiveSessions.map((item) =>
-        item.id === session.id
-          ? { ...item, materialsReady: !item.materialsReady }
-          : item,
-      ),
-    }));
-  };
-
-  const copyKey = async (session: TeacherLiveSession) => {
-    try {
-      await navigator.clipboard.writeText(session.streamKey);
-    } catch {
-      // Demo still shows toast if clipboard is blocked.
-    }
-    showToast(copy.keyCopiedToast);
   };
 
   return (
@@ -184,8 +149,6 @@ export function TeacherScheduleScreen() {
                 session={session}
                 onEdit={(item) => setEditingId(item.id)}
                 onDelete={deleteSession}
-                onToggleReady={toggleReady}
-                onCopyKey={(item) => void copyKey(item)}
                 onStart={openMeeting}
               />
             ))}
@@ -198,7 +161,7 @@ export function TeacherScheduleScreen() {
           key={editingId}
           copy={copy}
           initial={editingSession}
-          onSave={saveSession}
+          onSave={(value) => void saveMutation.mutateAsync(value)}
           onClose={() => setEditingId(null)}
         />
       ) : null}

@@ -95,8 +95,7 @@ export const STRINGS_EN: CourseDetailStrings = {
   inc4: "Learn on mobile phone or computer",
   inc5: "Ask your teacher when you need help",
   helpTitle: "Have questions about this course?",
-  helpDesc:
-    `Ask your teacher or contact ${brand.name} student support if you need help.`,
+  helpDesc: `Ask your teacher or contact ${brand.name} student support if you need help.`,
   contactDeskBtn: "Contact Student Desk",
   previewModalEyebrow: "FREE PREVIEW LESSON",
   previewModalNote:
@@ -109,8 +108,7 @@ export const STRINGS_EN: CourseDetailStrings = {
   savedCourseMsg: "Added to your Saved courses:",
   removedCourseMsg: "Removed from your Saved courses:",
   lockedLessonMsg: "This lesson unlocks after enrollment.",
-  contactDeskMsg:
-    `Connecting you to the ${brand.name} Student & Parent Support Desk...`,
+  contactDeskMsg: `Connecting you to the ${brand.name} Student & Parent Support Desk...`,
   emptyTitle: "Course details are not available right now",
   emptyDesc: "This course may have been removed or is not published yet.",
   errorTitle: "Could not load this course",

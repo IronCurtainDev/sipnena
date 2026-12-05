@@ -1,15 +1,25 @@
-import { useState } from "react";
-import {
-  getStudentLastActiveAt,
-  getStudentQuizAttempts,
-  getTeacherOverdueSummary,
-  useCoursesStore,
-} from "@/data/courses";
+import { useMemo } from "react";
+import { useQueries, useQuery } from "@tanstack/react-query";
+import type { CourseAccessRequest } from "@repo/contracts";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
-import { usePrototypeState } from "@/lib/prototype-state";
+import { listOwnCourses } from "./api-courses";
+import {
+  listCourseAccessRequests,
+  listCourseEnrollments,
+} from "./api-courses-ops";
+import {
+  listCourseDoubts,
+  listCourseLiveSessions,
+} from "./api-courses-learning";
+import type { PrototypeDoubt } from "@/lib/prototype-seed";
 import { TeacherHomeAlerts } from "./home-alerts";
 import { TeacherHomeHero, TeacherHomeNoAccountBanner } from "./home-hero";
 import { TeacherDoubtsPanel, TeacherSessionsPanel } from "./home-panels";
+import {
+  doubtToPanel,
+  liveToPanelSession,
+  teacherFromMe,
+} from "./home-screen-mappers";
 import {
   TeacherAiyoSlideBanner,
   TeacherHomeModules,
@@ -17,61 +27,97 @@ import {
 } from "./home-stats";
 import { TEACHER_EXTRA_COPY } from "./schedule-strings";
 import { TEACHER_COPY } from "./strings";
+import { teacherKeys } from "./teacher-query-keys";
+import { useTeacherMe } from "./use-teacher-me";
 
-const DAY_ORDER = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] as const;
+const DOUBT_COURSE_LIMIT = 5;
 
 export function TeacherStudioHomeScreen() {
-  const { state } = usePrototypeState();
-  const { store } = useCoursesStore();
   const copy = TEACHER_COPY;
   const extra = TEACHER_EXTRA_COPY;
-  const [nowMs] = useState(() => Date.now());
+  const me = useTeacherMe();
+  const activeTeacher =
+    me.data?.status === "active" ? teacherFromMe(me.data) : undefined;
 
-  const pendingDoubts = state.doubts.filter((d) => d.status === "pending");
-  const atRiskStudents = store.students.filter((stu) => {
-    const attempts = getStudentQuizAttempts(store, stu.id);
-    const avg =
-      attempts.length > 0
-        ? attempts.reduce((a, b) => a + b.score / Math.max(1, b.total), 0) /
-          attempts.length
-        : 1;
-    const latest = getStudentLastActiveAt(store, stu.id);
-    const inactiveDays = latest
-      ? Math.floor((nowMs - new Date(latest).getTime()) / 86400000)
-      : 99;
-    return inactiveDays >= 7 || avg < 0.5;
+  const coursesQuery = useQuery({
+    queryKey: teacherKeys.courses(),
+    queryFn: () => listOwnCourses({ limit: 50 }),
+    enabled: Boolean(activeTeacher),
+  });
+  const ownedCourses = coursesQuery.data?.data ?? [];
+  const doubtCourses = ownedCourses.slice(0, DOUBT_COURSE_LIMIT);
+
+  const sessionsQuery = useQuery({
+    queryKey: teacherKeys.liveSessions(),
+    queryFn: () => listCourseLiveSessions(null, { limit: 20 }),
+    enabled: Boolean(activeTeacher),
   });
 
-  const activeTeacher = store.teachers.find(
-    (t) => t.id === store.activeTeacherId && t.status === "active",
-  );
-  const tutorSessions = state.teacherLiveSessions
-    .filter((session) =>
-      activeTeacher ? session.teacherId === activeTeacher.id : true,
-    )
-    .sort((a, b) => {
-      const dayDiff = DAY_ORDER.indexOf(a.day) - DAY_ORDER.indexOf(b.day);
-      if (dayDiff !== 0) return dayDiff;
-      return a.time.localeCompare(b.time);
-    });
+  const enrollmentQueries = useQueries({
+    queries: ownedCourses.map((course) => ({
+      queryKey: teacherKeys.enrollments(course.id),
+      queryFn: () => listCourseEnrollments(course.id),
+      enabled: Boolean(activeTeacher),
+    })),
+  });
 
-  const ownedCourseIds = new Set(
-    activeTeacher
-      ? store.courses
-          .filter((c) => c.teacherId === activeTeacher.id)
-          .map((c) => c.id)
-      : [],
+  const accessQueries = useQueries({
+    queries: ownedCourses.map((course) => ({
+      queryKey: teacherKeys.accessRequests(course.id),
+      queryFn: () => listCourseAccessRequests(course.id),
+      enabled: Boolean(activeTeacher),
+    })),
+  });
+
+  const doubtQueries = useQueries({
+    queries: doubtCourses.map((course) => ({
+      queryKey: teacherKeys.doubts(course.id),
+      queryFn: () => listCourseDoubts(course.id, { limit: 30 }),
+      enabled: Boolean(activeTeacher),
+    })),
+  });
+
+  const studentCount = useMemo(() => {
+    const ids = new Set<string>();
+    for (const row of enrollmentQueries) {
+      for (const item of row.data?.data ?? []) ids.add(item.studentUserId);
+    }
+    return ids.size;
+  }, [enrollmentQueries]);
+
+  const pendingAccessRequests = useMemo(() => {
+    const rows: CourseAccessRequest[] = [];
+    for (const row of accessQueries) {
+      for (const item of row.data?.data ?? []) {
+        if (item.status === "pending") rows.push(item);
+      }
+    }
+    return rows;
+  }, [accessQueries]);
+
+  const courseById = useMemo(
+    () => new Map(ownedCourses.map((c) => [c.id, c])),
+    [ownedCourses],
   );
-  const pendingAccessRequests = (store.accessRequests ?? []).filter(
-    (r) => r.status === "pending" && ownedCourseIds.has(r.courseId),
-  );
-  const courseCount = activeTeacher
-    ? store.courses.filter((c) => c.teacherId === activeTeacher.id).length
-    : 0;
-  const overdueSummary = getTeacherOverdueSummary(
-    store,
-    activeTeacher?.id,
-    nowMs,
+
+  const pendingDoubts = useMemo((): PrototypeDoubt[] => {
+    const rows: PrototypeDoubt[] = [];
+    doubtCourses.forEach((course, index) => {
+      for (const doubt of doubtQueries[index]?.data?.data ?? []) {
+        if (!doubt.replyBody) {
+          rows.push(doubtToPanel(doubt, courseById.get(doubt.courseId)));
+        }
+      }
+    });
+    return rows;
+  }, [courseById, doubtCourses, doubtQueries]);
+
+  const tutorSessions = useMemo(
+    () =>
+      (sessionsQuery.data?.data ?? [])
+        .map(liveToPanelSession)
+        .sort((a, b) => `${a.day}${a.time}`.localeCompare(`${b.day}${b.time}`)),
+    [sessionsQuery.data?.data],
   );
 
   return (
@@ -85,22 +131,29 @@ export function TeacherStudioHomeScreen() {
           tutorTitleLine={extra.tutorTitleLine}
           tutorSubLine={extra.tutorSubLine}
           quickUploadBtn={extra.quickUploadBtn}
-          students={store.students.length}
+          students={studentCount}
           doubts={pendingDoubts.length}
-          courses={courseCount}
+          courses={ownedCourses.length}
         />
 
         <TeacherHomeStats
           copy={copy}
-          students={store.students.length}
+          students={studentCount}
           doubts={pendingDoubts.length}
-          courses={courseCount}
+          courses={ownedCourses.length}
         />
 
         <TeacherHomeAlerts
-          pendingAccessRequests={pendingAccessRequests}
-          atRiskStudents={atRiskStudents}
-          overdueSummary={overdueSummary}
+          pendingAccessRequests={pendingAccessRequests.map((r) => ({
+            id: r.id,
+            courseId: r.courseId,
+            studentId: r.studentUserId,
+            studentName: r.studentName,
+            status: r.status,
+            requestedAt: r.requestedAt,
+            decidedAt: r.decidedAt ?? undefined,
+          }))}
+          atRiskStudents={[]}
         />
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">

@@ -1,10 +1,5 @@
 import { ChevronRight } from "lucide-react";
-import {
-  getCourseById,
-  getStudentEnrollments,
-  resolveActiveStudentId,
-  useCoursesStore,
-} from "@/data/courses";
+import { useStudentEnrollments } from "@/features/student/use-student-courses";
 import { HOME_SUBJECTS } from "./mock-data";
 import { HOME_STRINGS, type HomeStrings } from "./strings";
 
@@ -27,15 +22,23 @@ function getChosenSubjectsFromStorage(): string[] {
   }
 }
 
+function normalizeSubjectId(subject: string): string {
+  const key = subject.trim().toLowerCase();
+  if (key.includes("math")) return "maths";
+  if (key.includes("science")) return "science";
+  if (key.includes("english")) return "english";
+  if (key.includes("sinhala")) return "sinhala";
+  if (key.includes("ict") || key.includes("computer")) return "ict";
+  if (key.includes("history")) return "history";
+  return key;
+}
+
 export function MySubjectsSection({ onSubjectClick }: CoursesAndSubjectsProps) {
   const t = HOME_STRINGS;
-  const { store } = useCoursesStore();
-  const studentId = resolveActiveStudentId(store.activeStudentId);
-  const enrolledCourses = getStudentEnrollments(store, studentId);
+  const enrollmentsQuery = useStudentEnrollments();
   const subjectIds = new Set<string>();
-  for (const enrollment of enrolledCourses) {
-    const course = getCourseById(store, enrollment.courseId);
-    if (course?.subject) subjectIds.add(course.subject);
+  for (const enrollment of enrollmentsQuery.data?.data ?? []) {
+    subjectIds.add(normalizeSubjectId(enrollment.course.subject));
   }
   for (const s of getChosenSubjectsFromStorage()) {
     subjectIds.add(s);

@@ -16,8 +16,9 @@ import {
 import { FileIcon } from "@/features/files/file-icon";
 import { downloadApiFile } from "@/lib/api/download";
 import { formatBytes, formatDate } from "@/lib/format";
-import { deleteAdminFile, listAdminFiles } from "./api";
 import { useAccess } from "@/features/access/use-access";
+import { AdminListPager } from "@/features/admin-ops/admin-list-pager";
+import { deleteAdminFile, listAdminFiles } from "./api";
 import { useRowAction } from "./use-row-action";
 
 export function FileManagement() {
@@ -32,12 +33,9 @@ export function FileManagement() {
   const { can } = useAccess();
   return (
     <section className="grid grid-cols-1 gap-4">
-      <div className="grid gap-0.5">
-        <h2 className="text-base font-semibold">Files</h2>
-        <p className="text-sm text-muted-foreground">
-          Every uploaded file, newest first.
-        </p>
-      </div>
+      <p className="text-sm text-[var(--sn-text-secondary)]">
+        Every uploaded file, newest first.
+      </p>
       <Feedback error={action.error} message={action.message} />
       {files.isPending ? (
         <Skeleton className="h-48 w-full rounded-xl" />
@@ -46,7 +44,7 @@ export function FileManagement() {
       ) : !rows.length ? (
         <EmptyState icon={FolderOpen} title="No uploaded files." />
       ) : (
-        <div className="rounded-xl bg-card ring-1 ring-foreground/10">
+        <div className="overflow-hidden rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)]">
           <Table>
             <TableHeader>
               <TableRow>
@@ -144,16 +142,12 @@ export function FileManagement() {
           </Table>
         </div>
       )}
-      {files.hasNextPage && (
-        <Button
-          variant="outline"
-          className="justify-self-center"
-          disabled={files.isFetchingNextPage}
-          onClick={() => void files.fetchNextPage()}
-        >
-          {files.isFetchingNextPage ? "Loading…" : "Load more"}
-        </Button>
-      )}
+      <AdminListPager
+        shown={rows.length}
+        hasNextPage={Boolean(files.hasNextPage)}
+        isLoadingMore={files.isFetchingNextPage}
+        onLoadMore={() => void files.fetchNextPage()}
+      />
     </section>
   );
 }

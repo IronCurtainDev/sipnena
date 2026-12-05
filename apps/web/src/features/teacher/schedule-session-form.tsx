@@ -1,37 +1,25 @@
 import { useState, type FormEvent } from "react";
-import { DAY_LABELS } from "@/features/live-schedule/strings";
-import { formatSubject } from "@/lib/i18n-common";
-import type {
-  TeacherLiveChannel,
-  TeacherLiveDay,
-  TeacherLiveSession,
-} from "@/lib/prototype-state";
+import type { CourseLiveSession } from "@repo/contracts";
 import type { TeacherScheduleCopy } from "./schedule-strings";
 
-const SUBJECTS = ["Science", "Mathematics", "ICT", "History", "English"];
-const DAYS: TeacherLiveDay[] = [
-  "Mon",
-  "Tue",
-  "Wed",
-  "Thu",
-  "Fri",
-  "Sat",
-  "Sun",
-];
-const CHANNELS: TeacherLiveChannel[] = [
-  "Microsoft Teams",
-  "Zoom Live",
-  "YouTube Live",
-];
-
-export type SessionFormValue = Omit<TeacherLiveSession, "id" | "streamKey"> & {
+export type SessionFormValue = {
   id?: string;
-  streamKey?: string;
+  title: string;
+  startsAt: string;
+  meetingUrl?: string | null;
+  notes?: string | null;
+  courseId?: string | null;
 };
+
+function isoToLocalInput(iso: string): string {
+  const date = new Date(iso);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
 
 interface ScheduleSessionFormProps {
   copy: TeacherScheduleCopy;
-  initial: TeacherLiveSession | null;
+  initial: CourseLiveSession | null;
   onSave: (value: SessionFormValue) => void;
   onCancel: () => void;
 }
@@ -42,35 +30,26 @@ export function ScheduleSessionForm({
   onSave,
   onCancel,
 }: ScheduleSessionFormProps) {
-  const [topic, setTopic] = useState(initial?.topic ?? "");
-  const [day, setDay] = useState<TeacherLiveDay>(initial?.day ?? "Mon");
-  const [time, setTime] = useState(initial?.time ?? "04:30 PM");
-  const [subject, setSubject] = useState(initial?.subject ?? "Science");
-  const [grade, setGrade] = useState(initial?.grade ?? 8);
-  const [mediumLabel, setMediumLabel] = useState(
-    initial?.mediumLabel ?? "Sinhala & English",
-  );
-  const [channel, setChannel] = useState<TeacherLiveChannel>(
-    initial?.channel ?? "Microsoft Teams",
+  const [title, setTitle] = useState(initial?.title ?? "");
+  const [startsAtLocal, setStartsAtLocal] = useState(
+    initial?.startsAt
+      ? isoToLocalInput(initial.startsAt)
+      : isoToLocalInput(new Date().toISOString()),
   );
   const [meetingUrl, setMeetingUrl] = useState(initial?.meetingUrl ?? "");
+  const [notes, setNotes] = useState(initial?.notes ?? "");
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!topic.trim() || !time.trim()) return;
+    if (!title.trim() || !startsAtLocal.trim()) return;
+    const startsAt = new Date(startsAtLocal).toISOString();
     onSave({
       id: initial?.id,
-      streamKey: initial?.streamKey,
-      teacherId: initial?.teacherId ?? "",
-      topic: topic.trim(),
-      day,
-      time: time.trim(),
-      subject,
-      grade,
-      mediumLabel: mediumLabel.trim() || copy.mediumPlaceholder,
-      channel,
-      meetingUrl: meetingUrl.trim(),
-      materialsReady: initial?.materialsReady ?? false,
+      title: title.trim(),
+      startsAt,
+      meetingUrl: meetingUrl.trim() || null,
+      notes: notes.trim() || null,
+      courseId: initial?.courseId ?? null,
     });
   };
 
@@ -80,149 +59,58 @@ export function ScheduleSessionForm({
       className="space-y-4"
       data-testid="teacher-live-session-form"
     >
-      <label className="block text-base font-bold" htmlFor="live-topic">
-        <span className="mb-1.5 block">{copy.topicField}</span>
+      <label className="block space-y-1.5 text-sm font-bold text-[var(--sn-text-main)]">
+        <span>{copy.topicField}</span>
         <input
-          id="live-topic"
-          type="text"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
           required
-          value={topic}
-          onChange={(event) => setTopic(event.target.value)}
-          placeholder={copy.topicPlaceholder}
-          className="w-full rounded-xl border border-[var(--sn-border)] px-3 py-3 text-base"
+          className="min-h-12 w-full rounded-xl border border-[var(--sn-border)] px-3 text-base"
         />
       </label>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <label className="block text-base font-bold" htmlFor="live-day">
-          <span className="mb-1.5 block">{copy.dayField}</span>
-          <select
-            id="live-day"
-            value={day}
-            onChange={(event) => setDay(event.target.value as TeacherLiveDay)}
-            className="w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 py-3 text-base"
-          >
-            {DAYS.map((item) => (
-              <option key={item} value={item}>
-                {DAY_LABELS[item]}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="block text-base font-bold" htmlFor="live-time">
-          <span className="mb-1.5 block">{copy.timeField}</span>
-          <input
-            id="live-time"
-            type="text"
-            required
-            value={time}
-            onChange={(event) => setTime(event.target.value)}
-            placeholder={copy.timePlaceholder}
-            className="w-full rounded-xl border border-[var(--sn-border)] px-3 py-3 text-base"
-          />
-        </label>
-      </div>
-
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <label className="block text-base font-bold" htmlFor="live-subject">
-          <span className="mb-1.5 block">{copy.subjectField}</span>
-          <select
-            id="live-subject"
-            value={subject}
-            onChange={(event) => setSubject(event.target.value)}
-            className="w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 py-3 text-base"
-          >
-            {SUBJECTS.map((item) => (
-              <option key={item} value={item}>
-                {formatSubject("en", item)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <fieldset className="space-y-2">
-          <legend className="text-base font-bold">{copy.gradeField}</legend>
-          <div className="flex flex-wrap gap-2">
-            {[6, 7, 8, 9, 10, 11].map((item) => (
-              <button
-                key={item}
-                type="button"
-                onClick={() => setGrade(item)}
-                className={`min-h-12 rounded-xl px-3 text-base font-bold ${
-                  grade === item
-                    ? "bg-[var(--sn-primary)] text-white"
-                    : "bg-[var(--sn-olive)] text-[var(--sn-primary)]"
-                }`}
-              >
-                {item}
-              </button>
-            ))}
-          </div>
-        </fieldset>
-      </div>
-
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <label className="block text-base font-bold" htmlFor="live-medium">
-          <span className="mb-1.5 block">{copy.mediumField}</span>
-          <input
-            id="live-medium"
-            type="text"
-            value={mediumLabel}
-            onChange={(event) => setMediumLabel(event.target.value)}
-            placeholder={copy.mediumPlaceholder}
-            className="w-full rounded-xl border border-[var(--sn-border)] px-3 py-3 text-base"
-          />
-        </label>
-        <label className="block text-base font-bold" htmlFor="live-channel">
-          <span className="mb-1.5 block">{copy.channelField}</span>
-          <select
-            id="live-channel"
-            value={channel}
-            onChange={(event) =>
-              setChannel(event.target.value as TeacherLiveChannel)
-            }
-            className="w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 py-3 text-base"
-          >
-            {CHANNELS.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
-
-      <label className="block text-base font-bold" htmlFor="live-meeting-url">
-        <span className="mb-1.5 block">{copy.meetingUrlField}</span>
+      <label className="block space-y-1.5 text-sm font-bold text-[var(--sn-text-main)]">
+        <span>Date and time</span>
         <input
-          id="live-meeting-url"
-          type="url"
-          value={meetingUrl}
-          onChange={(event) => setMeetingUrl(event.target.value)}
-          placeholder={
-            channel === "Microsoft Teams"
-              ? copy.meetingUrlPlaceholderTeams
-              : channel === "YouTube Live"
-                ? copy.meetingUrlPlaceholderYoutube
-                : copy.meetingUrlPlaceholderZoom
-          }
-          spellCheck={false}
-          autoCapitalize="none"
-          data-testid="teacher-live-meeting-url"
-          className="w-full rounded-xl border border-[var(--sn-border)] px-3 py-3 text-base"
+          type="datetime-local"
+          value={startsAtLocal}
+          onChange={(e) => setStartsAtLocal(e.target.value)}
+          required
+          className="min-h-12 w-full rounded-xl border border-[var(--sn-border)] px-3 text-base"
         />
       </label>
 
-      <div className="flex flex-wrap gap-2">
+      <label className="block space-y-1.5 text-sm font-bold text-[var(--sn-text-main)]">
+        <span>{copy.meetingUrlField}</span>
+        <input
+          value={meetingUrl}
+          onChange={(e) => setMeetingUrl(e.target.value)}
+          placeholder="https://"
+          className="min-h-12 w-full rounded-xl border border-[var(--sn-border)] px-3 text-base"
+        />
+      </label>
+
+      <label className="block space-y-1.5 text-sm font-bold text-[var(--sn-text-main)]">
+        <span>Notes</span>
+        <textarea
+          rows={3}
+          value={notes}
+          onChange={(e) => setNotes(e.target.value)}
+          className="w-full rounded-xl border border-[var(--sn-border)] px-3 py-2 text-base"
+        />
+      </label>
+
+      <div className="flex flex-wrap gap-2 pt-1">
         <button
           type="submit"
-          className="inline-flex min-h-12 items-center rounded-xl bg-[var(--sn-primary)] px-4 text-base font-bold text-white"
+          className="min-h-12 flex-1 rounded-xl bg-[var(--sn-primary)] text-sm font-bold text-white"
         >
           {copy.saveSessionBtn}
         </button>
         <button
           type="button"
           onClick={onCancel}
-          className="inline-flex min-h-12 items-center rounded-xl border border-[var(--sn-border)] px-4 text-base font-bold text-[var(--sn-text-main)]"
+          className="min-h-12 rounded-xl border border-[var(--sn-border)] px-4 text-sm font-bold"
         >
           {copy.cancelBtn}
         </button>

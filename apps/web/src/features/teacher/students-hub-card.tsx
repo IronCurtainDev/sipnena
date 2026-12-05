@@ -1,27 +1,19 @@
 import { Link } from "@tanstack/react-router";
 import { Clock, ShieldCheck, Users } from "lucide-react";
-import {
-  enrolledStudentIdsForCourse,
-  pickLocalized,
-  type Course,
-  type CourseStoreState,
-} from "@/data/courses";
+import type { Course } from "@repo/contracts";
 import { formatGrade, formatMedium, formatSubject } from "@/lib/i18n-common";
 
 interface StudentsHubCardProps {
-  store: CourseStoreState;
   course: Course;
   pendingCount: number;
+  approvedCount: number;
 }
 
 export function StudentsHubCard({
-  store,
   course,
   pendingCount,
+  approvedCount,
 }: StudentsHubCardProps) {
-  const approvedCount = enrolledStudentIdsForCourse(store, course.id).length;
-  const title = pickLocalized(course.title);
-
   return (
     <article className="flex flex-col justify-between rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5">
       <div>
@@ -38,7 +30,7 @@ export function StudentsHubCard({
         </div>
 
         <h2 className="text-lg font-extrabold leading-snug text-[var(--sn-primary)]">
-          {title}
+          {course.title}
         </h2>
         <p className="mt-1.5 text-sm text-[var(--sn-text-muted)]">
           {formatGrade("en", course.grade)} ·{" "}

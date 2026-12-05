@@ -1,37 +1,70 @@
 import { Link } from "@tanstack/react-router";
+import { useQueries, useQuery } from "@tanstack/react-query";
 import { Clock, Users } from "lucide-react";
-import {
-  enrolledStudentIdsForCourse,
-  pickLocalized,
-  useCoursesStore,
-} from "@/data/courses";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
+import { listOwnCourses } from "./api-courses";
+import {
+  listCourseAccessRequests,
+  listCourseClasses,
+  listCourseEnrollments,
+} from "./api-courses-ops";
 import { StudentsHubCard } from "./students-hub-card";
+import { teacherKeys } from "./teacher-query-keys";
+import { useTeacherMe } from "./use-teacher-me";
 
 export function StudentsHubScreen() {
-  const { store } = useCoursesStore();
-  const ownedCourses = store.courses.filter(
-    (c) =>
-      Boolean(store.activeTeacherId) && c.teacherId === store.activeTeacherId,
-  );
-  const ownedIds = new Set(ownedCourses.map((c) => c.id));
-  const pendingRequests = (store.accessRequests ?? []).filter(
-    (r) => ownedIds.has(r.courseId) && r.status === "pending",
-  );
+  const me = useTeacherMe();
+  const active = Boolean(me.data?.status === "active");
+
+  const coursesQuery = useQuery({
+    queryKey: teacherKeys.courses(),
+    queryFn: () => listOwnCourses({ limit: 50 }),
+    enabled: active,
+  });
+  const classesQuery = useQuery({
+    queryKey: teacherKeys.classes(),
+    queryFn: () => listCourseClasses({ limit: 50 }),
+    enabled: active,
+  });
+
+  const ownedCourses = coursesQuery.data?.data ?? [];
+  const accessQueries = useQueries({
+    queries: ownedCourses.map((course) => ({
+      queryKey: teacherKeys.accessRequests(course.id),
+      queryFn: () => listCourseAccessRequests(course.id),
+      enabled: active,
+    })),
+  });
+  const enrollmentQueries = useQueries({
+    queries: ownedCourses.map((course) => ({
+      queryKey: teacherKeys.enrollments(course.id),
+      queryFn: () => listCourseEnrollments(course.id),
+      enabled: active,
+    })),
+  });
+
   const pendingByCourse = new Map<string, number>();
-  for (const req of pendingRequests) {
-    pendingByCourse.set(
-      req.courseId,
-      (pendingByCourse.get(req.courseId) ?? 0) + 1,
-    );
-  }
+  let pendingTotal = 0;
+  ownedCourses.forEach((course, index) => {
+    const pending = (accessQueries[index]?.data?.data ?? []).filter(
+      (r) => r.status === "pending",
+    ).length;
+    if (pending > 0) pendingByCourse.set(course.id, pending);
+    pendingTotal += pending;
+  });
+
+  const approvedByCourse = new Map<string, number>();
+  let totalApproved = 0;
+  ownedCourses.forEach((course, index) => {
+    const count = enrollmentQueries[index]?.data?.data.length ?? 0;
+    approvedByCourse.set(course.id, count);
+    totalApproved += count;
+  });
+
   const coursesWithPending = ownedCourses.filter(
     (c) => (pendingByCourse.get(c.id) ?? 0) > 0,
   );
-  const totalApproved = ownedCourses.reduce(
-    (sum, c) => sum + enrolledStudentIdsForCourse(store, c.id).length,
-    0,
-  );
+  const classCount = classesQuery.data?.data.length ?? 0;
 
   return (
     <SipNenaPortalShell title="Students" roleOverride="teacher">
@@ -44,6 +77,12 @@ export function StudentsHubScreen() {
             <p className="mt-1 text-sm text-[var(--sn-text-secondary)]">
               Choose a course to manage who can learn.
             </p>
+            {classCount > 0 ? (
+              <p className="mt-1 text-xs font-semibold text-[var(--sn-text-muted)]">
+                {classCount} class{classCount === 1 ? "" : "es"} linked to your
+                account.
+              </p>
+            ) : null}
           </div>
           <span className="inline-flex items-center gap-2 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3.5 py-2 text-sm font-bold text-[var(--sn-primary)]">
             <Users className="h-4 w-4" />
@@ -52,16 +91,12 @@ export function StudentsHubScreen() {
         </div>
       </section>
 
-      {pendingRequests.length > 0 ? (
+      {pendingTotal > 0 ? (
         <section className="mt-4 rounded-2xl border border-amber-300 bg-amber-50 p-4">
           <p className="flex items-center gap-2 text-sm font-extrabold text-amber-950">
             <Clock className="h-4 w-4" />
-            {pendingRequests.length} student
-            {pendingRequests.length === 1 ? "" : "s"} waiting for access
-          </p>
-          <p className="mt-1 text-xs text-amber-900/80">
-            Open a course below to approve or reject. Access is managed one
-            course at a time.
+            {pendingTotal} student
+            {pendingTotal === 1 ? "" : "s"} waiting for access
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             {coursesWithPending.map((course) => (
@@ -71,7 +106,7 @@ export function StudentsHubScreen() {
                 params={{ courseId: course.id }}
                 className="inline-flex min-h-11 items-center rounded-xl border border-amber-300 bg-white px-3.5 text-xs font-bold text-amber-950 hover:bg-amber-100"
               >
-                {pickLocalized(course.title)} ({pendingByCourse.get(course.id)})
+                {course.title} ({pendingByCourse.get(course.id)})
               </Link>
             ))}
           </div>
@@ -102,8 +137,8 @@ export function StudentsHubScreen() {
             {ownedCourses.map((course) => (
               <StudentsHubCard
                 key={course.id}
-                store={store}
                 course={course}
+                approvedCount={approvedByCourse.get(course.id) ?? 0}
                 pendingCount={pendingByCourse.get(course.id) ?? 0}
               />
             ))}

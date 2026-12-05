@@ -1,5 +1,5 @@
 import type { AdminStudent, AdminStudentMedium } from "@repo/contracts";
-import { useInfiniteQuery, useMutation, useQuery } from "@tanstack/react-query";
+import { useInfiniteQuery, useMutation } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import {
   Ban,
@@ -10,22 +10,18 @@ import {
   UserPlus,
   Users,
 } from "lucide-react";
-import { useDeferredValue, useState } from "react";
+import { useDeferredValue, useEffect, useState } from "react";
 import { Feedback } from "@/components/app/feedback";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Access } from "@/features/access/use-access";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { AdminAccessGuard } from "./admin-access-guard";
+import { AdminListPager } from "./admin-list-pager";
 import { AdminStatCard } from "./admin-stat-card";
-import {
-  getAdminOverview,
-  listAdminStudents,
-  setAdminStudentStatus,
-} from "./api-ops";
+import { listAdminStudents, setAdminStudentStatus } from "./api-ops";
 import { AdminStudentDetailDrawer } from "./student-detail-drawer";
-import { StudentFormDialog } from "./student-form-dialog";
+import { STUDENT_SAVED_TOAST_KEY } from "./student-form-screen";
 import { ADMIN_STUDENTS_COPY } from "./students-strings";
 import { StudentsTable } from "./students-table";
 import { StudentsToolbar, type StudentStatusFilter } from "./students-toolbar";
@@ -43,16 +39,16 @@ function AdminStudentsContent({
   const [medium, setMedium] = useState<"all" | AdminStudentMedium>("all");
   const [status, setStatus] = useState<StudentStatusFilter>("all");
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [formOpen, setFormOpen] = useState(false);
-  const [editing, setEditing] = useState<AdminStudent | null>(null);
   const [actionError, setActionError] = useState<unknown>(null);
   const deferredSearch = useDeferredValue(search);
 
-  const overview = useQuery({
-    queryKey: ["admin", "overview"],
-    queryFn: getAdminOverview,
-    enabled: access.can("parent-link:list"),
-  });
+  useEffect(() => {
+    const savedToast = sessionStorage.getItem(STUDENT_SAVED_TOAST_KEY);
+    if (savedToast) {
+      sessionStorage.removeItem(STUDENT_SAVED_TOAST_KEY);
+      showToast(savedToast);
+    }
+  }, [showToast]);
 
   const query = useInfiniteQuery({
     queryKey: [
@@ -91,7 +87,6 @@ function AdminStudentsContent({
     disabled: 0,
     linkedToParent: 0,
   };
-  const pendingLinkCount = overview.data?.parentLinks?.pendingRequests ?? 0;
   const filtering =
     search.trim().length > 0 ||
     grade !== "all" ||
@@ -118,37 +113,16 @@ function AdminStudentsContent({
             {copy.sub}
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          {access.canAny("parent-link:list", "guardian-report:list") ? (
-            <Link
-              to="/admin/links"
-              className="inline-flex h-11 items-center gap-2 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-4 text-sm font-bold text-[var(--sn-primary)]"
-              data-testid="admin-students-to-links"
-            >
-              <span>Parent links</span>
-              {pendingLinkCount > 0 ? (
-                <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-extrabold text-amber-950">
-                  {pendingLinkCount} pending
-                </span>
-              ) : null}
-              <span>→</span>
-            </Link>
-          ) : null}
-          {access.can("student:create") ? (
-            <button
-              type="button"
-              data-testid="admin-add-student"
-              onClick={() => {
-                setEditing(null);
-                setFormOpen(true);
-              }}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-[var(--sn-primary)] px-5 text-sm font-extrabold text-white"
-            >
-              <Plus className="h-4 w-4" />
-              {copy.createBtn}
-            </button>
-          ) : null}
-        </div>
+        {access.can("student:create") ? (
+          <Link
+            to="/admin/students/new"
+            data-testid="admin-add-student"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-[var(--sn-primary)] px-5 text-sm font-extrabold text-white"
+          >
+            <Plus className="h-4 w-4" />
+            {copy.createBtn}
+          </Link>
+        ) : null}
       </section>
 
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -156,7 +130,7 @@ function AdminStudentsContent({
           icon={Users}
           label={copy.statTotal}
           value={summary.total}
-          tone="bg-[var(--sn-primary)] text-white"
+          tone="bg-[var(--sn-surface-muted)] text-[var(--sn-primary)]"
         />
         <AdminStatCard
           icon={CheckCircle2}
@@ -168,7 +142,7 @@ function AdminStudentsContent({
           icon={Ban}
           label={copy.statDisabled}
           value={summary.disabled}
-          tone="bg-slate-200 text-slate-700"
+          tone="bg-[var(--sn-olive)] text-[var(--sn-text-secondary)]"
         />
         <AdminStatCard
           icon={Link2}
@@ -237,10 +211,6 @@ function AdminStudentsContent({
             canEnable={access.can("student:enable")}
             busyId={busyId}
             onView={(student) => setSelectedId(student.id)}
-            onEdit={(student) => {
-              setEditing(student);
-              setFormOpen(true);
-            }}
             onToggleStatus={(student) =>
               statusMutation.mutate({
                 id: student.id,
@@ -248,17 +218,12 @@ function AdminStudentsContent({
               })
             }
           />
-          {query.hasNextPage ? (
-            <div className="flex justify-center">
-              <Button
-                variant="outline"
-                disabled={query.isFetchingNextPage}
-                onClick={() => void query.fetchNextPage()}
-              >
-                {query.isFetchingNextPage ? "Loading…" : "Load more"}
-              </Button>
-            </div>
-          ) : null}
+          <AdminListPager
+            shown={rows.length}
+            hasNextPage={Boolean(query.hasNextPage)}
+            isLoadingMore={query.isFetchingNextPage}
+            onLoadMore={() => void query.fetchNextPage()}
+          />
         </>
       )}
 
@@ -266,16 +231,6 @@ function AdminStudentsContent({
         studentId={selectedId}
         onClose={() => setSelectedId(null)}
       />
-
-      {formOpen ? (
-        <StudentFormDialog
-          key={editing?.id ?? "new"}
-          open
-          student={editing}
-          onClose={() => setFormOpen(false)}
-          onSaved={(msg) => showToast(msg)}
-        />
-      ) : null}
     </>
   );
 }

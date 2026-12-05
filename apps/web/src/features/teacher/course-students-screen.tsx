@@ -1,99 +1,93 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import {
-  pickLocalized,
-  studentHasCourseAccess,
-  useCoursesStore,
-} from "@/data/courses";
+import { useQuery } from "@tanstack/react-query";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { useOptionalRouteParam } from "@/lib/route-params";
+import {
+  listCourseAccessRequests,
+  listCourseEnrollments,
+} from "./api-courses-ops";
+import { getCourse, listOwnCourses } from "./api-courses";
 import { AccessRequestsPanel } from "./access-requests-panel";
 import { CourseAnnounceForm } from "./course-announce-form";
-import { CourseDeadlinesPanel } from "./course-deadlines-panel";
+import { CourseEnrollmentDirectory } from "./course-enrollment-directory";
 import { CourseStudentsMissing } from "./course-students-missing";
-import { StudentDetailDrawer } from "./student-detail-drawer";
-import {
-  StudentDirectorySection,
-  type StudentAccessFilter,
-} from "./student-directory-section";
-import { StudentHeatmap } from "./student-heatmap";
 import { StudentsHeader } from "./students-header";
+import { teacherKeys } from "./teacher-query-keys";
+import { useTeacherMe } from "./use-teacher-me";
 
 export function CourseStudentsScreen() {
   const courseId = useOptionalRouteParam("courseId");
   const navigate = useNavigate();
-  const { store } = useCoursesStore();
   const { toast, showToast } = useToastMessage();
-  const [accessFilter, setAccessFilter] = useState<StudentAccessFilter>("all");
-  const [gradeFilter, setGradeFilter] = useState("all");
-  const [mediumFilter, setMediumFilter] = useState("all");
   const [query, setQuery] = useState("");
-  const [selectedStudentId, setSelectedStudentId] = useState<string | null>(
-    null,
-  );
+  const me = useTeacherMe();
+  const active = Boolean(me.data?.status === "active");
 
-  const ownedCourses = store.courses.filter(
-    (c) =>
-      Boolean(store.activeTeacherId) && c.teacherId === store.activeTeacherId,
-  );
+  const coursesQuery = useQuery({
+    queryKey: teacherKeys.courses(),
+    queryFn: () => listOwnCourses({ limit: 50 }),
+    enabled: active,
+  });
+  const ownedCourses = coursesQuery.data?.data ?? [];
   const scopedCourse = ownedCourses.find((c) => c.id === courseId) ?? null;
 
-  if (!courseId || !scopedCourse) {
+  const detailQuery = useQuery({
+    queryKey: teacherKeys.course(courseId ?? ""),
+    queryFn: () => getCourse(courseId!),
+    enabled: active && Boolean(courseId),
+  });
+
+  const enrollmentsQuery = useQuery({
+    queryKey: teacherKeys.enrollments(courseId ?? ""),
+    queryFn: () => listCourseEnrollments(courseId!),
+    enabled: active && Boolean(courseId),
+  });
+
+  const accessQuery = useQuery({
+    queryKey: teacherKeys.accessRequests(courseId ?? ""),
+    queryFn: () => listCourseAccessRequests(courseId!),
+    enabled: active && Boolean(courseId),
+  });
+
+  const pendingRequests = useMemo(
+    () => (accessQuery.data?.data ?? []).filter((r) => r.status === "pending"),
+    [accessQuery.data?.data],
+  );
+  const pendingStudentIds = useMemo(
+    () => new Set(pendingRequests.map((r) => r.studentUserId)),
+    [pendingRequests],
+  );
+
+  if (!courseId || (!coursesQuery.isLoading && !scopedCourse)) {
     return <CourseStudentsMissing toast={toast} />;
   }
 
-  const pendingRequests = (store.accessRequests ?? []).filter(
-    (r) => r.courseId === scopedCourse.id && r.status === "pending",
-  );
-  const pendingByStudent = new Map<string, Set<string>>();
-  for (const req of store.accessRequests ?? []) {
-    if (req.courseId !== scopedCourse.id || req.status !== "pending") continue;
-    const set = pendingByStudent.get(req.studentId) ?? new Set<string>();
-    set.add(req.courseId);
-    pendingByStudent.set(req.studentId, set);
+  if (!scopedCourse) {
+    return (
+      <SipNenaPortalShell title="Students" roleOverride="teacher">
+        <p className="text-sm font-bold text-[var(--sn-text-secondary)]">
+          Loading…
+        </p>
+      </SipNenaPortalShell>
+    );
   }
-  const pendingStudentIds = new Set(pendingRequests.map((r) => r.studentId));
 
-  const visibleStudents = store.students.filter((stu) => {
-    if (gradeFilter !== "all" && String(stu.grade) !== gradeFilter)
-      return false;
-    if (mediumFilter !== "all" && stu.medium !== mediumFilter) return false;
-    const q = query.trim().toLowerCase();
-    if (
-      q &&
-      !stu.name.toLowerCase().includes(q) &&
-      !stu.email.toLowerCase().includes(q)
-    ) {
-      return false;
-    }
-    const hasAccess = studentHasCourseAccess(store, scopedCourse.id, stu.id);
-    if (accessFilter === "permitted" && !hasAccess) return false;
-    if (accessFilter === "locked" && hasAccess) return false;
-    if (accessFilter === "pending" && !pendingStudentIds.has(stu.id))
-      return false;
-    return true;
-  });
-
-  const units = store.units
-    .filter((u) => u.courseId === scopedCourse.id)
-    .sort((a, b) => a.order - b.order);
-  const heatmapStudents = visibleStudents.filter((s) =>
-    studentHasCourseAccess(store, scopedCourse.id, s.id),
-  );
-  const selectedStudent =
-    store.students.find((s) => s.id === selectedStudentId) ?? null;
+  const enrollments = enrollmentsQuery.data?.data ?? [];
+  const lessonCount = detailQuery.data?.lessons.length ?? 0;
 
   return (
     <SipNenaPortalShell
-      title={pickLocalized(scopedCourse.title)}
+      title={scopedCourse.title}
       roleOverride="teacher"
       toastMessage={toast}
     >
       <StudentsHeader
-        store={store}
         scopedCourse={scopedCourse}
         pendingCount={pendingRequests.length}
+        approvedCount={enrollments.length}
+        lessonCount={lessonCount}
       />
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -112,7 +106,7 @@ export function CourseStudentsScreen() {
         >
           {ownedCourses.map((course) => (
             <option key={course.id} value={course.id}>
-              {pickLocalized(course.title)}
+              {course.title}
             </option>
           ))}
         </select>
@@ -125,50 +119,21 @@ export function CourseStudentsScreen() {
       </div>
 
       <div className="mt-4 space-y-4">
-        <CourseDeadlinesPanel
-          store={store}
-          course={scopedCourse}
-          onSelectStudent={setSelectedStudentId}
-          onToast={showToast}
-        />
         <CourseAnnounceForm courseId={scopedCourse.id} onToast={showToast} />
         <AccessRequestsPanel
-          requests={store.accessRequests ?? []}
+          requests={accessQuery.data?.data ?? []}
           ownedCourses={[scopedCourse]}
-          students={store.students}
           onToast={showToast}
         />
-        <StudentDirectorySection
-          store={store}
-          students={visibleStudents}
-          totalStudentCount={store.students.length}
-          ownedCourses={[scopedCourse]}
-          scopedCourse={scopedCourse}
-          accessFilter={accessFilter}
-          onAccessFilterChange={setAccessFilter}
-          gradeFilter={gradeFilter}
-          onGradeFilterChange={setGradeFilter}
-          mediumFilter={mediumFilter}
-          onMediumFilterChange={setMediumFilter}
+        <CourseEnrollmentDirectory
+          course={scopedCourse}
+          enrollments={enrollments}
+          pendingStudentIds={pendingStudentIds}
           query={query}
           onQueryChange={setQuery}
-          pendingByStudent={pendingByStudent}
-          onSelectStudent={setSelectedStudentId}
           onToast={showToast}
         />
-        <StudentHeatmap
-          store={store}
-          students={heatmapStudents}
-          units={units}
-          onSelectStudent={setSelectedStudentId}
-        />
       </div>
-
-      <StudentDetailDrawer
-        student={selectedStudent}
-        store={store}
-        onClose={() => setSelectedStudentId(null)}
-      />
     </SipNenaPortalShell>
   );
 }

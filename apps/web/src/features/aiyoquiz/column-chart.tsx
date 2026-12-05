@@ -23,12 +23,16 @@ export function AiyoColumnChart({
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    if (!live) {
+    if (!live) return;
+    let innerId: number | undefined;
+    const outerId = window.requestAnimationFrame(() => {
       setReady(false);
-      return;
-    }
-    const id = window.requestAnimationFrame(() => setReady(true));
-    return () => window.cancelAnimationFrame(id);
+      innerId = window.requestAnimationFrame(() => setReady(true));
+    });
+    return () => {
+      window.cancelAnimationFrame(outerId);
+      if (innerId !== undefined) window.cancelAnimationFrame(innerId);
+    };
   }, [live, counts]);
 
   return (

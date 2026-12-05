@@ -19,3 +19,7 @@ export function encodeCursor(row: { createdAt: string; id: string }) {
     .replaceAll("/", "_")
     .replace(/=+$/, "");
 }
+
+export function encodePageCursor(sortAt: string, id: string) {
+  return encodeCursor({ createdAt: sortAt, id });
+}

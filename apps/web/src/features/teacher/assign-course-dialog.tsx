@@ -1,7 +1,9 @@
 import { Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
 import { ShieldCheck, X } from "lucide-react";
-import { pickLocalized, useCoursesStore } from "@/data/courses";
+import { getCourse } from "./api-courses";
 import { BUILDER_EXTRA_COPY } from "./course-builder-strings";
+import { teacherKeys } from "./teacher-query-keys";
 
 interface AssignCourseDialogProps {
   courseId: string;
@@ -16,14 +18,15 @@ export function AssignCourseDialog({
   onClose,
 }: AssignCourseDialogProps) {
   const extra = BUILDER_EXTRA_COPY;
-  const { store } = useCoursesStore();
+  const courseQuery = useQuery({
+    queryKey: teacherKeys.course(courseId),
+    queryFn: () => getCourse(courseId),
+    enabled: open,
+  });
 
   if (!open) return null;
 
-  const targetCourse = store.courses.find((c) => c.id === courseId);
-  const targetCourseTitle = targetCourse
-    ? pickLocalized(targetCourse.title)
-    : "this course";
+  const targetCourseTitle = courseQuery.data?.title ?? "this course";
 
   return (
     <div

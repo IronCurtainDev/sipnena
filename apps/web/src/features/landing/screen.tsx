@@ -44,7 +44,7 @@ export function SipNenaLandingScreen() {
           onSelectTrack={(track) =>
             void navigate({
               to: "/student/courses",
-              search: { track } as never,
+              search: { track },
             })
           }
         />

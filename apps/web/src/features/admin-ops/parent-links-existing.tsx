@@ -3,9 +3,9 @@ import { useInfiniteQuery, useMutation } from "@tanstack/react-query";
 import { Search, Unlink } from "lucide-react";
 import { useDeferredValue, useState } from "react";
 import { Feedback } from "@/components/app/feedback";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatGrade, formatMedium } from "@/lib/i18n-common";
+import { AdminListPager } from "./admin-list-pager";
 import { deleteAdminParentLink, listAdminParentLinks } from "./api-links";
 import type { AdminParentLinksCopy } from "./parent-links-strings";
 
@@ -267,17 +267,12 @@ export function AdminParentLinksExisting({
               </table>
             </div>
           </div>
-          {query.hasNextPage ? (
-            <div className="flex justify-center">
-              <Button
-                variant="outline"
-                disabled={query.isFetchingNextPage}
-                onClick={() => void query.fetchNextPage()}
-              >
-                {query.isFetchingNextPage ? "Loading…" : "Load more"}
-              </Button>
-            </div>
-          ) : null}
+          <AdminListPager
+            shown={rows.length}
+            hasNextPage={Boolean(query.hasNextPage)}
+            isLoadingMore={query.isFetchingNextPage}
+            onLoadMore={() => void query.fetchNextPage()}
+          />
         </>
       )}
     </section>

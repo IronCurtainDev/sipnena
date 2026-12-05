@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-test("full localStorage tuition workflow: teacher course + deadlines -> student alerts & completion -> parent progress -> admin hub", async ({
+// Prototype/localStorage regression — LMS loop is covered by lms-student-loop.spec.ts.
+test.skip("full localStorage tuition workflow: teacher course + deadlines -> student alerts & completion -> parent progress -> admin hub", async ({
   page,
 }) => {
   const pageErrors: string[] = [];

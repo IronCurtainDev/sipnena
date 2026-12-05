@@ -105,7 +105,7 @@ export function LandingTracksSection({
                   </button>
                   <Link
                     to="/student/teachers"
-                    search={{ track: track.id } as never}
+                    search={{ track: track.id }}
                     className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-4 py-3 text-sm font-bold text-[var(--sn-text-main)] transition hover:bg-[var(--sn-olive)] sm:w-auto"
                   >
                     <Users className="h-4 w-4 text-[var(--sn-primary)]" />

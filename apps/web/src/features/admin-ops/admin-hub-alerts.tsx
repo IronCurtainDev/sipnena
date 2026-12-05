@@ -55,7 +55,7 @@ export function AdminHubActionBanners({
             </ul>
           </div>
           <Link
-            to="/admin/links"
+            to="/admin/links/reports"
             data-testid="admin-review-open-reports"
             className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-2xl bg-rose-700 px-5 text-sm font-bold text-white hover:bg-rose-800"
           >
@@ -95,9 +95,9 @@ export function AdminHubActionBanners({
             </ul>
           </div>
           <Link
-            to="/admin/links"
+            to="/admin/links/requests"
             data-testid="admin-review-pending-links"
-            className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-2xl bg-[#111827] px-5 text-sm font-bold text-amber-300 hover:bg-slate-800"
+            className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--sn-primary)] px-5 text-sm font-bold text-white hover:opacity-90"
           >
             Review &amp; approve →
           </Link>

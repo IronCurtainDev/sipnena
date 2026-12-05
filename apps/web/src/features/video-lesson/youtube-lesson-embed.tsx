@@ -37,8 +37,13 @@ export function YoutubeLessonEmbed({
     ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`
     : undefined;
 
-  isPlayingRef.current = isPlaying;
-  onTogglePlayRef.current = onTogglePlay;
+  useEffect(() => {
+    isPlayingRef.current = isPlaying;
+  }, [isPlaying]);
+
+  useEffect(() => {
+    onTogglePlayRef.current = onTogglePlay;
+  }, [onTogglePlay]);
 
   useEffect(() => {
     if (!videoId || !mountRef.current) return;

@@ -75,7 +75,7 @@ export function AdminParentLinkRequestCard({
       <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
         <div className="space-y-2.5">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#111827] text-xs font-extrabold text-amber-300">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--sn-primary)] text-xs font-extrabold text-white">
               {r.guardianInitials}
             </span>
             <div>
@@ -109,12 +109,12 @@ export function AdminParentLinkRequestCard({
                 {r.relationship}
               </span>
               {r.childGrade ? (
-                <span className="rounded-full bg-slate-100 px-2.5 py-0.5 font-bold text-slate-800">
+                <span className="rounded-full bg-[var(--sn-olive)] px-2.5 py-0.5 font-bold text-[var(--sn-text-main)]">
                   Grade {r.childGrade}
                 </span>
               ) : null}
               {r.childMedium ? (
-                <span className="rounded-full bg-slate-100 px-2.5 py-0.5 font-bold text-slate-800">
+                <span className="rounded-full bg-[var(--sn-olive)] px-2.5 py-0.5 font-bold text-[var(--sn-text-main)]">
                   {formatMedium("en", r.childMedium)}
                 </span>
               ) : null}

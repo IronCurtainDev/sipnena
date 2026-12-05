@@ -9,12 +9,12 @@ import {
   findLatestQuizAttempt,
   nextLessonAfter,
 } from "./quiz-result-from-store";
-import type { QuizRouteSearch } from "./quiz-search";
+import { parseQuizSearch } from "./quiz-search";
 import { QUIZ_RESULT_STRINGS } from "./result-strings";
 
 export function SipNenaQuizResultScreen() {
   const navigate = useNavigate();
-  const search = useSearch({ strict: false }) as QuizRouteSearch;
+  const search = parseQuizSearch(useSearch({ strict: false }));
   const { store } = useCoursesStore();
   const [activeNav, setActiveNav] = useState("courses");
   const [toastMsg, setToastMsg] = useState<string | null>(null);

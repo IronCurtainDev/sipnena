@@ -86,12 +86,14 @@ test("admin authentication, teachers, students, parent links, audit log, and ful
   const studentEmail = `student-${suffix}@example.com`;
   await page.goto("/admin/students");
   await page.getByTestId("admin-add-student").click();
-  await expect(page.getByTestId("admin-student-dialog")).toBeVisible();
+  await expect(page).toHaveURL(/\/admin\/students\/new$/);
+  await expect(page.getByTestId("admin-student-form")).toBeVisible();
   await page.getByTestId("admin-student-name").fill("Kasun Bandara");
   await page.getByTestId("admin-student-email").fill(studentEmail);
   await page.getByTestId("admin-student-grade").selectOption("10");
   await page.getByTestId("admin-student-medium").selectOption("en");
   await page.getByTestId("admin-student-save").click();
+  await expect(page).toHaveURL(/\/admin\/students$/);
   await expect(
     page.locator("tr", { hasText: studentEmail }).first(),
   ).toBeVisible();
@@ -107,7 +109,7 @@ test("admin authentication, teachers, students, parent links, audit log, and ful
 
   // 5. Parent account registration, manual link, persistence, and unlink.
   const parentEmail = `parent-${suffix}@example.com`;
-  await page.goto("/admin/links");
+  await page.goto("/admin/links/new");
   await page.getByTestId("admin-toggle-add-parent").click();
   await page.getByTestId("admin-new-parent-name").fill("Saman Bandara");
   await page.getByTestId("admin-new-parent-email").fill(parentEmail);
@@ -121,6 +123,7 @@ test("admin authentication, teachers, students, parent links, audit log, and ful
   await page.getByTestId("admin-link-relationship").selectOption("father");
   await page.getByTestId("admin-link-submit").click();
 
+  await page.goto("/admin/links/active");
   const linkRow = page.locator("tr", { hasText: parentEmail }).first();
   await expect(linkRow).toBeVisible();
   await page.reload();
@@ -140,8 +143,7 @@ test("admin authentication, teachers, students, parent links, audit log, and ful
   await expect(page.locator("tr", { hasText: parentEmail })).toHaveCount(0);
 
   // 6. Audit log records the real backend actions.
-  await page.goto("/admin");
-  await page.getByRole("tab", { name: "Audit log" }).click();
+  await page.goto("/admin/audit");
   await expect(page.getByTestId("admin-audit-log")).toContainText(
     "create-teacher",
   );

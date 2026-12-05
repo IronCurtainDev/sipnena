@@ -1,32 +1,21 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronRight, Edit3 } from "lucide-react";
-import {
-  enrolledStudentIdsForCourse,
-  getCourseStatusCounts,
-  pickLocalized,
-  type Course,
-  type CourseStoreState,
-} from "@/data/courses";
+import type { Course } from "@repo/contracts";
 import { formatGrade, formatMedium, formatSubject } from "@/lib/i18n-common";
 
 interface StudentsHeaderProps {
-  store: CourseStoreState;
   scopedCourse: Course;
   pendingCount: number;
+  approvedCount: number;
+  lessonCount: number;
 }
 
 export function StudentsHeader({
-  store,
   scopedCourse,
   pendingCount,
+  approvedCount,
+  lessonCount,
 }: StudentsHeaderProps) {
-  const courseTitle = pickLocalized(scopedCourse.title);
-  const counts = getCourseStatusCounts(store, scopedCourse.id);
-  const approvedCount = enrolledStudentIdsForCourse(
-    store,
-    scopedCourse.id,
-  ).length;
-
   return (
     <section className="space-y-4 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-cream)] p-5">
       <nav
@@ -42,7 +31,7 @@ export function StudentsHeader({
           params={{ courseId: scopedCourse.id }}
           className="max-w-xs truncate hover:underline"
         >
-          {courseTitle}
+          {scopedCourse.title}
         </Link>
         <ChevronRight className="h-3.5 w-3.5" />
         <span className="text-[var(--sn-primary)]">Students</span>
@@ -52,7 +41,7 @@ export function StudentsHeader({
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-2xl font-extrabold text-[var(--sn-primary)]">
-              {courseTitle}
+              {scopedCourse.title}
             </h1>
             <span className="rounded-full border border-[var(--sn-border)] bg-[var(--sn-surface)] px-2.5 py-0.5 text-xs font-bold text-[var(--sn-primary)] uppercase">
               {scopedCourse.status}
@@ -61,8 +50,8 @@ export function StudentsHeader({
           <p className="mt-1 text-sm text-[var(--sn-text-secondary)]">
             {formatGrade("en", scopedCourse.grade)} ·{" "}
             {formatSubject("en", scopedCourse.subject)} ·{" "}
-            {formatMedium("en", scopedCourse.medium)} · {counts.totalLessons}{" "}
-            lectures · {approvedCount} approved · {pendingCount} waiting
+            {formatMedium("en", scopedCourse.medium)} · {lessonCount} lectures ·{" "}
+            {approvedCount} approved · {pendingCount} waiting
           </p>
         </div>
 

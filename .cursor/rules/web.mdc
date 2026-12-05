@@ -5,6 +5,7 @@ alwaysApply: false
 ---
 
 - Route files compose small feature components. Keep page files under 200 physical lines and other source files under 300.
+- Admin/portal management screens must expose **one primary operation per route**. When a domain has multiple workflows (queues, registries, create forms, reports), use a chooser hub plus sub-routes — do not stack unrelated CRUD sections on one scroll page.
 - Keep a feature's UI, queries, and mutations nearby. Add hooks only for real reusable state or behavior.
 - `features/auth` holds shared session/password primitives (`Protected`, `PasswordField`, sign-out, cooldown). `features/auth-classic` holds compact AuthLayout UI (`AuthForm`, `AuthHeading`, Google button) used by `/signup`, verify-email, and password pages.
 - SipNena onboarding lives under `features/onboarding|login|create-account` with thin route files. Prefer the shared onboarding shell + CSS tokens; UI copy is English-only (keep `/select-medium` for study medium).

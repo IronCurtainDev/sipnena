@@ -53,12 +53,18 @@ export function SipNenaPortalShell({
     if (item.to === "/admin/links") {
       return access.canAny("parent-link:list", "guardian-report:list");
     }
+    if (item.to === "/admin/users") return access.can("user:list");
+    if (item.to === "/admin/files") return access.can("file:list-any");
+    if (item.to === "/admin/roles") return access.can("role:list");
+    if (item.to === "/admin/audit") return access.can("audit:list");
     return true;
   };
-  const navGroups = PORTAL_NAV_GROUPS[activeRole].map((group) => ({
-    ...group,
-    items: group.items.filter(canViewAdminNav),
-  }));
+  const navGroups = PORTAL_NAV_GROUPS[activeRole]
+    .map((group) => ({
+      ...group,
+      items: group.items.filter(canViewAdminNav),
+    }))
+    .filter((group) => group.items.length > 0);
   const mobileTabs = MOBILE_TABS_BY_ROLE[activeRole]
     .filter(canViewAdminNav)
     .slice(0, 4);

@@ -1,24 +1,16 @@
 import { useMemo, useState } from "react";
 import { AlertTriangle, BarChart3, History } from "lucide-react";
-import {
-  getCompletedLessonIds,
-  getLessonsForCourse,
-  resolveActiveStudentId,
-  studentHasCourseAccess,
-  useCoursesStore,
-} from "@/data/courses";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
 import { ProgressBar } from "@/features/portal-shell/progress-bar";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
-import { formatSubject } from "@/lib/i18n-common";
+import {
+  useStudentEnrollments,
+  useStudentProgress,
+} from "@/features/student/use-student-courses";
 import {
   ProgressHistoryPanel,
   ProgressMistakesPanel,
 } from "./history-mistakes-panels";
-import {
-  buildMistakeBankFromStore,
-  buildQuizHistoryFromStore,
-} from "./progress-from-store";
 import { PROGRESS_COPY } from "./strings";
 
 export function ProgressAndMistakesScreen({
@@ -26,63 +18,48 @@ export function ProgressAndMistakesScreen({
 }: {
   defaultTab?: "overview" | "history" | "mistakes";
 }) {
-  const { store } = useCoursesStore();
   const { toast, showToast } = useToastMessage();
   const copy = PROGRESS_COPY;
-  const studentId = resolveActiveStudentId(store.activeStudentId);
+  const enrollments = useStudentEnrollments();
+  const progress = useStudentProgress();
+  const [tab, setTab] = useState<"overview" | "history" | "mistakes">(
+    defaultTab,
+  );
+  const [retryMode] = useState(false);
+  const [retryAnswers] = useState<Record<string, number>>({});
+  const [retrySubmitted] = useState(false);
 
   const subjectProgress = useMemo(() => {
-    const bySubject = new Map<string, { completed: number; total: number }>();
-    for (const c of store.courses.filter(
-      (course) =>
-        course.status === "published" &&
-        studentHasCourseAccess(store, course.id, studentId),
-    )) {
-      const lessons = getLessonsForCourse(store, c.id, {
-        includeDrafts: false,
-      });
-      const completed = getCompletedLessonIds(store, studentId, c.id).length;
-      const cur = bySubject.get(c.subject) ?? { completed: 0, total: 0 };
-      bySubject.set(c.subject, {
+    const bySubject = new Map<string, { completed: number; tracked: number }>();
+    for (const enrollment of enrollments.data?.data ?? []) {
+      const courseProgress = (progress.data?.data ?? []).filter(
+        (row) => row.courseId === enrollment.courseId,
+      );
+      const completed = courseProgress.filter(
+        (row) => row.status === "completed",
+      ).length;
+      const tracked = courseProgress.length;
+      const cur = bySubject.get(enrollment.course.subject) ?? {
+        completed: 0,
+        tracked: 0,
+      };
+      bySubject.set(enrollment.course.subject, {
         completed: cur.completed + completed,
-        total: cur.total + lessons.length,
+        tracked: cur.tracked + Math.max(tracked, completed),
       });
     }
     return [...bySubject.entries()].map(([subject, counts]) => ({
       subject,
       completedUnits: counts.completed,
-      totalUnits: counts.total,
+      totalUnits: Math.max(counts.tracked, 1),
       pct:
-        counts.total > 0
-          ? Math.round((counts.completed / counts.total) * 100)
-          : 0,
+        counts.tracked > 0
+          ? Math.round((counts.completed / counts.tracked) * 100)
+          : counts.completed > 0
+            ? 100
+            : 0,
     }));
-  }, [store, studentId]);
-
-  const historyItems = useMemo(
-    () => buildQuizHistoryFromStore(store, studentId),
-    [store, studentId],
-  );
-  const mistakeItems = useMemo(
-    () => buildMistakeBankFromStore(store, studentId),
-    [store, studentId],
-  );
-
-  const [tab, setTab] = useState<"overview" | "history" | "mistakes">(
-    defaultTab,
-  );
-  const [retryMode, setRetryMode] = useState(false);
-  const [retryAnswers, setRetryAnswers] = useState<Record<string, number>>({});
-  const [retrySubmitted, setRetrySubmitted] = useState(false);
-
-  const retryCorrect = mistakeItems.filter(
-    (q) => retryAnswers[q.id] === q.correctIndex,
-  ).length;
-
-  const mistakesTabLabel = copy.tabMistakes.replace(
-    /\(\d+\)/,
-    `(${mistakeItems.length})`,
-  );
+  }, [enrollments.data?.data, progress.data?.data]);
 
   return (
     <SipNenaPortalShell
@@ -93,93 +70,83 @@ export function ProgressAndMistakesScreen({
       <div className="flex flex-wrap gap-2">
         {(
           [
-            { id: "overview", label: copy.tabOverview, icon: BarChart3 },
-            { id: "history", label: copy.tabHistory, icon: History },
-            {
-              id: "mistakes",
-              label: mistakesTabLabel,
-              icon: AlertTriangle,
-            },
+            ["overview", copy.tabOverview, BarChart3],
+            ["history", copy.tabHistory, History],
+            ["mistakes", copy.tabMistakes, AlertTriangle],
           ] as const
-        ).map((item) => {
-          const Icon = item.icon;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setTab(item.id)}
-              className={`inline-flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-bold transition ${
-                tab === item.id
-                  ? "bg-[var(--sn-primary)] text-white"
-                  : "border border-[var(--sn-border)] bg-white text-[var(--sn-text-secondary)]"
-              }`}
-            >
-              <Icon className="h-4 w-4" />
-              <span>{item.label}</span>
-            </button>
-          );
-        })}
+        ).map(([id, label, Icon]) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => setTab(id)}
+            className={`inline-flex h-11 items-center gap-2 rounded-2xl px-4 text-sm font-bold ${
+              tab === id
+                ? "bg-[var(--sn-primary)] text-white"
+                : "border border-[var(--sn-border)] bg-[var(--sn-surface)] text-[var(--sn-text-main)]"
+            }`}
+          >
+            <Icon className="h-4 w-4" aria-hidden />
+            {label}
+          </button>
+        ))}
       </div>
 
-      {tab === "overview" && (
-        <section className="space-y-4 rounded-3xl border border-[var(--sn-border)] bg-white p-5 shadow-xs">
-          <h2 className="text-lg font-extrabold text-[var(--sn-text-main)]">
-            {copy.overviewHeading}
-          </h2>
+      {tab === "overview" ? (
+        <div className="mt-6 space-y-4">
           {subjectProgress.length === 0 ? (
-            <p className="rounded-xl border border-dashed border-[var(--sn-border)] bg-[var(--sn-surface-muted)] p-4 text-sm text-[var(--sn-text-secondary)]">
-              {copy.emptyOverview}
+            <p className="text-sm text-[var(--sn-text-secondary)]">
+              Enroll in a course and complete lessons to see progress here.
             </p>
           ) : (
-            <div className="space-y-4">
-              {subjectProgress.map((item) => {
-                const subName = formatSubject("en", item.subject);
-                return (
-                  <div key={item.subject} className="space-y-1.5">
-                    <div className="flex items-center justify-between text-xs font-bold">
-                      <span className="text-[var(--sn-text-main)]">
-                        {subName} ({item.completedUnits}/{item.totalUnits}{" "}
-                        {copy.unitsWord})
-                      </span>
-                      <span className="text-[var(--sn-primary)]">
-                        {item.pct}%
-                      </span>
-                    </div>
-                    <ProgressBar value={item.pct} label={subName} />
-                  </div>
-                );
-              })}
-            </div>
+            subjectProgress.map((row) => (
+              <div
+                key={row.subject}
+                className="rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-4"
+              >
+                <div className="mb-2 flex items-center justify-between gap-3">
+                  <h3 className="text-base font-bold text-[var(--sn-text-main)]">
+                    {row.subject}
+                  </h3>
+                  <span className="text-sm font-semibold text-[var(--sn-primary)]">
+                    {row.pct}%
+                  </span>
+                </div>
+                <ProgressBar
+                  value={row.pct}
+                  label={`${row.subject} progress`}
+                />
+                <p className="mt-2 text-xs text-[var(--sn-text-muted)]">
+                  {row.completedUnits} lessons completed
+                </p>
+              </div>
+            ))
           )}
-        </section>
-      )}
+        </div>
+      ) : null}
 
-      {tab === "history" && (
-        <ProgressHistoryPanel copy={copy} items={historyItems} />
-      )}
+      {tab === "history" ? (
+        <div className="mt-6">
+          <ProgressHistoryPanel copy={copy} items={[]} />
+        </div>
+      ) : null}
 
-      {tab === "mistakes" && (
-        <ProgressMistakesPanel
-          copy={copy}
-          items={mistakeItems}
-          retryMode={retryMode}
-          retryAnswers={retryAnswers}
-          retrySubmitted={retrySubmitted}
-          retryCorrect={retryCorrect}
-          onStartRetry={() => {
-            setRetryMode(true);
-            setRetryAnswers({});
-            setRetrySubmitted(false);
-          }}
-          onSelectAnswer={(id, idx) =>
-            setRetryAnswers((prev) => ({ ...prev, [id]: idx }))
-          }
-          onCheckRetry={() => {
-            setRetrySubmitted(true);
-            showToast(copy.retryGradedToast);
-          }}
-        />
-      )}
+      {tab === "mistakes" ? (
+        <div className="mt-6">
+          <ProgressMistakesPanel
+            copy={copy}
+            items={[]}
+            retryMode={retryMode}
+            retryAnswers={retryAnswers}
+            retrySubmitted={retrySubmitted}
+            retryCorrect={0}
+            onStartRetry={() =>
+              showToast("Mistake bank needs quiz attempts from lessons.")
+            }
+            onSelectAnswer={() => undefined}
+            onCheckRetry={() => undefined}
+          />
+        </div>
+      ) : null}
     </SipNenaPortalShell>
   );
 }

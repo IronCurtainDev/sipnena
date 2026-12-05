@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
+import { useOptionalRouteParam } from "@/lib/route-params";
 import { ArrowLeft, Clock, Pause, Play, RotateCcw } from "lucide-react";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
@@ -174,7 +175,7 @@ function PastPaperViewerBody({ paper }: { paper: PastPaperItem }) {
 }
 
 export function PastPaperViewerScreen() {
-  const { paperId } = useParams({ strict: false });
+  const paperId = useOptionalRouteParam("paperId");
   const paper = PAST_PAPERS.find((p) => p.id === paperId);
   if (!paper) return <PastPaperNotFound />;
   return <PastPaperViewerBody key={paper.id} paper={paper} />;

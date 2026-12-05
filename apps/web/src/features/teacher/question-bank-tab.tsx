@@ -3,7 +3,6 @@ import {
   pickLocalized,
   upsertQuestionInBank,
   useCoursesStore,
-  type Grade,
 } from "@/data/courses";
 import { formatGrade, formatSubject } from "@/lib/i18n-common";
 
@@ -41,7 +40,7 @@ export function QuestionBankTab({
       correctIndex: 0,
       explanation: "Check textbook summary.",
       subject: "Science",
-      grade: 8 as Grade,
+      grade: 8,
       source: "teacher",
       difficulty: 2,
     });

@@ -3,12 +3,12 @@ import { Link } from "@tanstack/react-router";
 import { AlertCircle, Loader2 } from "lucide-react";
 import { SipNenaOnboardingShell } from "@/components/layout/sipnena-auth-shell";
 import {
-  loginTeacherByGoogleEmail,
   logoutStudent,
   logoutTeacher,
   syncGoogleStudentAccount,
   type Grade,
 } from "@/data/courses";
+import { getTeacherMe } from "@/features/teacher/api-teacher-me";
 import { syncGoogleParentGuardianAccount } from "@/data/parent-guardian-google";
 import { queryClient } from "@/lib/api/query-client";
 import { authClient } from "@/lib/auth/client";
@@ -62,21 +62,29 @@ export function GoogleCompleteScreen() {
       queryClient.clear();
 
       if (role === "teacher") {
-        const isD1Teacher = hasRole(user.role, "teacher", "admin");
-        const matched = loginTeacherByGoogleEmail(user.email, {
-          name: user.name,
-          allowMissing: isD1Teacher,
-        });
-        if (matched.status !== "ok") {
-          logoutTeacher();
+        if (!hasRole(user.role, "teacher", "admin")) {
           await authClient.signOut().catch(() => undefined);
           if (!active) return;
-          const code =
-            matched.status === "disabled"
-              ? "teacher_disabled"
-              : "teacher_not_registered";
           window.location.replace(
-            `/login/teacher?error=${code}&email=${encodeURIComponent(user.email)}`,
+            `/login/teacher?error=teacher_not_registered&email=${encodeURIComponent(user.email)}`,
+          );
+          return;
+        }
+        try {
+          const profile = await getTeacherMe();
+          if (profile.status === "disabled") {
+            await authClient.signOut().catch(() => undefined);
+            if (!active) return;
+            window.location.replace(
+              `/login/teacher?error=teacher_disabled&email=${encodeURIComponent(user.email)}`,
+            );
+            return;
+          }
+        } catch {
+          await authClient.signOut().catch(() => undefined);
+          if (!active) return;
+          window.location.replace(
+            `/login/teacher?error=teacher_not_registered&email=${encodeURIComponent(user.email)}`,
           );
           return;
         }

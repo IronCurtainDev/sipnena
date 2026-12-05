@@ -1,38 +1,57 @@
 import { Link } from "@tanstack/react-router";
 import { AlertTriangle, BarChart3, Plus } from "lucide-react";
-import {
-  getParentDeadlineNotifications,
-  useCoursesStore,
-} from "@/data/courses";
-import {
-  DEFAULT_ACTIVE_GUARDIAN_ID,
-  getCoGuardiansForChild,
-  getGuardianById,
-} from "@/data/parent-guardian-links";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
-import { usePrototypeState } from "@/lib/prototype-state";
-import { getParentChildStats, resolveGuardianChildren } from "./child-stats";
 import { ParentChildCard } from "./child-card";
-import { ParentCoGuardiansOverview } from "./co-guardians-overview";
+import {
+  mapChildCoursesToStats,
+  mapParentChildToStudent,
+  mapRelationship,
+} from "./parent-api-mappers";
 import { PARENT_COPY } from "./strings";
+import { useParentChildCourses, useParentMe } from "./use-parent-api";
+
+function ChildCardWithCourses({
+  childId,
+  name,
+  email,
+  grade,
+  medium,
+  relationship,
+}: {
+  childId: string;
+  name: string;
+  email: string;
+  grade: number | null;
+  medium: string | null;
+  relationship: string;
+}) {
+  const courses = useParentChildCourses(childId);
+  const child = mapParentChildToStudent({
+    studentUserId: childId,
+    name,
+    email,
+    grade: grade as 6 | 7 | 8 | 9 | 10 | 11 | null,
+    medium: medium as "si" | "ta" | "en" | null,
+    relationship,
+    linkedAt: new Date().toISOString(),
+  });
+  const stats = mapChildCoursesToStats(courses.data ?? []);
+  return (
+    <ParentChildCard
+      child={child}
+      relationship={mapRelationship(relationship)}
+      stats={stats}
+      copy={PARENT_COPY}
+    />
+  );
+}
 
 export function ParentFamilyOverviewScreen() {
-  const { state } = usePrototypeState();
-  const { store } = useCoursesStore();
-  const { toast, showToast } = useToastMessage();
+  const { toast } = useToastMessage();
   const copy = PARENT_COPY;
-  const guardianId = state.activeGuardianId || DEFAULT_ACTIVE_GUARDIAN_ID;
-  const guardian = getGuardianById(state.parentGuardians, guardianId);
-  const children = resolveGuardianChildren(
-    store,
-    state.parentGuardianLinks,
-    guardianId,
-  );
-  const alerts = getParentDeadlineNotifications(
-    store,
-    children.map((c) => c.child.id),
-  );
+  const me = useParentMe();
+  const children = me.data?.children ?? [];
 
   return (
     <SipNenaPortalShell
@@ -44,7 +63,7 @@ export function ParentFamilyOverviewScreen() {
         <div>
           <h2 className="text-2xl font-extrabold text-[var(--sn-text-main)]">
             {copy.guardianGreeting}
-            {guardian ? ` · ${guardian.shortName}` : ""}
+            {me.data?.name ? ` · ${me.data.name.split(" ")[0]}` : ""}
           </h2>
           <p className="mt-1 text-base text-[var(--sn-text-secondary)]">
             {copy.guardianSub}
@@ -65,10 +84,7 @@ export function ParentFamilyOverviewScreen() {
             className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl border border-rose-200 bg-rose-50 px-4 text-sm font-bold text-rose-900 hover:bg-rose-100"
           >
             <AlertTriangle className="h-4 w-4" aria-hidden />
-            <span>
-              Issues &amp; alerts
-              {alerts.length > 0 ? ` (${alerts.length})` : ""}
-            </span>
+            <span>Issues &amp; alerts</span>
           </Link>
           <Link
             to="/parent/link-request"
@@ -80,57 +96,9 @@ export function ParentFamilyOverviewScreen() {
         </div>
       </div>
 
-      {alerts.length > 0 ? (
-        <section
-          data-testid="parent-deadline-alerts"
-          className="space-y-3 rounded-3xl border border-rose-200 bg-rose-50/70 p-5"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <AlertTriangle
-                className="h-5 w-5 text-rose-700"
-                aria-hidden="true"
-              />
-              <h3 className="text-base font-extrabold text-rose-950">
-                Deadline Alerts ({alerts.length})
-              </h3>
-            </div>
-            <Link
-              to="/parent/issues"
-              className="text-xs font-bold text-rose-900 hover:underline"
-            >
-              Open full issues view →
-            </Link>
-          </div>
-          <ul className="space-y-2">
-            {alerts.slice(0, 5).map((alert) => (
-              <li key={alert.id}>
-                <Link
-                  to="/parent/child/$studentId/issues"
-                  params={{ studentId: alert.studentId }}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-rose-200 bg-white px-4 py-3 text-sm transition hover:border-rose-400"
-                >
-                  <div>
-                    <p className="font-bold text-[var(--sn-text-main)]">
-                      {alert.title}
-                    </p>
-                    <p className="text-xs text-[var(--sn-text-secondary)]">
-                      {alert.message}
-                    </p>
-                  </div>
-                  <span className="rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-bold text-rose-900">
-                    {alert.source === "system"
-                      ? "System alert"
-                      : "Teacher reminder"}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
-      {children.length === 0 ? (
+      {me.isPending ? (
+        <p className="text-sm text-[var(--sn-text-secondary)]">Loading…</p>
+      ) : children.length === 0 ? (
         <section className="rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-8 text-center shadow-xs">
           <h3 className="text-lg font-extrabold text-[var(--sn-text-main)]">
             {copy.emptyTitle}
@@ -139,45 +107,24 @@ export function ParentFamilyOverviewScreen() {
             {copy.emptySub}
           </p>
           <p className="mt-4 text-sm text-[var(--sn-text-muted)]">
-            {copy.linkChildHint}
+            Ask an administrator to link your account to your child.
           </p>
         </section>
       ) : (
         <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
-          {children.map(({ child, relationship }) => (
-            <ParentChildCard
-              key={child.id}
-              child={child}
-              relationship={relationship}
-              stats={getParentChildStats(store, child.id)}
-              coGuardianCount={
-                getCoGuardiansForChild(
-                  state.parentGuardians,
-                  state.parentGuardianLinks,
-                  child.id,
-                  guardianId,
-                ).length
-              }
-              copy={copy}
+          {children.map((child) => (
+            <ChildCardWithCourses
+              key={child.studentUserId}
+              childId={child.studentUserId}
+              name={child.name}
+              email={child.email}
+              grade={child.grade}
+              medium={child.medium}
+              relationship={child.relationship}
             />
           ))}
         </section>
       )}
-
-      <ParentCoGuardiansOverview
-        guardianId={guardianId}
-        linkedChildren={children.map(({ child }) => ({
-          id: child.id,
-          name: child.name,
-        }))}
-        guardians={state.parentGuardians}
-        links={state.parentGuardianLinks}
-        reports={state.parentGuardianReports}
-        copy={copy}
-        onReportSubmitted={() =>
-          showToast("Report sent to school admin for review.")
-        }
-      />
     </SipNenaPortalShell>
   );
 }

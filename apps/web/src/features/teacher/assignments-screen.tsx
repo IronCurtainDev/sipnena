@@ -1,76 +1,84 @@
 import { useMemo, useState } from "react";
-import { FileCheck2, Plus } from "lucide-react";
-import {
-  getLatestSubmission,
-  listPublishedAssignmentLessons,
-  useCoursesStore,
-  type Grade,
-} from "@/data/courses";
+import { useMutation, useQueries, useQuery } from "@tanstack/react-query";
+import { FileCheck2 } from "lucide-react";
+import type { Course, CourseAssignmentSubmission } from "@repo/contracts";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
+import { listOwnCourses } from "./api-courses";
+import {
+  gradeCourseSubmission,
+  listCourseSubmissions,
+} from "./api-courses-learning";
 import { ASSIGN_COPY } from "./assignment-copy";
-import { AssignmentCreateForm } from "./assignment-create-form";
 import { AssignmentGradeFilters } from "./assignment-grade-filters";
-import { AssignmentMarkingPanel } from "./assignment-marking-panel";
-import { AssignmentPublishedList } from "./assignment-published-list";
+import { AssignmentSubmissionApiCard } from "./assignment-submission-api-card";
+import { teacherKeys } from "./teacher-query-keys";
+import { useTeacherMe } from "./use-teacher-me";
+
+type Row = CourseAssignmentSubmission & { course: Course };
 
 export function TeacherAssignmentsScreen() {
-  const { store } = useCoursesStore();
   const { toast, showToast } = useToastMessage();
   const t = ASSIGN_COPY;
-
-  const eligibleSubmissions = store.submissions.filter((sub) => {
-    const lesson = store.lessons.find((l) => l.id === sub.lessonId);
-    if (!lesson) return false;
-    const course = store.courses.find((c) => c.id === lesson.courseId);
-    return Boolean(course && course.grade);
-  });
-  const pendingCount = eligibleSubmissions.filter((s) => !s.gradedAt).length;
-
-  const [mode, setMode] = useState<"marking" | "published">(
-    pendingCount > 0 ? "marking" : "published",
+  const me = useTeacherMe();
+  const active = Boolean(me.data?.status === "active");
+  const [gradeFilter, setGradeFilter] = useState<Course["grade"] | "all">(
+    "all",
   );
-  const [creating, setCreating] = useState(false);
-  const [gradeFilter, setGradeFilter] = useState<Grade | "all">("all");
   const [statusFilter, setStatusFilter] = useState<
     "all" | "pending" | "graded"
-  >("all");
-  const [lessonFilter, setLessonFilter] = useState<string | null>(null);
-  const [selectedPublishedId, setSelectedPublishedId] = useState<string | null>(
-    null,
-  );
+  >("pending");
 
-  const publishedRows = useMemo(
-    () =>
-      listPublishedAssignmentLessons(store, {
-        grade: gradeFilter,
-      }),
-    [store, gradeFilter],
-  );
+  const coursesQuery = useQuery({
+    queryKey: teacherKeys.courses(),
+    queryFn: () => listOwnCourses({ limit: 50 }),
+    enabled: active,
+  });
+  const courses = coursesQuery.data?.data ?? [];
 
-  const gradedList = eligibleSubmissions.filter((s) => Boolean(s.gradedAt));
-  const avgScore =
-    gradedList.length > 0
-      ? Math.round(
-          (gradedList.reduce((acc, s) => acc + (s.score ?? 0), 0) /
-            gradedList.length) *
-            10,
-        ) / 10
-      : 0;
+  const submissionQueries = useQueries({
+    queries: courses.map((course) => ({
+      queryKey: teacherKeys.submissions(course.id),
+      queryFn: () => listCourseSubmissions(course.id, { limit: 100 }),
+      enabled: active,
+    })),
+  });
 
-  const visibleSubmissions = eligibleSubmissions.filter((s) => {
-    const lesson = store.lessons.find((l) => l.id === s.lessonId);
-    const course = lesson
-      ? store.courses.find((c) => c.id === lesson.courseId)
-      : undefined;
-    if (!lesson || !course) return false;
-    if (gradeFilter !== "all" && course.grade !== gradeFilter) return false;
-    if (lessonFilter && s.lessonId !== lessonFilter) return false;
-    const latest = getLatestSubmission(store, s.lessonId, s.studentId);
-    if (latest && latest.id !== s.id) return false;
-    if (statusFilter === "pending") return !s.gradedAt;
-    if (statusFilter === "graded") return Boolean(s.gradedAt);
+  const rows = useMemo(() => {
+    const merged: Row[] = [];
+    courses.forEach((course, index) => {
+      for (const sub of submissionQueries[index]?.data?.data ?? []) {
+        merged.push({ ...sub, course });
+      }
+    });
+    return merged.sort((a, b) => b.submittedAt.localeCompare(a.submittedAt));
+  }, [courses, submissionQueries]);
+
+  const visible = rows.filter((sub) => {
+    if (gradeFilter !== "all" && sub.course.grade !== gradeFilter) return false;
+    if (statusFilter === "pending") return !sub.gradedAt;
+    if (statusFilter === "graded") return Boolean(sub.gradedAt);
     return true;
+  });
+
+  const pendingCount = rows.filter((s) => !s.gradedAt).length;
+
+  const gradeMutation = useMutation({
+    mutationFn: ({
+      courseId,
+      submissionId,
+      score,
+      teacherComment,
+    }: {
+      courseId: string;
+      submissionId: string;
+      score: number;
+      teacherComment: string;
+    }) =>
+      gradeCourseSubmission(courseId, submissionId, {
+        score,
+        teacherComment,
+      }),
   });
 
   return (
@@ -88,98 +96,65 @@ export function TeacherAssignmentsScreen() {
             {t.subtitle}
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-2 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 py-2 text-sm font-bold text-[var(--sn-primary)]">
-            <FileCheck2 className="h-4 w-4" />
-            {eligibleSubmissions.length} {t.submissionsLabel}
-          </span>
-          <button
-            type="button"
-            onClick={() => setCreating((prev) => !prev)}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[var(--sn-primary)] px-4 text-sm font-bold text-white"
-          >
-            <Plus className="h-4 w-4" aria-hidden="true" />
-            <span>{t.createBtn}</span>
-          </button>
-        </div>
+        <span className="inline-flex items-center gap-2 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 py-2 text-sm font-bold text-[var(--sn-primary)]">
+          <FileCheck2 className="h-4 w-4" />
+          {rows.length} {t.submissionsLabel}
+        </span>
       </section>
 
-      {creating ? (
-        <AssignmentCreateForm
-          courses={store.courses}
-          units={store.units}
-          initialGrade={gradeFilter}
-          onCreated={() => {
-            setCreating(false);
-            setMode("published");
-            showToast(t.publishedToast);
-          }}
-          onCancel={() => setCreating(false)}
-        />
-      ) : null}
+      <AssignmentGradeFilters
+        gradeFilter={gradeFilter}
+        allGradesLabel={t.allGrades}
+        onChange={setGradeFilter}
+      />
 
       <div className="flex flex-wrap gap-2">
         {(
           [
-            ["marking", t.tabMarking],
-            ["published", t.tabPublished],
+            ["pending", `${t.tabMarking} (${pendingCount})`],
+            ["graded", "Graded"],
+            ["all", "All"],
           ] as const
         ).map(([id, label]) => (
           <button
             key={id}
             type="button"
-            onClick={() => setMode(id)}
+            onClick={() => setStatusFilter(id)}
             className={`min-h-11 rounded-xl px-4 text-sm font-bold ${
-              mode === id
+              statusFilter === id
                 ? "bg-[var(--sn-primary)] text-white"
-                : "border border-[var(--sn-border)] bg-[var(--sn-surface)] text-[var(--sn-text-main)]"
+                : "border border-[var(--sn-border)] bg-[var(--sn-surface)]"
             }`}
           >
             {label}
-            {id === "marking" && pendingCount > 0 ? ` (${pendingCount})` : ""}
           </button>
         ))}
       </div>
 
-      <AssignmentGradeFilters
-        gradeFilter={gradeFilter}
-        allGradesLabel={t.allGrades}
-        onChange={(next) => {
-          setGradeFilter(next);
-          setLessonFilter(null);
-        }}
-      />
-
-      {mode === "marking" ? (
-        <AssignmentMarkingPanel
-          t={t}
-          store={store}
-          publishedCount={publishedRows.length}
-          pendingCount={pendingCount}
-          gradedCount={gradedList.length}
-          avgScore={avgScore}
-          statusFilter={statusFilter}
-          onFilterChange={setStatusFilter}
-          lessonFilter={lessonFilter}
-          onClearLessonFilter={() => setLessonFilter(null)}
-          visibleSubmissions={visibleSubmissions}
-          onSaved={() => showToast(t.savedToast)}
-        />
+      {visible.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-[var(--sn-border)] bg-[var(--sn-surface)] p-8 text-center text-base text-[var(--sn-text-muted)]">
+          {t.empty}
+        </div>
       ) : (
-        <AssignmentPublishedList
-          store={store}
-          rows={publishedRows}
-          selectedLessonId={selectedPublishedId}
-          t={t}
-          emptyLabel={t.emptyPublished}
-          onSelect={(id) => setSelectedPublishedId(id || null)}
-          onOpenMarking={(lessonId) => {
-            setLessonFilter(lessonId);
-            setMode("marking");
-            setStatusFilter("all");
-          }}
-          onToast={showToast}
-        />
+        <div className="space-y-4">
+          {visible.map((sub) => (
+            <AssignmentSubmissionApiCard
+              key={sub.id}
+              sub={sub}
+              course={sub.course}
+              t={t}
+              onGrade={async (submissionId, score, teacherComment) => {
+                await gradeMutation.mutateAsync({
+                  courseId: sub.courseId,
+                  submissionId,
+                  score,
+                  teacherComment,
+                });
+              }}
+              onSaved={() => showToast(t.savedToast)}
+            />
+          ))}
+        </div>
       )}
     </SipNenaPortalShell>
   );

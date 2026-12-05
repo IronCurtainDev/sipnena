@@ -12,12 +12,12 @@ import {
 } from "lucide-react";
 import { useDeferredValue, useEffect, useState } from "react";
 import { Feedback } from "@/components/app/feedback";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Access } from "@/features/access/use-access";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { AdminAccessGuard } from "./admin-access-guard";
+import { AdminListPager } from "./admin-list-pager";
 import { AdminStatCard } from "./admin-stat-card";
 import { listAdminTeachers, setAdminTeacherStatus } from "./api-ops";
 import { TEACHER_SAVED_TOAST_KEY } from "./teacher-form-screen";
@@ -115,7 +115,7 @@ function AdminTeachersContent({
           icon={GraduationCap}
           label={copy.statTotal}
           value={summary.total}
-          tone="bg-[#0B3B3C] text-amber-300"
+          tone="bg-[var(--sn-surface-muted)] text-[var(--sn-primary)]"
         />
         <AdminStatCard
           icon={CheckCircle2}
@@ -127,7 +127,7 @@ function AdminTeachersContent({
           icon={Ban}
           label={copy.statDisabled}
           value={summary.disabled}
-          tone="bg-slate-200 text-slate-700"
+          tone="bg-[var(--sn-olive)] text-[var(--sn-text-secondary)]"
         />
         <AdminStatCard
           icon={BookOpen}
@@ -203,17 +203,12 @@ function AdminTeachersContent({
               })
             }
           />
-          {query.hasNextPage ? (
-            <div className="flex justify-center">
-              <Button
-                variant="outline"
-                disabled={query.isFetchingNextPage}
-                onClick={() => void query.fetchNextPage()}
-              >
-                {query.isFetchingNextPage ? "Loading…" : "Load more"}
-              </Button>
-            </div>
-          ) : null}
+          <AdminListPager
+            shown={rows.length}
+            hasNextPage={Boolean(query.hasNextPage)}
+            isLoadingMore={query.isFetchingNextPage}
+            onLoadMore={() => void query.fetchNextPage()}
+          />
         </>
       )}
     </>

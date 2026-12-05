@@ -8,12 +8,12 @@ import {
 } from "@/data/courses";
 import { scorePlayableQuiz } from "@/features/video-lesson/course-lesson-model";
 import { buildPlayableQuestions } from "./build-playable-questions";
-import type { QuizRouteSearch } from "./quiz-search";
+import { parseQuizSearch } from "./quiz-search";
 import { QUIZ_STRINGS } from "./strings";
 
 export function useQuizPlay() {
   const navigate = useNavigate();
-  const search = useSearch({ strict: false }) as QuizRouteSearch;
+  const search = parseQuizSearch(useSearch({ strict: false }));
   const { store } = useCoursesStore();
   const [activeNav, setActiveNav] = useState("courses");
   const [isStarted, setIsStarted] = useState(false);

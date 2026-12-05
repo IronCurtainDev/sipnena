@@ -1,9 +1,9 @@
 import { useInfiniteQuery, useMutation } from "@tanstack/react-query";
 import { Flag } from "lucide-react";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Feedback } from "@/components/app/feedback";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { AdminListPager } from "./admin-list-pager";
 import {
   dismissAdminGuardianReport,
   listAdminGuardianReports,
@@ -16,6 +16,7 @@ interface Props {
   canDismiss: boolean;
   canUnlink: boolean;
   onResolved: (message: string) => void;
+  emptyFallback?: ReactNode;
 }
 
 export function AdminParentLinkReports({
@@ -23,6 +24,7 @@ export function AdminParentLinkReports({
   canDismiss,
   canUnlink,
   onResolved,
+  emptyFallback = null,
 }: Props) {
   const [tab, setTab] = useState<"open" | "closed">("open");
   const [notesById, setNotesById] = useState<Record<string, string>>({});
@@ -90,7 +92,7 @@ export function AdminParentLinkReports({
     counts.open === 0 &&
     counts.closed === 0
   ) {
-    return null;
+    return <>{emptyFallback}</>;
   }
 
   return (
@@ -137,7 +139,7 @@ export function AdminParentLinkReports({
             onClick={() => setTab("closed")}
             className={`min-h-11 rounded-full px-4 text-xs font-extrabold ${
               tab === "closed"
-                ? "bg-[#111827] text-amber-300"
+                ? "bg-[var(--sn-primary)] text-white"
                 : "border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] text-[var(--sn-text-secondary)]"
             }`}
           >
@@ -198,17 +200,12 @@ export function AdminParentLinkReports({
               );
             })}
           </ul>
-          {query.hasNextPage ? (
-            <div className="flex justify-center">
-              <Button
-                variant="outline"
-                disabled={query.isFetchingNextPage}
-                onClick={() => void query.fetchNextPage()}
-              >
-                {query.isFetchingNextPage ? "Loading…" : "Load more"}
-              </Button>
-            </div>
-          ) : null}
+          <AdminListPager
+            shown={visible.length}
+            hasNextPage={Boolean(query.hasNextPage)}
+            isLoadingMore={query.isFetchingNextPage}
+            onLoadMore={() => void query.fetchNextPage()}
+          />
         </>
       )}
     </section>

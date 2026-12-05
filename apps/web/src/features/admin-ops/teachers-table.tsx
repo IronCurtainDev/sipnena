@@ -23,7 +23,7 @@ function SubjectChips({ subjects }: { subjects: string[] }) {
       {subjects.length > visible.length ? (
         <span
           title={subjects.slice(visible.length).join(", ")}
-          className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-600"
+          className="rounded-full bg-[var(--sn-olive)] px-2 py-0.5 text-xs font-bold text-[var(--sn-text-secondary)]"
         >
           +{subjects.length - visible.length}
         </span>
@@ -44,7 +44,7 @@ function StatusBadge({
       className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold ${
         active
           ? "bg-emerald-100 text-emerald-900"
-          : "bg-slate-200 text-slate-700"
+          : "bg-[var(--sn-olive)] text-[var(--sn-text-secondary)]"
       }`}
     >
       <span

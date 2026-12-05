@@ -1,14 +1,9 @@
 import { Clock, FlaskConical, Play } from "lucide-react";
 import {
-  getCompletedLessonIds,
-  getCourseById,
-  getCourseProgressPercent,
-  getLessonsForCourse,
-  pickLocalized,
-  resolveActiveStudentId,
-  studentCanAccessCourse,
-  useCoursesStore,
-} from "@/data/courses";
+  useStudentCourse,
+  useStudentEnrollments,
+  useStudentProgress,
+} from "@/features/student/use-student-courses";
 import { RayDiagramThumbnail } from "./thumbnails";
 import { HOME_STRINGS } from "./strings";
 
@@ -18,40 +13,34 @@ interface ActiveLessonCardProps {
 
 export function ActiveLessonCard({ onContinue }: ActiveLessonCardProps) {
   const t = HOME_STRINGS;
-  const { store } = useCoursesStore();
-  const studentId = resolveActiveStudentId(store.activeStudentId);
-  const activeProgress = store.progress.find((p) => p.studentId === studentId);
-  const activeCourse = getCourseById(store, activeProgress?.courseId);
-  const courseId = activeCourse?.id ?? "";
-  const lessons = courseId
-    ? getLessonsForCourse(store, courseId, { includeDrafts: false })
-    : [];
+  const enrollments = useStudentEnrollments();
+  const firstEnrollment = enrollments.data?.data?.[0];
+  const courseId = firstEnrollment?.courseId ?? "";
+  const courseQuery = useStudentCourse(courseId || undefined);
+  const progressQuery = useStudentProgress(courseId || null);
+  const course = courseQuery.data;
   const completedSet = new Set(
-    getCompletedLessonIds(store, studentId, courseId),
+    (progressQuery.data?.data ?? [])
+      .filter((row) => row.status === "completed")
+      .map((row) => row.lessonId),
+  );
+  const lessons = [...(course?.lessons ?? [])].sort(
+    (a, b) => a.order - b.order,
   );
   const nextLesson = lessons.find((l) => !completedSet.has(l.id)) ?? lessons[0];
-  const progress = courseId
-    ? getCourseProgressPercent(store, studentId, courseId)
-    : { completed: 0, total: 0, percent: 0 };
-  const pct = progress.percent;
-  if (
-    !activeCourse ||
-    !nextLesson ||
-    !studentCanAccessCourse(store, courseId, studentId)
-  ) {
-    return null;
-  }
-  const lessonTitleText = pickLocalized(nextLesson.title);
-  const courseTitleText = pickLocalized(activeCourse.title);
-  const gradeBadge = `Grade ${activeCourse.grade}`;
+  const completed = completedSet.size;
+  const total = lessons.length;
+  const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+  if (!firstEnrollment || !course || !nextLesson) return null;
+
+  const lessonTitleText = nextLesson.title;
+  const courseTitleText = course.title;
+  const gradeBadge = `Grade ${course.grade}`;
   const progressText =
-    progress.total > 0
-      ? `${pct}% (${progress.completed}/${progress.total})`
-      : t.percentCompleted;
+    total > 0 ? `${pct}% (${completed}/${total})` : t.percentCompleted;
   const lessonCountText =
-    progress.total > 0
-      ? `${progress.completed}/${progress.total} ${t.lessonsWord}`
-      : t.lessonsFraction;
+    total > 0 ? `${completed}/${total} ${t.lessonsWord}` : t.lessonsFraction;
 
   return (
     <section aria-labelledby="pickup-heading" className="space-y-3">
@@ -87,7 +76,7 @@ export function ActiveLessonCard({ onContinue }: ActiveLessonCardProps) {
                   className="h-3.5 w-3.5 shrink-0"
                   aria-hidden="true"
                 />
-                <span>{activeCourse?.subject ?? t.activeSubjectBadge}</span>
+                <span>{course.subject}</span>
               </div>
               <h3 className="line-clamp-2 text-base font-bold leading-normal text-[var(--sn-text-main)]">
                 {lessonTitleText}
@@ -109,7 +98,7 @@ export function ActiveLessonCard({ onContinue }: ActiveLessonCardProps) {
                   className="h-3.5 w-3.5 shrink-0"
                   aria-hidden="true"
                 />
-                <span>{activeCourse?.subject ?? t.activeSubjectBadge}</span>
+                <span>{course.subject}</span>
               </div>
               <h3 className="line-clamp-2 text-xl font-bold leading-normal text-[var(--sn-text-main)]">
                 {lessonTitleText}
@@ -145,7 +134,7 @@ export function ActiveLessonCard({ onContinue }: ActiveLessonCardProps) {
 
             <button
               type="button"
-              onClick={() => onContinue(courseId, nextLesson?.id)}
+              onClick={() => onContinue(courseId, nextLesson.id)}
               className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-xl bg-[var(--sn-primary)] px-6 text-sm font-bold text-[var(--sn-cream)] shadow-sm transition hover:bg-[var(--sn-primary-hover)] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] sm:w-auto sm:text-base"
             >
               <Play className="h-4 w-4 fill-current" aria-hidden="true" />

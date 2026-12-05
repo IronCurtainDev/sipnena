@@ -1,6 +1,7 @@
 import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
 import { Megaphone } from "lucide-react";
-import { postCourseAnnouncement } from "@/data/courses";
+import { createCourseAnnouncement } from "./api-courses-learning";
 
 export function CourseAnnounceForm({
   courseId,
@@ -10,6 +11,16 @@ export function CourseAnnounceForm({
   onToast: (msg: string) => void;
 }) {
   const [message, setMessage] = useState("");
+
+  const postMutation = useMutation({
+    mutationFn: (text: string) =>
+      createCourseAnnouncement({ courseId, message: text }),
+    onSuccess: () => {
+      setMessage("");
+      onToast("Announcement posted for enrolled students");
+    },
+    onError: () => onToast("Could not post announcement."),
+  });
 
   return (
     <section className="rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-4">
@@ -31,12 +42,8 @@ export function CourseAnnounceForm({
       <button
         type="button"
         data-testid="course-announce-submit"
-        disabled={!message.trim()}
-        onClick={() => {
-          postCourseAnnouncement(courseId, message);
-          setMessage("");
-          onToast("Announcement posted for enrolled students");
-        }}
+        disabled={!message.trim() || postMutation.isPending}
+        onClick={() => postMutation.mutate(message.trim())}
         className="mt-2 inline-flex min-h-11 items-center rounded-xl bg-[var(--sn-primary)] px-4 text-xs font-bold text-white disabled:opacity-50"
       >
         Post announcement

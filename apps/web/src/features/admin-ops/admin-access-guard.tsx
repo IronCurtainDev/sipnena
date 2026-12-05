@@ -45,7 +45,7 @@ export function AdminAccessGuard({
             canViewHub ? (
               <Link
                 to="/admin"
-                className="inline-flex min-h-11 items-center rounded-xl bg-[#111827] px-4 text-sm font-bold text-amber-300 hover:bg-slate-800"
+                className="inline-flex min-h-11 items-center rounded-xl bg-[var(--sn-primary)] px-4 text-sm font-bold text-white hover:opacity-90"
               >
                 Back to Admin Home
               </Link>

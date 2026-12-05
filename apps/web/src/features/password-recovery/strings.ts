@@ -68,8 +68,7 @@ export const PASSWORD_STRINGS: Record<"en" | "si" | "ta", PasswordStrings> = {
     trustFooter: "Trusted by parents and teachers across Sri Lanka",
 
     forgotTitle: "Forgot password?",
-    forgotSubtitle:
-      `Enter the email you use for ${brand.name}. We'll send you an easy link to set a new password.`,
+    forgotSubtitle: `Enter the email you use for ${brand.name}. We'll send you an easy link to set a new password.`,
     emailLabel: "Email address",
     emailPlaceholder: "e.g. your or your parent's email",
     emailInvalidErr: "Please check your email address and try again.",

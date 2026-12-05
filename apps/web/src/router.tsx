@@ -2,9 +2,7 @@ import {
   createRootRoute,
   createRoute,
   createRouter,
-  redirect,
   type AnyRoute,
-  type ParsedLocation,
   type RouteComponent,
 } from "@tanstack/react-router";
 import { createAiyoquizRoutes } from "./aiyoquiz-routes";
@@ -16,56 +14,16 @@ import {
   RouteErrorPage,
 } from "./components/layout/status-pages";
 import { OrganizationGate } from "./features/organizations/organization-gate";
-import { authClient } from "./lib/auth/client";
-import { hasRole } from "./lib/auth/roles";
+import {
+  requireAdminSession,
+  requireParentSession,
+  requireSession,
+  requireStudentSession,
+  requireTeacherSession,
+} from "./lib/auth/route-guards";
 import { safeRedirect } from "./lib/auth/redirect";
-import { hasTeacherLocalSession } from "./lib/portal-local-auth";
 import * as Pages from "./route-components";
 import { createSipnenaPortalRoutes } from "./sipnena-portal-routes";
-
-// Runs before rendering, so signed-out visitors never see protected screens.
-async function requireSession({ location }: { location: ParsedLocation }) {
-  const { data, error } = await authClient.getSession();
-  if (error) throw new Error(error.message ?? "Unable to check your session.");
-  if (!data)
-    throw redirect({
-      to: "/login",
-      search: { redirect: safeRedirect(location.href) },
-      replace: true,
-    });
-}
-
-async function requireAdminSession({ location }: { location: ParsedLocation }) {
-  const { data, error } = await authClient.getSession();
-  if (error) throw new Error(error.message ?? "Unable to check your session.");
-  if (!data) {
-    throw redirect({
-      to: "/login/admin",
-      search: { redirect: safeRedirect(location.href) },
-      replace: true,
-    });
-  }
-}
-
-async function requireTeacherSession({
-  location,
-}: {
-  location: ParsedLocation;
-}) {
-  if (hasTeacherLocalSession()) return;
-  const { data, error } = await authClient.getSession();
-  if (error) throw new Error(error.message ?? "Unable to check your session.");
-  if (!data) {
-    throw redirect({
-      to: "/login",
-      search: { redirect: safeRedirect(location.href) },
-      replace: true,
-    });
-  }
-  if (!hasRole(data.user.role, "teacher", "admin")) {
-    throw redirect({ to: "/student/courses", replace: true });
-  }
-}
 
 const rootRoute = createRootRoute({
   component: AppShell,
@@ -159,6 +117,30 @@ function teacherPage<const Path extends string>(
   });
 }
 
+function studentPage<const Path extends string>(
+  path: Path,
+  Component: RouteComponent,
+) {
+  return createRoute({
+    getParentRoute: () => rootRoute,
+    path,
+    beforeLoad: requireStudentSession,
+    component: Component,
+  });
+}
+
+function parentPage<const Path extends string>(
+  path: Path,
+  Component: RouteComponent,
+) {
+  return createRoute({
+    getParentRoute: () => rootRoute,
+    path,
+    beforeLoad: requireParentSession,
+    component: Component,
+  });
+}
+
 function appPage<const Path extends string>(
   path: Path,
   Component: RouteComponent,
@@ -243,6 +225,8 @@ const routeTree = rootRoute.addChildren([
     publicPage as (path: string, Component: RouteComponent) => AnyRoute,
     teacherPage as (path: string, Component: RouteComponent) => AnyRoute,
     adminPage as (path: string, Component: RouteComponent) => AnyRoute,
+    studentPage as (path: string, Component: RouteComponent) => AnyRoute,
+    parentPage as (path: string, Component: RouteComponent) => AnyRoute,
   ),
   ...createAiyoquizRoutes(rootRoute, requireSession),
   loginRoute,

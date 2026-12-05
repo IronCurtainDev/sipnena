@@ -101,7 +101,152 @@ export const PERMISSIONS = {
     group: "Parent Links",
     label: "Dismiss guardian safety reports",
   },
+  "parent-child:list-own": {
+    group: "Parent Portal",
+    label: "List own linked children",
+  },
+  "parent-child:view-progress": {
+    group: "Parent Portal",
+    label: "View linked child course progress",
+  },
+  "parent-link:create-own": {
+    group: "Parent Portal",
+    label: "Create own parent link verification request",
+  },
+  "parent-link:list-own": {
+    group: "Parent Portal",
+    label: "List own parent link verification requests",
+  },
   "audit:list": { group: "Audit", label: "View the admin audit log" },
+  "course:create": { group: "Courses", label: "Create courses" },
+  "course:list-own": { group: "Courses", label: "List own courses" },
+  "course:get": { group: "Courses", label: "View course details" },
+  "course:update-own": { group: "Courses", label: "Edit own courses" },
+  "course:delete-own": { group: "Courses", label: "Delete own courses" },
+  "course:publish-own": { group: "Courses", label: "Publish own courses" },
+  "course:list-catalog": {
+    group: "Courses",
+    label: "Browse the published course catalog",
+  },
+  "enrollment:list-own-course": {
+    group: "Enrollments",
+    label: "List enrollments for own courses",
+  },
+  "enrollment:grant": {
+    group: "Enrollments",
+    label: "Grant a student course access",
+  },
+  "enrollment:revoke": {
+    group: "Enrollments",
+    label: "Revoke a student course access",
+  },
+  "enrollment:create-self": {
+    group: "Enrollments",
+    label: "Enroll yourself in a course",
+  },
+  "enrollment:list-own": {
+    group: "Enrollments",
+    label: "List your own course enrollments",
+  },
+  "access-request:list-own-course": {
+    group: "Enrollments",
+    label: "List access requests for own courses",
+  },
+  "access-request:create": {
+    group: "Enrollments",
+    label: "Request access to a course",
+  },
+  "access-request:decide": {
+    group: "Enrollments",
+    label: "Approve or reject course access requests",
+  },
+  "submission:list-own-course": {
+    group: "Assignments",
+    label: "List assignment submissions for own courses",
+  },
+  "submission:grade": {
+    group: "Assignments",
+    label: "Grade assignment submissions",
+  },
+  "submission:create-own": {
+    group: "Assignments",
+    label: "Submit an assignment",
+  },
+  "submission:list-own": {
+    group: "Assignments",
+    label: "List your own assignment submissions",
+  },
+  "progress:upsert-own": {
+    group: "Progress",
+    label: "Update own lesson progress",
+  },
+  "progress:list-own": {
+    group: "Progress",
+    label: "List your own lesson progress",
+  },
+  "progress:list-own-course": {
+    group: "Progress",
+    label: "View progress for own courses",
+  },
+  "class:create": { group: "Classes", label: "Create classes" },
+  "class:list-own": { group: "Classes", label: "List own classes" },
+  "class:update-own": { group: "Classes", label: "Edit own classes" },
+  "class:delete-own": { group: "Classes", label: "Delete own classes" },
+  "announcement:create-own": {
+    group: "Announcements",
+    label: "Post announcements for own courses",
+  },
+  "announcement:list": {
+    group: "Announcements",
+    label: "View course announcements",
+  },
+  "live-session:create-own": {
+    group: "Live Sessions",
+    label: "Schedule own live sessions",
+  },
+  "live-session:list": {
+    group: "Live Sessions",
+    label: "View live session schedules",
+  },
+  "live-session:update-own": {
+    group: "Live Sessions",
+    label: "Edit own live sessions",
+  },
+  "live-session:delete-own": {
+    group: "Live Sessions",
+    label: "Delete own live sessions",
+  },
+  "doubt:create": { group: "Doubts", label: "Ask a course doubt" },
+  "doubt:list": { group: "Doubts", label: "View course doubts" },
+  "doubt:reply-own-course": {
+    group: "Doubts",
+    label: "Reply to doubts on own courses",
+  },
+  "doubt:upvote": { group: "Doubts", label: "Upvote a course doubt" },
+  "quiz:create-own": {
+    group: "Course Quizzes",
+    label: "Create quizzes for own courses",
+  },
+  "quiz:list-own": {
+    group: "Course Quizzes",
+    label: "List quizzes for own courses",
+  },
+  "quiz:update-own": {
+    group: "Course Quizzes",
+    label: "Edit quizzes for own courses",
+  },
+  "quiz:delete-own": {
+    group: "Course Quizzes",
+    label: "Delete quizzes for own courses",
+  },
+  "teacher-profile:get-own": {
+    group: "Teachers",
+    label: "View own teacher profile",
+  },
+  "teacher-profile:update-own": {
+    group: "Teachers",
+    label: "Edit own teacher profile",
+  },
 } as const satisfies Record<string, { group: string; label: string }>;
 
 export type Permission = keyof typeof PERMISSIONS;

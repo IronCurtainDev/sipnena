@@ -3,31 +3,21 @@ import { Link } from "@tanstack/react-router";
 import { Clock, GraduationCap, Link2, Users } from "lucide-react";
 import type { Access } from "@/features/access/use-access";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
-import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { AdminAccessGuard } from "./admin-access-guard";
 import { AdminStatCard } from "./admin-stat-card";
 import {
+  listAdminGuardianReports,
   listAdminParentLinkRequests,
   listAdminParentLinks,
-  listAdminParents,
 } from "./api-links";
-import { listAdminStudents } from "./api-ops";
-import { AdminParentLinksExisting } from "./parent-links-existing";
-import { AdminParentLinksManualForm } from "./parent-links-manual-form";
-import { AdminParentLinksPending } from "./parent-links-pending";
-import { AdminParentLinkReports } from "./parent-links-reports";
+import { ParentLinksChooserCards } from "./parent-links-chooser";
 import { ADMIN_PARENT_LINKS_COPY } from "./parent-links-strings";
 
-function AdminParentLinksContent({
-  access,
-  showToast,
-}: {
-  access: Access;
-  showToast: (message: string) => void;
-}) {
+function AdminParentLinksChooser({ access }: { access: Access }) {
   const copy = ADMIN_PARENT_LINKS_COPY;
   const canLinks = access.can("parent-link:list");
   const canReports = access.can("guardian-report:list");
+  const canCreate = access.can("parent-link:create");
   const canStudents = access.can("student:list");
 
   const linksSummary = useQuery({
@@ -42,17 +32,10 @@ function AdminParentLinksContent({
     enabled: canLinks,
   });
 
-  const parents = useQuery({
-    queryKey: ["admin", "parents"],
-    queryFn: () => listAdminParents({ limit: 50 }),
-    enabled: canLinks && access.can("parent-link:create"),
-  });
-
-  const students = useQuery({
-    queryKey: ["admin", "students", "picker"],
-    queryFn: () => listAdminStudents({ limit: 50 }),
-    enabled:
-      canStudents && access.canAny("parent-link:approve", "parent-link:create"),
+  const reportsSummary = useQuery({
+    queryKey: ["admin", "guardian-reports", "open-summary"],
+    queryFn: () => listAdminGuardianReports({ status: "open", limit: 1 }),
+    enabled: canReports,
   });
 
   const stats = linksSummary.data?.summary ?? {
@@ -61,6 +44,7 @@ function AdminParentLinksContent({
     linkedStudents: 0,
   };
   const pendingCount = pendingSummary.data?.counts.pending ?? 0;
+  const openReports = reportsSummary.data?.counts.open ?? 0;
 
   return (
     <>
@@ -92,7 +76,7 @@ function AdminParentLinksContent({
             tone={
               pendingCount > 0
                 ? "bg-amber-100 text-amber-950"
-                : "bg-slate-200 text-slate-700"
+                : "bg-[var(--sn-olive)] text-[var(--sn-text-secondary)]"
             }
           />
           <AdminStatCard
@@ -105,7 +89,7 @@ function AdminParentLinksContent({
             icon={Users}
             label={copy.statParents}
             value={stats.linkedParents}
-            tone="bg-[#111827] text-amber-300"
+            tone="bg-[var(--sn-surface-muted)] text-[var(--sn-primary)]"
           />
           <AdminStatCard
             icon={GraduationCap}
@@ -116,62 +100,26 @@ function AdminParentLinksContent({
         </section>
       ) : null}
 
-      {canReports ? (
-        <AdminParentLinkReports
-          canResolve={access.can("guardian-report:resolve")}
-          canDismiss={access.can("guardian-report:dismiss")}
-          canUnlink={access.can("parent-link:delete")}
-          onResolved={(msg) => showToast(msg)}
-        />
-      ) : null}
-
-      {canLinks ? (
-        <AdminParentLinksPending
-          links={linksSummary.data?.data ?? []}
-          students={students.data?.data ?? []}
-          copy={copy}
-          canApprove={access.can("parent-link:approve")}
-          canReject={access.can("parent-link:reject")}
-          onLinked={() => showToast(copy.linkedMsg)}
-          onRejected={() => showToast(copy.rejectedMsg)}
-          onNeedStudent={() => showToast(copy.missingSelection)}
-        />
-      ) : null}
-
-      {canLinks ? (
-        <AdminParentLinksExisting
-          copy={copy}
-          canDelete={access.can("parent-link:delete")}
-          onUnlinked={() => showToast(copy.unlinkedToast)}
-        />
-      ) : null}
-
-      {canLinks && access.can("parent-link:create") ? (
-        <AdminParentLinksManualForm
-          guardians={parents.data?.data ?? []}
-          students={students.data?.data ?? []}
-          copy={copy}
-          onLinked={() => showToast(copy.linkedMsg)}
-          onParentCreated={() => showToast("Parent account saved.")}
-          onMissing={() => showToast(copy.missingSelection)}
-        />
-      ) : null}
+      <ParentLinksChooserCards
+        pendingCount={pendingCount}
+        activeLinks={stats.activeLinks}
+        openReports={openReports}
+        canLinks={canLinks}
+        canCreate={canCreate}
+        canReports={canReports}
+      />
     </>
   );
 }
 
 export function AdminParentLinksScreen() {
-  const { toast, showToast } = useToastMessage();
   return (
     <SipNenaPortalShell
       title={ADMIN_PARENT_LINKS_COPY.pageTitle}
       roleOverride="admin"
-      toastMessage={toast}
     >
       <AdminAccessGuard anyOf={["parent-link:list", "guardian-report:list"]}>
-        {(access) => (
-          <AdminParentLinksContent access={access} showToast={showToast} />
-        )}
+        {(access) => <AdminParentLinksChooser access={access} />}
       </AdminAccessGuard>
     </SipNenaPortalShell>
   );

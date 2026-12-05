@@ -1,59 +1,58 @@
 import { useMemo, useState } from "react";
-import { Link, useParams } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import {
   ArrowLeft,
   BadgeCheck,
-  Clock,
-  Image as ImageIcon,
   MessageCirclePlus,
   ThumbsUp,
 } from "lucide-react";
-import {
-  resolveActiveStudentId,
-  studentCanAccessCourse,
-  useCoursesStore,
-} from "@/data/courses";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
-import { formatGrade, formatSubject } from "@/lib/i18n-common";
-import { localizeDoubt } from "@/lib/prototype-i18n";
-import { usePrototypeState } from "@/lib/prototype-state";
+import {
+  useCreateDoubtMutation,
+  useStudentDoubts,
+  useStudentEnrollments,
+  useUpvoteDoubtMutation,
+} from "@/features/student/use-student-courses";
+import { useOptionalRouteParam } from "@/lib/route-params";
 import { AskDoubtModal } from "./ask-doubt-modal";
 import { DOUBTS_COPY } from "./strings";
-
-const SUBJECTS = ["All", "Science", "Mathematics", "ICT", "English", "History"];
 
 export function DoubtsAndQaScreen({
   courseScoped = false,
 }: {
   courseScoped?: boolean;
 }) {
-  const { courseId } = useParams({ strict: false });
-  const { store } = useCoursesStore();
-  const { state, addDoubt, upvoteDoubt } = usePrototypeState();
+  const routeCourseId = useOptionalRouteParam("courseId");
+  const scopedCourseId = courseScoped ? (routeCourseId ?? "") : null;
   const { toast, showToast } = useToastMessage();
   const copy = DOUBTS_COPY;
-  const studentId = resolveActiveStudentId(store.activeStudentId);
-  const courseAccessDenied =
-    courseScoped &&
-    Boolean(courseId) &&
-    !studentCanAccessCourse(store, String(courseId), studentId);
-
-  const [subject, setSubject] = useState("All");
   const [statusFilter, setStatusFilter] = useState<
     "all" | "answered" | "pending"
   >("all");
   const [isAskOpen, setIsAskOpen] = useState(false);
 
-  const filteredDoubts = useMemo(
-    () =>
-      state.doubts.filter((d) => {
-        if (subject !== "All" && d.subject !== subject) return false;
-        if (statusFilter !== "all" && d.status !== statusFilter) return false;
-        return true;
-      }),
-    [state.doubts, statusFilter, subject],
+  const enrollmentsQuery = useStudentEnrollments();
+  const doubtsQuery = useStudentDoubts(scopedCourseId || undefined);
+  const createDoubt = useCreateDoubtMutation();
+  const upvoteDoubt = useUpvoteDoubtMutation();
+
+  const enrolledIds = new Set(
+    (enrollmentsQuery.data?.data ?? []).map((row) => row.courseId),
   );
+  const courseAccessDenied =
+    courseScoped &&
+    Boolean(scopedCourseId) &&
+    !enrolledIds.has(scopedCourseId ?? "");
+
+  const filteredDoubts = useMemo(() => {
+    const rows = doubtsQuery.data?.data ?? [];
+    return rows.filter((d) => {
+      if (statusFilter === "answered") return Boolean(d.replyBody);
+      if (statusFilter === "pending") return !d.replyBody;
+      return true;
+    });
+  }, [doubtsQuery.data?.data, statusFilter]);
 
   if (courseAccessDenied) {
     return (
@@ -63,8 +62,7 @@ export function DoubtsAndQaScreen({
             Course Access Required
           </h2>
           <p className="mt-2 text-sm text-[var(--sn-text-secondary)]">
-            Only students granted permission by their teacher can view course
-            Q&amp;A.
+            Only enrolled students can view course Q&amp;A.
           </p>
           <Link
             to="/student/courses"
@@ -83,24 +81,18 @@ export function DoubtsAndQaScreen({
       roleOverride="student"
       toastMessage={toast}
     >
-      {courseScoped && (
+      {courseScoped ? (
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Link
-            to="/student/course"
+            to="/student/courses/$courseId"
+            params={{ courseId: scopedCourseId ?? "" }}
             className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--sn-primary)] hover:underline"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>{copy.backToCourse}</span>
           </Link>
-          <Link
-            to="/student/courses/$courseId/materials"
-            params={{ courseId: courseId ?? "" }}
-            className="rounded-xl border border-[var(--sn-border)] bg-white px-3 py-1.5 text-xs font-bold text-[var(--sn-primary)]"
-          >
-            {copy.viewMaterials}
-          </Link>
         </div>
-      )}
+      ) : null}
 
       <section className="rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -122,146 +114,82 @@ export function DoubtsAndQaScreen({
           </button>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap gap-1.5">
-            {SUBJECTS.map((s) => (
-              <button
-                key={s}
-                type="button"
-                onClick={() => setSubject(s)}
-                className={`rounded-full px-3 py-1.5 text-xs font-bold ${
-                  subject === s
-                    ? "bg-[var(--sn-primary)] text-white"
-                    : "bg-[var(--sn-surface-muted)] text-[var(--sn-text-secondary)]"
-                }`}
-              >
-                {formatSubject("en", s)}
-              </button>
-            ))}
-          </div>
-
-          <div className="inline-flex rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] p-0.5 text-xs font-bold">
-            {(
-              [
-                { id: "all", label: copy.statusAll },
-                { id: "answered", label: copy.statusAnswered },
-                { id: "pending", label: copy.statusPending },
-              ] as const
-            ).map((st) => (
-              <button
-                key={st.id}
-                type="button"
-                onClick={() => setStatusFilter(st.id)}
-                className={`rounded-lg px-3 py-1.5 ${
-                  statusFilter === st.id
-                    ? "bg-white text-[var(--sn-primary)] shadow-2xs"
-                    : "text-[var(--sn-text-secondary)]"
-                }`}
-              >
-                {st.label}
-              </button>
-            ))}
-          </div>
+        <div className="mt-4 inline-flex rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] p-0.5 text-xs font-bold">
+          {(
+            [
+              { id: "all", label: copy.statusAll },
+              { id: "answered", label: copy.statusAnswered },
+              { id: "pending", label: copy.statusPending },
+            ] as const
+          ).map((st) => (
+            <button
+              key={st.id}
+              type="button"
+              onClick={() => setStatusFilter(st.id)}
+              className={`rounded-lg px-3 py-1.5 ${
+                statusFilter === st.id
+                  ? "bg-white text-[var(--sn-primary)] shadow-2xs"
+                  : "text-[var(--sn-text-secondary)]"
+              }`}
+            >
+              {st.label}
+            </button>
+          ))}
         </div>
       </section>
 
       <div className="space-y-4">
-        {filteredDoubts.map((d) => {
-          const text = localizeDoubt(d);
-
-          return (
-            <article
-              key={d.id}
-              className="rounded-3xl border border-[var(--sn-border)] bg-white p-5 shadow-xs"
-            >
-              <div className="flex flex-wrap items-start justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-[var(--sn-olive)] px-2.5 py-0.5 text-xs font-bold text-[var(--sn-primary)]">
-                    {formatSubject("en", d.subject)} •{" "}
-                    {formatGrade("en", d.grade)}
-                  </span>
-                  <span
-                    className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
-                      d.status === "answered"
-                        ? "bg-emerald-100 text-emerald-800"
-                        : "bg-amber-100 text-amber-800"
-                    }`}
-                  >
-                    {d.status === "answered"
-                      ? copy.answeredBadge
-                      : copy.pendingBadge}
-                  </span>
-                  {d.timestampTag && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">
-                      <Clock className="h-3 w-3" /> {d.timestampTag}
-                    </span>
-                  )}
+        {filteredDoubts.map((d) => (
+          <article
+            key={d.id}
+            className="rounded-3xl border border-[var(--sn-border)] bg-white p-5 shadow-xs"
+          >
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <p className="text-xs font-semibold text-[var(--sn-text-muted)]">
+                {d.authorName} · {d.createdAt.slice(0, 10)}
+              </p>
+              <button
+                type="button"
+                onClick={() => upvoteDoubt.mutate(d.id)}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-600"
+              >
+                <ThumbsUp className="h-3.5 w-3.5" />
+                <span>
+                  {copy.helpfulLabel} ({d.upvotes})
+                </span>
+              </button>
+            </div>
+            <p className="mt-2 text-sm font-bold leading-relaxed text-[var(--sn-text-main)]">
+              {d.body}
+            </p>
+            {d.replyBody ? (
+              <div className="mt-3 rounded-2xl border border-emerald-200 bg-[var(--sn-olive)]/55 p-4">
+                <div className="flex items-center gap-1.5 text-xs font-extrabold text-[var(--sn-primary)]">
+                  <BadgeCheck className="h-4 w-4 text-emerald-700" />
+                  <span>{copy.verifiedTeacherBadge}</span>
                 </div>
-
-                <button
-                  type="button"
-                  onClick={() => upvoteDoubt(d.id)}
-                  className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold ${
-                    d.upvoted
-                      ? "border-[var(--sn-primary)] bg-[var(--sn-surface-selected)] text-[var(--sn-primary)]"
-                      : "border-slate-200 text-slate-600"
-                  }`}
-                >
-                  <ThumbsUp className="h-3.5 w-3.5" />
-                  <span>
-                    {copy.helpfulLabel} ({d.upvotes})
-                  </span>
-                </button>
+                <p className="mt-1.5 text-xs leading-relaxed text-[var(--sn-text-main)] sm:text-sm">
+                  {d.replyBody}
+                </p>
               </div>
-
-              <p className="mt-2 text-xs font-semibold text-[var(--sn-text-muted)]">
-                {d.studentName} • {text.lessonTitle} • {text.createdAt}
-              </p>
-              <p className="mt-2 text-sm font-bold leading-relaxed text-[var(--sn-text-main)]">
-                {text.question}
-              </p>
-
-              {d.photoLabel && (
-                <div className="mt-2 inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700">
-                  <ImageIcon className="h-3.5 w-3.5 text-[var(--sn-primary)]" />
-                  <span>
-                    {copy.attachedPhotoPrefix} {d.photoLabel}
-                  </span>
-                </div>
-              )}
-
-              {d.reply && (
-                <div className="mt-3 rounded-2xl border border-emerald-200 bg-[var(--sn-olive)]/55 p-4">
-                  <div className="flex items-center gap-1.5 text-xs font-extrabold text-[var(--sn-primary)]">
-                    <BadgeCheck className="h-4 w-4 text-emerald-700" />
-                    <span>
-                      {d.reply.teacherName} • {copy.verifiedTeacherBadge}
-                    </span>
-                    <span className="font-normal text-[var(--sn-text-muted)]">
-                      • {text.repliedAt}
-                    </span>
-                  </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--sn-text-main)] sm:text-sm">
-                    {text.replyText}
-                  </p>
-                </div>
-              )}
-            </article>
-          );
-        })}
+            ) : null}
+          </article>
+        ))}
       </div>
 
       <AskDoubtModal
         isOpen={isAskOpen}
-        defaultCourseId={courseId}
+        defaultCourseId={scopedCourseId ?? ""}
+        courseOptions={(enrollmentsQuery.data?.data ?? []).map((row) => ({
+          id: row.courseId,
+          title: row.course.title,
+        }))}
         onClose={() => setIsAskOpen(false)}
         onSubmit={(payload) => {
-          addDoubt({
-            studentName: state.studentName,
-            grade: state.grade,
-            ...payload,
-          });
-          showToast(copy.postedToast);
+          createDoubt.mutate(
+            { courseId: payload.courseId, body: payload.question },
+            { onSuccess: () => showToast(copy.postedToast) },
+          );
         }}
       />
     </SipNenaPortalShell>

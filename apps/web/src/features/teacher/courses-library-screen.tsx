@@ -1,29 +1,27 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import type { Course } from "@repo/contracts";
 import { Clock, Plus, Search } from "lucide-react";
-import {
-  duplicateCourse,
-  enrolledStudentIdsForCourse,
-  pickLocalized,
-  updateCourseStore,
-  useCoursesStore,
-  type Course,
-  type Medium,
-  type PublishStatus,
-} from "@/data/courses";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
+import {
+  deleteCourse,
+  duplicateCourseApi,
+  listOwnCourses,
+} from "./api-courses";
 import { BUILDER_EXTRA_COPY } from "./course-builder-strings";
 import { CoursesLibraryEmpty } from "./courses-library-empty";
 import { TEACHER_COURSE_COPY } from "./course-strings";
 import { LibraryStatsStrip } from "./library-stats-strip";
 import { NewCourseDialog } from "./new-course-dialog";
 import { TeacherCourseCard } from "./teacher-course-card";
+import { teacherKeys } from "./teacher-query-keys";
+import { useTeacherMe } from "./use-teacher-me";
 
-type StatusFilter = "all" | PublishStatus;
+type StatusFilter = "all" | Course["status"];
 
 export function TeacherCoursesLibraryScreen() {
-  const { store } = useCoursesStore();
   const { toast, showToast } = useToastMessage();
   const navigate = useNavigate();
   const copy = TEACHER_COURSE_COPY;
@@ -32,25 +30,21 @@ export function TeacherCoursesLibraryScreen() {
   const [status, setStatus] = useState<StatusFilter>("all");
   const [dialogOpen, setDialogOpen] = useState(false);
 
-  const activeTeacherId = store.activeTeacherId;
-  const hasActiveTeacher = Boolean(
-    activeTeacherId &&
-    store.teachers.some(
-      (t) => t.id === activeTeacherId && t.status === "active",
-    ),
-  );
-  const ownedCourses = store.courses.filter(
-    (course) =>
-      Boolean(activeTeacherId) && course.teacherId === activeTeacherId,
-  );
-  const ownedCourseIds = new Set(ownedCourses.map((c) => c.id));
-  const pendingRequests = (store.accessRequests ?? []).filter(
-    (r) => ownedCourseIds.has(r.courseId) && r.status === "pending",
-  );
-  const totalApprovedAccesses = ownedCourses.reduce(
-    (sum, course) => sum + enrolledStudentIdsForCourse(store, course.id).length,
-    0,
-  );
+  const me = useTeacherMe();
+  const hasActiveTeacher = Boolean(me.data && me.data.status === "active");
+
+  const coursesQuery = useQuery({
+    queryKey: teacherKeys.courses({ search: query, status }),
+    queryFn: () =>
+      listOwnCourses({
+        search: query,
+        status,
+        limit: 50,
+      }),
+    enabled: hasActiveTeacher,
+  });
+
+  const ownedCourses = coursesQuery.data?.data ?? [];
   const publishedCount = ownedCourses.filter(
     (c) => c.status === "published",
   ).length;
@@ -59,41 +53,41 @@ export function TeacherCoursesLibraryScreen() {
     (c) => c.status === "scheduled",
   ).length;
 
-  const filtered = ownedCourses.filter((course) => {
-    if (status !== "all" && course.status !== status) return false;
+  const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return true;
-    const haystack = [
-      pickLocalized(course.title),
-      course.subject,
-      pickLocalized(course.description),
-    ]
-      .filter(Boolean)
-      .join(" ")
-      .toLowerCase();
-    return haystack.includes(q);
+    return ownedCourses.filter((course) => {
+      if (status !== "all" && course.status !== status) return false;
+      if (!q) return true;
+      return [course.title, course.subject, course.description]
+        .join(" ")
+        .toLowerCase()
+        .includes(q);
+    });
+  }, [ownedCourses, query, status]);
+
+  const duplicateMutation = useMutation({
+    mutationFn: ({
+      courseId,
+      medium,
+    }: {
+      courseId: string;
+      medium: Course["medium"];
+    }) => duplicateCourseApi(courseId, { medium }),
+    onSuccess: (course) => {
+      showToast(copy.courseCreatedToast);
+      void navigate({
+        to: "/teacher/courses/$courseId",
+        params: { courseId: course.id },
+      });
+    },
+    onError: (err: Error) => showToast(err.message),
   });
 
-  const handleDuplicate = (course: Course, targetMedium: Medium) => {
-    const newId = duplicateCourse(course.id, targetMedium);
-    if (!newId) return;
-    showToast(copy.courseCreatedToast);
-    void navigate({
-      to: "/teacher/courses/$courseId",
-      params: { courseId: newId },
-    });
-  };
-
-  const handleDelete = (course: Course) => {
-    if (!window.confirm(copy.deleteConfirm)) return;
-    updateCourseStore((prev) => ({
-      ...prev,
-      courses: prev.courses.filter((c) => c.id !== course.id),
-      units: prev.units.filter((u) => u.courseId !== course.id),
-      lessons: prev.lessons.filter((l) => l.courseId !== course.id),
-    }));
-    showToast(copy.courseDeletedToast);
-  };
+  const deleteMutation = useMutation({
+    mutationFn: (courseId: string) => deleteCourse(courseId),
+    onSuccess: () => showToast(copy.courseDeletedToast),
+    onError: (err: Error) => showToast(err.message),
+  });
 
   const filters: { id: StatusFilter; label: string; count: number }[] = [
     { id: "all", label: copy.filterAll, count: ownedCourses.length },
@@ -119,15 +113,13 @@ export function TeacherCoursesLibraryScreen() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
-          {pendingRequests.length > 0 ? (
-            <Link
-              to="/teacher/students"
-              className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-4 text-sm font-bold text-amber-950 hover:bg-amber-100"
-            >
-              <Clock className="h-4 w-4 text-amber-700" />
-              <span>{pendingRequests.length} pending requests</span>
-            </Link>
-          ) : null}
+          <Link
+            to="/teacher/students"
+            className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-4 text-sm font-bold text-amber-950 hover:bg-amber-100"
+          >
+            <Clock className="h-4 w-4 text-amber-700" />
+            <span>Students & requests</span>
+          </Link>
           <button
             type="button"
             onClick={() => setDialogOpen(true)}
@@ -151,7 +143,7 @@ export function TeacherCoursesLibraryScreen() {
             student access.
           </span>
           <Link
-            to="/login"
+            to="/login/teacher"
             className="inline-flex min-h-10 items-center rounded-xl bg-amber-900 px-3.5 text-xs font-bold text-white"
           >
             Teacher Sign In
@@ -162,8 +154,8 @@ export function TeacherCoursesLibraryScreen() {
       <LibraryStatsStrip
         totalCourses={ownedCourses.length}
         publishedCount={publishedCount}
-        pendingCount={pendingRequests.length}
-        totalApprovedAccesses={totalApprovedAccesses}
+        pendingCount={0}
+        totalApprovedAccesses={0}
       />
 
       <div className="flex flex-col gap-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-4 sm:flex-row sm:items-center sm:justify-between">
@@ -196,7 +188,15 @@ export function TeacherCoursesLibraryScreen() {
         </div>
       </div>
 
-      {filtered.length === 0 ? (
+      {coursesQuery.isLoading ? (
+        <p className="text-sm text-[var(--sn-text-secondary)]">
+          Loading courses…
+        </p>
+      ) : coursesQuery.isError ? (
+        <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+          {coursesQuery.error.message}
+        </p>
+      ) : filtered.length === 0 ? (
         <CoursesLibraryEmpty
           copy={copy}
           kind={status === "all" && !query.trim() ? "none" : "nomatch"}
@@ -216,11 +216,13 @@ export function TeacherCoursesLibraryScreen() {
               key={course.id}
               copy={copy}
               course={course}
-              pendingCount={
-                pendingRequests.filter((r) => r.courseId === course.id).length
+              onDuplicate={(c, medium) =>
+                duplicateMutation.mutate({ courseId: c.id, medium })
               }
-              onDuplicate={handleDuplicate}
-              onDelete={handleDelete}
+              onDelete={(c) => {
+                if (!window.confirm(copy.deleteConfirm)) return;
+                deleteMutation.mutate(c.id);
+              }}
             />
           ))}
         </div>

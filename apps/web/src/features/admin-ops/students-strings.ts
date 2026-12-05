@@ -34,6 +34,14 @@ export interface AdminStudentsCopy {
   updatedToast: string;
   disabledToast: string;
   enabledToast: string;
+  dialogCreateTitle: string;
+  dialogEditTitle: string;
+  backToStudents: string;
+  notFoundTitle: string;
+  notFoundDesc: string;
+  formHint: string;
+  saveBtn: string;
+  cancelBtn: string;
   hubTitle: string;
   hubDesc: string;
   hubCta: string;
@@ -76,6 +84,14 @@ export const ADMIN_STUDENTS_COPY: AdminStudentsCopy = {
   updatedToast: "Student updated",
   disabledToast: "Student disabled",
   enabledToast: "Student enabled",
+  dialogCreateTitle: "Add student",
+  dialogEditTitle: "Edit student",
+  backToStudents: "Back to students",
+  notFoundTitle: "Student not found",
+  notFoundDesc: "This student may have been removed or the link is outdated.",
+  formHint: "Students sign in with Google using their registered email.",
+  saveBtn: "Save",
+  cancelBtn: "Cancel",
   hubTitle: "Student roster",
   hubDesc:
     "Review and manage student accounts, grade placement, and linked guardians.",

@@ -1,16 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { Megaphone } from "lucide-react";
-import {
-  announcementsForStudent,
-  pickLocalized,
-  resolveActiveStudentId,
-  useCoursesStore,
-} from "@/data/courses";
+import { useStudentAnnouncements } from "@/features/student/use-student-courses";
 
 export function HomeAnnouncementsStrip() {
-  const { store } = useCoursesStore();
-  const studentId = resolveActiveStudentId(store.activeStudentId);
-  const items = announcementsForStudent(store, studentId).slice(0, 3);
+  const query = useStudentAnnouncements();
+  const items = (query.data?.data ?? []).slice(0, 3);
   if (items.length === 0) return null;
 
   const title = "From your teachers";
@@ -26,20 +20,10 @@ export function HomeAnnouncementsStrip() {
       </h2>
       <ul className="space-y-2">
         {items.map((item) => {
-          const course = item.courseId
-            ? store.courses.find((c) => c.id === item.courseId)
-            : undefined;
           const body = (
-            <>
-              <p className="text-sm font-bold text-[var(--sn-text-main)]">
-                {pickLocalized(item.message)}
-              </p>
-              {course ? (
-                <p className="mt-0.5 text-xs text-[var(--sn-text-muted)]">
-                  {pickLocalized(course.title)}
-                </p>
-              ) : null}
-            </>
+            <p className="text-sm font-bold text-[var(--sn-text-main)]">
+              {item.message}
+            </p>
           );
           const className =
             "block rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] px-3 py-2.5 hover:bg-[var(--sn-surface-selected)]";

@@ -19,7 +19,7 @@ export function PreparingCardSidebar({ chosenSubjectIds }: Props) {
     setFactIndex((prev) => (prev + 1) % STUDY_FACTS.length);
   };
 
-  const item = STUDY_FACTS[factIndex] ?? STUDY_FACTS[0]!;
+  const item = STUDY_FACTS[factIndex] ?? STUDY_FACTS[0];
   const currentFact = item;
 
   return (

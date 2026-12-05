@@ -1,14 +1,7 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
+import type { Course } from "@repo/contracts";
 import { BookOpen, Clock, Copy, ShieldCheck, Trash2 } from "lucide-react";
-import {
-  enrolledStudentIdsForCourse,
-  getCourseStatusCounts,
-  pickLocalized,
-  useCoursesStore,
-  type Course,
-  type Medium,
-} from "@/data/courses";
 import {
   formatGrade,
   formatMedium,
@@ -18,10 +11,13 @@ import {
 import { BUILDER_EXTRA_COPY } from "./course-builder-strings";
 import type { TeacherCourseCopy } from "./course-strings";
 
+type Medium = Course["medium"];
+
 interface TeacherCourseCardProps {
   copy: TeacherCourseCopy;
   course: Course;
   pendingCount?: number;
+  accessCount?: number;
   onDuplicate: (course: Course, medium: Medium) => void;
   onDelete: (course: Course) => void;
 }
@@ -30,13 +26,11 @@ export function TeacherCourseCard({
   copy,
   course,
   pendingCount = 0,
+  accessCount = 0,
   onDuplicate,
   onDelete,
 }: TeacherCourseCardProps) {
   const extra = BUILDER_EXTRA_COPY;
-  const { store } = useCoursesStore();
-  const counts = getCourseStatusCounts(store, course.id);
-  const accessCount = enrolledStudentIdsForCourse(store, course.id).length;
   const [dupOpen, setDupOpen] = useState(false);
   const [dupMedium, setDupMedium] = useState<Medium>(course.medium);
 
@@ -110,7 +104,7 @@ export function TeacherCourseCard({
           params={{ courseId: course.id }}
           className="block text-lg font-extrabold leading-snug text-[var(--sn-primary)] hover:underline"
         >
-          {pickLocalized(course.title)}
+          {course.title}
         </Link>
         <p className="mt-1.5 text-sm text-[var(--sn-text-muted)]">
           {formatGrade("en", course.grade)} ·{" "}
@@ -121,10 +115,7 @@ export function TeacherCourseCard({
         <div className="mt-4 flex flex-wrap gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--sn-surface-muted)] px-2.5 py-1 text-xs font-bold text-[var(--sn-text-main)]">
             <BookOpen className="h-3.5 w-3.5 text-[var(--sn-primary)]" />
-            <span>
-              {counts.unitCount} units · {counts.totalLessons}{" "}
-              {copy.lessonCountLabel}
-            </span>
+            <span>{copy.editCurriculumBtn}</span>
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-800">
             <ShieldCheck className="h-3.5 w-3.5" />

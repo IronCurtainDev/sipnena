@@ -1,63 +1,39 @@
-import { useState } from "react";
-import {
-  listActiveTeachers,
-  setActiveTeacherId,
-  useCoursesStore,
-} from "@/data/courses";
-import { TeacherPickerDialog } from "./teacher-picker-dialog";
+import { useTeacherMe } from "@/features/teacher/use-teacher-me";
 
 const LABELS = {
-  none: "No teacher selected",
-  switch: "Switch teacher",
-  askAdmin: "Ask admin to create a teacher",
+  loading: "Loading…",
+  none: "Teacher profile missing",
+  askAdmin: "Ask admin to register you as a teacher",
 } as const;
 
 export function ActiveTeacherChip() {
-  const { store } = useCoursesStore();
-  const [open, setOpen] = useState(false);
-  const [pickedId, setPickedId] = useState<string | null>(null);
+  const { data: teacher, isLoading, isError } = useTeacherMe();
   const copy = LABELS;
-  const active = store.teachers.find(
-    (t) => t.id === store.activeTeacherId && t.status === "active",
-  );
-  const activeTeachers = store.teachers.filter((t) => t.status === "active");
+
+  if (isLoading) {
+    return (
+      <span className="rounded-full border border-teal-200 bg-teal-50 px-2.5 py-1 text-xs font-bold text-teal-950">
+        {copy.loading}
+      </span>
+    );
+  }
+
+  if (isError || !teacher || teacher.status !== "active") {
+    return (
+      <div className="flex flex-wrap items-center gap-1.5">
+        <span className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-950">
+          {copy.none}
+        </span>
+        <span className="text-xs font-medium text-amber-900">
+          {copy.askAdmin}
+        </span>
+      </div>
+    );
+  }
 
   return (
-    <>
-      <div className="flex flex-wrap items-center gap-1.5">
-        <span className="rounded-full border border-teal-200 bg-teal-50 px-2.5 py-1 text-xs font-bold text-teal-950">
-          {active?.name ?? copy.none}
-        </span>
-        {activeTeachers.length > 1 ? (
-          <button
-            type="button"
-            onClick={() => {
-              setPickedId(active?.id ?? activeTeachers[0]?.id ?? null);
-              setOpen(true);
-            }}
-            className="text-xs font-bold text-teal-900 underline"
-          >
-            {copy.switch}
-          </button>
-        ) : activeTeachers.length === 0 ? (
-          <span className="text-xs font-medium text-amber-900">
-            {copy.askAdmin}
-          </span>
-        ) : null}
-      </div>
-      {open ? (
-        <TeacherPickerDialog
-          teachers={listActiveTeachers()}
-          selectedId={pickedId}
-          onSelect={setPickedId}
-          onConfirm={() => {
-            if (!pickedId) return;
-            setActiveTeacherId(pickedId);
-            setOpen(false);
-          }}
-          onCancel={() => setOpen(false)}
-        />
-      ) : null}
-    </>
+    <span className="rounded-full border border-teal-200 bg-teal-50 px-2.5 py-1 text-xs font-bold text-teal-950">
+      {teacher.name}
+    </span>
   );
 }

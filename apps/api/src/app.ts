@@ -22,6 +22,9 @@ import { adminAuthAudit } from "./modules/admin/admin.audit";
 import { adminRoutes } from "./modules/admin/admin.routes";
 import { aiyoquizRoutes } from "./modules/aiyoquiz/aiyoquiz.routes";
 import { filesRoutes } from "./modules/files/files.routes";
+import { parentRoutes } from "./modules/parent/parent.routes";
+import { studentRoutes } from "./modules/student/student.routes";
+import { teacherRoutes } from "./modules/teacher/teacher.routes";
 import { systemRoutes } from "./modules/system/system.routes";
 import { createRouter } from "./openapi/router";
 import { mergeAuthOpenApi } from "./openapi/merge";
@@ -30,7 +33,7 @@ import { AppError } from "./lib/errors";
 import type { AppEnv } from "./types/context";
 
 // Bump the minor version for additive /api/v1 changes and record them in API_CHANGELOG.md.
-const OPENAPI_VERSION = "1.6.0";
+const OPENAPI_VERSION = "1.10.0";
 
 // Telescope is a local debugging tool only. Routes are gated by developmentOnly
 // so staging/production never serve the dashboard even if enabled here.
@@ -169,6 +172,9 @@ export function createApp() {
     .route("/api/v1/access", accessRoutes)
     .route("/api/v1/admin", adminRoutes)
     .route("/api/v1/aiyoquiz", aiyoquizRoutes)
+    .route("/api/v1/teacher", teacherRoutes)
+    .route("/api/v1/student", studentRoutes)
+    .route("/api/v1/parent", parentRoutes)
     .route("/api/v1/files", filesRoutes);
 
   app.doc31("/api/openapi.json", {

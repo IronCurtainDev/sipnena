@@ -1,20 +1,15 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, CheckCircle2, Clock, XCircle } from "lucide-react";
-import { DEFAULT_ACTIVE_GUARDIAN_ID } from "@/data/parent-guardian-links";
-import { cancelParentLinkRequest } from "@/data/parent-guardian-mutations";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
 import { formatDate } from "@/lib/format";
-import { usePrototypeState } from "@/lib/prototype-state";
 import { ParentLinkRequestForm } from "./link-request-form";
 import { PARENT_LINK_REQUEST_COPY } from "./link-request-strings";
+import { useParentLinkRequests } from "./use-parent-api";
 
 export function ParentLinkRequestScreen() {
-  const { state } = usePrototypeState();
   const copy = PARENT_LINK_REQUEST_COPY;
-  const guardianId = state.activeGuardianId || DEFAULT_ACTIVE_GUARDIAN_ID;
-  const myRequests = state.parentLinkRequests.filter(
-    (r) => r.guardianId === guardianId,
-  );
+  const requestsQuery = useParentLinkRequests();
+  const myRequests = requestsQuery.data ?? [];
   const pendingCount = myRequests.filter((r) => r.status === "pending").length;
 
   return (
@@ -65,7 +60,7 @@ export function ParentLinkRequestScreen() {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <ParentLinkRequestForm guardianId={guardianId} copy={copy} />
+          <ParentLinkRequestForm copy={copy} />
         </div>
 
         <section className="space-y-4 rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-6 shadow-xs lg:col-span-5">
@@ -85,7 +80,9 @@ export function ParentLinkRequestScreen() {
             ) : null}
           </div>
 
-          {myRequests.length === 0 ? (
+          {requestsQuery.isLoading ? (
+            <p className="text-sm text-[var(--sn-text-secondary)]">Loading…</p>
+          ) : myRequests.length === 0 ? (
             <p className="rounded-2xl border border-dashed border-[var(--sn-border)] p-5 text-sm text-[var(--sn-text-secondary)]">
               {copy.noRequests}
             </p>
@@ -112,11 +109,6 @@ export function ParentLinkRequestScreen() {
                       {r.childEmail ? (
                         <p className="text-xs font-semibold text-[var(--sn-text-main)]">
                           {r.childEmail}
-                        </p>
-                      ) : null}
-                      {r.contactPhone ? (
-                        <p className="text-xs text-[var(--sn-text-secondary)]">
-                          Phone: {r.contactPhone}
                         </p>
                       ) : null}
                       <p className="text-xs text-[var(--sn-text-muted)]">
@@ -157,26 +149,14 @@ export function ParentLinkRequestScreen() {
                   ) : null}
 
                   {r.status === "pending" ? (
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--sn-border)] pt-3">
-                      <span className="text-xs font-medium text-[var(--sn-text-secondary)]">
-                        {copy.pendingHint}
-                      </span>
-                      <button
-                        type="button"
-                        data-testid={`parent-link-cancel-${r.id}`}
-                        onClick={() =>
-                          cancelParentLinkRequest(guardianId, r.id)
-                        }
-                        className="inline-flex min-h-11 items-center rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3.5 text-xs font-bold text-[var(--sn-text-main)] hover:border-rose-300 hover:text-rose-800"
-                      >
-                        {copy.cancelBtn}
-                      </button>
-                    </div>
-                  ) : r.status === "linked" && r.studentId ? (
+                    <p className="border-t border-[var(--sn-border)] pt-3 text-xs font-medium text-[var(--sn-text-secondary)]">
+                      {copy.pendingHint}
+                    </p>
+                  ) : r.status === "linked" && r.studentUserId ? (
                     <div className="border-t border-[var(--sn-border)] pt-3">
                       <Link
                         to="/parent/child/$studentId"
-                        params={{ studentId: r.studentId }}
+                        params={{ studentId: r.studentUserId }}
                         data-testid={`parent-link-open-child-${r.id}`}
                         className="inline-flex min-h-11 items-center rounded-xl bg-[var(--sn-primary)] px-4 text-xs font-bold text-white hover:bg-[var(--sn-primary-hover)]"
                       >

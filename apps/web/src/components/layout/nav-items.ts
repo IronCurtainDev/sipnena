@@ -1,5 +1,4 @@
 import type { Permission } from "@repo/contracts";
-import type { LinkProps } from "@tanstack/react-router";
 import {
   Building2,
   FolderOpen,
@@ -14,8 +13,10 @@ export type NavContext = {
   organizationsEnabled: boolean;
 };
 
+type AppNavTo = "/account" | "/files" | "/organizations" | "/admin";
+
 export type NavItem = {
-  to: NonNullable<LinkProps["to"]>;
+  to: AppNavTo;
   label: string;
   icon: LucideIcon;
   group: (typeof navGroups)[number]["id"];

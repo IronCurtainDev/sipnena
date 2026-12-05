@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link, useParams } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import {
   ArrowLeft,
   Bookmark,
@@ -17,6 +17,7 @@ import {
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { formatGrade, formatSubject } from "@/lib/i18n-common";
+import { useOptionalRouteParam } from "@/lib/route-params";
 import { usePrototypeState } from "@/lib/prototype-state";
 import {
   MATERIAL_CATEGORIES,
@@ -34,7 +35,7 @@ export function NotesAndMaterialsScreen({
 }: {
   courseScoped?: boolean;
 }) {
-  const { courseId } = useParams({ strict: false });
+  const courseId = useOptionalRouteParam("courseId");
   const { store } = useCoursesStore();
   const { state, toggleBookmark, toggleDownload } = usePrototypeState();
   const { toast, showToast } = useToastMessage();

@@ -75,10 +75,7 @@ export const ParentSchedulePage = lazyRouteComponent(
   "ParentSchedulePage",
 );
 
-export const AdminParentLinksPage = lazyRouteComponent(
-  () => import("./routes/admin"),
-  "AdminParentLinksPage",
-);
+export * from "./sipnena-admin-route-components";
 
 export const TeacherHomePage = lazyRouteComponent(
   () => import("./routes/portals"),
@@ -175,21 +172,6 @@ export const AiyoQuizHostPage = lazyRouteComponent(
   "AiyoQuizHostPage",
 );
 
-export const AdminTeachersPage = lazyRouteComponent(
-  () => import("./routes/admin"),
-  "AdminTeachersPage",
-);
-
-export const AdminTeacherNewPage = lazyRouteComponent(
-  () => import("./routes/admin"),
-  "AdminTeacherNewPage",
-);
-
-export const AdminTeacherEditPage = lazyRouteComponent(
-  () => import("./routes/admin"),
-  "AdminTeacherEditPage",
-);
-
 export const StudentTeachersPage = lazyRouteComponent(
   () => import("./routes/portals"),
   "StudentTeachersPage",
@@ -198,11 +180,6 @@ export const StudentTeachersPage = lazyRouteComponent(
 export const StudentTeacherDetailPage = lazyRouteComponent(
   () => import("./routes/portals"),
   "StudentTeacherDetailPage",
-);
-
-export const AdminStudentsPage = lazyRouteComponent(
-  () => import("./routes/admin"),
-  "AdminStudentsPage",
 );
 
 export const SearchPage = lazyRouteComponent(

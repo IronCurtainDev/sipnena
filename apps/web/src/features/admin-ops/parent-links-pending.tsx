@@ -6,8 +6,8 @@ import type {
 import { useInfiniteQuery, useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import { Feedback } from "@/components/app/feedback";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { AdminListPager } from "./admin-list-pager";
 import {
   approveAdminParentLinkRequest,
   listAdminParentLinkRequests,
@@ -125,7 +125,7 @@ export function AdminParentLinksPending({
               onClick={() => setTab(id)}
               className={`min-h-11 rounded-full px-4 text-xs font-extrabold transition ${
                 tab === id
-                  ? "bg-[#111827] text-amber-300"
+                  ? "bg-[var(--sn-primary)] text-white"
                   : "border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] text-[var(--sn-text-secondary)] hover:text-[var(--sn-text-main)]"
               }`}
             >
@@ -187,17 +187,12 @@ export function AdminParentLinksPending({
               />
             ))}
           </ul>
-          {query.hasNextPage ? (
-            <div className="flex justify-center">
-              <Button
-                variant="outline"
-                disabled={query.isFetchingNextPage}
-                onClick={() => void query.fetchNextPage()}
-              >
-                {query.isFetchingNextPage ? "Loading…" : "Load more"}
-              </Button>
-            </div>
-          ) : null}
+          <AdminListPager
+            shown={visible.length}
+            hasNextPage={Boolean(query.hasNextPage)}
+            isLoadingMore={query.isFetchingNextPage}
+            onLoadMore={() => void query.fetchNextPage()}
+          />
         </>
       )}
     </section>

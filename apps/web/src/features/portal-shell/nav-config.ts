@@ -4,6 +4,7 @@ import {
   Calendar,
   ClipboardList,
   FileCheck2,
+  Files,
   GraduationCap,
   LayoutDashboard,
   Library,
@@ -11,6 +12,7 @@ import {
   MessageCircleQuestion,
   Radio,
   Presentation,
+  ShieldCheck,
   UserPlus,
   UserRound,
   Users,
@@ -140,7 +142,7 @@ export const PORTAL_NAV_GROUPS: Record<DemoRole, PortalNavGroup[]> = {
   ],
   admin: [
     {
-      title: "Admin Operations",
+      title: "School operations",
       items: [
         {
           to: "/admin",
@@ -161,6 +163,32 @@ export const PORTAL_NAV_GROUPS: Record<DemoRole, PortalNavGroup[]> = {
           to: "/admin/links",
           icon: Link2,
           label: "Parent links",
+          matchPrefix: "/admin/links",
+        },
+      ],
+    },
+    {
+      title: "Platform",
+      items: [
+        {
+          to: "/admin/users",
+          icon: Users,
+          label: "Users",
+        },
+        {
+          to: "/admin/files",
+          icon: Files,
+          label: "Files",
+        },
+        {
+          to: "/admin/roles",
+          icon: ShieldCheck,
+          label: "Roles",
+        },
+        {
+          to: "/admin/audit",
+          icon: ClipboardList,
+          label: "Audit log",
         },
       ],
     },

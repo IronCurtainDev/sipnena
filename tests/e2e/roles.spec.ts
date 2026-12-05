@@ -24,8 +24,7 @@ test("an admin creates a role and assigns it to a user", async ({
   expect(login.ok(), await login.text()).toBe(true);
 
   const roleName = `auditor-${crypto.randomUUID().slice(0, 8)}`;
-  await page.goto("/admin");
-  await page.getByRole("tab", { name: "Roles" }).click();
+  await page.goto("/admin/roles");
   await page.getByRole("button", { name: "New role" }).click();
   const roleDialog = page.getByRole("dialog");
   await roleDialog.getByLabel("Role name").fill(roleName);
@@ -38,7 +37,7 @@ test("an admin creates a role and assigns it to a user", async ({
   await roleDialog.getByRole("button", { name: "Create role" }).click();
   await expect(page.getByText(`Role “${roleName}” created.`)).toBeVisible();
 
-  await page.getByRole("tab", { name: "Users" }).click();
+  await page.goto("/admin/users");
   await page
     .getByRole("button", { name: `Actions for ${memberEmail}` })
     .click();
@@ -52,11 +51,19 @@ test("an admin creates a role and assigns it to a user", async ({
 
   await memberPage.goto("/admin");
   await expect(
-    memberPage.getByRole("heading", { name: "Admin dashboard" }),
+    memberPage.getByRole("heading", { name: "Admin overview" }),
   ).toBeVisible();
-  await expect(memberPage.getByRole("tab", { name: "Users" })).toBeVisible();
-  await expect(memberPage.getByRole("tab", { name: "Files" })).toBeVisible();
-  await expect(memberPage.getByRole("tab", { name: "Roles" })).toHaveCount(0);
+  await expect(
+    memberPage.getByRole("link", { name: "Users", exact: true }),
+  ).toBeVisible();
+  await expect(
+    memberPage.getByRole("link", { name: "Files", exact: true }),
+  ).toBeVisible();
+  await expect(
+    memberPage.getByRole("link", { name: "Roles", exact: true }),
+  ).toHaveCount(0);
+
+  await memberPage.goto("/admin/users");
   await expect(memberPage.getByText(memberEmail).first()).toBeVisible();
   await expect(
     memberPage.getByRole("button", { name: "Add user" }),

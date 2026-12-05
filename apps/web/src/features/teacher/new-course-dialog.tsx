@@ -1,21 +1,17 @@
 import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
+import type { CourseVisibility } from "@/data/courses";
 import { X } from "lucide-react";
-import {
-  createCourseWithUnits,
-  TeacherMutationError,
-  type CourseVisibility,
-  type Grade,
-  type Medium,
-} from "@/data/courses";
 import {
   formatGrade,
   formatMedium,
   formatSubject,
   TERM_NAME_MAP,
 } from "@/lib/i18n-common";
+import { createCourse } from "./api-courses";
 import { BUILDER_EXTRA_COPY } from "./course-builder-strings";
-import { NewCourseDetailsFields } from "./new-course-details-fields";
 import type { TeacherCourseCopy } from "./course-strings";
+import { NewCourseDetailsFields } from "./new-course-details-fields";
 import { TEACHER_COPY } from "./strings";
 
 interface NewCourseDialogProps {
@@ -24,6 +20,9 @@ interface NewCourseDialogProps {
   onClose: () => void;
   onCreated: (courseId: string) => void;
 }
+
+type Grade = 6 | 7 | 8 | 9 | 10 | 11;
+type Medium = "si" | "ta" | "en";
 
 const SUBJECTS = ["Science", "Mathematics", "ICT", "History"] as const;
 const GRADES: Grade[] = [6, 7, 8, 9, 10, 11];
@@ -46,6 +45,20 @@ export function NewCourseDialog({
   const [titleText, setTitleText] = useState("");
   const [descText, setDescText] = useState("");
   const [coverImageUrl, setCoverImageUrl] = useState<string | undefined>();
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  const createMutation = useMutation({
+    mutationFn: createCourse,
+    onSuccess: (course) => {
+      setStep(0);
+      setTitleText("");
+      setDescText("");
+      setCoverImageUrl(undefined);
+      setErrorMsg(null);
+      onCreated(course.id);
+    },
+    onError: (err: Error) => setErrorMsg(err.message),
+  });
 
   if (!open) return null;
 
@@ -53,32 +66,21 @@ export function NewCourseDialog({
     const cleanTitle =
       titleText.trim() ||
       `${formatGrade("en", grade)} ${formatSubject("en", subject)}`;
-    try {
-      const courseId = createCourseWithUnits({
-        grade,
-        subject,
-        medium,
-        term,
-        title: cleanTitle,
-        description: descText.trim(),
-        isFree: true,
-        priceLkr: null,
-        visibility,
-        coverImageUrl,
-        initialUnitTitles: [],
-      });
-      setStep(0);
-      setTitleText("");
-      setDescText("");
-      setCoverImageUrl(undefined);
-      onCreated(courseId);
-    } catch (err) {
-      window.alert(
-        err instanceof TeacherMutationError
-          ? err.message
-          : "Could not create course. Select an active teacher first.",
-      );
-    }
+    setErrorMsg(null);
+    createMutation.mutate({
+      grade,
+      subject,
+      medium,
+      term,
+      title: cleanTitle,
+      description: descText.trim(),
+      isFree: true,
+      priceLkr: null,
+      visibility,
+      audience: "student",
+      coverImageUrl: coverImageUrl ?? null,
+      initialUnitTitles: [],
+    });
   };
 
   const termKey = term === 1 ? "Term 1" : term === 3 ? "Term 3" : "Term 2";
@@ -197,6 +199,12 @@ export function NewCourseDialog({
           />
         )}
 
+        {errorMsg ? (
+          <p className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">
+            {errorMsg}
+          </p>
+        ) : null}
+
         <div className="flex items-center justify-between gap-3 pt-2">
           <button
             type="button"
@@ -217,10 +225,13 @@ export function NewCourseDialog({
             <button
               type="button"
               onClick={handleSubmit}
+              disabled={createMutation.isPending}
               data-testid="confirm-create-course"
-              className="min-h-12 rounded-xl bg-[var(--sn-primary)] px-5 text-sm font-bold text-white"
+              className="min-h-12 rounded-xl bg-[var(--sn-primary)] px-5 text-sm font-bold text-white disabled:opacity-50"
             >
-              {extra.createCourseSubmit}
+              {createMutation.isPending
+                ? "Creating…"
+                : extra.createCourseSubmit}
             </button>
           )}
         </div>

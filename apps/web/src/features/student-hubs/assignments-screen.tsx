@@ -1,15 +1,13 @@
 import { useMemo, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { FileCheck2 } from "lucide-react";
-import {
-  pickLocalized,
-  resolveActiveStudentId,
-  studentAssignmentEntries,
-  useCoursesStore,
-  type StudentAssignmentStatus,
-} from "@/data/courses";
+import type { CourseAssignmentSubmission, CourseLesson } from "@repo/contracts";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
-import { useToastMessage } from "@/features/portal-shell/use-toast";
-import { AssignmentLessonPanel } from "@/features/video-lesson/assignment-panel";
+import {
+  useStudentCoursesByIds,
+  useStudentEnrollments,
+  useStudentSubmissions,
+} from "@/features/student/use-student-courses";
 import { formatGrade } from "@/lib/i18n-common";
 import {
   STUDENT_ASSIGN_COPY,
@@ -17,24 +15,62 @@ import {
   statusLabel,
 } from "./assignment-status-copy";
 
-export function StudentAssignmentsScreen() {
-  const { store } = useCoursesStore();
-  const { toast, showToast } = useToastMessage();
-  const t = STUDENT_ASSIGN_COPY;
-  const [statusFilter, setStatusFilter] = useState<
-    "all" | StudentAssignmentStatus
-  >("all");
+type Status = "todo" | "submitted" | "graded" | "overdue";
 
-  const studentId = resolveActiveStudentId(store.activeStudentId);
-  const entries = useMemo(
-    () => studentAssignmentEntries(store, studentId),
-    [store, studentId],
-  );
+function resolveStatus(
+  lesson: CourseLesson,
+  submission: CourseAssignmentSubmission | undefined,
+): Status {
+  if (submission?.gradedAt) return "graded";
+  if (submission) return "submitted";
+  if (lesson.dueAt && Date.parse(lesson.dueAt) < Date.now()) return "overdue";
+  return "todo";
+}
+
+export function StudentAssignmentsScreen() {
+  const t = STUDENT_ASSIGN_COPY;
+  const [statusFilter, setStatusFilter] = useState<"all" | Status>("all");
+  const enrollmentsQuery = useStudentEnrollments();
+  const submissionsQuery = useStudentSubmissions();
+  const enrollments = enrollmentsQuery.data?.data ?? [];
+  const courseIds = enrollments.map((row) => row.courseId);
+  const courseQueries = useStudentCoursesByIds(courseIds);
+
+  const entries = useMemo(() => {
+    const submissions = submissionsQuery.data?.data ?? [];
+    const byLesson = new Map(
+      submissions.map((row) => [row.lessonId, row] as const),
+    );
+    const rows: Array<{
+      lesson: CourseLesson;
+      courseTitle: string;
+      courseGrade: number;
+      status: Status;
+      submission?: CourseAssignmentSubmission;
+    }> = [];
+    for (const q of courseQueries) {
+      const course = q.data;
+      if (!course) continue;
+      for (const lesson of course.lessons) {
+        if (lesson.kind !== "assignment" || lesson.status !== "published") {
+          continue;
+        }
+        const submission = byLesson.get(lesson.id);
+        rows.push({
+          lesson,
+          courseTitle: course.title,
+          courseGrade: course.grade,
+          status: resolveStatus(lesson, submission),
+          submission,
+        });
+      }
+    }
+    return rows;
+  }, [courseQueries, submissionsQuery.data?.data]);
 
   const visible = entries.filter((row) =>
     statusFilter === "all" ? true : row.status === statusFilter,
   );
-
   const counts = {
     all: entries.length,
     todo: entries.filter((e) => e.status === "todo").length,
@@ -42,13 +78,10 @@ export function StudentAssignmentsScreen() {
     graded: entries.filter((e) => e.status === "graded").length,
     overdue: entries.filter((e) => e.status === "overdue").length,
   };
+  const loading = enrollmentsQuery.isLoading || submissionsQuery.isLoading;
 
   return (
-    <SipNenaPortalShell
-      title={t.title}
-      roleOverride="student"
-      toastMessage={toast}
-    >
+    <SipNenaPortalShell title={t.title} roleOverride="student">
       <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-cream)] p-5">
         <div>
           <h1 className="text-2xl font-extrabold text-[var(--sn-primary)]">
@@ -89,45 +122,53 @@ export function StudentAssignmentsScreen() {
         ))}
       </div>
 
-      {visible.length === 0 ? (
+      {loading ? (
+        <p className="text-sm text-[var(--sn-text-secondary)]">Loading…</p>
+      ) : visible.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-[var(--sn-border)] bg-[var(--sn-surface)] p-8 text-center text-base text-[var(--sn-text-muted)]">
           {t.empty}
         </div>
       ) : (
-        <div className="space-y-5">
-          {visible.map(({ lesson, course, item, status, submission }) => (
-            <div key={lesson.id} className="space-y-2">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-xs font-bold uppercase tracking-wide text-[var(--sn-text-muted)]">
-                  {formatGrade("en", course.grade)} ·{" "}
-                  {pickLocalized(course.title)} · {pickLocalized(lesson.title)}
-                </p>
-                <span
-                  className={`rounded-full px-3 py-1 text-xs font-bold ${statusBadgeClass(status)}`}
+        <div className="space-y-3">
+          {visible.map(
+            ({ lesson, courseTitle, courseGrade, status, submission }) => (
+              <article
+                key={lesson.id}
+                className="rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-4"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-wide text-[var(--sn-text-muted)]">
+                      {formatGrade("en", courseGrade)} · {courseTitle}
+                    </p>
+                    <h2 className="mt-1 text-base font-extrabold text-[var(--sn-text-main)]">
+                      {lesson.title}
+                    </h2>
+                    {lesson.dueAt ? (
+                      <p className="mt-1 text-xs text-[var(--sn-text-secondary)]">
+                        {t.dueLabel} {lesson.dueAt.slice(0, 10)}
+                      </p>
+                    ) : null}
+                  </div>
+                  <span
+                    className={`rounded-full px-3 py-1 text-xs font-bold ${statusBadgeClass(status)}`}
+                  >
+                    {statusLabel("en", status)}
+                    {status === "graded" && submission?.score != null
+                      ? ` · ${submission.score}/${submission.maxScore}`
+                      : ""}
+                  </span>
+                </div>
+                <Link
+                  to="/student/courses/$courseId"
+                  params={{ courseId: lesson.courseId }}
+                  className="mt-3 inline-flex min-h-10 items-center rounded-xl bg-[var(--sn-primary)] px-4 text-xs font-bold text-white"
                 >
-                  {statusLabel("en", status)}
-                  {status === "graded" && submission?.score !== undefined
-                    ? ` · ${submission.score}/${item.maxScore ?? 10}`
-                    : ""}
-                  {item.dueAt
-                    ? ` · ${t.dueLabel} ${item.dueAt.slice(0, 10)}`
-                    : ""}
-                </span>
-              </div>
-              <AssignmentLessonPanel
-                lessonId={lesson.id}
-                courseId={course.id}
-                title={pickLocalized(lesson.title)}
-                instructions={pickLocalized(item.instructions)}
-                dueAt={item.dueAt}
-                maxScore={item.maxScore ?? 10}
-                submissionMode={item.submissionMode}
-                attachmentName={item.attachmentName}
-                attachmentUrl={item.attachmentUrl}
-                onToast={showToast}
-              />
-            </div>
-          ))}
+                  Open course
+                </Link>
+              </article>
+            ),
+          )}
         </div>
       )}
     </SipNenaPortalShell>

@@ -11,6 +11,11 @@ export function readCoverImageFile(file: File): Promise<string> {
     const reader = new FileReader();
     reader.onerror = () => reject(new Error("read-failed"));
     reader.onload = () => {
+      const dataUrl = reader.result;
+      if (typeof dataUrl !== "string") {
+        reject(new Error("read-failed"));
+        return;
+      }
       const img = new Image();
       img.onerror = () => reject(new Error("decode-failed"));
       img.onload = () => {
@@ -28,7 +33,7 @@ export function readCoverImageFile(file: File): Promise<string> {
         ctx.drawImage(img, 0, 0, width, height);
         resolve(canvas.toDataURL("image/jpeg", JPEG_QUALITY));
       };
-      img.src = String(reader.result ?? "");
+      img.src = dataUrl;
     };
     reader.readAsDataURL(file);
   });

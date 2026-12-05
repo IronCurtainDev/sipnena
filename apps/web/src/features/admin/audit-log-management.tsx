@@ -15,6 +15,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { AdminListPager } from "@/features/admin-ops/admin-list-pager";
 import { listAdminAudit } from "@/features/admin-ops/api-ops";
 import { formatDate } from "@/lib/format";
 
@@ -49,13 +50,10 @@ export function AuditLogManagement() {
   return (
     <section className="grid grid-cols-1 gap-4" data-testid="admin-audit-log">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="grid gap-0.5">
-          <h2 className="text-base font-semibold">Audit log</h2>
-          <p className="text-sm text-muted-foreground">
-            Recorded admin actions across accounts, roles, teachers, students,
-            and parent links.
-          </p>
-        </div>
+        <p className="text-sm text-[var(--sn-text-secondary)]">
+          Recorded admin actions across accounts, roles, teachers, students, and
+          parent links.
+        </p>
         <div className="flex flex-wrap items-center gap-2">
           <select
             aria-label="Filter audit log by resource"
@@ -64,7 +62,7 @@ export function AuditLogManagement() {
               setTargetType(e.target.value as "all" | AdminAuditTargetType)
             }
             data-testid="admin-audit-filter"
-            className="h-9 rounded-md border border-input bg-background px-3 text-sm"
+            className="h-9 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 text-sm"
           >
             {TARGET_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>
@@ -95,7 +93,7 @@ export function AuditLogManagement() {
           description="Admin mutations appear here automatically."
         />
       ) : (
-        <div className="overflow-x-auto rounded-xl bg-card ring-1 ring-foreground/10">
+        <div className="overflow-x-auto rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)]">
           <Table>
             <TableHeader>
               <TableRow>
@@ -140,16 +138,12 @@ export function AuditLogManagement() {
         </div>
       )}
 
-      {audit.hasNextPage ? (
-        <Button
-          variant="outline"
-          className="justify-self-center"
-          disabled={audit.isFetchingNextPage}
-          onClick={() => void audit.fetchNextPage()}
-        >
-          {audit.isFetchingNextPage ? "Loading…" : "Load more"}
-        </Button>
-      ) : null}
+      <AdminListPager
+        shown={rows.length}
+        hasNextPage={Boolean(audit.hasNextPage)}
+        isLoadingMore={audit.isFetchingNextPage}
+        onLoadMore={() => void audit.fetchNextPage()}
+      />
     </section>
   );
 }

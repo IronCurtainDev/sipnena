@@ -12,7 +12,36 @@ Each entry should include:
 
 Application API changes remain additive. Removed fields, tightened validation, changed error meanings, and authentication changes require an explicit compatibility decision and a new API version when they cannot remain backward compatible.
 
-## Unreleased (OpenAPI 1.6.0)
+## Unreleased (OpenAPI 1.10.0)
+
+- Parent self-serve link verification: `POST /api/v1/parent/link-requests`, `GET /api/v1/parent/link-requests`. Admin approve/reject unchanged.
+- Student reads: `GET /api/v1/student/courses/doubts`, `GET /api/v1/student/courses/submissions` (own submissions); student announcements list is enrollment-scoped.
+- New permissions `parent-link:create-own`, `parent-link:list-own`, `submission:list-own`; migration `0018_parent_link_request_own_permissions`.
+- Mobile impact: additive only. Reviewers: Hono/React and Flutter developers.
+- Rollout: apply migrations through `0018_parent_link_request_own_permissions` before deploying the Worker.
+
+## Previously unreleased (OpenAPI 1.9.0)
+
+- Student LMS loop reads: `GET /api/v1/student/courses/enrollments`, `GET /api/v1/student/courses/progress` (optional `courseId`), catalog items now include `enrolled` and `accessRequestStatus`, and `GET /api/v1/student/courses/{id}` allows enrolled students on assigned (non-public) published courses.
+- New permissions `enrollment:list-own` and `progress:list-own`; migration `0017_student_learner_permissions` grants learner course permissions to the `student` role and the new list permissions to `user` + `student`.
+- Mobile impact: additive only. Reviewers: Hono/React and Flutter developers.
+- Rollout: apply migration `0017_student_learner_permissions` before deploying the Worker.
+
+## Previously unreleased (OpenAPI 1.8.0)
+
+- Role-separated portal LMS mounts: `/api/v1/teacher/*` (profile + authoring/ops), `/api/v1/student/*` (catalog/enroll/learn), `/api/v1/parent/*` (linked children + child course progress). Removed shared `/api/v1/courses` and `/api/v1/teachers` mounts (not shipped to mobile).
+- Added parent portal permissions `parent-child:list-own` and `parent-child:view-progress` (migration `0016_parent_portal_permissions` grants them to the `parent` role).
+- Mobile impact: none for existing clients; adopt role mounts for any new LMS clients. Reviewers: Hono/React and Flutter developers.
+- Rollout: apply migrations `0015_lovely_redwing` and `0016_parent_portal_permissions` before deploying the Worker.
+
+## Previously unreleased (OpenAPI 1.7.0)
+
+- Added SipNena courses LMS domain (tables + permissions in migration `0015_lovely_redwing`) originally under shared `/api/v1/courses/*` and `/api/v1/teachers/me`; superseded by role mounts in 1.8.0 before mobile consumption.
+- Added atomic course/enrollment/submission/class/announcement/live-session/doubt/quiz/teacher-profile permissions; teacher and default `user` role grants.
+- Added error codes `COURSE_*`, `TEACHER_PROFILE_NOT_FOUND`, `TEACHER_DISABLED`.
+- Admin web login and `/admin` route guard require an admin-capable session.
+
+## Previously unreleased (OpenAPI 1.6.0)
 
 - Added additive `/api/v1/admin/*` endpoints: `GET /overview`, `GET /audit`, teacher registry (`GET`/`POST /teachers`, `GET`/`PATCH /teachers/{id}`, `POST /teachers/{id}/disable|enable`), student roster (`GET`/`POST /students`, `GET`/`PATCH /students/{id}`, `POST /students/{id}/disable|enable`), parent accounts and links (`GET`/`POST /parents`, `GET`/`POST /parent-links`, `DELETE /parent-links/{id}`), parent link verification requests (`GET /parent-link-requests`, `POST /parent-link-requests/{id}/approve|reject`), and guardian safety reports (`GET /guardian-reports`, `POST /guardian-reports/{id}/resolve|dismiss`).
 - Added atomic permissions (`teacher:*`, `student:*`, `parent-link:*`, `guardian-report:*`, `audit:list`), additive error codes (`TEACHER_*`, `STUDENT_*`, `EMAIL_ALREADY_IN_USE`, `PARENT_*`, `GUARDIAN_REPORT_*`), and migration `0014_admin_operations` (creates `teacher_profile`, `student_profile`, `parent_student_link`, `parent_link_request`, `parent_guardian_report`, and system roles `student` and `parent`).

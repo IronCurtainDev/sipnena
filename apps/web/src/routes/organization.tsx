@@ -1,4 +1,4 @@
-import { Link, useParams } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { ArrowLeft, Building2, LogOut } from "lucide-react";
 import { ConfirmDialog } from "@/components/app/confirm-dialog";
 import { EmptyState } from "@/components/app/empty-state";
@@ -24,11 +24,10 @@ import { useAction } from "@/hooks/use-action";
 import { queryClient } from "@/lib/api/query-client";
 import { authClient, checkAuth } from "@/lib/auth/client";
 import { hasRole } from "@/lib/auth/roles";
+import { useOptionalRouteParam } from "@/lib/route-params";
 
 export function OrganizationPage() {
-  const { organizationId } = useParams({
-    from: "/app/organizations/$organizationId",
-  });
+  const organizationId = useOptionalRouteParam("organizationId") ?? "";
   const organization = useOrganization(organizationId);
   const action = useAction();
   const role = useOrganizationRole(organizationId);

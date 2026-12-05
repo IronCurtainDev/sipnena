@@ -1,20 +1,18 @@
 import { useState } from "react";
 import { CheckCircle2, ShieldCheck, AlertCircle } from "lucide-react";
-import {
-  createParentLinkRequest,
-  ParentGuardianMutationError,
-} from "@/data/parent-guardian-mutations";
+import { ApiError } from "@repo/api-client";
 import type { GuardianRelationship } from "@/data/parent-guardian-links";
+import { useCreateParentLinkRequest } from "./use-parent-api";
 import type { ParentLinkRequestCopy } from "./link-request-strings";
 
 const STATIC_GRADES = [6, 7, 8, 9, 10, 11] as const;
 
 interface Props {
-  guardianId: string;
   copy: ParentLinkRequestCopy;
 }
 
-export function ParentLinkRequestForm({ guardianId, copy }: Props) {
+export function ParentLinkRequestForm({ copy }: Props) {
+  const createRequest = useCreateParentLinkRequest();
   const [childName, setChildName] = useState("");
   const [childEmail, setChildEmail] = useState("");
   const [childGrade, setChildGrade] = useState("");
@@ -33,33 +31,36 @@ export function ParentLinkRequestForm({ guardianId, copy }: Props) {
       onSubmit={(e) => {
         e.preventDefault();
         setFeedback(null);
-        try {
-          createParentLinkRequest({
-            guardianId,
+        createRequest.mutate(
+          {
             childName,
-            childEmail,
-            childGrade: childGrade ? Number(childGrade) : undefined,
+            childEmail: childEmail.trim() || undefined,
+            childGrade: childGrade
+              ? (Number(childGrade) as 6 | 7 | 8 | 9 | 10 | 11)
+              : undefined,
             childMedium: childMedium || undefined,
-            contactPhone,
+            contactPhone: contactPhone.trim() || undefined,
             relationship,
-            note,
-          });
-          setChildName("");
-          setChildEmail("");
-          setChildGrade("");
-          setChildMedium("");
-          setContactPhone("");
-          setNote("");
-          setFeedback({ tone: "ok", text: copy.successMsg });
-        } catch (err) {
-          setFeedback({
-            tone: "err",
-            text:
-              err instanceof ParentGuardianMutationError
-                ? err.message
-                : copy.genericErr,
-          });
-        }
+            note: note.trim() || undefined,
+          },
+          {
+            onSuccess: () => {
+              setChildName("");
+              setChildEmail("");
+              setChildGrade("");
+              setChildMedium("");
+              setContactPhone("");
+              setNote("");
+              setFeedback({ tone: "ok", text: copy.successMsg });
+            },
+            onError: (err) => {
+              setFeedback({
+                tone: "err",
+                text: err instanceof ApiError ? err.message : copy.genericErr,
+              });
+            },
+          },
+        );
       }}
       className="space-y-4 rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-6 shadow-xs"
       data-testid="parent-link-request-form"
@@ -238,8 +239,9 @@ export function ParentLinkRequestForm({ guardianId, copy }: Props) {
 
       <button
         type="submit"
+        disabled={createRequest.isPending}
         data-testid="parent-link-submit"
-        className="inline-flex h-12 items-center justify-center rounded-2xl bg-[var(--sn-primary)] px-6 text-sm font-bold text-white transition-colors hover:bg-[var(--sn-primary-hover)]"
+        className="inline-flex h-12 items-center justify-center rounded-2xl bg-[var(--sn-primary)] px-6 text-sm font-bold text-white transition-colors hover:bg-[var(--sn-primary-hover)] disabled:opacity-60"
       >
         {copy.submitBtn}
       </button>

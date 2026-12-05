@@ -1,17 +1,24 @@
-import { CheckCircle2, Copy, Pencil, Trash2, Video } from "lucide-react";
-import { DAY_LABELS } from "@/features/live-schedule/strings";
-import { formatGrade, formatSubject } from "@/lib/i18n-common";
-import type { TeacherLiveSession } from "@/lib/prototype-state";
+import { Pencil, Trash2, Video } from "lucide-react";
+import type { CourseLiveSession } from "@repo/contracts";
 import type { TeacherScheduleCopy } from "./schedule-strings";
 
 interface ScheduleSessionCardProps {
   copy: TeacherScheduleCopy;
-  session: TeacherLiveSession;
-  onEdit: (session: TeacherLiveSession) => void;
-  onDelete: (session: TeacherLiveSession) => void;
-  onToggleReady: (session: TeacherLiveSession) => void;
-  onCopyKey: (session: TeacherLiveSession) => void;
-  onStart: (session: TeacherLiveSession) => void;
+  session: CourseLiveSession;
+  onEdit: (session: CourseLiveSession) => void;
+  onDelete: (session: CourseLiveSession) => void;
+  onStart: (session: CourseLiveSession) => void;
+}
+
+function formatStartsAt(iso: string): string {
+  const date = new Date(iso);
+  return date.toLocaleString("en-LK", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 }
 
 export function ScheduleSessionCard({
@@ -19,26 +26,22 @@ export function ScheduleSessionCard({
   session,
   onEdit,
   onDelete,
-  onToggleReady,
-  onCopyKey,
   onStart,
 }: ScheduleSessionCardProps) {
   return (
     <article className="flex flex-col justify-between rounded-[2rem] border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 shadow-xs">
       <div>
         <p className="text-base font-bold text-[var(--sn-primary)]">
-          {DAY_LABELS[session.day]} · {session.time}
-        </p>
-        <p className="mt-1 text-base text-[var(--sn-text-muted)]">
-          {formatGrade("en", session.grade)} ·{" "}
-          {formatSubject("en", session.subject)}
+          {formatStartsAt(session.startsAt)}
         </p>
         <h3 className="mt-3 text-lg leading-snug font-extrabold text-[var(--sn-text-main)]">
-          {session.topic}
+          {session.title}
         </h3>
-        <p className="mt-2 text-base text-[var(--sn-text-secondary)]">
-          {session.mediumLabel} · {session.channel}
-        </p>
+        {session.notes ? (
+          <p className="mt-2 text-base text-[var(--sn-text-secondary)]">
+            {session.notes}
+          </p>
+        ) : null}
         {session.meetingUrl ? (
           <p className="mt-2 truncate text-base font-semibold text-[var(--sn-primary)]">
             {session.meetingUrl}
@@ -48,73 +51,33 @@ export function ScheduleSessionCard({
             {copy.meetingUrlMissing}
           </p>
         )}
-        <p
-          className={`mt-3 text-base font-semibold ${
-            session.materialsReady
-              ? "text-[var(--sn-primary)]"
-              : "text-[var(--sn-text-muted)]"
-          }`}
-        >
-          {session.materialsReady ? copy.materialsReady : copy.markReady}
-        </p>
       </div>
 
-      <div className="mt-6 space-y-3">
-        <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => onEdit(session)}
-            className="inline-flex min-h-12 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--sn-primary)] px-3 text-base font-bold text-white"
-          >
-            <Pencil className="h-4 w-4" />
-            <span>{copy.editSessionBtn}</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => onDelete(session)}
-            aria-label={copy.deleteSessionBtn}
-            className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[var(--sn-border)] text-red-700 hover:bg-red-50"
-          >
-            <Trash2 className="h-4 w-4" />
-          </button>
-        </div>
-        <div className="flex flex-wrap gap-2 border-t border-[var(--sn-border)] pt-3">
-          <button
-            type="button"
-            onClick={() => onToggleReady(session)}
-            className={`inline-flex min-h-12 items-center gap-1.5 rounded-xl px-3 text-base font-bold ${
-              session.materialsReady
-                ? "bg-[var(--sn-olive)] text-[var(--sn-primary)]"
-                : "border border-[var(--sn-border)] text-[var(--sn-text-main)]"
-            }`}
-          >
-            <CheckCircle2 className="h-4 w-4" />
-            <span>
-              {session.materialsReady ? copy.materialsReady : copy.markReady}
-            </span>
-          </button>
-          <button
-            type="button"
-            onClick={() => onCopyKey(session)}
-            className="inline-flex min-h-12 items-center gap-1.5 rounded-xl border border-[var(--sn-border)] px-3 text-base font-bold text-[var(--sn-primary)]"
-          >
-            <Copy className="h-4 w-4" />
-            <span>{copy.copyKeyBtn}</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => onStart(session)}
-            disabled={!session.meetingUrl}
-            className="inline-flex min-h-12 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--sn-primary)] px-3 text-base font-bold text-white disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            <Video className="h-4 w-4" />
-            <span>
-              {session.meetingUrl
-                ? copy.openMeetingBtn
-                : copy.startBroadcastBtn}
-            </span>
-          </button>
-        </div>
+      <div className="mt-5 flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={() => onStart(session)}
+          className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-2xl bg-[var(--sn-primary)] px-4 text-sm font-bold text-white"
+        >
+          <Video className="h-4 w-4" />
+          {copy.openMeetingBtn}
+        </button>
+        <button
+          type="button"
+          onClick={() => onEdit(session)}
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-2xl border border-[var(--sn-border)] px-4 text-sm font-bold"
+        >
+          <Pencil className="h-4 w-4" />
+          {copy.editSessionBtn}
+        </button>
+        <button
+          type="button"
+          onClick={() => onDelete(session)}
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-2xl border border-red-200 bg-red-50 px-4 text-sm font-bold text-red-700"
+        >
+          <Trash2 className="h-4 w-4" />
+          {copy.deleteSessionBtn}
+        </button>
       </div>
     </article>
   );

@@ -54,17 +54,14 @@ export function UserManagement({ currentUserId }: { currentUserId: string }) {
   return (
     <section className="grid gap-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="grid gap-1">
-          <h2 className="text-base font-semibold">User management</h2>
-          <p className="text-sm text-muted-foreground">
-            {users.data
-              ? `${users.data.total} ${
-                  users.data.total === 1 ? "account" : "accounts"
-                }${activeFilters ? " match your filters" : ""}`
-              : "Search, review, and manage accounts that can sign in."}
-            {users.isFetching && users.data ? " · Updating…" : ""}
-          </p>
-        </div>
+        <p className="text-sm text-[var(--sn-text-secondary)]">
+          {users.data
+            ? `${users.data.total} ${
+                users.data.total === 1 ? "account" : "accounts"
+              }${activeFilters ? " match your filters" : ""}`
+            : "Search, review, and manage accounts that can sign in."}
+          {users.isFetching && users.data ? " · Updating…" : ""}
+        </p>
         <div className="flex flex-wrap gap-2">
           <Button
             variant="outline"

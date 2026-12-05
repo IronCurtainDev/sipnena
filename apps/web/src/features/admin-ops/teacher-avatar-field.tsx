@@ -47,7 +47,7 @@ export function TeacherAvatarField({
         {copy.photoLabel}
       </p>
       <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-cream)]/40 p-4">
-        <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--sn-border)] bg-[#0B3B3C] text-lg font-extrabold text-amber-300">
+        <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--sn-border)] bg-[var(--sn-primary)] text-lg font-extrabold text-white">
           {value ? (
             <img
               src={value}

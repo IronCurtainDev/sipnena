@@ -1,23 +1,41 @@
 import { Link } from "@tanstack/react-router";
 import { LogOut } from "lucide-react";
-import { logoutTeacher, useCoursesStore } from "@/data/courses";
+import type { TeacherMeProfile } from "@repo/contracts";
+import type { TeacherAccount } from "@/data/courses";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
-import { updatePrototypeState } from "@/lib/prototype-state";
-import { TeacherPasswordForm } from "./teacher-password-form";
-import { TeacherProfileDetails } from "./teacher-profile-details";
+import { authClient } from "@/lib/auth/client";
+import { ProfileEditForm } from "./profile-edit-form";
 import { TEACHER_PROFILE_COPY } from "./profile-strings";
+import { TeacherProfileDetails } from "./teacher-profile-details";
+import { useTeacherMe } from "./use-teacher-me";
+
+function toTeacherAccount(profile: TeacherMeProfile): TeacherAccount {
+  return {
+    id: profile.id,
+    name: profile.name,
+    email: profile.email,
+    subjects: profile.subjects,
+    bio: profile.bio ?? undefined,
+    phone: profile.phone ?? undefined,
+    avatarInitials: profile.avatarInitials,
+    avatarUrl: profile.avatarUrl ?? undefined,
+    status: profile.status,
+    createdAt: profile.createdAt,
+    updatedAt: profile.updatedAt,
+  };
+}
 
 export function TeacherProfileScreen() {
-  const { store } = useCoursesStore();
   const { toast, showToast } = useToastMessage();
   const copy = TEACHER_PROFILE_COPY;
-  const teacher = store.teachers.find((t) => t.id === store.activeTeacherId);
+  const me = useTeacherMe();
+  const teacher = me.data ? toTeacherAccount(me.data) : undefined;
 
   const handleLogout = () => {
-    logoutTeacher();
-    updatePrototypeState((prev) => ({ ...prev, role: "student" }));
-    window.location.assign("/login");
+    void authClient.signOut().finally(() => {
+      window.location.assign("/login");
+    });
   };
 
   return (
@@ -26,14 +44,18 @@ export function TeacherProfileScreen() {
       roleOverride="teacher"
       toastMessage={toast}
     >
-      {!teacher ? (
+      {me.isLoading ? (
+        <p className="text-sm text-[var(--sn-text-secondary)]">
+          Loading profile…
+        </p>
+      ) : !teacher || !me.data ? (
         <section className="rounded-3xl border border-dashed border-slate-300 bg-white p-8 text-center">
           <h2 className="text-lg font-extrabold">{copy.noTeacherTitle}</h2>
           <p className="mt-2 text-sm text-[var(--sn-text-secondary)]">
             {copy.noTeacherDesc}
           </p>
           <Link
-            to="/login"
+            to="/login/teacher"
             className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-teal-700 px-4 text-sm font-bold text-white"
           >
             Sign in
@@ -70,11 +92,22 @@ export function TeacherProfileScreen() {
 
           <div className="grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
             <TeacherProfileDetails teacher={teacher} copy={copy} />
-            <TeacherPasswordForm
-              teacher={teacher}
-              copy={copy}
-              onToast={showToast}
-            />
+            <div className="space-y-4">
+              <ProfileEditForm
+                teacher={me.data}
+                copy={copy}
+                onSaved={showToast}
+              />
+              <section className="rounded-3xl border border-slate-300 bg-white p-5 text-sm text-[var(--sn-text-secondary)] sm:p-6">
+                <h2 className="text-lg font-extrabold text-[var(--sn-text-main)]">
+                  {copy.passwordHeading}
+                </h2>
+                <p className="mt-2 leading-relaxed">
+                  Teachers sign in with Google. Password resets for credential
+                  accounts are handled through Better Auth on the login pages.
+                </p>
+              </section>
+            </div>
           </div>
         </div>
       )}

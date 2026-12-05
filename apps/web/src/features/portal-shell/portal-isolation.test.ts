@@ -46,6 +46,7 @@ const ALLOWED_PREVIEW_BACK_LINKS = new Set([
   "course-detail/screen.tsx::/teacher/courses/$courseId",
   "video-lesson/screen.tsx::/teacher/courses/$courseId",
   "video-lesson/screen.tsx::/teacher/courses",
+  "video-lesson/use-lesson-screen-actions.ts::/teacher/courses/$courseId",
 ]);
 
 function walkSourceFiles(dir: string): string[] {

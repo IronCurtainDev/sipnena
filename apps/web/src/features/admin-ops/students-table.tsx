@@ -1,4 +1,5 @@
 import type { AdminStudent } from "@repo/contracts";
+import { Link } from "@tanstack/react-router";
 import { Ban, Check, CheckCircle2, Eye, Pencil } from "lucide-react";
 import { formatDate } from "@/lib/format";
 import { formatGrade, formatMedium } from "@/lib/i18n-common";
@@ -16,7 +17,7 @@ function StatusBadge({
       className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold ${
         active
           ? "bg-emerald-100 text-emerald-900"
-          : "bg-slate-200 text-slate-700"
+          : "bg-[var(--sn-olive)] text-[var(--sn-text-secondary)]"
       }`}
     >
       {active ? (
@@ -39,7 +40,6 @@ function StudentRowActions({
   canEnable,
   busy,
   onView,
-  onEdit,
   onToggleStatus,
 }: {
   copy: AdminStudentsCopy;
@@ -51,7 +51,6 @@ function StudentRowActions({
   canEnable: boolean;
   busy: boolean;
   onView: (student: AdminStudent) => void;
-  onEdit: (student: AdminStudent) => void;
   onToggleStatus: (student: AdminStudent) => void;
 }) {
   const active = student.status === "active";
@@ -70,15 +69,15 @@ function StudentRowActions({
         </button>
       ) : null}
       {canUpdate ? (
-        <button
-          type="button"
-          onClick={() => onEdit(student)}
+        <Link
+          to="/admin/students/$studentId/edit"
+          params={{ studentId: student.id }}
           data-testid={`admin-student-edit-${idSuffix}`}
           className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[var(--sn-border)] px-3 text-xs font-bold text-[var(--sn-text-main)] hover:bg-[var(--sn-cream)]"
         >
           <Pencil className="h-3.5 w-3.5" />
           <span>{copy.editBtn}</span>
-        </button>
+        </Link>
       ) : null}
       {canToggle ? (
         <button
@@ -113,7 +112,6 @@ export function StudentsTable({
   canEnable,
   busyId,
   onView,
-  onEdit,
   onToggleStatus,
 }: {
   copy: AdminStudentsCopy;
@@ -124,7 +122,6 @@ export function StudentsTable({
   canEnable: boolean;
   busyId: string | null;
   onView: (student: AdminStudent) => void;
-  onEdit: (student: AdminStudent) => void;
   onToggleStatus: (student: AdminStudent) => void;
 }) {
   return (
@@ -165,7 +162,6 @@ export function StudentsTable({
               canEnable={canEnable}
               busy={busyId === student.id}
               onView={onView}
-              onEdit={onEdit}
               onToggleStatus={onToggleStatus}
             />
           </div>
@@ -239,7 +235,6 @@ export function StudentsTable({
                     canEnable={canEnable}
                     busy={busyId === student.id}
                     onView={onView}
-                    onEdit={onEdit}
                     onToggleStatus={onToggleStatus}
                   />
                 </td>

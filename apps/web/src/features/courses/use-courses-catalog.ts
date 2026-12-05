@@ -1,14 +1,8 @@
 import { useMemo, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import {
-  requestCourseAccess,
-  resolveActiveStudentId,
-  TeacherMutationError,
-  useCoursesStore,
-} from "@/data/courses";
+import { authClient } from "@/lib/auth/client";
 import { CATALOG_EXTRA_COPY } from "./catalog-copy";
 import { filterAndSortCatalogCourses } from "./catalog-filtering";
-import { buildCatalogCourses } from "./courses-adapter";
 import type {
   AccessFilter,
   CourseItem,
@@ -17,6 +11,11 @@ import type {
   TrackFilter,
 } from "./mock-data";
 import { COURSES_STRINGS } from "./strings";
+import { mapCatalogItemToCourseItem } from "@/features/student/catalog-api-mapper";
+import {
+  useAccessRequestMutation,
+  useStudentCatalog,
+} from "@/features/student/use-student-courses";
 
 function getInitialGradeFilter(): string {
   if (typeof window === "undefined") return "all";
@@ -39,7 +38,11 @@ function getInitialTrackFilter(): TrackFilter {
 
 export function useCoursesCatalog(showToast: (msg: string) => void) {
   const navigate = useNavigate();
-  const { store } = useCoursesStore();
+  const { data: session } = authClient.useSession();
+  const studentId = session?.user?.id ?? null;
+  const signedIn = Boolean(studentId);
+  const catalogQuery = useStudentCatalog({ limit: 50 });
+  const accessRequest = useAccessRequestMutation();
   const [selectedTrack, setSelectedTrack] = useState<TrackFilter>(
     getInitialTrackFilter,
   );
@@ -57,9 +60,14 @@ export function useCoursesCatalog(showToast: (msg: string) => void) {
 
   const t = COURSES_STRINGS;
   const extra = CATALOG_EXTRA_COPY;
-  const studentId = resolveActiveStudentId(store.activeStudentId);
 
-  const catalogCourses = useMemo(() => buildCatalogCourses(store), [store]);
+  const catalogCourses = useMemo(
+    () =>
+      (catalogQuery.data?.data ?? []).map((row, idx) =>
+        mapCatalogItemToCourseItem(row, idx, signedIn),
+      ),
+    [catalogQuery.data?.data, signedIn],
+  );
   const availableSubjects = useMemo(
     () =>
       Array.from(
@@ -109,17 +117,19 @@ export function useCoursesCatalog(showToast: (msg: string) => void) {
       void navigate({ to: "/login", search: { redirect: "/student/courses" } });
       return;
     }
-    try {
-      requestCourseAccess(course.id);
-      setActiveCourseModal(null);
-      showToast(`${extra.requestSentToast} ${course.title ?? ""}`.trim());
-    } catch (err) {
-      showToast(
-        err instanceof TeacherMutationError
-          ? err.message
-          : "Sign in as a student to request course access.",
-      );
-    }
+    void accessRequest
+      .mutateAsync(course.id)
+      .then(() => {
+        setActiveCourseModal(null);
+        showToast(`${extra.requestSentToast} ${course.title ?? ""}`.trim());
+      })
+      .catch((err: unknown) => {
+        showToast(
+          err instanceof Error
+            ? err.message
+            : "Sign in as a student to request course access.",
+        );
+      });
   };
 
   const handlePrimaryAction = (course: CourseItem) => {
@@ -199,6 +209,8 @@ export function useCoursesCatalog(showToast: (msg: string) => void) {
     handlePrimaryAction,
     toggleSaveCourse,
     resetAllFilters,
+    isLoading: catalogQuery.isPending,
+    isError: catalogQuery.isError,
     openCourse: (courseId: string) => {
       void navigate({ to: "/student/courses/$courseId", params: { courseId } });
     },

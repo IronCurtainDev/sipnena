@@ -51,12 +51,9 @@ export function RolesManagement() {
   return (
     <section className="grid grid-cols-1 gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="grid gap-0.5">
-          <h2 className="text-base font-semibold">Roles</h2>
-          <p className="text-sm text-muted-foreground">
-            Group permissions into roles, then assign roles to users.
-          </p>
-        </div>
+        <p className="text-sm text-[var(--sn-text-secondary)]">
+          Group permissions into roles, then assign roles to users.
+        </p>
         {canCreate && (
           <RoleDialog
             onSaved={setNotice}
@@ -78,7 +75,7 @@ export function RolesManagement() {
       ) : !roles.data.length ? (
         <EmptyState icon={ShieldCheck} title="No roles yet." />
       ) : (
-        <ul className="divide-y rounded-xl bg-card ring-1 ring-foreground/10">
+        <ul className="divide-y divide-[var(--sn-border)] rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)]">
           {roles.data.map((role) => (
             <li
               key={role.id}

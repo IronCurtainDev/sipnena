@@ -67,7 +67,7 @@ export function AdminGuardianReportCard({
             className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-extrabold ${
               r.status === "resolved"
                 ? "bg-emerald-100 text-emerald-900"
-                : "bg-slate-200 text-slate-800"
+                : "bg-[var(--sn-olive)] text-[var(--sn-text-main)]"
             }`}
           >
             <CheckCircle2 className="h-3.5 w-3.5" aria-hidden />

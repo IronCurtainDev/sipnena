@@ -534,6 +534,35 @@
   --sn-text-muted: #4a5d4e;
   --sn-border: rgb(1 71 46 / 12%);
   --sn-border-selected: #01472e;
+  /* Always light chrome — do not inherit html.dark shadcn tokens onto cream/white surfaces */
+  --background: oklch(0.985 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.96 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.96 0 0);
+  --muted-foreground: oklch(0.52 0 0);
+  --accent: oklch(0.96 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --success: oklch(0.52 0.14 155);
+  --border: oklch(0.92 0 0);
+  --input: oklch(0.9 0 0);
+  --ring: oklch(0.708 0 0);
+  --brand: oklch(0.32 0.065 155);
+  --brand-foreground: oklch(0.98 0.02 95);
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-accent: oklch(0.96 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.92 0 0);
+  color-scheme: light;
+  color: var(--sn-text-main);
   /* Script fonts first so Sinhala/Tamil never hit Geist/Latin Noto gaps */
   font-family:
     "Noto Sans Sinhala", "Noto Sans Tamil", "Noto Sans", "Geist Variable",
@@ -542,6 +571,30 @@
   font-synthesis: none;
   letter-spacing: normal;
   line-height: 1.7;
+}
+
+/* Dark-mode html sets near-white caret/text; keep auth fields readable on white */
+.sipnena-onboarding input,
+.sipnena-onboarding textarea,
+.sipnena-onboarding select {
+  color: var(--sn-text-main);
+  caret-color: var(--sn-text-main);
+}
+
+.sipnena-onboarding input::placeholder,
+.sipnena-onboarding textarea::placeholder {
+  color: var(--sn-text-muted);
+  opacity: 0.75;
+}
+
+.sipnena-onboarding input:-webkit-autofill,
+.sipnena-onboarding input:-webkit-autofill:hover,
+.sipnena-onboarding input:-webkit-autofill:focus,
+.sipnena-onboarding textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--sn-text-main);
+  caret-color: var(--sn-text-main);
+  box-shadow: 0 0 0 1000px var(--sn-surface) inset;
+  transition: background-color 99999s ease-out;
 }
 
 /* Prefer Tamil faces when the UI language is Tamil */

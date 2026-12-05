@@ -1,30 +1,25 @@
 import { useState } from "react";
-import { ArrowLeft, Users } from "lucide-react";
-import { Link, Navigate, useParams } from "@tanstack/react-router";
+import { Users } from "lucide-react";
+import { Link, Navigate } from "@tanstack/react-router";
+import { useOptionalRouteParam } from "@/lib/route-params";
 import { pickLocalized } from "@/data/courses";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { AssignCourseDialog } from "./assign-course-dialog";
-import { BUILDER_EXTRA_COPY } from "./course-builder-strings";
+import { CourseBuilderCurriculumLayout } from "./course-builder-curriculum-layout";
 import { CourseBuilderTopbar } from "./course-builder-topbar";
 import { COURSE_CONTENT_COPY } from "./course-content-strings";
-import { CourseCurriculumRail } from "./course-curriculum-rail";
 import { CourseInfoPanel } from "./course-info-panel";
-import { CourseItemEditor } from "./course-item-editor";
-import { CourseQuizPicker } from "./course-quiz-picker";
 import { TEACHER_COURSE_COPY } from "./course-strings";
-import { QuizCreateForm } from "./quiz-create-form";
-import { QuizEditPanel } from "./quiz-edit-panel";
 import { TEACHER_COPY } from "./strings";
 import { useCourseBuilder } from "./use-course-builder";
 
 type BuilderTab = "curriculum" | "info";
 
 export function TeacherCourseBuilderScreen() {
-  const { courseId } = useParams({ from: "/teacher/courses/$courseId" });
+  const courseId = useOptionalRouteParam("courseId") ?? "";
   const { toast, showToast } = useToastMessage();
   const copy = TEACHER_COURSE_COPY;
-  const extra = BUILDER_EXTRA_COPY;
   const content = COURSE_CONTENT_COPY;
   const shared = TEACHER_COPY;
   const builder = useCourseBuilder(courseId, copy, content, showToast);
@@ -33,13 +28,20 @@ export function TeacherCourseBuilderScreen() {
   const [editingQuizId, setEditingQuizId] = useState<string | null>(null);
   const [mobileEditorOpen, setMobileEditorOpen] = useState(false);
 
+  if (builder.isLoading) {
+    return (
+      <SipNenaPortalShell title={copy.tabCurriculum} roleOverride="teacher">
+        <p className="text-sm font-bold text-[var(--sn-text-secondary)]">
+          Loading course…
+        </p>
+      </SipNenaPortalShell>
+    );
+  }
   if (!builder.course) return <Navigate to="/teacher/courses" />;
   const course = builder.course;
   const courseTitle = pickLocalized(course.title);
-  const showCreate = Boolean(builder.pickerUnitId) && builder.creatingQuiz;
-  const showPicker = Boolean(builder.pickerUnitId) && !builder.creatingQuiz;
   const editingQuiz = editingQuizId
-    ? (builder.store.quizzes.find((q) => q.id === editingQuizId) ?? null)
+    ? (builder.quizzes.find((q) => q.id === editingQuizId) ?? null)
     : null;
 
   return (
@@ -62,19 +64,6 @@ export function TeacherCourseBuilderScreen() {
         }
         onOpenAssign={() => setAssignOpen(true)}
       />
-
-      {builder.undoVisible ? (
-        <div className="flex items-center justify-between gap-3 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-bold text-amber-950">
-          <span>{extra.deletedUndoToast}</span>
-          <button
-            type="button"
-            onClick={builder.triggerUndo}
-            className="min-h-10 rounded-xl bg-amber-900 px-3.5 text-xs font-bold text-white"
-          >
-            {extra.undoAction}
-          </button>
-        </div>
-      ) : null}
 
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--sn-border)]">
         <div className="flex gap-2">
@@ -119,115 +108,18 @@ export function TeacherCourseBuilderScreen() {
           onSave={builder.patchCourse}
         />
       ) : (
-        <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
-          <div
-            className={`${mobileEditorOpen ? "hidden lg:block" : "block"} lg:col-span-5`}
-          >
-            <CourseCurriculumRail
-              copy={copy}
-              content={content}
-              units={builder.units}
-              lessons={builder.lessons}
-              selectedLessonId={builder.activeLessonId}
-              onSelectLesson={(id) => {
-                setEditingQuizId(null);
-                builder.selectLesson(id);
-                setMobileEditorOpen(true);
-              }}
-              onAddUnit={builder.addUnit}
-              onRenameUnit={builder.renameUnit}
-              onMoveUnit={builder.moveUnit}
-              onReorderUnits={builder.reorderUnits}
-              onDuplicateUnit={builder.duplicateUnit}
-              onUnitStatus={builder.setUnitStatus}
-              onDeleteUnit={builder.deleteUnitWithUndo}
-              onAddVideo={(u) => {
-                builder.addItem(u, "video");
-                setMobileEditorOpen(true);
-              }}
-              onAddQuiz={(u) => {
-                builder.openQuizPicker(u);
-                setMobileEditorOpen(true);
-              }}
-              onAddLab={(u) => {
-                builder.addItem(u, "lab");
-                setMobileEditorOpen(true);
-              }}
-              onAddAssignment={(u) => {
-                builder.addItem(u, "assignment");
-                setMobileEditorOpen(true);
-              }}
-              onMoveLesson={builder.moveLesson}
-              onReorderLessons={builder.reorderUnitLessons}
-              onMoveLessonToUnit={builder.moveLessonToOtherUnit}
-              onDuplicateLesson={builder.duplicateLesson}
-              onLessonStatus={builder.setLessonStatus}
-              onDeleteLesson={builder.deleteLessonWithUndo}
-            />
-          </div>
-
-          <div
-            className={`${mobileEditorOpen ? "block" : "hidden lg:block"} lg:col-span-7`}
-          >
-            <button
-              type="button"
-              onClick={() => setMobileEditorOpen(false)}
-              className="mb-3 inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 text-sm font-bold text-[var(--sn-primary)] lg:hidden"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              <span>{extra.mobileBackToTree}</span>
-            </button>
-
-            {showCreate && builder.pickerUnitId ? (
-              <QuizCreateForm
-                copy={shared}
-                content={content}
-                courses={[course]}
-                sections={builder.units}
-                lockedPlacement={{
-                  courseId: course.id,
-                  sectionId: builder.pickerUnitId,
-                  subject: course.subject,
-                  grade: course.grade,
-                }}
-                onCreate={builder.createInlineQuiz}
-                onCancel={builder.cancelCreateQuiz}
-              />
-            ) : showPicker ? (
-              <CourseQuizPicker
-                copy={content}
-                quizzes={builder.store.quizzes}
-                onPlace={builder.placeQuiz}
-                onCreateNew={builder.startCreateQuiz}
-              />
-            ) : editingQuiz ? (
-              <QuizEditPanel
-                copy={shared}
-                content={content}
-                quiz={editingQuiz}
-                onSave={() => {
-                  setEditingQuizId(null);
-                  showToast(content.quizUpdated);
-                }}
-                onCancel={() => setEditingQuizId(null)}
-              />
-            ) : (
-              <CourseItemEditor
-                copy={copy}
-                content={content}
-                lesson={builder.selectedLesson}
-                quiz={builder.selectedQuiz}
-                onSave={builder.saveLesson}
-                onDirtyChange={builder.setSaveState}
-                onOpenQuizEditor={(qId) => setEditingQuizId(qId)}
-                onRemove={(id) => {
-                  builder.deleteLessonWithUndo(id);
-                  setMobileEditorOpen(false);
-                }}
-              />
-            )}
-          </div>
-        </div>
+        <CourseBuilderCurriculumLayout
+          builder={builder}
+          course={course}
+          copy={copy}
+          content={content}
+          shared={shared}
+          mobileEditorOpen={mobileEditorOpen}
+          onMobileEditorOpen={setMobileEditorOpen}
+          editingQuiz={editingQuiz}
+          onEditingQuizId={setEditingQuizId}
+          showToast={showToast}
+        />
       )}
 
       {assignOpen ? (

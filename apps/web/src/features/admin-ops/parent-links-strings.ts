@@ -15,7 +15,28 @@ export interface AdminParentLinksCopy {
   pageTitle: string;
   heading: string;
   pageSub: string;
+  backLinks: string;
   backStudents: string;
+  chooseHeading: string;
+  chooseSub: string;
+  requestsTitle: string;
+  requestsDesc: string;
+  requestsCta: string;
+  activeTitle: string;
+  activeDesc: string;
+  activeCta: string;
+  newTitle: string;
+  newDesc: string;
+  newCta: string;
+  reportsTitle: string;
+  reportsDesc: string;
+  reportsCta: string;
+  reportsEmptyTitle: string;
+  reportsEmptyDesc: string;
+  opRequestsTitle: string;
+  opActiveTitle: string;
+  opNewTitle: string;
+  opReportsTitle: string;
   statPending: string;
   statActiveLinks: string;
   statParents: string;
@@ -60,10 +81,36 @@ export interface AdminParentLinksCopy {
 
 export const ADMIN_PARENT_LINKS_COPY: AdminParentLinksCopy = {
   pageTitle: "Parent–Child Links",
-  heading: "Parent–child verification & links",
+  heading: "Parent–child links",
   pageSub:
-    "Review incoming parent link requests privately, verify details against enrolled students, and manage active guardian access.",
+    "Choose one task at a time: review requests, manage active links, create a link, or resolve safety reports.",
+  backLinks: "← Back to parent links",
   backStudents: "Back to students →",
+  chooseHeading: "Choose an operation",
+  chooseSub:
+    "Open one workflow. Finish it, then return here for the next task.",
+  requestsTitle: "Verification requests",
+  requestsDesc:
+    "Match pending parent requests to enrolled students, then approve or reject.",
+  requestsCta: "Open requests",
+  activeTitle: "Active links",
+  activeDesc:
+    "Search existing guardian links and unlink when access should end.",
+  activeCta: "Open active links",
+  newTitle: "Create a link",
+  newDesc:
+    "Register a parent if needed and link them to a student after in-person verification.",
+  newCta: "Create link",
+  reportsTitle: "Safety reports",
+  reportsDesc: "Review guardian access issues reported by parents.",
+  reportsCta: "Open reports",
+  reportsEmptyTitle: "No guardian safety reports yet.",
+  reportsEmptyDesc:
+    "When a parent reports a co-guardian or access concern, it will show up here.",
+  opRequestsTitle: "Verification requests",
+  opActiveTitle: "Active parent–child links",
+  opNewTitle: "Create parent–child link",
+  opReportsTitle: "Guardian safety reports",
   statPending: "Pending requests",
   statActiveLinks: "Active links",
   statParents: "Linked parents",

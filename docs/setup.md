@@ -71,7 +71,7 @@ Before production deployment:
 
 - Confirm the D1 database and R2 bucket are the intended production resources, the R2 bucket has no public URL, and a D1 recovery point/export exists.
 - Confirm `API_KEY` (or `API_KEYS`), `BETTER_AUTH_SECRET`, and `RESEND_API_KEY` are Cloudflare secrets, and the GitHub `production` environment has the matching `VITE_API_KEY` variable; confirm production email delivery and the exact OAuth callback origin.
-- Review pending migrations and compatibility with the currently deployed Worker. Apply migrations only when the new schema remains readable by the old Worker.
+- Review pending migrations and compatibility with the currently deployed Worker. Apply migrations only when the new schema remains readable by the old Worker. For the SipNena LMS student/parent loop (enrollments, progress, parent link-requests, student doubts/submissions), apply through **`0018_parent_link_request_own_permissions`** (includes `0017_student_learner_permissions`) before deploying Worker code that depends on those endpoints; see [API_CHANGELOG.md](../API_CHANGELOG.md) (OpenAPI 1.10.0).
 - Verify a production administrator exists, can access `/admin`, and a second administrator is available before removing the first.
 - Run `pnpm check`, `pnpm test:e2e`, and `pnpm deploy:check`, then smoke-test health, sign-in, a private file upload/download/delete, and a protected SPA URL.
 
