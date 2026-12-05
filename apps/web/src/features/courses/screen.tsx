@@ -37,12 +37,20 @@ export function SipNenaCoursesScreen() {
           <CourseFilterBar
             searchQuery={catalog.searchQuery}
             onSearchChange={catalog.setSearchQuery}
+            selectedTrack={catalog.selectedTrack}
+            onTrackChange={catalog.setSelectedTrack}
+            selectedSubject={catalog.selectedSubject}
+            onSubjectChange={catalog.setSelectedSubject}
+            availableSubjects={catalog.availableSubjects}
             selectedGrade={catalog.selectedGrade}
             onGradeChange={catalog.setSelectedGrade}
             selectedMedium={catalog.selectedMedium}
             onMediumChange={catalog.setSelectedMedium}
+            priceFilter={catalog.priceFilter}
+            onPriceFilterChange={catalog.setPriceFilter}
             accessFilter={catalog.accessFilter}
             onAccessFilterChange={catalog.setAccessFilter}
+            studentSignedIn={Boolean(catalog.studentId)}
             sortBy={catalog.sortBy}
             onSortToggle={() =>
               catalog.setSortBy((prev) =>

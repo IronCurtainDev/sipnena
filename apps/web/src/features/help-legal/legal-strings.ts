@@ -1,3 +1,4 @@
+import { brand } from "@/lib/brand";
 export type LegalDocKind = "terms" | "privacy";
 
 export const LEGAL_DOCS_TRANSLATED: Record<
@@ -14,7 +15,7 @@ export const LEGAL_DOCS_TRANSLATED: Record<
     sections: [
       {
         heading: "1. Student & Parent Accounts",
-        body: "SipNena serves Sri Lankan Grade 6–11 students and their guardians. All courses created by tuition teachers are completely free for students attending their classes.",
+        body: `${brand.name} serves Sri Lankan school students, A/L and adult learners, and guardians. All courses created by tuition teachers are completely free for students attending their classes.`,
       },
       {
         heading: "2. Academic Integrity & School Materials",
@@ -28,7 +29,7 @@ export const LEGAL_DOCS_TRANSLATED: Record<
     sections: [
       {
         heading: "1. Zero Distracting Ads & Student Safety",
-        body: "SipNena displays zero third-party ad networks or behavioral trackers to Grade 6–11 students. Progress is shared only with linked guardians and teachers.",
+        body: `${brand.name} displays zero third-party ad networks or behavioral trackers to learners. Progress is shared only with linked guardians and teachers.`,
       },
       {
         heading: "2. Minimal Data Collection",

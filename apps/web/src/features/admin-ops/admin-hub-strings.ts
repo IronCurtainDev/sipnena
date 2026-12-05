@@ -1,3 +1,4 @@
+import { brand } from "@/lib/brand";
 export const ADMIN_HUB_COPY: {
   pageTitle: string;
   heroBadge: string;
@@ -14,7 +15,7 @@ export const ADMIN_HUB_COPY: {
   noAccessDesc: string;
 } = {
   pageTitle: "Admin Home",
-  heroBadge: "SipNena Operations",
+  heroBadge: `${brand.name} Operations`,
   heroTitle: "Admin & Operations Desk",
   heroSub: "Manage teacher accounts and administer users, files, and roles.",
   teachersTitle: "Teacher registry",

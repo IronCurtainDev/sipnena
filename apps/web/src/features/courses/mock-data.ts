@@ -3,10 +3,13 @@ import type { CourseAccessRequestStatus } from "@/data/course-types";
 export type CourseMedium = "si" | "ta" | "en";
 export type PriceFilter = "all" | "free" | "paid";
 export type AccessFilter = "all" | "unlocked" | "pending" | "locked";
+export type TrackFilter = "all" | "student" | "adult";
 export type SortOption = "popular" | "lessons";
 
 export interface CourseItem {
   id: string;
+  subject: string;
+  audience: "student" | "adult";
   key:
     | "humanBody"
     | "opticsMirrors"

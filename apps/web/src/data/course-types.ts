@@ -3,6 +3,7 @@ export type Grade = 6 | 7 | 8 | 9 | 10 | 11;
 export type PublishStatus = "draft" | "scheduled" | "published";
 /** Public courses are listed for everyone; assigned courses are hidden unless the teacher adds the student. */
 export type CourseVisibility = "public" | "assigned";
+export type CourseAudience = "student" | "adult";
 
 /** @deprecated Prefer plain string fields; kept for sanitize of old localStorage. */
 export type Lang = Medium;
@@ -21,6 +22,7 @@ export interface Course {
   priceLkr: number | null;
   status: PublishStatus;
   visibility: CourseVisibility;
+  audience?: CourseAudience;
   releaseAt?: string;
   teacherId: string;
   teacherName?: string;

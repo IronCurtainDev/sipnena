@@ -8,6 +8,7 @@ import { LandingNavBar } from "./landing-nav-bar";
 import { LandingParentsSection } from "./landing-parents-section";
 import { LandingStepsSection } from "./landing-steps-section";
 import { LandingSubjectsSection } from "./landing-subjects-section";
+import { LandingTracksSection } from "./landing-tracks-section";
 import { LANDING_STRINGS } from "./strings";
 
 export function SipNenaLandingScreen() {
@@ -37,6 +38,12 @@ export function SipNenaLandingScreen() {
           onForParents={() => scrollToSection("parents")}
           onWatchSample={() => void navigate({ to: "/lesson" })}
           t={t}
+        />
+
+        <LandingTracksSection
+          onSelectTrack={(track) =>
+            void navigate({ to: "/courses", search: { track } as never })
+          }
         />
 
         <LandingGradesSection

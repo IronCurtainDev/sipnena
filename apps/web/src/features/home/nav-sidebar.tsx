@@ -1,3 +1,4 @@
+import { brand } from "@/lib/brand";
 import { Link } from "@tanstack/react-router";
 import { GraduationCap } from "lucide-react";
 import { HOME_STRINGS } from "./strings";
@@ -65,7 +66,7 @@ export function DesktopSidebar({ activeTab }: DesktopSidebarProps) {
       <div className="space-y-5">
         <div className="px-2 pt-2">
           <div className="truncate text-lg font-black leading-tight text-[var(--sn-text-main)]">
-            {"SipNena"}
+            {brand.name}
           </div>
           <div className="truncate text-xs font-medium text-[var(--sn-text-muted)]">
             {t.brandSubtitle}

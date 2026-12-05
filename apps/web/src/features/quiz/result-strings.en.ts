@@ -1,9 +1,9 @@
 import type { QuizResultStrings } from "./result-strings.types";
 
 export const EN_QUIZ_RESULT_STRINGS: QuizResultStrings = {
-  topContext: "Sri Lankan General Education • Grades 6–11",
+  topContext: "Sri Lankan General Education • Grades 6–11 & Beyond",
   breadcrumbBack: "Back to Course",
-  breadcrumbSubject: "Science (Grades 6–11)",
+  breadcrumbSubject: "Science",
   breadcrumbTopic: "Light, Reflection & Spherical Mirrors",
   breadcrumbUnit: "Unit 1: Fundamentals of Light",
   breadcrumbResult: "Quiz Result",

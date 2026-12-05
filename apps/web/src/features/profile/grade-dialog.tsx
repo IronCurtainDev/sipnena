@@ -48,7 +48,7 @@ export function GradeDialog({
               {strings.settingGradeTitle}
             </h3>
             <p className="text-xs text-[var(--sn-text-muted)]">
-              Sri Lankan National Curriculum (Grades 6–11)
+              Sri Lankan National Curriculum &amp; Beyond (All Levels)
             </p>
           </div>
         </div>

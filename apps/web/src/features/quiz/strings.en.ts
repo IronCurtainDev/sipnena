@@ -2,11 +2,11 @@ import type { QuizStrings } from "./strings.types";
 
 export const EN_QUIZ_STRINGS: QuizStrings = {
   breadcrumbBack: "Back to Course",
-  breadcrumbSubject: "Science (Grades 6–11)",
+  breadcrumbSubject: "Science",
   breadcrumbTopic: "Light, Reflection & Spherical Mirrors",
   breadcrumbUnit: "Unit 1: Fundamentals of Light",
   breadcrumbCheckpoint: "Unit 1 Checkpoint Quiz",
-  topContext: "Sri Lankan General Education • Grades 6–11",
+  topContext: "Sri Lankan General Education • Grades 6–11 & Beyond",
   badgeGrade: "Science • Grade 8",
   badgeTerm: "Term 2 Evaluation",
   quizHeaderTitle: "Quiz time: Unit 1 Checkpoint",

@@ -45,7 +45,7 @@ export interface PastPapersCopy {
 
 export const PAST_PAPERS_COPY: PastPapersCopy = {
   pageTitle: "Past papers",
-  archiveBadge: "Grades 6–11 practice papers",
+  archiveBadge: "Grades 6–11 & beyond practice papers",
   catalogTitle: "Past papers for your grade",
   termTestsLink: "Term tests →",
   gradeLabel: "Your grade",

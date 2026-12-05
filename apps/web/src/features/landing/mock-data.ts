@@ -52,6 +52,20 @@ export const LANDING_GRADES: LandingGradeItem[] = [
     labelTa: "தரம் 11 (O/L)",
     isOL: true,
   },
+  {
+    id: "al",
+    gradeNumber: 12,
+    labelEn: "A/L (12–13)",
+    labelSi: "උසස් පෙළ (12–13)",
+    labelTa: "உயர் தரம் (12–13)",
+  },
+  {
+    id: "beyond",
+    gradeNumber: 14,
+    labelEn: "Adult & Beyond",
+    labelSi: "වැඩිහිටි හා ඉන් ඔබ්බට",
+    labelTa: "வயது வந்தோர் & மேல்",
+  },
 ];
 
 export const LANDING_SUBJECTS: LandingSubjectItem[] = [

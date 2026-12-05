@@ -1,3 +1,4 @@
+import { brand } from "@/lib/brand";
 export interface LanguageOption {
   code: string;
   badge: string;
@@ -36,8 +37,8 @@ export const TOKENS = {
 } as const;
 
 export const ONBOARDING_CONFIG = {
-  brandName: "SipNena",
-  gradesRange: "Grades 6–11",
+  brandName: brand.name,
+  gradesRange: "Grades 6–11 & Beyond",
   languages: [
     {
       code: "si",

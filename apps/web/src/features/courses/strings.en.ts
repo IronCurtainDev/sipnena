@@ -2,7 +2,7 @@ import type { CourseStrings } from "./strings.types";
 
 export const COURSES_STRINGS_EN: CourseStrings = {
   brandSubtitle: "Study Platform",
-  topContextPill: "Sri Lankan School Education • Grades 6–11",
+  topContextPill: "Sri Lankan Education & Beyond • All Levels",
   mobilePageTitle: "My Courses",
   breadcrumbRoot: "My courses",
   breadcrumbCurrent: "Courses",
@@ -17,7 +17,7 @@ export const COURSES_STRINGS_EN: CourseStrings = {
     "School syllabus lessons to help you get ready for G.C.E. O/L exams.",
   nieAlignedBadge: "National school syllabus Aligned",
   verifiedTeachersBadge: "School Teachers",
-  gradesRangeTag: "Grades 6–11",
+  gradesRangeTag: "Grades 6–11 & Beyond",
   generalScienceLabs: "General Science & Labs",
   subjectHeroTitle: "Science (විද්‍යාව • அறிவியல்)",
   mobileSubjectTitle: "Science",
@@ -164,7 +164,7 @@ export const COURSES_STRINGS_EN: CourseStrings = {
   askTeacherBanner:
     "Opening Student Q&A — Verified Science teachers are online.",
   seeAllSubjectsBanner:
-    "Showing all Sri Lankan school subjects for Grades 6–11.",
+    "Showing all subjects for Grades 6–11, A/L, and general learners.",
   filtersResetBanner: "Filters cleared — showing available Science courses.",
   modalTeacherLabel: "Teacher",
   modalDurationLabel: "Duration",

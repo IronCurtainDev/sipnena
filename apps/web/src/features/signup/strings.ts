@@ -1,3 +1,4 @@
+import { brand } from "@/lib/brand";
 export interface SignupStrings {
   brandSubtitle: string;
   topBadge: string;
@@ -39,13 +40,13 @@ export interface SignupStrings {
 
 export const SIGNUP_STRINGS: SignupStrings = {
   brandSubtitle: "School Learning App",
-  topBadge: "Sri Lankan School Syllabus • Grades 6–11",
+  topBadge: "Sri Lankan Learning Space • Schools & Beyond",
   backBtn: "Back",
-  leftTitle: "Create your SipNena account",
-  leftSubline: "Join Sri Lanka's Grade 6–11 O/L learning space",
+  leftTitle: `Create your ${brand.name} account`,
+  leftSubline: "Join Sri Lanka's learning space for schools & beyond",
   ben_curriculum_title: "Full school syllabus",
   ben_curriculum_desc:
-    "Video lessons, short notes, past papers, and unit quizzes for Grades 6–11.",
+    "Video lessons, short notes, past papers, and unit quizzes for Grades 6–11, A/L, and adult learners.",
   ben_safe_title: "Safe & calm study space",
   ben_safe_desc:
     "No ads, no distractions, built for Sri Lankan students and parents.",
@@ -71,7 +72,7 @@ export const SIGNUP_STRINGS: SignupStrings = {
   alreadyAccountPrompt: "Already have an account?",
   signInLink: "Sign in",
   pageBottomFooter:
-    "Made for Sri Lankan school students (Grades 6–11) • Simple & Safe Learning",
+    "Made for school students, A/L & adult learners • Simple & Safe Learning",
   langSwitcherAria: "Change language",
   nameRequiredErr: "Please enter your name.",
   emailInvalidErr: "Please enter a valid email address.",

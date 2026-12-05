@@ -89,6 +89,8 @@ export function buildCatalogCourses(state: CourseStoreState): CourseItem[] {
             ? idx + 5
             : idx + 10,
         title: pickLocalized(course.title),
+        subject: course.subject,
+        audience: course.audience ?? "student",
         desc: pickLocalized(course.description),
         unitLabel: `${course.subject} · ${extra.termWord(course.term)}`,
         mediumLabel: extra.mediumShort[course.medium],

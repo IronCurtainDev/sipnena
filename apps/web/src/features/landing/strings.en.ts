@@ -1,9 +1,10 @@
+import { brand } from "@/lib/brand";
 import type { LandingStrings } from "./strings.types";
 
 export const LANDING_STRINGS_EN: LandingStrings = {
-  brandName: "SipNena",
-  brandTagline: "Sri Lanka National Curriculum • Grades 6–11",
-  navGrades: "Grades",
+  brandName: brand.name,
+  brandTagline: "Sri Lanka Learning Space • Schools & Beyond",
+  navGrades: "Levels",
   navSubjects: "Subjects",
   navParents: "For parents",
   navLogin: "Log in",
@@ -13,19 +14,19 @@ export const LANDING_STRINGS_EN: LandingStrings = {
   heroSubBilingual:
     "සිංහල, දෙමළ හෝ English මාධ්‍යයෙන් පහසුවෙන් ඉගෙන ගන්න. සෑම ශ්‍රේණියකම විෂය නිර්දේශයට අනුවයි.",
   heroDescription:
-    "Grade 6 to 11 video lessons, quizzes and certificates. Built for Sri Lankan students to learn quietly and pass exams with confidence.",
+    "Video lessons, quizzes and certificates for Grades 6–11, A/L, and adult learners. Learn quietly at your own pace in Sinhala, Tamil, or English.",
   forParentsBtn: "For parents • දෙමාපියන් සඳහා",
   trustNoCard: "No credit card required",
   trustFreePreviews: "Free preview lessons",
   trustChildSafe: "100% Child-Safe",
   heroImageCaption: "Learn comfortably on any mobile phone or computer",
-  chooseGradeTitle: "Choose your grade",
+  chooseGradeTitle: "Choose your level",
   chooseGradeSubtitle:
-    "Select your grade level to view syllabus lessons and past paper questions",
+    "Select your school grade, A/L stream, or adult learning track",
   chooseGradeBadge: "ශ්‍රේණිය තෝරන්න • வகுப்பைத் தேர்ந்தெடுக்கவும்",
-  schoolSubjectsTitle: "School subjects",
+  schoolSubjectsTitle: "Subjects & course topics",
   schoolSubjectsSubtitle:
-    "Each subject features its own illustrated visual notebook diagrams and local teacher summaries",
+    "Visual notebook summaries, lessons, and practice for school and adult learners",
   howItWorksTitle: "How it works",
   howItWorksSubtitle:
     "Simple, step-by-step learning routine for every student's daily routine",
@@ -41,11 +42,11 @@ export const LANDING_STRINGS_EN: LandingStrings = {
   ctaBannerDesc:
     "Start your first lesson in 30 seconds. No credit card or advance payment required.",
   footerTagline:
-    "Online learning platform for Sri Lankan school students (Grades 6–11)",
+    "Online learning platform for school students, A/L, and adult learners",
   whatsappContact: "Contact on WhatsApp: 077 123 4567 (8:00 AM – 8:00 PM)",
   privacyPolicy: "Privacy Policy",
   termsOfService: "Terms of Service",
   forTeachers: "For teachers",
   curriculumAccreditation:
-    "Sri Lanka National Curriculum Aligned (Grades 6–11)",
+    "Sri Lanka National Curriculum & General Learning (Grades 6–11 & Beyond)",
 };

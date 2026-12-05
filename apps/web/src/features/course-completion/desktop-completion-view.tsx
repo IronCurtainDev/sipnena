@@ -41,7 +41,7 @@ export function DesktopCompletionView({
         {/* Top Header */}
         <header className="flex h-16 shrink-0 items-center justify-between border-b border-slate-200 bg-white px-8">
           <div className="inline-flex items-center rounded-full bg-slate-100 px-3.5 py-1.5 text-xs font-semibold text-slate-700">
-            Sri Lankan General Education • Grades 6–11
+            Sri Lankan General Education • Grades 6–11 &amp; Beyond
           </div>
 
           <div className="flex items-center gap-3">

@@ -1,3 +1,4 @@
+import { brand } from "@/lib/brand";
 export interface CreateAccountStrings {
   brandSubtitle: string;
   topBadge: string;
@@ -56,7 +57,7 @@ export interface CreateAccountStrings {
 }
 
 export const CREATE_ACCOUNT_CONFIG = {
-  brandName: "SipNena",
+  brandName: brand.name,
   grades: [6, 7, 8, 9, 10, 11] as const,
   defaultGrade: 9,
   features: [
@@ -73,11 +74,11 @@ export const CREATE_ACCOUNT_CONFIG = {
 
 export const CREATE_ACCOUNT_STRINGS: CreateAccountStrings = {
   brandSubtitle: "School Learning App",
-  topBadge: "Sri Lankan School Syllabus • Grades 6–11",
+  topBadge: "Sri Lankan Learning Space • Schools & Beyond",
   backBtn: "Back",
   stepLabel: "Step 2 of 2",
-  gradePill: "Grades 6 – 11 • ශ්‍රේණි 6-11",
-  leftTitle: "Join SipNena",
+  gradePill: "Grades 6–11 & Beyond • ශ්‍රේණි 6-11 හා ඉන් ඔබ්බට",
+  leftTitle: `Join ${brand.name}`,
   leftDesc: "Easy short notes, past papers, and lessons for Grades 6 to 11.",
   leftDescSinhala: "",
   feat_safe_title: "Safe for children",
@@ -114,7 +115,7 @@ export const CREATE_ACCOUNT_STRINGS: CreateAccountStrings = {
   logInLink: "Log in here",
   alreadyHaveMobile: "I already have an account",
   pageBottomFooter:
-    "Made for Sri Lankan school students (Grades 6–11) • Simple & Safe Learning",
+    "Made for school students, A/L & adult learners • Simple & Safe Learning",
   langSwitcherAria: "Change language",
   gradeGroupAria: "Select your school grade",
   firstNameRequiredErr: "Please type your first name to continue.",

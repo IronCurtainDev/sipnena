@@ -1,3 +1,4 @@
+import { brand } from "@/lib/brand";
 export type AiyoCopy = {
   title: string;
   subtitle: string;
@@ -103,7 +104,7 @@ export const AIYO_COPY: { en: AiyoCopy } = {
     correct: "Correct answer",
     explanation: "Explanation (optional)",
     empty: "No quizzes yet. Create one for your class.",
-    needAuth: "Sign in with your SipNena account to use AiyoQuiz.",
+    needAuth: `Sign in with your ${brand.name} account to use AiyoQuiz.`,
     signIn: "Sign in",
     joinTitle: "Join AiyoQuiz",
     joinCode: "Join code",

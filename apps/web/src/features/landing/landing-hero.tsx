@@ -23,7 +23,7 @@ export function LandingHero({
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="space-y-6 lg:col-span-7">
             <p className="text-sm font-semibold text-[var(--sn-text-secondary)]">
-              {t.heroBadge} · Grades 6–11
+              {t.heroBadge} · Grades 6–11 &amp; Beyond
             </p>
 
             <h1 className="text-3xl font-black tracking-tight text-[var(--sn-text-main)] sm:text-4xl lg:text-5xl lg:leading-[1.1]">

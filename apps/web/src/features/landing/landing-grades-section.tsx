@@ -27,7 +27,7 @@ export function LandingGradesSection({
             <div>
               <div className="flex items-center gap-2 text-xs font-bold text-[var(--sn-primary)] uppercase tracking-wider">
                 <GraduationCap className="h-4 w-4" />
-                <span>Sri Lanka National Curriculum</span>
+                <span>Schools, A/L &amp; Adult Learning</span>
               </div>
               <h2 className="mt-1 text-xl font-extrabold text-[var(--sn-text-main)] sm:text-2xl">
                 {t.chooseGradeTitle}
@@ -41,7 +41,7 @@ export function LandingGradesSection({
             </span>
           </div>
 
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {LANDING_GRADES.map((g) => {
               const isSelected = selectedGrade === g.gradeNumber;
               return (

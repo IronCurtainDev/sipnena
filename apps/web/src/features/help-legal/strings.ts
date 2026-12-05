@@ -1,3 +1,4 @@
+import { brand } from "@/lib/brand";
 export const HELP_COPY: {
   pageTitle: string;
   deskBadge: string;
@@ -17,7 +18,7 @@ export const HELP_COPY: {
   faqs: Array<{ q: string; a: string }>;
 } = {
   pageTitle: "Help, Support & FAQ",
-  deskBadge: "SipNena Student & Parent Desk (8 AM – 9 PM)",
+  deskBadge: `${brand.name} Student & Parent Desk (8 AM – 9 PM)`,
   heroHeading: "Need quick help with Courses, Mediums, or Tuition Classes?",
   heroSub: "Message our Sri Lankan support desk on WhatsApp anytime.",
   whatsappToast: "Opening WhatsApp Support (+94 77 123 4567)...",

@@ -9,7 +9,13 @@ import {
 import { CATALOG_EXTRA_COPY } from "./catalog-copy";
 import { filterAndSortCatalogCourses } from "./catalog-filtering";
 import { buildCatalogCourses } from "./courses-adapter";
-import type { AccessFilter, CourseItem, SortOption } from "./mock-data";
+import type {
+  AccessFilter,
+  CourseItem,
+  PriceFilter,
+  SortOption,
+  TrackFilter,
+} from "./mock-data";
 import { COURSES_STRINGS } from "./strings";
 
 function getInitialGradeFilter(): string {
@@ -24,11 +30,23 @@ function getInitialGradeFilter(): string {
   }
 }
 
+function getInitialTrackFilter(): TrackFilter {
+  if (typeof window === "undefined") return "all";
+  const track = new URLSearchParams(window.location.search).get("track");
+  if (track === "student" || track === "adult") return track;
+  return "all";
+}
+
 export function useCoursesCatalog(showToast: (msg: string) => void) {
   const navigate = useNavigate();
   const { store } = useCoursesStore();
+  const [selectedTrack, setSelectedTrack] = useState<TrackFilter>(
+    getInitialTrackFilter,
+  );
+  const [selectedSubject, setSelectedSubject] = useState("all");
   const [selectedGrade, setSelectedGrade] = useState(getInitialGradeFilter);
   const [selectedMedium, setSelectedMedium] = useState("all");
+  const [priceFilter, setPriceFilter] = useState<PriceFilter>("all");
   const [accessFilter, setAccessFilter] = useState<AccessFilter>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState<SortOption>("popular");
@@ -42,6 +60,13 @@ export function useCoursesCatalog(showToast: (msg: string) => void) {
   const studentId = resolveActiveStudentId(store.activeStudentId);
 
   const catalogCourses = useMemo(() => buildCatalogCourses(store), [store]);
+  const availableSubjects = useMemo(
+    () =>
+      Array.from(
+        new Set(catalogCourses.map((c) => c.subject).filter(Boolean)),
+      ).sort(),
+    [catalogCourses],
+  );
   const unlockedCount = useMemo(
     () => catalogCourses.filter((c) => c.hasAccess).length,
     [catalogCourses],
@@ -57,16 +82,22 @@ export function useCoursesCatalog(showToast: (msg: string) => void) {
     () =>
       filterAndSortCatalogCourses(catalogCourses, {
         searchQuery,
+        selectedTrack,
+        selectedSubject,
         selectedGrade,
         selectedMedium,
+        priceFilter,
         accessFilter,
         sortBy,
       }),
     [
       catalogCourses,
       searchQuery,
+      selectedTrack,
+      selectedSubject,
       selectedGrade,
       selectedMedium,
+      priceFilter,
       accessFilter,
       sortBy,
     ],
@@ -127,8 +158,11 @@ export function useCoursesCatalog(showToast: (msg: string) => void) {
   };
 
   const resetAllFilters = () => {
+    setSelectedTrack("all");
+    setSelectedSubject("all");
     setSelectedGrade("all");
     setSelectedMedium("all");
+    setPriceFilter("all");
     setAccessFilter("all");
     setSearchQuery("");
     showToast(t.filtersResetBanner);
@@ -137,10 +171,17 @@ export function useCoursesCatalog(showToast: (msg: string) => void) {
   return {
     t,
     studentId,
+    selectedTrack,
+    setSelectedTrack,
+    selectedSubject,
+    setSelectedSubject,
+    availableSubjects,
     selectedGrade,
     setSelectedGrade,
     selectedMedium,
     setSelectedMedium,
+    priceFilter,
+    setPriceFilter,
     accessFilter,
     setAccessFilter,
     searchQuery,

@@ -62,10 +62,10 @@ export interface VideoLessonStrings {
 }
 
 export const VIDEO_LESSON_STRINGS: VideoLessonStrings = {
-  topContext: "Sri Lankan General Education • Grades 6-11",
+  topContext: "Sri Lankan General Education • Grades 6-11 & Beyond",
   termBadge: "Grade 8 Science • Term 2",
   breadcrumbBack: "Back to Course",
-  breadcrumbSubject: "Science (Grades 6-11)",
+  breadcrumbSubject: "Science",
   breadcrumbTopic: "Light, Reflection & Spherical Mirrors",
   breadcrumbUnit: "Unit 1: Fundamentals",
   unitSubtitle: "Unit 1: Fundamentals of Light & Reflection",

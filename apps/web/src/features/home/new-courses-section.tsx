@@ -1,3 +1,4 @@
+import { brand } from "@/lib/brand";
 import { BookOpen, Clock, Play } from "lucide-react";
 import {
   getLessonsForCourse,
@@ -82,7 +83,7 @@ export function NewCoursesSection({ onCourseClick }: NewCoursesSectionProps) {
         coverImageUrl: c.coverImageUrl,
         title: pickLocalized(c.title),
         subject: c.subject,
-        teacher: c.teacherName ?? "SipNena Mentor",
+        teacher: c.teacherName ?? `${brand.name} Mentor`,
         lessonsCount: lessons.length || 1,
         hours,
         isFree: true,

@@ -1,3 +1,4 @@
+import { brand } from "@/lib/brand";
 import { useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Check, GraduationCap, ShieldCheck } from "lucide-react";
 import { SipNenaOnboardingShell } from "@/components/layout/sipnena-auth-shell";
@@ -45,10 +46,10 @@ const GRADES: GradeCardInfo[] = [
 
 const GRADE_COPY = {
   brandSubtitle: "School Learning App",
-  topBadge: "School Curriculum • Grades 6–11",
-  footer: "Made for Sri Lankan School Students (Grades 6–11)",
+  topBadge: "School & General Learning • Grades 6–11 & Beyond",
+  footer: "Made for School Students, A/L & Adult Learners",
   stepPill: "Step 2 of 4 • School Grade",
-  nieAligned: "SipNena 2026 Aligned",
+  nieAligned: `${brand.name} 2026 Aligned`,
   olBadge: "G.C.E. O/L",
   title: "Select your school grade",
   subtitle:

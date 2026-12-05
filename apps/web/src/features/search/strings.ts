@@ -1,3 +1,4 @@
+import { brand } from "@/lib/brand";
 export type SearchCategory =
   "All" | "Lessons" | "Past Papers" | "Tutes" | "Teachers";
 
@@ -30,12 +31,12 @@ export interface SearchCopy {
 }
 
 export const SEARCH_COPY: SearchCopy = {
-  pageTitle: "Search SipNena",
+  pageTitle: `Search ${brand.name}`,
   placeholder:
     "Search in English, සිංහල, தமிழ், or Singlish (e.g. alokaya, ganithaya, newton)...",
   recentSearches: "Recent Searches",
   clearBtn: "Clear",
-  popularTopics: "Popular Grade 6–11 Topics",
+  popularTopics: "Popular Topics",
   showingPrefix: "Showing",
   resultsSuffix: "results",
   forQueryPrefix: "for",

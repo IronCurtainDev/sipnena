@@ -1,3 +1,4 @@
+import { brand } from "@/lib/brand";
 export interface ParentLoginStrings {
   langSwitcherAria: string;
   brandSubtitle: string;
@@ -18,7 +19,7 @@ export interface ParentLoginStrings {
 
 export const PARENT_LOGIN_STRINGS: ParentLoginStrings = {
   langSwitcherAria: "Language",
-  brandSubtitle: "SipNena",
+  brandSubtitle: brand.name,
   topBadge: "Parent sign in",
   footer: "School links your children",
   backBtn: "Back",

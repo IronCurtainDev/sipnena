@@ -56,7 +56,7 @@ export interface TeacherCourseCopy {
 
 export const TEACHER_COURSE_COPY: TeacherCourseCopy = {
   libraryTitle: "My Courses",
-  librarySubtitle: "Build and publish your Grade 6–11 courses.",
+  librarySubtitle: "Build and publish your courses for school students and adult learners.",
   newCourseBtn: "New course",
   searchPlaceholder: "Search courses…",
   filterAll: "All",

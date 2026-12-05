@@ -1,3 +1,4 @@
+import { brand } from "@/lib/brand";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -62,7 +63,7 @@ export function CoursePurchaseSidebar({
               className="flex aspect-[16/9] w-full items-center justify-center bg-[var(--sn-surface-muted)] text-sm font-semibold text-[var(--sn-text-muted)]"
               aria-hidden="true"
             >
-              {course.title ?? "SipNena"}
+              {course.title ?? brand.name}
             </div>
           )}
         </div>

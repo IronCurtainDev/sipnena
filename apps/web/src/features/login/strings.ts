@@ -1,3 +1,4 @@
+import { brand } from "@/lib/brand";
 export interface LoginStrings {
   brandSubtitle: string;
   topBadge: string;
@@ -36,9 +37,9 @@ export interface LoginStrings {
 
 export const LOGIN_STRINGS: LoginStrings = {
   brandSubtitle: "School Learning App",
-  topBadge: "Sri Lankan School Syllabus • Grades 6–11",
+  topBadge: "Sri Lankan Learning Space • Schools & Beyond",
   backBtn: "Back",
-  leftTitle: "Welcome back to SipNena",
+  leftTitle: `Welcome back to ${brand.name}`,
   leftSubline: "Let's continue your studies right where you paused",
   ben_resume_title: "Pick up where you left off",
   ben_resume_desc:
@@ -64,7 +65,7 @@ export const LOGIN_STRINGS: LoginStrings = {
   noAccountPrompt: "Don't have an account?",
   createAccountLink: "Create an account",
   pageBottomFooter:
-    "Made for Sri Lankan school students (Grades 6–11) • Simple & Safe Learning",
+    "Made for school students, A/L & adult learners • Simple & Safe Learning",
   langSwitcherAria: "Change language",
   emailInvalidErr: "Please enter a valid email address.",
   passwordEmptyErr: "Please enter your password.",

@@ -2,7 +2,7 @@ import type { PickSubjectsStrings } from "./strings.types";
 
 export const EN_STRINGS: PickSubjectsStrings = {
   brandSubtitle: "School Learning App",
-  topBadge: "Sri Lanka School Syllabus • Grades 6–11",
+  topBadge: "Sri Lanka Learning Space • Schools & Beyond",
   backBtn: "Back",
   backSubHint: "(Previous step)",
   stepPillMobile: "Step 2 of 2",
@@ -11,7 +11,7 @@ export const EN_STRINGS: PickSubjectsStrings = {
   helpBtnAria: "How picking subjects works",
   helpCalloutText:
     "Tip for students & parents: Pick the subjects you learn in school right now. You can add or change other school subjects anytime in Settings.",
-  curriculumEyebrow: "SCHOOL SYLLABUS • GRADES 6–11",
+  curriculumEyebrow: "SCHOOLS & BEYOND • GRADES 6–11+",
   heading: "What do you want to learn?",
   nativeSubheading:
     "ඔබට ඉගෙන ගැනීමට අවශ්‍ය කුමක්ද? • நீங்கள் என்ன கற்க விரும்புகிறீர்கள்?",
@@ -20,7 +20,7 @@ export const EN_STRINGS: PickSubjectsStrings = {
   desktopDescription:
     "Pick the subjects you learn in school. We will set up your study plan, short notes, and practice tests. You can change these anytime.",
   hl_syllabus_title: "Follows Sri Lanka School Syllabus",
-  hl_syllabus_desc: "Lessons match what is taught in Grade 6 to 11 classrooms",
+  hl_syllabus_desc: "Lessons for school classrooms, A/L, and adult self-study",
   hl_materials_title: "Short notes, past papers & easy videos",
   hl_materials_desc: "Simple study help for every subject you pick",
   hl_free_title: "100% Free for Students",
@@ -70,7 +70,7 @@ export const EN_STRINGS: PickSubjectsStrings = {
   successBannerMany:
     "Your study plan is ready with {count} picked subjects! Opening your lessons...",
   footerText:
-    "Made for Sri Lankan School Students (Grades 6–11) • Easy & Focused Learning",
+    "Made for School Students, A/L & Adult Learners • Easy & Focused Learning",
   langSwitcherAria: "Choose app language",
   subjectsGridAria: "Your school subjects",
 };

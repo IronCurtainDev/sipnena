@@ -1,16 +1,35 @@
 import { useMemo, useState } from "react";
-import { Search, SearchX, Users } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { BookOpen, SearchX, Users } from "lucide-react";
 import { useCoursesStore } from "@/data/courses";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
 import { usePrototypeState } from "@/lib/prototype-state";
 import { STUDENT_TEACHERS_COPY } from "./strings";
 import { TeacherCard } from "./teacher-card";
+import {
+  TeacherFilterBar,
+  type TeacherSortOption,
+  type TeacherTrackFilter,
+} from "./teacher-filter-bar";
+
+function getInitialTeacherTrack(): TeacherTrackFilter {
+  if (typeof window === "undefined") return "all";
+  const track = new URLSearchParams(window.location.search).get("track");
+  if (track === "student" || track === "adult") return track;
+  return "all";
+}
 
 export function StudentTeachersScreen() {
   const { store } = useCoursesStore();
   const { state } = usePrototypeState();
   const copy = STUDENT_TEACHERS_COPY;
   const [search, setSearch] = useState("");
+  const [selectedTrack, setSelectedTrack] = useState<TeacherTrackFilter>(
+    getInitialTeacherTrack,
+  );
+  const [selectedSubject, setSelectedSubject] = useState("all");
+  const [selectedMedium, setSelectedMedium] = useState("all");
+  const [sortBy, setSortBy] = useState<TeacherSortOption>("courses");
 
   const teachers = useMemo(
     () => store.teachers.filter((teacher) => teacher.status === "active"),
@@ -33,20 +52,87 @@ export function StudentTeachersScreen() {
     return map;
   }, [state.teacherLiveSessions]);
 
-  const query = search.trim().toLowerCase();
-  const visible = teachers.filter((teacher) => {
-    if (!query) return true;
-    if (teacher.name.toLowerCase().includes(query)) return true;
-    return teacher.subjects.some((subject) =>
-      subject.toLowerCase().includes(query),
-    );
-  });
+  const availableSubjects = useMemo(() => {
+    const set = new Set<string>();
+    for (const teacher of teachers) {
+      for (const s of teacher.subjects) {
+        if (s) set.add(s);
+      }
+    }
+    return Array.from(set).sort();
+  }, [teachers]);
 
-  const filtering = query.length > 0;
+  const teacherMeta = useMemo(() => {
+    const mediums = new Map<string, Set<string>>();
+    const audiences = new Map<string, Set<"student" | "adult">>();
+    for (const course of store.courses) {
+      if (course.status !== "published" || course.visibility === "assigned") {
+        continue;
+      }
+      if (!mediums.has(course.teacherId)) mediums.set(course.teacherId, new Set());
+      mediums.get(course.teacherId)!.add(course.medium);
+      if (!audiences.has(course.teacherId)) {
+        audiences.set(course.teacherId, new Set());
+      }
+      audiences.get(course.teacherId)!.add(course.audience ?? "student");
+    }
+    return { mediums, audiences };
+  }, [store.courses]);
+
+  const query = search.trim().toLowerCase();
+  const visible = useMemo(() => {
+    const list = teachers.filter((teacher) => {
+      if (selectedTrack !== "all") {
+        const tracks = teacherMeta.audiences.get(teacher.id);
+        if (!tracks || !tracks.has(selectedTrack)) return false;
+      }
+      if (
+        selectedSubject !== "all" &&
+        !teacher.subjects.includes(selectedSubject)
+      ) {
+        return false;
+      }
+      if (selectedMedium !== "all") {
+        const meds = teacherMeta.mediums.get(teacher.id);
+        if (!meds || !meds.has(selectedMedium)) return false;
+      }
+      if (!query) return true;
+      if (teacher.name.toLowerCase().includes(query)) return true;
+      return teacher.subjects.some((subject) =>
+        subject.toLowerCase().includes(query),
+      );
+    });
+    return [...list].sort((a, b) => {
+      if (sortBy === "name") return a.name.localeCompare(b.name);
+      return (courseCounts.get(b.id) ?? 0) - (courseCounts.get(a.id) ?? 0);
+    });
+  }, [
+    teachers,
+    selectedTrack,
+    selectedSubject,
+    selectedMedium,
+    query,
+    sortBy,
+    teacherMeta,
+    courseCounts,
+  ]);
+
+  const filtering =
+    query.length > 0 ||
+    selectedTrack !== "all" ||
+    selectedSubject !== "all" ||
+    selectedMedium !== "all";
+
+  const resetFilters = () => {
+    setSearch("");
+    setSelectedTrack("all");
+    setSelectedSubject("all");
+    setSelectedMedium("all");
+  };
 
   return (
     <SipNenaPortalShell title={copy.pageTitle}>
-      <section className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+      <section className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="text-2xl font-extrabold tracking-tight text-[var(--sn-primary)] sm:text-3xl">
             {copy.heading}
@@ -55,25 +141,34 @@ export function StudentTeachersScreen() {
             {copy.sub}
           </p>
         </div>
+        <Link
+          to="/courses"
+          className="inline-flex min-h-11 items-center gap-2 self-start rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-4 text-sm font-bold text-[var(--sn-text-main)] transition hover:bg-[var(--sn-olive)]"
+        >
+          <BookOpen className="h-4 w-4 text-[var(--sn-primary)]" />
+          <span>Browse Courses</span>
+        </Link>
       </section>
 
-      <section className="mt-5">
-        <label
-          className="relative block max-w-2xl"
-          htmlFor="student-teacher-search"
-        >
-          <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[var(--sn-text-muted)]" />
-          <input
-            id="student-teacher-search"
-            type="search"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder={copy.searchPlaceholder}
-            data-testid="student-teacher-search"
-            className="h-14 w-full rounded-2xl border border-[var(--sn-border)] bg-white pl-12 pr-4 text-base shadow-xs outline-none focus:ring-2 focus:ring-[var(--sn-primary)]"
-          />
-        </label>
-      </section>
+      <TeacherFilterBar
+        search={search}
+        onSearchChange={setSearch}
+        selectedTrack={selectedTrack}
+        onTrackChange={setSelectedTrack}
+        selectedSubject={selectedSubject}
+        onSubjectChange={setSelectedSubject}
+        availableSubjects={availableSubjects}
+        selectedMedium={selectedMedium}
+        onMediumChange={setSelectedMedium}
+        sortBy={sortBy}
+        onSortToggle={() =>
+          setSortBy((prev) => (prev === "courses" ? "name" : "courses"))
+        }
+        resultCount={visible.length}
+        hasActiveFilters={filtering}
+        onResetFilters={resetFilters}
+        searchPlaceholder={copy.searchPlaceholder}
+      />
 
       <section className="mt-6 rounded-t-[1.5rem] bg-[var(--sn-olive)]/40 px-0 py-6 sm:py-8">
         {teachers.length === 0 ? (

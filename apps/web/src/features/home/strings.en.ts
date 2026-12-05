@@ -2,7 +2,7 @@ import type { HomeStrings } from "./strings.types";
 
 export const EN_HOME_STRINGS: HomeStrings = {
   brandSubtitle: "Study Platform",
-  topContextPill: "Sri Lankan General Education • Grades 6–11",
+  topContextPill: "Sri Lankan General Education • Grades 6–11 & Beyond",
   mobileHeaderTitle: "Home",
   nav_home: "Home",
   nav_courses: "My courses",

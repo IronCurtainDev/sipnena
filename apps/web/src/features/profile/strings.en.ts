@@ -1,3 +1,4 @@
+import { brand } from "@/lib/brand";
 import type { ProfileStrings } from "./strings.types";
 
 export const EN_PROFILE_STRINGS: ProfileStrings = {
@@ -10,7 +11,7 @@ export const EN_PROFILE_STRINGS: ProfileStrings = {
   studentName: "Student",
   activeStatus: "Active",
   studentSubtitleMobile: "Student\nNational Curriculum",
-  studentSubtitleDesktop: "Student account • SipNena",
+  studentSubtitleDesktop: `Student account • ${brand.name}`,
   enrolledSubjectsMobile: "Subjects",
   childSafeVerified: "Verified ID",
   educationalZone: "Sri Lanka",

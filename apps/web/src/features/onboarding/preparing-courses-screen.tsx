@@ -1,3 +1,4 @@
+import { brand } from "@/lib/brand";
 import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Check, CheckCircle2, Loader2 } from "lucide-react";
@@ -77,7 +78,7 @@ export function PreparingCoursesLoadingScreen({
       <header className="w-full bg-white/95 backdrop-blur border-b border-[var(--sn-border)] px-4 sm:px-8 h-14 sm:h-16 flex items-center justify-between">
         <div>
           <span className="text-sm sm:text-base font-black text-[var(--sn-text-main)] tracking-tight block">
-            SipNena
+            {brand.name}
           </span>
           <span className="text-xs text-[var(--sn-text-muted)] font-medium hidden min-[480px]:block">
             School Learning App
@@ -128,7 +129,7 @@ export function PreparingCoursesLoadingScreen({
                   />
                 </div>
                 <div className="flex justify-between items-center text-xs text-slate-500 font-semibold">
-                  <span>SipNena Learning Engine</span>
+                  <span>{brand.name} Learning Engine</span>
                   <span className="text-[var(--sn-primary)]">{progress}%</span>
                 </div>
               </div>
@@ -209,7 +210,7 @@ export function PreparingCoursesLoadingScreen({
 
       {/* Footer */}
       <footer className="py-4 text-center text-xs text-slate-500">
-        Made for Sri Lankan School Students (Grades 6–11) • Easy & Focused
+        Made for School Students, A/L & Adult Learners • Easy & Focused
         Learning
       </footer>
     </div>

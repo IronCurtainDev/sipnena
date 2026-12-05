@@ -1,3 +1,4 @@
+import { brand } from "@/lib/brand";
 import React, { useState } from "react";
 import { KeyRound, Check, X } from "lucide-react";
 import type { ProfileStrings } from "./strings.types";
@@ -56,7 +57,7 @@ export function PasswordDialog({
               Password Changed!
             </h4>
             <p className="mt-1 text-xs text-[var(--sn-text-muted)]">
-              Your SipNena account is secure.
+              Your {brand.name} account is secure.
             </p>
           </div>
         ) : (

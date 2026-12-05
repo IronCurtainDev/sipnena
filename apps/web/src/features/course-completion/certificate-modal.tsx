@@ -1,3 +1,4 @@
+import { brand } from "@/lib/brand";
 import React from "react";
 import { Award, Download, Printer, X, CheckCircle2 } from "lucide-react";
 import type { CompletionStrings } from "./strings.types";
@@ -42,7 +43,7 @@ export function CertificateModal({
           </div>
 
           <p className="text-xs font-bold uppercase tracking-widest text-amber-800">
-            SipNena • Sri Lanka School Curriculum
+            {brand.name} • Sri Lanka School Curriculum
           </p>
           <h2 className="mt-1 font-serif text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
             {strings.certificateModalTitle}
@@ -73,7 +74,7 @@ export function CertificateModal({
           <div className="mt-8 flex items-end justify-between border-t border-amber-200/80 pt-4 text-left">
             <div>
               <p className="font-serif text-sm font-bold text-slate-800">
-                SipNena Class Mentor
+                {brand.name} Class Mentor
               </p>
               <p className="text-xs text-slate-500">
                 {strings.pillSubjectGrade}

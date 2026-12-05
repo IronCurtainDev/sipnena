@@ -1,3 +1,4 @@
+import { brand } from "@/lib/brand";
 export type RoleChooseMode = "register" | "login";
 
 export interface RoleChooseStrings {
@@ -21,12 +22,12 @@ export interface RoleChooseStrings {
 
 export const ROLE_CHOOSE_STRINGS: RoleChooseStrings = {
   langSwitcherAria: "Language",
-  brandSubtitle: "SipNena",
+  brandSubtitle: brand.name,
   topBadge: "Create account",
   loginTopBadge: "Sign in",
-  footer: "Grades 6–11 · Sri Lanka",
+  footer: "Grades 6–11 & Beyond · Sri Lanka",
   backBtn: "Back",
-  title: "Who is joining SipNena?",
+  title: `Who is joining ${brand.name}?`,
   loginTitle: "Who is signing in?",
   subtitle: "Choose student or parent. You can create an account or sign in.",
   loginSubtitle: "Choose student or parent to continue.",

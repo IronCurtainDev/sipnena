@@ -40,7 +40,7 @@ export interface OnboardingStrings {
 export const ONBOARDING_STRINGS: OnboardingStrings = {
   brandSubtitle: "School Learning App",
   topContext: "Sri Lankan School Education",
-  curriculumBadge: "Government School Syllabus • Grades 6–11",
+  curriculumBadge: "School & General Learning • Grades 6–11 & Beyond",
   stepBadge: "STEP 1 OF 2 • CHOOSE LANGUAGE",
   heading: "Study easily at your own pace.",
   subheading: "Pick any language you prefer — all are equal",
@@ -60,7 +60,7 @@ export const ONBOARDING_STRINGS: OnboardingStrings = {
   supportedBanner: "Learn in Sinhala, Tamil, or English",
   freeBadge: "Free lessons to try",
   sidebarFooterTitle: "School Syllabus",
-  sidebarFooterSub: "Grades 6–11",
+  sidebarFooterSub: "Grades 6–11 & Beyond",
   nav_home: "Home",
   nav_courses: "My Lessons",
   nav_saved: "Saved",

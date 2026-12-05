@@ -1,3 +1,4 @@
+import { brand } from "@/lib/brand";
 import type { DemoRole } from "@/lib/prototype-state";
 
 export interface RoleVisualConfig {
@@ -33,7 +34,7 @@ export const ROLE_VISUAL_CONFIG: Record<DemoRole, RoleVisualConfig> = {
     personaName: "Student",
     personaShort: "Student",
     personaRoleLine: "Student Account",
-    footerTitle: "SipNena 2026",
+    footerTitle: `${brand.name} 2026`,
     footerBadge: "Term 2",
     pageBgCls: "bg-[var(--sn-page-bg)]",
     sidebarBgCls: "bg-[var(--sn-surface)]",
@@ -141,5 +142,5 @@ export const ROLE_VISUAL_CONFIG: Record<DemoRole, RoleVisualConfig> = {
 };
 
 export function getBrandTitle(): string {
-  return "SipNena";
+  return brand.name;
 }

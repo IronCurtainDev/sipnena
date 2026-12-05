@@ -1,8 +1,9 @@
+import { brand } from "@/lib/brand";
 import type { CourseDetailStrings } from "./strings.types";
 
 export const STRINGS_EN: CourseDetailStrings = {
   brandSubtitle: "Study Platform",
-  topContextPill: "SipNena courses",
+  topContextPill: `${brand.name} courses`,
   mobilePageTitle: "My Courses",
   breadcrumbCourses: "My courses",
   breadcrumbSubject: "Courses",
@@ -95,7 +96,7 @@ export const STRINGS_EN: CourseDetailStrings = {
   inc5: "Ask your teacher when you need help",
   helpTitle: "Have questions about this course?",
   helpDesc:
-    "Ask your teacher or contact SipNena student support if you need help.",
+    `Ask your teacher or contact ${brand.name} student support if you need help.`,
   contactDeskBtn: "Contact Student Desk",
   previewModalEyebrow: "FREE PREVIEW LESSON",
   previewModalNote:
@@ -109,7 +110,7 @@ export const STRINGS_EN: CourseDetailStrings = {
   removedCourseMsg: "Removed from your Saved courses:",
   lockedLessonMsg: "This lesson unlocks after enrollment.",
   contactDeskMsg:
-    "Connecting you to the SipNena Student & Parent Support Desk...",
+    `Connecting you to the ${brand.name} Student & Parent Support Desk...`,
   emptyTitle: "Course details are not available right now",
   emptyDesc: "This course may have been removed or is not published yet.",
   errorTitle: "Could not load this course",

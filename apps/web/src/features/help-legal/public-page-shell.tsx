@@ -1,10 +1,11 @@
+import { brand } from "@/lib/brand";
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { GraduationCap } from "lucide-react";
 import { HELP_COPY } from "./strings";
 
 const PUBLIC_COPY = {
-  brand: "SipNena",
+  brand: brand.name,
   home: "Home",
   help: "Help & FAQ",
   skip: "Skip to content",

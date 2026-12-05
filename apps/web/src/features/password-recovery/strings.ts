@@ -1,3 +1,4 @@
+import { brand } from "@/lib/brand";
 export interface PasswordStrings {
   brandSubtitle: string;
   topBadge: string;
@@ -51,7 +52,7 @@ export interface PasswordStrings {
 export const PASSWORD_STRINGS: Record<"en" | "si" | "ta", PasswordStrings> = {
   en: {
     brandSubtitle: "School Learning App",
-    topBadge: "Sri Lankan School Syllabus • Grades 6–11",
+    topBadge: "Sri Lankan Learning Space • Schools & Beyond",
     backBtn: "Back",
     leftTitleForgot: "Can't remember your password?",
     leftSublineForgot:
@@ -68,7 +69,7 @@ export const PASSWORD_STRINGS: Record<"en" | "si" | "ta", PasswordStrings> = {
 
     forgotTitle: "Forgot password?",
     forgotSubtitle:
-      "Enter the email you use for SipNena. We'll send you an easy link to set a new password.",
+      `Enter the email you use for ${brand.name}. We'll send you an easy link to set a new password.`,
     emailLabel: "Email address",
     emailPlaceholder: "e.g. your or your parent's email",
     emailInvalidErr: "Please check your email address and try again.",
@@ -100,12 +101,12 @@ export const PASSWORD_STRINGS: Record<"en" | "si" | "ta", PasswordStrings> = {
     requestNewLinkBtn: "Get a new link",
 
     pageBottomFooter:
-      "Made for Sri Lankan school students (Grades 6–11) • Simple & Safe Learning",
+      "Made for school students, A/L & adult learners • Simple & Safe Learning",
     langSwitcherAria: "Change language",
   },
   si: {
     brandSubtitle: "පාසල් ඉගෙනුම් ඇප් එක",
-    topBadge: "රජයේ පාසල් විෂය නිර්දේශය • 6–11 ශ්‍රේණි",
+    topBadge: "ශ්‍රී ලාංකික ඉගෙනුම් අවකාශය • පාසල් හා ඉන් ඔබ්බට",
     backBtn: "ආපසු",
     leftTitleForgot: "මුරපදය අමතක වුණාද?",
     leftSublineForgot:
@@ -154,12 +155,12 @@ export const PASSWORD_STRINGS: Record<"en" | "si" | "ta", PasswordStrings> = {
     requestNewLinkBtn: "අලුත් ලින්ක් එකක් ගන්න",
 
     pageBottomFooter:
-      "ශ්‍රී ලාංකික පාසල් දරුවන් (6–11 ශ්‍රේණි) වෙනුවෙන්ම සැකසූ සරල ඉගෙනුම",
+      "පාසල් දරුවන් සහ වැඩිහිටි ඉගෙනුම්කරුවන් සඳහාම සැකසූ සරල ඉගෙනුම",
     langSwitcherAria: "භාෂාව මාරු කරන්න",
   },
   ta: {
     brandSubtitle: "பள்ளி கல்விச் செயலி",
-    topBadge: "இலங்கை பாடத்திட்டம் • தரங்கள் 6–11",
+    topBadge: "இலங்கை கற்றல் தளம் • பாடசாலைகள் & அதற்கு மேல்",
     backBtn: "பின்செல்க",
     leftTitleForgot: "கடவுச்சொல் மறந்துவிட்டதா?",
     leftSublineForgot:
@@ -213,7 +214,7 @@ export const PASSWORD_STRINGS: Record<"en" | "si" | "ta", PasswordStrings> = {
     requestNewLinkBtn: "புதிய இணைப்பைப் பெறுக",
 
     pageBottomFooter:
-      "இலங்கை மாணவர்களுக்காக உருவாக்கப்பட்டது (தரங்கள் 6–11) • எளிய மற்றும் பாதுகாப்பானது",
+      "மாணவர்கள் மற்றும் வயது வந்த கற்போருக்காக உருவாக்கப்பட்டது • எளிய மற்றும் பாதுகாப்பானது",
     langSwitcherAria: "மொழியை மாற்றவும்",
   },
 };
