@@ -1,5 +1,9 @@
 import { expect, it, vi } from "vitest";
 import { permissionsForRoleNames } from "../src/modules/access/access.queries";
+import { listAdminParentLinkRequests } from "../src/modules/admin/admin.link-requests.queries";
+import { listAdminGuardianReports } from "../src/modules/admin/admin.reports.queries";
+import { listAdminStudents } from "../src/modules/admin/admin.students.queries";
+import { listAdminTeachers } from "../src/modules/admin/admin.teachers.queries";
 import { listFiles } from "../src/modules/files/files.queries";
 import { bindings } from "./helpers";
 
@@ -44,4 +48,70 @@ it("seeks directly to the file cursor instead of scanning earlier pages", async 
   const details = plan.results.map((row) => row.detail).join(" ");
   expect(details).toContain("USING INDEX files_user_created_id_idx");
   expect(details).toContain("(created_at,id)<(?,?)");
+});
+
+it("uses indexes for admin teachers, students, link requests, and guardian reports", async () => {
+  const createdAt = "2026-12-05T00:00:00.000Z";
+  const id = "00000000-0000-4000-8000-000000000001";
+  const cursor = btoa(JSON.stringify([createdAt, id]));
+
+  const checks: Array<{
+    run: () => Promise<unknown>;
+    args: unknown[];
+    expectedIndex: string;
+  }> = [
+    {
+      run: () =>
+        listAdminTeachers(bindings.DB, { status: "all", limit: 20, cursor }),
+      args: [createdAt, id, 21],
+      expectedIndex: "teacher_profile_created_id_idx",
+    },
+    {
+      run: () =>
+        listAdminStudents(bindings.DB, {
+          grade: "all",
+          medium: "all",
+          status: "all",
+          limit: 20,
+          cursor,
+        }),
+      args: [createdAt, id, 21],
+      expectedIndex: "student_profile_created_id_idx",
+    },
+    {
+      run: () =>
+        listAdminParentLinkRequests(bindings.DB, {
+          status: "pending",
+          limit: 20,
+          cursor,
+        }),
+      args: ["pending", createdAt, id, 21],
+      expectedIndex: "parent_link_request_status_created_idx",
+    },
+    {
+      run: () =>
+        listAdminGuardianReports(bindings.DB, {
+          status: "open",
+          limit: 20,
+          cursor,
+        }),
+      args: ["open", createdAt, id, 21],
+      expectedIndex: "parent_guardian_report_status_created_idx",
+    },
+  ];
+
+  for (const check of checks) {
+    const prepare = vi.spyOn(bindings.DB, "prepare");
+    await check.run();
+    const query = prepare.mock.calls.find(([sqlText]) =>
+      sqlText.includes("limit ?"),
+    )?.[0];
+    expect(query).toBeTruthy();
+    prepare.mockRestore();
+    const plan = await bindings.DB.prepare(`EXPLAIN QUERY PLAN ${query}`)
+      .bind(...check.args)
+      .all<{ detail: string }>();
+    const details = plan.results.map((row) => row.detail).join(" ");
+    expect(details).toContain(check.expectedIndex);
+  }
 });

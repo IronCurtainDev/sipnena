@@ -1,9 +1,9 @@
-import { adminRejectLinkRequest } from "@/data/parent-guardian-mutations";
 import type { AdminParentLinksCopy } from "./parent-links-strings";
 
 interface Props {
   requestId: string;
   reason: string;
+  pending: boolean;
   copy: AdminParentLinksCopy;
   onReasonChange: (reason: string) => void;
   onConfirm: () => void;
@@ -13,6 +13,7 @@ interface Props {
 export function AdminParentLinkRejectBox({
   requestId,
   reason,
+  pending,
   copy,
   onReasonChange,
   onConfirm,
@@ -43,17 +44,16 @@ export function AdminParentLinkRejectBox({
         />
         <button
           type="button"
+          disabled={pending}
           data-testid={`admin-confirm-reject-${requestId}`}
-          onClick={() => {
-            adminRejectLinkRequest(requestId, reason);
-            onConfirm();
-          }}
-          className="inline-flex min-h-11 items-center rounded-xl bg-rose-700 px-4 text-xs font-bold text-white hover:bg-rose-800"
+          onClick={onConfirm}
+          className="inline-flex min-h-11 items-center rounded-xl bg-rose-700 px-4 text-xs font-bold text-white hover:bg-rose-800 disabled:opacity-50"
         >
-          {copy.confirmRejectBtn}
+          {pending ? "Rejecting…" : copy.confirmRejectBtn}
         </button>
         <button
           type="button"
+          disabled={pending}
           onClick={onCancel}
           className="inline-flex min-h-11 items-center rounded-xl border border-[var(--sn-border)] bg-white px-3.5 text-xs font-bold text-[var(--sn-text-main)]"
         >

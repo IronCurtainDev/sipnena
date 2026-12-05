@@ -1,4 +1,3 @@
-import { AdminParentLinksScreen } from "@/features/admin-ops/parent-links-screen";
 import { ParentIssuesScreen } from "@/features/parent/issues-screen";
 import { ParentLinkRequestScreen } from "@/features/parent/link-request-screen";
 import { ParentProgressScreen } from "@/features/parent/progress-screen";
@@ -14,12 +13,6 @@ import { TeacherAssignmentsScreen } from "@/features/teacher/assignments-screen"
 import { TeacherDoubtsScreen } from "@/features/teacher/doubts-screen";
 import { TeacherQuizzesScreen } from "@/features/teacher/quizzes-screen";
 import { TeacherScheduleScreen } from "@/features/teacher/schedule-screen";
-import { AdminTeachersScreen } from "@/features/admin-ops/teachers-screen";
-import {
-  AdminTeacherEditScreen,
-  AdminTeacherNewScreen,
-} from "@/features/admin-ops/teacher-form-screen";
-import { AdminStudentsScreen } from "@/features/admin-ops/students-screen";
 import { TeacherProfileScreen } from "@/features/teacher/profile-screen";
 import { StudentTeacherDetailScreen } from "@/features/student-teachers/detail-screen";
 import { StudentTeachersScreen } from "@/features/student-teachers/screen";
@@ -46,10 +39,6 @@ export function ParentIssuesPage() {
 
 export function ParentSchedulePage() {
   return <ParentScheduleScreen />;
-}
-
-export function AdminParentLinksPage() {
-  return <AdminParentLinksScreen />;
 }
 
 export function TeacherHomePage() {
@@ -90,22 +79,6 @@ export function TeacherDoubtsPage() {
 
 export function TeacherSchedulePage() {
   return <TeacherScheduleScreen />;
-}
-
-export function AdminTeachersPage() {
-  return <AdminTeachersScreen />;
-}
-
-export function AdminTeacherNewPage() {
-  return <AdminTeacherNewScreen />;
-}
-
-export function AdminTeacherEditPage() {
-  return <AdminTeacherEditScreen />;
-}
-
-export function AdminStudentsPage() {
-  return <AdminStudentsScreen />;
 }
 
 export function TeacherProfilePage() {

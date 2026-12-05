@@ -173,6 +173,8 @@ describe("roles and permissions", () => {
     };
     expect(roles.data.map((role) => role.name)).toEqual([
       "admin",
+      "parent",
+      "student",
       "support",
       "teacher",
       "user",

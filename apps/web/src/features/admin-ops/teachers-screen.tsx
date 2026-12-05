@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import type { AdminTeacher } from "@repo/contracts";
+import { useInfiniteQuery, useMutation } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import {
   Ban,
@@ -9,25 +10,33 @@ import {
   SearchX,
   UserPlus,
 } from "lucide-react";
-import {
-  setTeacherStatus,
-  useCoursesStore,
-  type TeacherAccount,
-} from "@/data/courses";
+import { useDeferredValue, useEffect, useState } from "react";
+import { Feedback } from "@/components/app/feedback";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import type { Access } from "@/features/access/use-access";
 import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
+import { AdminAccessGuard } from "./admin-access-guard";
+import { AdminStatCard } from "./admin-stat-card";
+import { listAdminTeachers, setAdminTeacherStatus } from "./api-ops";
 import { TEACHER_SAVED_TOAST_KEY } from "./teacher-form-screen";
+import { ADMIN_TEACHERS_COPY } from "./teachers-strings";
 import { TeachersTable } from "./teachers-table";
 import { TeachersToolbar, type TeacherFilter } from "./teachers-toolbar";
-import { ADMIN_TEACHERS_COPY } from "./teachers-strings";
-import { AdminStatCard } from "./admin-stat-card";
 
-export function AdminTeachersScreen() {
-  const { store } = useCoursesStore();
-  const { toast, showToast } = useToastMessage();
+function AdminTeachersContent({
+  access,
+  showToast,
+}: {
+  access: Access;
+  showToast: (message: string) => void;
+}) {
   const copy = ADMIN_TEACHERS_COPY;
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<TeacherFilter>("all");
+  const [actionError, setActionError] = useState<unknown>(null);
+  const deferredSearch = useDeferredValue(search);
 
   useEffect(() => {
     const savedToast = sessionStorage.getItem(TEACHER_SAVED_TOAST_KEY);
@@ -37,41 +46,49 @@ export function AdminTeachersScreen() {
     }
   }, [showToast]);
 
-  const query = search.trim().toLowerCase();
-  const visible = store.teachers.filter((teacher) => {
-    if (filter !== "all" && teacher.status !== filter) return false;
-    if (!query) return true;
-    return (
-      teacher.name.toLowerCase().includes(query) ||
-      teacher.email.toLowerCase().includes(query) ||
-      teacher.subjects.some((subject) => subject.toLowerCase().includes(query))
-    );
+  const query = useInfiniteQuery({
+    queryKey: ["admin", "teachers", { search: deferredSearch, status: filter }],
+    queryFn: ({ pageParam }) =>
+      listAdminTeachers({
+        search: deferredSearch,
+        status: filter,
+        cursor: pageParam,
+      }),
+    initialPageParam: null as string | null,
+    getNextPageParam: (page) => page.meta.nextCursor,
   });
-  const activeCount = store.teachers.filter(
-    (t) => t.status === "active",
-  ).length;
-  const subjectCount = new Set(store.teachers.flatMap((t) => t.subjects)).size;
-  const courseCounts = new Map<string, number>();
-  for (const course of store.courses) {
-    courseCounts.set(
-      course.teacherId,
-      (courseCounts.get(course.teacherId) ?? 0) + 1,
-    );
-  }
-  const filtering = query.length > 0 || filter !== "all";
 
-  const toggleStatus = (teacher: TeacherAccount) => {
-    const next = teacher.status === "active" ? "disabled" : "active";
-    setTeacherStatus(teacher.id, next);
-    showToast(next === "disabled" ? copy.disabledToast : copy.enabledToast);
+  const statusMutation = useMutation({
+    mutationFn: ({
+      id,
+      status,
+    }: {
+      id: string;
+      status: AdminTeacher["status"];
+    }) => setAdminTeacherStatus(id, status),
+    onSuccess: (updated) => {
+      setActionError(null);
+      showToast(
+        updated.status === "disabled" ? copy.disabledToast : copy.enabledToast,
+      );
+    },
+    onError: (err) => setActionError(err),
+  });
+
+  const rows = query.data?.pages.flatMap((page) => page.data) ?? [];
+  const summary = query.data?.pages[0]?.summary ?? {
+    total: 0,
+    active: 0,
+    disabled: 0,
+    subjectsCount: 0,
   };
+  const filtering = search.trim().length > 0 || filter !== "all";
+  const busyId = statusMutation.isPending
+    ? (statusMutation.variables?.id ?? null)
+    : null;
 
   return (
-    <SipNenaPortalShell
-      title={copy.pageTitle}
-      roleOverride="admin"
-      toastMessage={toast}
-    >
+    <>
       <section className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="text-xl font-extrabold text-[var(--sn-text-main)]">
@@ -81,39 +98,41 @@ export function AdminTeachersScreen() {
             {copy.sub}
           </p>
         </div>
-        <Link
-          to="/admin/teachers/new"
-          data-testid="admin-add-teacher"
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-[var(--sn-primary)] px-5 text-base font-extrabold text-white"
-        >
-          <Plus className="h-4 w-4" />
-          {copy.createBtn}
-        </Link>
+        {access.can("teacher:create") ? (
+          <Link
+            to="/admin/teachers/new"
+            data-testid="admin-add-teacher"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-[var(--sn-primary)] px-5 text-base font-extrabold text-white"
+          >
+            <Plus className="h-4 w-4" />
+            {copy.createBtn}
+          </Link>
+        ) : null}
       </section>
 
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <AdminStatCard
           icon={GraduationCap}
           label={copy.statTotal}
-          value={store.teachers.length}
+          value={summary.total}
           tone="bg-[#0B3B3C] text-amber-300"
         />
         <AdminStatCard
           icon={CheckCircle2}
           label={copy.statActive}
-          value={activeCount}
+          value={summary.active}
           tone="bg-emerald-100 text-emerald-800"
         />
         <AdminStatCard
           icon={Ban}
           label={copy.statDisabled}
-          value={store.teachers.length - activeCount}
+          value={summary.disabled}
           tone="bg-slate-200 text-slate-700"
         />
         <AdminStatCard
           icon={BookOpen}
           label={copy.statSubjects}
-          value={subjectCount}
+          value={summary.subjectsCount}
           tone="bg-sky-100 text-sky-800"
         />
       </section>
@@ -130,7 +149,13 @@ export function AdminTeachersScreen() {
         }}
       />
 
-      {store.teachers.length === 0 ? (
+      <Feedback error={actionError} />
+
+      {query.isPending ? (
+        <Skeleton className="h-56 w-full rounded-2xl" />
+      ) : query.isError ? (
+        <Feedback error={query.error} />
+      ) : summary.total === 0 ? (
         <section className="rounded-3xl border border-dashed border-[var(--sn-border)] bg-[var(--sn-surface)] p-8 text-center">
           <UserPlus className="mx-auto h-10 w-10 text-[var(--sn-text-muted)]" />
           <h3 className="mt-3 text-lg font-extrabold text-[var(--sn-text-main)]">
@@ -140,7 +165,7 @@ export function AdminTeachersScreen() {
             {copy.emptyDesc}
           </p>
         </section>
-      ) : visible.length === 0 ? (
+      ) : rows.length === 0 ? (
         <section className="rounded-3xl border border-dashed border-[var(--sn-border)] bg-[var(--sn-surface)] p-8 text-center">
           <SearchX className="mx-auto h-10 w-10 text-[var(--sn-text-muted)]" />
           <h3 className="mt-3 text-lg font-extrabold text-[var(--sn-text-main)]">
@@ -163,13 +188,51 @@ export function AdminTeachersScreen() {
           ) : null}
         </section>
       ) : (
-        <TeachersTable
-          copy={copy}
-          teachers={visible}
-          courseCounts={courseCounts}
-          onToggleStatus={toggleStatus}
-        />
+        <>
+          <TeachersTable
+            copy={copy}
+            teachers={rows}
+            canUpdate={access.can("teacher:update")}
+            canDisable={access.can("teacher:disable")}
+            canEnable={access.can("teacher:enable")}
+            busyId={busyId}
+            onToggleStatus={(teacher) =>
+              statusMutation.mutate({
+                id: teacher.id,
+                status: teacher.status === "active" ? "disabled" : "active",
+              })
+            }
+          />
+          {query.hasNextPage ? (
+            <div className="flex justify-center">
+              <Button
+                variant="outline"
+                disabled={query.isFetchingNextPage}
+                onClick={() => void query.fetchNextPage()}
+              >
+                {query.isFetchingNextPage ? "Loading…" : "Load more"}
+              </Button>
+            </div>
+          ) : null}
+        </>
       )}
+    </>
+  );
+}
+
+export function AdminTeachersScreen() {
+  const { toast, showToast } = useToastMessage();
+  return (
+    <SipNenaPortalShell
+      title={ADMIN_TEACHERS_COPY.pageTitle}
+      roleOverride="admin"
+      toastMessage={toast}
+    >
+      <AdminAccessGuard anyOf={["teacher:list"]}>
+        {(access) => (
+          <AdminTeachersContent access={access} showToast={showToast} />
+        )}
+      </AdminAccessGuard>
     </SipNenaPortalShell>
   );
 }

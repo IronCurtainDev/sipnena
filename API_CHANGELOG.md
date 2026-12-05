@@ -12,7 +12,14 @@ Each entry should include:
 
 Application API changes remain additive. Removed fields, tightened validation, changed error meanings, and authentication changes require an explicit compatibility decision and a new API version when they cannot remain backward compatible.
 
-## Unreleased (OpenAPI 1.5.0)
+## Unreleased (OpenAPI 1.6.0)
+
+- Added additive `/api/v1/admin/*` endpoints: `GET /overview`, `GET /audit`, teacher registry (`GET`/`POST /teachers`, `GET`/`PATCH /teachers/{id}`, `POST /teachers/{id}/disable|enable`), student roster (`GET`/`POST /students`, `GET`/`PATCH /students/{id}`, `POST /students/{id}/disable|enable`), parent accounts and links (`GET`/`POST /parents`, `GET`/`POST /parent-links`, `DELETE /parent-links/{id}`), parent link verification requests (`GET /parent-link-requests`, `POST /parent-link-requests/{id}/approve|reject`), and guardian safety reports (`GET /guardian-reports`, `POST /guardian-reports/{id}/resolve|dismiss`).
+- Added atomic permissions (`teacher:*`, `student:*`, `parent-link:*`, `guardian-report:*`, `audit:list`), additive error codes (`TEACHER_*`, `STUDENT_*`, `EMAIL_ALREADY_IN_USE`, `PARENT_*`, `GUARDIAN_REPORT_*`), and migration `0014_admin_operations` (creates `teacher_profile`, `student_profile`, `parent_student_link`, `parent_link_request`, `parent_guardian_report`, and system roles `student` and `parent`).
+- Mobile impact: none required for existing clients; all `/api/v1` endpoints, permissions, and error codes are strictly additive. Reviewers: Hono/React and Flutter developers.
+- Rollout: apply migration `0014_admin_operations` before deploying the Worker; it is additive and compatible with the previous Worker.
+
+## Previously unreleased (OpenAPI 1.5.0)
 
 - Added `/api/v1/aiyoquiz`: quiz CRUD, live session start, join-code lookup, session results, and WebSocket upgrade at `/live/{joinCode}`. New schemas under `Aiyo*`. New permissions: `aiyoquiz:create`, `aiyoquiz:update-own`, `aiyoquiz:list-own`, `aiyoquiz:delete-own`, `aiyoquiz:host`, `aiyoquiz:join`, `aiyoquiz:view-results-own`. Migration `0008_thin_starfox` adds `aiyo_*` tables, a `teacher` role, and default-user AiyoQuiz permissions for MVP testing. New Durable Object `AiyoQuizRoom` (wrangler tag `v1-aiyoquiz-room`). New error codes: `AIYO_QUIZ_NOT_FOUND`, `AIYO_QUIZ_NOT_READY`, `AIYO_SESSION_NOT_FOUND`, `AIYO_SESSION_ENDED`, `AIYO_JOIN_CODE_TAKEN`.
 - Mobile impact: none required for existing clients; new endpoints are additive. Reviewers: Hono/React and Flutter developers before mobile join UI.

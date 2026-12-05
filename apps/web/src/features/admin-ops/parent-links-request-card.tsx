@@ -1,3 +1,8 @@
+import type {
+  AdminParentLink,
+  AdminParentLinkRequest,
+  AdminStudent,
+} from "@repo/contracts";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -6,69 +11,61 @@ import {
   Sparkles,
   XCircle,
 } from "lucide-react";
-import type { StudentAccount } from "@/data/courses";
-import { adminLinkParentToChild } from "@/data/parent-guardian-mutations";
-import {
-  getLinkForGuardianChild,
-  type ParentGuardianAccount,
-  type ParentGuardianLink,
-  type ParentLinkRequest,
-} from "@/data/parent-guardian-links";
 import { formatDate } from "@/lib/format";
 import { formatMedium } from "@/lib/i18n-common";
 import { matchStudentForRequest } from "./parent-links-match";
 import { AdminParentLinkRejectBox } from "./parent-links-reject-box";
 import type { AdminParentLinksCopy } from "./parent-links-strings";
 
-export {
-  matchStudentForRequest,
-  type StudentMatchKind,
-} from "./parent-links-match";
-
 interface CardProps {
-  request: ParentLinkRequest;
+  request: AdminParentLinkRequest;
   tab: "pending" | "linked" | "rejected";
-  guardian: ParentGuardianAccount | undefined;
-  students: StudentAccount[];
-  links: ParentGuardianLink[];
+  students: AdminStudent[];
+  links: AdminParentLink[];
   copy: AdminParentLinksCopy;
   selectedStudentId: string | undefined;
   isRejecting: boolean;
   rejectReason: string;
+  canApprove: boolean;
+  canReject: boolean;
+  busy: boolean;
   onSelectStudent: (studentId: string) => void;
   onToggleReject: () => void;
   onRejectReasonChange: (reason: string) => void;
-  onLinked: () => void;
-  onRejected: () => void;
+  onApprove: (studentUserId: string) => void;
+  onConfirmReject: () => void;
   onNeedStudent: () => void;
 }
 
 export function AdminParentLinkRequestCard({
   request: r,
   tab,
-  guardian,
   students,
   links,
   copy,
   selectedStudentId,
   isRejecting,
   rejectReason,
+  canApprove,
+  canReject,
+  busy,
   onSelectStudent,
   onToggleReject,
   onRejectReasonChange,
-  onLinked,
-  onRejected,
+  onApprove,
+  onConfirmReject,
   onNeedStudent,
 }: CardProps) {
   const match = matchStudentForRequest(r, students);
   const chosenStudentId = selectedStudentId ?? match.studentId;
   const alreadyLinked = Boolean(
     chosenStudentId &&
-    getLinkForGuardianChild(links, r.guardianId, chosenStudentId),
+    links.some(
+      (l) =>
+        l.guardianUserId === r.guardianUserId &&
+        l.studentUserId === chosenStudentId,
+    ),
   );
-  const matchedStudent = r.studentId
-    ? students.find((s) => s.id === r.studentId)
-    : undefined;
 
   return (
     <li
@@ -79,13 +76,13 @@ export function AdminParentLinkRequestCard({
         <div className="space-y-2.5">
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#111827] text-xs font-extrabold text-amber-300">
-              {guardian?.initials ?? "P"}
+              {r.guardianInitials}
             </span>
             <div>
               <p className="text-sm font-extrabold text-[var(--sn-text-main)]">
-                {guardian?.name ?? r.guardianId}
+                {r.guardianName}
                 <span className="ml-2 font-medium text-[var(--sn-text-secondary)]">
-                  ({guardian?.email ?? "No email"})
+                  ({r.guardianEmail})
                 </span>
               </p>
               <p className="flex flex-wrap items-center gap-2 text-xs text-[var(--sn-text-secondary)]">
@@ -159,63 +156,67 @@ export function AdminParentLinkRequestCard({
         </div>
 
         {tab === "pending" ? (
-          <div className="flex flex-col gap-2 xl:min-w-[340px]">
-            <select
-              aria-label={`Match student for ${r.childName}`}
-              data-testid={`admin-pending-select-${r.id}`}
-              value={chosenStudentId}
-              onChange={(e) => onSelectStudent(e.target.value)}
-              className="h-11 w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 text-xs font-semibold text-[var(--sn-text-main)]"
-            >
-              <option value="">{copy.matchStudentPlaceholder}</option>
-              {students.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.name} · G{s.grade} · {formatMedium("en", s.medium)} (
-                  {s.email})
-                </option>
-              ))}
-            </select>
+          canApprove || canReject ? (
+            <div className="flex flex-col gap-2 xl:min-w-[340px]">
+              {canApprove ? (
+                <select
+                  aria-label={`Match student for ${r.childName}`}
+                  data-testid={`admin-pending-select-${r.id}`}
+                  value={chosenStudentId}
+                  onChange={(e) => onSelectStudent(e.target.value)}
+                  className="h-11 w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 text-xs font-semibold text-[var(--sn-text-main)]"
+                >
+                  <option value="">{copy.matchStudentPlaceholder}</option>
+                  {students.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.name} · G{s.grade} · {formatMedium("en", s.medium)} (
+                      {s.email})
+                    </option>
+                  ))}
+                </select>
+              ) : null}
 
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                data-testid={`admin-pending-approve-${r.id}`}
-                className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--sn-primary)] px-4 text-xs font-bold text-white hover:bg-[var(--sn-primary-hover)]"
-                onClick={() => {
-                  if (!chosenStudentId) {
-                    onNeedStudent();
-                    return;
-                  }
-                  adminLinkParentToChild({
-                    guardianId: r.guardianId,
-                    studentId: chosenStudentId,
-                    relationship: r.relationship,
-                    requestId: r.id,
-                  });
-                  onLinked();
-                }}
-              >
-                <CheckCircle2 className="h-4 w-4" aria-hidden />
-                <span>{copy.approveBtn}</span>
-              </button>
-              <button
-                type="button"
-                data-testid={`admin-pending-reject-${r.id}`}
-                className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-4 text-xs font-bold text-[var(--sn-text-main)] hover:border-rose-300 hover:text-rose-800"
-                onClick={onToggleReject}
-              >
-                <XCircle className="h-4 w-4" aria-hidden />
-                <span>{copy.rejectBtn}</span>
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                {canApprove ? (
+                  <button
+                    type="button"
+                    disabled={busy}
+                    data-testid={`admin-pending-approve-${r.id}`}
+                    className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--sn-primary)] px-4 text-xs font-bold text-white hover:bg-[var(--sn-primary-hover)] disabled:opacity-50"
+                    onClick={() => {
+                      if (!chosenStudentId) {
+                        onNeedStudent();
+                        return;
+                      }
+                      onApprove(chosenStudentId);
+                    }}
+                  >
+                    <CheckCircle2 className="h-4 w-4" aria-hidden />
+                    <span>{busy ? "Saving…" : copy.approveBtn}</span>
+                  </button>
+                ) : null}
+                {canReject ? (
+                  <button
+                    type="button"
+                    disabled={busy}
+                    data-testid={`admin-pending-reject-${r.id}`}
+                    className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-4 text-xs font-bold text-[var(--sn-text-main)] hover:border-rose-300 hover:text-rose-800 disabled:opacity-50"
+                    onClick={onToggleReject}
+                  >
+                    <XCircle className="h-4 w-4" aria-hidden />
+                    <span>{copy.rejectBtn}</span>
+                  </button>
+                ) : null}
+              </div>
+
+              {alreadyLinked ? (
+                <p className="text-xs font-bold text-emerald-800">
+                  {copy.alreadyLinkedBadge} — approving will mark this request
+                  as linked.
+                </p>
+              ) : null}
             </div>
-
-            {alreadyLinked ? (
-              <p className="text-xs font-bold text-emerald-800">
-                {copy.alreadyLinkedBadge} — approving will mark this request as
-                linked.
-              </p>
-            ) : null}
-          </div>
+          ) : null
         ) : (
           <div className="shrink-0 text-right text-xs">
             <span
@@ -232,8 +233,8 @@ export function AdminParentLinkRequestCard({
               )}
               <span>
                 {tab === "linked"
-                  ? matchedStudent
-                    ? `Linked to ${matchedStudent.name}`
+                  ? r.matchedStudentName
+                    ? `Linked to ${r.matchedStudentName}`
                     : "Linked"
                   : "Rejected"}
               </span>
@@ -254,13 +255,14 @@ export function AdminParentLinkRequestCard({
         </p>
       ) : null}
 
-      {tab === "pending" && isRejecting ? (
+      {tab === "pending" && isRejecting && canReject ? (
         <AdminParentLinkRejectBox
           requestId={r.id}
           reason={rejectReason}
+          pending={busy}
           copy={copy}
           onReasonChange={onRejectReasonChange}
-          onConfirm={onRejected}
+          onConfirm={onConfirmReject}
           onCancel={onToggleReject}
         />
       ) : null}

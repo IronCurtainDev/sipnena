@@ -1,43 +1,46 @@
+import {
+  ADMIN_STUDENT_GRADES,
+  ADMIN_STUDENT_MEDIUMS,
+  type AdminStudentMedium,
+  type AdminStudentStatus,
+} from "@repo/contracts";
 import { RotateCcw, Search, X } from "lucide-react";
-import type { Grade, Medium } from "@/data/courses";
 import { formatGrade, formatMedium } from "@/lib/i18n-common";
 import type { AdminStudentsCopy } from "./students-strings";
 
-export type StudentRiskFilter = "all" | "on-track" | "at-risk";
-
-const GRADES: Grade[] = [6, 7, 8, 9, 10, 11];
-const MEDIUMS: Medium[] = ["si", "ta", "en"];
+export type StudentStatusFilter = "all" | AdminStudentStatus;
 
 export function StudentsToolbar({
   copy,
   search,
   grade,
   medium,
-  risk,
+  status,
   onSearch,
   onGrade,
   onMedium,
-  onRisk,
+  onStatus,
   onReset,
 }: {
   copy: AdminStudentsCopy;
   search: string;
   grade: string;
-  medium: string;
-  risk: StudentRiskFilter;
+  medium: "all" | AdminStudentMedium;
+  status: StudentStatusFilter;
   onSearch: (value: string) => void;
   onGrade: (value: string) => void;
-  onMedium: (value: string) => void;
-  onRisk: (value: StudentRiskFilter) => void;
+  onMedium: (value: "all" | AdminStudentMedium) => void;
+  onStatus: (value: StudentStatusFilter) => void;
   onReset: () => void;
 }) {
   const changed =
     search.trim().length > 0 ||
     grade !== "all" ||
     medium !== "all" ||
-    risk !== "all";
+    status !== "all";
   const selectClass =
     "min-h-11 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-2.5 text-sm font-semibold text-[var(--sn-text-secondary)] outline-none focus-visible:border-[var(--sn-primary)]";
+
   return (
     <div className="grid gap-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-3">
       <label className="relative flex items-center">
@@ -48,6 +51,7 @@ export function StudentsToolbar({
           onChange={(event) => onSearch(event.target.value)}
           placeholder={copy.searchPlaceholder}
           aria-label={copy.searchPlaceholder}
+          data-testid="admin-students-search"
           className="min-h-11 w-full rounded-xl border border-[var(--sn-border)] bg-transparent pl-9 pr-9 text-sm outline-none focus-visible:border-[var(--sn-primary)]"
         />
         {search ? (
@@ -69,20 +73,22 @@ export function StudentsToolbar({
           className={selectClass}
         >
           <option value="all">{copy.allGrades}</option>
-          {GRADES.map((item) => (
-            <option key={item} value={item}>
+          {ADMIN_STUDENT_GRADES.map((item) => (
+            <option key={item} value={String(item)}>
               {formatGrade("en", item)}
             </option>
           ))}
         </select>
         <select
           value={medium}
-          onChange={(event) => onMedium(event.target.value)}
+          onChange={(event) =>
+            onMedium(event.target.value as "all" | AdminStudentMedium)
+          }
           aria-label={copy.allMediums}
           className={selectClass}
         >
           <option value="all">{copy.allMediums}</option>
-          {MEDIUMS.map((item) => (
+          {ADMIN_STUDENT_MEDIUMS.map((item) => (
             <option key={item} value={item}>
               {formatMedium("en", item)}
             </option>
@@ -96,17 +102,17 @@ export function StudentsToolbar({
           {(
             [
               ["all", copy.allBtn],
-              ["on-track", copy.onTrackBtn],
-              ["at-risk", copy.atRiskBtn],
+              ["active", copy.activeBtn],
+              ["disabled", copy.disabledBtn],
             ] as const
           ).map(([value, label]) => (
             <button
               key={value}
               type="button"
-              onClick={() => onRisk(value)}
-              aria-pressed={risk === value}
+              onClick={() => onStatus(value)}
+              aria-pressed={status === value}
               className={`min-h-10 rounded-xl px-3 text-sm font-bold transition ${
-                risk === value
+                status === value
                   ? "bg-[var(--sn-primary)] text-white"
                   : "border border-[var(--sn-border)] text-[var(--sn-text-secondary)] hover:bg-[var(--sn-cream)]"
               }`}

@@ -12,9 +12,15 @@ import {
   DEFAULT_ACTIVE_GUARDIAN_ID,
   getLinksForGuardian,
 } from "@/data/parent-guardian-links";
+import { useAccess } from "@/features/access/use-access";
 import { usePrototypeState, type DemoRole } from "@/lib/prototype-state";
 import { ActiveTeacherChip } from "./active-teacher-chip";
-import { MOBILE_TABS_BY_ROLE, PORTAL_NAV_GROUPS } from "./nav-config";
+import { AdminHeaderControls } from "./admin-header-controls";
+import {
+  MOBILE_TABS_BY_ROLE,
+  PORTAL_NAV_GROUPS,
+  type PortalNavLink,
+} from "./nav-config";
 import { PortalMobileBottomBar } from "./portal-bottom-nav";
 import { PortalDesktopNav, PortalMobileDrawer } from "./portal-nav";
 import { ROLE_VISUAL_CONFIG } from "./role-themes";
@@ -39,8 +45,23 @@ export function SipNenaPortalShell({
 
   const activeRole = roleOverride;
   const theme = ROLE_VISUAL_CONFIG[activeRole];
-  const navGroups = PORTAL_NAV_GROUPS[activeRole];
-  const mobileTabs = MOBILE_TABS_BY_ROLE[activeRole].slice(0, 4);
+  const access = useAccess(activeRole === "admin");
+  const canViewAdminNav = (item: PortalNavLink) => {
+    if (activeRole !== "admin" || access.pending || access.error) return true;
+    if (item.to === "/admin/teachers") return access.can("teacher:list");
+    if (item.to === "/admin/students") return access.can("student:list");
+    if (item.to === "/admin/links") {
+      return access.canAny("parent-link:list", "guardian-report:list");
+    }
+    return true;
+  };
+  const navGroups = PORTAL_NAV_GROUPS[activeRole].map((group) => ({
+    ...group,
+    items: group.items.filter(canViewAdminNav),
+  }));
+  const mobileTabs = MOBILE_TABS_BY_ROLE[activeRole]
+    .filter(canViewAdminNav)
+    .slice(0, 4);
   const studentId = resolveActiveStudentId(store.activeStudentId);
   const liveNotificationIds =
     activeRole === "student" && studentId
@@ -181,6 +202,8 @@ export function SipNenaPortalShell({
                 >
                   <User className="h-4 w-4" />
                 </Link>
+              ) : activeRole === "admin" ? (
+                <AdminHeaderControls />
               ) : (
                 <span
                   className={`hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold sm:inline-flex ${theme.avatarBtnCls}`}

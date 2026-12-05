@@ -1,8 +1,8 @@
+import type { AdminTeacherStatus } from "@repo/contracts";
 import { RotateCcw, Search, X } from "lucide-react";
-import type { TeacherStatus } from "@/data/courses";
 import type { AdminTeachersCopy } from "./teachers-strings";
 
-export type TeacherFilter = "all" | TeacherStatus;
+export type TeacherFilter = "all" | AdminTeacherStatus;
 
 const FILTERS: TeacherFilter[] = ["all", "active", "disabled"];
 

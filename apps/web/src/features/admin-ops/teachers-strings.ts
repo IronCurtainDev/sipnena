@@ -19,7 +19,7 @@ export interface AdminTeachersCopy {
   colEmail: string;
   colSubjects: string;
   colStatus: string;
-  colCourses: string;
+  colJoined: string;
   colActions: string;
   statusActive: string;
   statusDisabled: string;
@@ -80,7 +80,7 @@ export const ADMIN_TEACHERS_COPY: AdminTeachersCopy = {
   colEmail: "Email",
   colSubjects: "Subjects",
   colStatus: "Status",
-  colCourses: "Courses",
+  colJoined: "Joined",
   colActions: "Actions",
   statusActive: "Active",
   statusDisabled: "Disabled",

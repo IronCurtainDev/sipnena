@@ -1,53 +1,97 @@
-import { useState } from "react";
-import type { StudentAccount } from "@/data/courses";
 import type {
-  ParentGuardianAccount,
-  ParentGuardianLink,
-  ParentLinkRequest,
-} from "@/data/parent-guardian-links";
+  AdminParentLink,
+  AdminParentLinkRequestStatus,
+  AdminStudent,
+} from "@repo/contracts";
+import { useInfiniteQuery, useMutation } from "@tanstack/react-query";
+import { useState } from "react";
+import { Feedback } from "@/components/app/feedback";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import {
+  approveAdminParentLinkRequest,
+  listAdminParentLinkRequests,
+  rejectAdminParentLinkRequest,
+} from "./api-links";
 import { AdminParentLinkRequestCard } from "./parent-links-request-card";
 import type { AdminParentLinksCopy } from "./parent-links-strings";
 
-export {
-  matchStudentForRequest,
-  type StudentMatchKind,
-} from "./parent-links-match";
-
 interface Props {
-  requests: ParentLinkRequest[];
-  links: ParentGuardianLink[];
-  guardians: ParentGuardianAccount[];
-  students: StudentAccount[];
+  links: AdminParentLink[];
+  students: AdminStudent[];
   copy: AdminParentLinksCopy;
+  canApprove: boolean;
+  canReject: boolean;
   onLinked: () => void;
   onRejected: () => void;
   onNeedStudent: () => void;
 }
 
-type QueueTab = "pending" | "linked" | "rejected";
-
 export function AdminParentLinksPending({
-  requests,
   links,
-  guardians,
   students,
   copy,
+  canApprove,
+  canReject,
   onLinked,
   onRejected,
   onNeedStudent,
 }: Props) {
-  const [tab, setTab] = useState<QueueTab>("pending");
+  const [tab, setTab] = useState<AdminParentLinkRequestStatus>("pending");
   const [selectedByRequest, setSelectedByRequest] = useState<
     Record<string, string>
   >({});
   const [rejectingId, setRejectingId] = useState<string | null>(null);
   const [rejectReason, setRejectReason] = useState("");
+  const [actionError, setActionError] = useState<unknown>(null);
 
-  const pending = requests.filter((r) => r.status === "pending");
-  const approved = requests.filter((r) => r.status === "linked");
-  const rejected = requests.filter((r) => r.status === "rejected");
-  const visible =
-    tab === "pending" ? pending : tab === "linked" ? approved : rejected;
+  const query = useInfiniteQuery({
+    queryKey: ["admin", "parent-link-requests", tab],
+    queryFn: ({ pageParam }) =>
+      listAdminParentLinkRequests({ status: tab, cursor: pageParam }),
+    initialPageParam: null as string | null,
+    getNextPageParam: (page) => page.meta.nextCursor,
+  });
+
+  const approveMutation = useMutation({
+    mutationFn: ({
+      id,
+      studentUserId,
+    }: {
+      id: string;
+      studentUserId: string;
+    }) => approveAdminParentLinkRequest(id, { studentUserId }),
+    onSuccess: () => {
+      setActionError(null);
+      setRejectingId(null);
+      onLinked();
+    },
+    onError: (err) => setActionError(err),
+  });
+
+  const rejectMutation = useMutation({
+    mutationFn: ({ id, reason }: { id: string; reason: string }) =>
+      rejectAdminParentLinkRequest(id, { reason: reason || undefined }),
+    onSuccess: () => {
+      setActionError(null);
+      setRejectingId(null);
+      setRejectReason("");
+      onRejected();
+    },
+    onError: (err) => setActionError(err),
+  });
+
+  const visible = query.data?.pages.flatMap((page) => page.data) ?? [];
+  const counts = query.data?.pages[0]?.counts ?? {
+    pending: 0,
+    linked: 0,
+    rejected: 0,
+  };
+  const busyId = approveMutation.isPending
+    ? approveMutation.variables?.id
+    : rejectMutation.isPending
+      ? rejectMutation.variables?.id
+      : null;
 
   return (
     <section className="space-y-4 rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 shadow-xs sm:p-6">
@@ -67,9 +111,9 @@ export function AdminParentLinksPending({
         >
           {(
             [
-              ["pending", copy.tabPending, pending.length],
-              ["linked", copy.tabApproved, approved.length],
-              ["rejected", copy.tabRejected, rejected.length],
+              ["pending", copy.tabPending, counts.pending],
+              ["linked", copy.tabApproved, counts.linked],
+              ["rejected", copy.tabRejected, counts.rejected],
             ] as const
           ).map(([id, label, count]) => (
             <button
@@ -91,7 +135,13 @@ export function AdminParentLinksPending({
         </div>
       </div>
 
-      {visible.length === 0 ? (
+      <Feedback error={actionError} />
+
+      {query.isPending ? (
+        <Skeleton className="h-36 w-full rounded-2xl" />
+      ) : query.isError ? (
+        <Feedback error={query.error} />
+      ) : visible.length === 0 ? (
         <p className="rounded-2xl border border-dashed border-[var(--sn-border)] p-6 text-center text-sm text-[var(--sn-text-secondary)]">
           {tab === "pending"
             ? copy.noPending
@@ -100,40 +150,55 @@ export function AdminParentLinksPending({
               : copy.noRejected}
         </p>
       ) : (
-        <ul className="space-y-3">
-          {visible.map((r) => (
-            <AdminParentLinkRequestCard
-              key={r.id}
-              request={r}
-              tab={tab}
-              guardian={guardians.find((g) => g.id === r.guardianId)}
-              students={students}
-              links={links}
-              copy={copy}
-              selectedStudentId={selectedByRequest[r.id]}
-              isRejecting={rejectingId === r.id}
-              rejectReason={rejectReason}
-              onSelectStudent={(studentId) =>
-                setSelectedByRequest((prev) => ({ ...prev, [r.id]: studentId }))
-              }
-              onToggleReject={() => {
-                setRejectingId(rejectingId === r.id ? null : r.id);
-                setRejectReason("");
-              }}
-              onRejectReasonChange={setRejectReason}
-              onLinked={() => {
-                setRejectingId(null);
-                onLinked();
-              }}
-              onRejected={() => {
-                setRejectingId(null);
-                setRejectReason("");
-                onRejected();
-              }}
-              onNeedStudent={onNeedStudent}
-            />
-          ))}
-        </ul>
+        <>
+          <ul className="space-y-3">
+            {visible.map((r) => (
+              <AdminParentLinkRequestCard
+                key={r.id}
+                request={r}
+                tab={tab}
+                students={students}
+                links={links}
+                copy={copy}
+                selectedStudentId={selectedByRequest[r.id]}
+                isRejecting={rejectingId === r.id}
+                rejectReason={rejectReason}
+                canApprove={canApprove}
+                canReject={canReject}
+                busy={busyId === r.id}
+                onSelectStudent={(studentId) =>
+                  setSelectedByRequest((prev) => ({
+                    ...prev,
+                    [r.id]: studentId,
+                  }))
+                }
+                onToggleReject={() => {
+                  setRejectingId(rejectingId === r.id ? null : r.id);
+                  setRejectReason("");
+                }}
+                onRejectReasonChange={setRejectReason}
+                onApprove={(studentUserId) =>
+                  approveMutation.mutate({ id: r.id, studentUserId })
+                }
+                onConfirmReject={() =>
+                  rejectMutation.mutate({ id: r.id, reason: rejectReason })
+                }
+                onNeedStudent={onNeedStudent}
+              />
+            ))}
+          </ul>
+          {query.hasNextPage ? (
+            <div className="flex justify-center">
+              <Button
+                variant="outline"
+                disabled={query.isFetchingNextPage}
+                onClick={() => void query.fetchNextPage()}
+              >
+                {query.isFetchingNextPage ? "Loading…" : "Load more"}
+              </Button>
+            </div>
+          ) : null}
+        </>
       )}
     </section>
   );

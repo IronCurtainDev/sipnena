@@ -50,7 +50,59 @@ const USERS = [
     id: "00000000-0000-4000-8000-000000000005",
     name: "Kasun Student",
     email: "student@example.com",
-    role: "user",
+    role: "student,user",
+  },
+  {
+    id: "00000000-0000-4000-8000-000000000007",
+    name: "Nethmi Perera",
+    email: "nethmi.student@example.com",
+    role: "student,user",
+  },
+  {
+    id: "00000000-0000-4000-8000-000000000008",
+    name: "Priyani Perera",
+    email: "parent@example.com",
+    role: "parent,user",
+  },
+  {
+    id: "00000000-0000-4000-8000-000000000009",
+    name: "Sunil Perera",
+    email: "sunil.parent@example.com",
+    role: "parent,user",
+  },
+];
+
+const TEACHER_PROFILES = [
+  {
+    userId: "00000000-0000-4000-8000-000000000004",
+    subjects: ["Science", "Mathematics"],
+    bio: "Grade 6–11 Science and Mathematics tutor.",
+    phone: "077 123 4567",
+    initials: "NT",
+  },
+  {
+    userId: "00000000-0000-4000-8000-000000000006",
+    subjects: ["ICT", "English"],
+    bio: "O/L ICT and English instructor.",
+    phone: "071 987 6543",
+    initials: "ST",
+  },
+];
+
+const STUDENT_PROFILES = [
+  {
+    userId: "00000000-0000-4000-8000-000000000005",
+    grade: 10,
+    medium: "si",
+    initials: "KS",
+    phone: "076 222 1100",
+  },
+  {
+    userId: "00000000-0000-4000-8000-000000000007",
+    grade: 11,
+    medium: "en",
+    initials: "NP",
+    phone: "076 222 1199",
   },
 ];
 
@@ -100,6 +152,29 @@ async function generateSeedSql() {
      VALUES (${sqlString("00000000-0000-4000-8000-000000000011")}, ${sqlString(ORG.id)}, ${sqlString(ORG.ownerId)}, 'owner', ${now});`,
     `INSERT INTO member (id, organization_id, user_id, role, created_at)
      VALUES (${sqlString("00000000-0000-4000-8000-000000000012")}, ${sqlString(ORG.id)}, ${sqlString(ORG.memberId)}, 'member', ${now});`,
+  );
+
+  const isoNow = new Date(now).toISOString();
+  for (const teacher of TEACHER_PROFILES) {
+    statements.push(
+      `INSERT INTO teacher_profile (user_id, subjects_json, bio, phone, avatar_initials, status, created_at, updated_at)
+       VALUES (${sqlString(teacher.userId)}, ${sqlString(JSON.stringify(teacher.subjects))}, ${sqlString(teacher.bio)}, ${sqlString(teacher.phone)}, ${sqlString(teacher.initials)}, 'active', ${sqlString(isoNow)}, ${sqlString(isoNow)});`,
+    );
+  }
+  for (const student of STUDENT_PROFILES) {
+    statements.push(
+      `INSERT INTO student_profile (user_id, grade, medium, avatar_initials, phone, status, created_at, updated_at)
+       VALUES (${sqlString(student.userId)}, ${student.grade}, ${sqlString(student.medium)}, ${sqlString(student.initials)}, ${sqlString(student.phone)}, 'active', ${sqlString(isoNow)}, ${sqlString(isoNow)});`,
+    );
+  }
+  statements.push(
+    `INSERT INTO parent_student_link (id, guardian_user_id, student_user_id, relationship, created_by_user_id, created_at, updated_at)
+     VALUES ('00000000-0000-4000-8000-000000000021', '00000000-0000-4000-8000-000000000008', '00000000-0000-4000-8000-000000000005', 'mother', '00000000-0000-4000-8000-000000000001', ${sqlString(isoNow)}, ${sqlString(isoNow)}),
+            ('00000000-0000-4000-8000-000000000022', '00000000-0000-4000-8000-000000000009', '00000000-0000-4000-8000-000000000005', 'father', '00000000-0000-4000-8000-000000000001', ${sqlString(isoNow)}, ${sqlString(isoNow)});`,
+    `INSERT INTO parent_link_request (id, guardian_user_id, student_user_id, child_name, child_email, child_grade, child_medium, contact_phone, relationship, note, status, created_at)
+     VALUES ('00000000-0000-4000-8000-000000000031', '00000000-0000-4000-8000-000000000008', NULL, 'Nethmi Perera', 'nethmi.student@example.com', 11, 'en', '077 444 9900', 'mother', 'Grade 11 English medium Science batch', 'pending', ${sqlString(isoNow)});`,
+    `INSERT INTO parent_guardian_report (id, reporter_guardian_user_id, student_user_id, target_guardian_user_id, target_guardian_name, reason, details, status, created_at)
+     VALUES ('00000000-0000-4000-8000-000000000041', '00000000-0000-4000-8000-000000000008', '00000000-0000-4000-8000-000000000005', '00000000-0000-4000-8000-000000000009', 'Sunil Perera', 'wrong-relationship', 'Please confirm co-guardian contact details with school office.', 'open', ${sqlString(isoNow)});`,
   );
 
   return statements.join("\n");

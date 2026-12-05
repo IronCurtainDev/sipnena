@@ -82,6 +82,8 @@ it("seeds the built-in roles over existing users", async () => {
   const roles = await listRoles(bindings.DB);
   expect(roles.map(({ name, system }) => ({ name, system }))).toEqual([
     { name: "admin", system: true },
+    { name: "parent", system: true },
+    { name: "student", system: true },
     { name: "support", system: false },
     { name: "teacher", system: true },
     { name: "user", system: true },

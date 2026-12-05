@@ -35,6 +35,18 @@ async function requireSession({ location }: { location: ParsedLocation }) {
     });
 }
 
+async function requireAdminSession({ location }: { location: ParsedLocation }) {
+  const { data, error } = await authClient.getSession();
+  if (error) throw new Error(error.message ?? "Unable to check your session.");
+  if (!data) {
+    throw redirect({
+      to: "/login/admin",
+      search: { redirect: safeRedirect(location.href) },
+      replace: true,
+    });
+  }
+}
+
 async function requireTeacherSession({
   location,
 }: {
@@ -120,6 +132,18 @@ function redirectSearchPage<const Path extends string>(
           ? safeRedirect(search.redirect)
           : undefined,
     }),
+  });
+}
+
+function adminPage<const Path extends string>(
+  path: Path,
+  Component: RouteComponent,
+) {
+  return createRoute({
+    getParentRoute: () => rootRoute,
+    path,
+    beforeLoad: requireAdminSession,
+    component: Component,
   });
 }
 
@@ -218,6 +242,7 @@ const routeTree = rootRoute.addChildren([
     rootRoute,
     publicPage as (path: string, Component: RouteComponent) => AnyRoute,
     teacherPage as (path: string, Component: RouteComponent) => AnyRoute,
+    adminPage as (path: string, Component: RouteComponent) => AnyRoute,
   ),
   ...createAiyoquizRoutes(rootRoute, requireSession),
   loginRoute,

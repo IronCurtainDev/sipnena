@@ -1,28 +1,29 @@
+import type {
+  AdminGuardianReport,
+  AdminParentLinkRequest,
+} from "@repo/contracts";
 import { Link } from "@tanstack/react-router";
 import { Flag, Link2 } from "lucide-react";
-import type {
-  ParentGuardianAccount,
-  ParentGuardianReport,
-  ParentLinkRequest,
-} from "@/data/parent-link-types";
-import { GUARDIAN_ISSUE_REASON_LABELS } from "@/data/parent-guardian-reports";
+import { GUARDIAN_ISSUE_REASON_LABELS } from "./parent-links-strings";
 
 interface Props {
-  pendingRequests: ParentLinkRequest[];
-  openReports: ParentGuardianReport[];
-  guardians: ParentGuardianAccount[];
+  pendingRequestsCount: number;
+  pendingRequests: AdminParentLinkRequest[];
+  openReportsCount: number;
+  openReports: AdminGuardianReport[];
 }
 
 export function AdminHubActionBanners({
+  pendingRequestsCount,
   pendingRequests,
+  openReportsCount,
   openReports,
-  guardians,
 }: Props) {
-  if (pendingRequests.length === 0 && openReports.length === 0) return null;
+  if (pendingRequestsCount === 0 && openReportsCount === 0) return null;
 
   return (
     <div className="space-y-3">
-      {openReports.length > 0 ? (
+      {openReportsCount > 0 ? (
         <section
           data-testid="admin-open-reports-banner"
           className="flex flex-col gap-4 rounded-3xl border border-rose-300 bg-rose-50 p-5 shadow-xs lg:flex-row lg:items-center lg:justify-between"
@@ -34,30 +35,23 @@ export function AdminHubActionBanners({
                 <span>Safety &amp; access report</span>
               </span>
               <h3 className="text-base font-extrabold text-rose-950">
-                {openReports.length} parent access{" "}
-                {openReports.length === 1 ? "report" : "reports"} waiting for
+                {openReportsCount} parent access{" "}
+                {openReportsCount === 1 ? "report" : "reports"} waiting for
                 admin review
               </h3>
             </div>
             <ul className="flex flex-wrap gap-2">
-              {openReports.slice(0, 3).map((rep) => {
-                const reporter = guardians.find(
-                  (g) => g.id === rep.reporterGuardianId,
-                );
-                return (
-                  <li
-                    key={rep.id}
-                    className="rounded-xl border border-rose-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800"
-                  >
-                    {reporter?.name ?? "Parent"} · {rep.studentName}
-                    {rep.targetGuardianName
-                      ? ` (${rep.targetGuardianName})`
-                      : ""}
-                    {" — "}
-                    {GUARDIAN_ISSUE_REASON_LABELS[rep.reason]}
-                  </li>
-                );
-              })}
+              {openReports.map((rep) => (
+                <li
+                  key={rep.id}
+                  className="rounded-xl border border-rose-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800"
+                >
+                  {rep.reporterName} · {rep.studentName}
+                  {rep.targetGuardianName ? ` (${rep.targetGuardianName})` : ""}
+                  {" — "}
+                  {GUARDIAN_ISSUE_REASON_LABELS[rep.reason]}
+                </li>
+              ))}
             </ul>
           </div>
           <Link
@@ -70,7 +64,7 @@ export function AdminHubActionBanners({
         </section>
       ) : null}
 
-      {pendingRequests.length > 0 ? (
+      {pendingRequestsCount > 0 ? (
         <section
           data-testid="admin-pending-links-banner"
           className="flex flex-col gap-4 rounded-3xl border border-amber-300 bg-amber-50 p-5 shadow-xs lg:flex-row lg:items-center lg:justify-between"
@@ -82,25 +76,22 @@ export function AdminHubActionBanners({
                 <span>Action needed</span>
               </span>
               <h3 className="text-base font-extrabold text-amber-950">
-                {pendingRequests.length} parent link{" "}
-                {pendingRequests.length === 1 ? "request" : "requests"} waiting
+                {pendingRequestsCount} parent link{" "}
+                {pendingRequestsCount === 1 ? "request" : "requests"} waiting
                 for verification
               </h3>
             </div>
             <ul className="flex flex-wrap gap-2">
-              {pendingRequests.slice(0, 3).map((req) => {
-                const guardian = guardians.find((g) => g.id === req.guardianId);
-                return (
-                  <li
-                    key={req.id}
-                    className="rounded-xl border border-amber-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800"
-                  >
-                    {guardian?.name ?? "Parent"} → {req.childName}
-                    {req.childGrade ? ` (G${req.childGrade})` : ""}
-                    {req.childEmail ? ` · ${req.childEmail}` : ""}
-                  </li>
-                );
-              })}
+              {pendingRequests.map((req) => (
+                <li
+                  key={req.id}
+                  className="rounded-xl border border-amber-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800"
+                >
+                  {req.guardianName} → {req.childName}
+                  {req.childGrade ? ` (G${req.childGrade})` : ""}
+                  {req.childEmail ? ` · ${req.childEmail}` : ""}
+                </li>
+              ))}
             </ul>
           </div>
           <Link

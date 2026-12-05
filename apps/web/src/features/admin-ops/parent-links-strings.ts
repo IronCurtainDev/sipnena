@@ -1,3 +1,16 @@
+import type { AdminGuardianIssueReason } from "@repo/contracts";
+
+export const GUARDIAN_ISSUE_REASON_LABELS: Record<
+  AdminGuardianIssueReason,
+  string
+> = {
+  "unrecognized-person": "I do not recognize this person",
+  "remove-access": "Please remove this person's access",
+  "wrong-relationship": "Wrong relationship listed",
+  "privacy-concern": "Child privacy or safety concern",
+  other: "Other access or account issue",
+};
+
 export interface AdminParentLinksCopy {
   pageTitle: string;
   heading: string;

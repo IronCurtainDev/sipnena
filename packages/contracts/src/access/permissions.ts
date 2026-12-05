@@ -54,6 +54,54 @@ export const PERMISSIONS = {
     group: "AiyoQuiz",
     label: "View own AiyoQuiz session results",
   },
+  "teacher:list": { group: "Teachers", label: "View the teacher registry" },
+  "teacher:get": { group: "Teachers", label: "View teacher profile details" },
+  "teacher:create": {
+    group: "Teachers",
+    label: "Register new teacher accounts",
+  },
+  "teacher:update": { group: "Teachers", label: "Edit teacher profiles" },
+  "teacher:disable": { group: "Teachers", label: "Disable teacher accounts" },
+  "teacher:enable": { group: "Teachers", label: "Enable teacher accounts" },
+  "student:list": { group: "Students", label: "View the student roster" },
+  "student:get": { group: "Students", label: "View student profile details" },
+  "student:create": { group: "Students", label: "Create student accounts" },
+  "student:update": { group: "Students", label: "Edit student profiles" },
+  "student:disable": { group: "Students", label: "Disable student accounts" },
+  "student:enable": { group: "Students", label: "Enable student accounts" },
+  "parent-link:list": {
+    group: "Parent Links",
+    label: "View parent–child links and requests",
+  },
+  "parent-link:create": {
+    group: "Parent Links",
+    label: "Link a parent to a student",
+  },
+  "parent-link:delete": {
+    group: "Parent Links",
+    label: "Unlink a parent from a student",
+  },
+  "parent-link:approve": {
+    group: "Parent Links",
+    label: "Approve parent link requests",
+  },
+  "parent-link:reject": {
+    group: "Parent Links",
+    label: "Reject parent link requests",
+  },
+  "guardian-report:list": {
+    group: "Parent Links",
+    label: "View guardian access and safety reports",
+  },
+  "guardian-report:resolve": {
+    group: "Parent Links",
+    label: "Resolve guardian safety reports",
+  },
+  "guardian-report:dismiss": {
+    group: "Parent Links",
+    label: "Dismiss guardian safety reports",
+  },
+  "audit:list": { group: "Audit", label: "View the admin audit log" },
 } as const satisfies Record<string, { group: string; label: string }>;
 
 export type Permission = keyof typeof PERMISSIONS;

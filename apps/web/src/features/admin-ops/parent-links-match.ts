@@ -1,14 +1,29 @@
-import type { StudentAccount } from "@/data/courses";
-import type { ParentLinkRequest } from "@/data/parent-guardian-links";
-
 export type StudentMatchKind = "exact-email" | "exact-name" | "none";
 
+export interface MatchableRequest {
+  studentId?: string | null;
+  studentUserId?: string | null;
+  childName: string;
+  childEmail?: string | null;
+  childGrade?: number | null;
+  childMedium?: string | null;
+}
+
+export interface MatchableStudent {
+  id: string;
+  name: string;
+  email: string;
+  grade: number;
+  medium: string;
+}
+
 export function matchStudentForRequest(
-  request: ParentLinkRequest,
-  students: StudentAccount[],
+  request: MatchableRequest,
+  students: MatchableStudent[],
 ): { studentId: string; matchKind: StudentMatchKind } {
-  if (request.studentId) {
-    const byId = students.find((s) => s.id === request.studentId);
+  const existingId = request.studentUserId ?? request.studentId;
+  if (existingId) {
+    const byId = students.find((s) => s.id === existingId);
     if (byId) return { studentId: byId.id, matchKind: "exact-email" };
   }
   if (request.childEmail) {

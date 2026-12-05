@@ -1,7 +1,8 @@
+import type { AdminTeacher } from "@repo/contracts";
 import { Link } from "@tanstack/react-router";
 import { Ban, Check, Pencil, Phone } from "lucide-react";
 import { TeacherAvatarBadge } from "@/components/ui/teacher-avatar-badge";
-import type { TeacherAccount } from "@/data/courses";
+import { formatDate } from "@/lib/format";
 import type { AdminTeachersCopy } from "./teachers-strings";
 
 function SubjectChips({ subjects }: { subjects: string[] }) {
@@ -59,40 +60,56 @@ function StatusBadge({
 function TeacherActions({
   copy,
   teacher,
+  canUpdate,
+  canDisable,
+  canEnable,
+  busy,
   onToggleStatus,
 }: {
   copy: AdminTeachersCopy;
-  teacher: TeacherAccount;
-  onToggleStatus: (teacher: TeacherAccount) => void;
+  teacher: AdminTeacher;
+  canUpdate: boolean;
+  canDisable: boolean;
+  canEnable: boolean;
+  busy: boolean;
+  onToggleStatus: (teacher: AdminTeacher) => void;
 }) {
   const active = teacher.status === "active";
+  const canToggle = active ? canDisable : canEnable;
+  if (!canUpdate && !canToggle) return null;
   return (
     <div className="flex flex-wrap gap-1.5">
-      <Link
-        to="/admin/teachers/$teacherId/edit"
-        params={{ teacherId: teacher.id }}
-        data-testid={`admin-edit-teacher-${teacher.id}`}
-        className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[var(--sn-border)] px-3 text-xs font-bold text-[var(--sn-text-main)] hover:bg-[var(--sn-cream)]"
-      >
-        <Pencil className="h-3.5 w-3.5" />
-        {copy.editBtn}
-      </Link>
-      <button
-        type="button"
-        onClick={() => onToggleStatus(teacher)}
-        className={`inline-flex min-h-10 items-center gap-1.5 rounded-xl border px-3 text-xs font-bold ${
-          active
-            ? "border-red-200 text-red-700 hover:bg-red-50"
-            : "border-emerald-200 text-emerald-700 hover:bg-emerald-50"
-        }`}
-      >
-        {active ? (
-          <Ban className="h-3.5 w-3.5" />
-        ) : (
-          <Check className="h-3.5 w-3.5" />
-        )}
-        {active ? copy.disableBtn : copy.enableBtn}
-      </button>
+      {canUpdate ? (
+        <Link
+          to="/admin/teachers/$teacherId/edit"
+          params={{ teacherId: teacher.id }}
+          data-testid={`admin-edit-teacher-${teacher.id}`}
+          className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[var(--sn-border)] px-3 text-xs font-bold text-[var(--sn-text-main)] hover:bg-[var(--sn-cream)]"
+        >
+          <Pencil className="h-3.5 w-3.5" />
+          {copy.editBtn}
+        </Link>
+      ) : null}
+      {canToggle ? (
+        <button
+          type="button"
+          disabled={busy}
+          data-testid={`admin-toggle-teacher-${teacher.id}`}
+          onClick={() => onToggleStatus(teacher)}
+          className={`inline-flex min-h-10 items-center gap-1.5 rounded-xl border px-3 text-xs font-bold disabled:opacity-50 ${
+            active
+              ? "border-red-200 text-red-700 hover:bg-red-50"
+              : "border-emerald-200 text-emerald-700 hover:bg-emerald-50"
+          }`}
+        >
+          {active ? (
+            <Ban className="h-3.5 w-3.5" />
+          ) : (
+            <Check className="h-3.5 w-3.5" />
+          )}
+          {active ? copy.disableBtn : copy.enableBtn}
+        </button>
+      ) : null}
     </div>
   );
 }
@@ -100,13 +117,19 @@ function TeacherActions({
 export function TeachersTable({
   copy,
   teachers,
-  courseCounts,
+  canUpdate,
+  canDisable,
+  canEnable,
+  busyId,
   onToggleStatus,
 }: {
   copy: AdminTeachersCopy;
-  teachers: TeacherAccount[];
-  courseCounts: Map<string, number>;
-  onToggleStatus: (teacher: TeacherAccount) => void;
+  teachers: AdminTeacher[];
+  canUpdate: boolean;
+  canDisable: boolean;
+  canEnable: boolean;
+  busyId: string | null;
+  onToggleStatus: (teacher: AdminTeacher) => void;
 }) {
   return (
     <div className="overflow-hidden rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)]">
@@ -121,7 +144,7 @@ export function TeachersTable({
               <TeacherAvatarBadge
                 name={teacher.name}
                 avatarInitials={teacher.avatarInitials}
-                avatarUrl={teacher.avatarUrl}
+                avatarUrl={teacher.avatarUrl ?? undefined}
               />
               <div className="min-w-0 flex-1">
                 <p className="truncate font-bold text-[var(--sn-text-main)]">
@@ -142,11 +165,15 @@ export function TeachersTable({
             <SubjectChips subjects={teacher.subjects} />
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-semibold text-[var(--sn-text-muted)]">
-                {courseCounts.get(teacher.id) ?? 0} {copy.colCourses}
+                {copy.colJoined}: {formatDate(teacher.createdAt)}
               </span>
               <TeacherActions
                 copy={copy}
                 teacher={teacher}
+                canUpdate={canUpdate}
+                canDisable={canDisable}
+                canEnable={canEnable}
+                busy={busyId === teacher.id}
                 onToggleStatus={onToggleStatus}
               />
             </div>
@@ -161,7 +188,7 @@ export function TeachersTable({
               <th className="px-4 py-3">{copy.colName}</th>
               <th className="px-4 py-3">{copy.colSubjects}</th>
               <th className="px-4 py-3">{copy.colStatus}</th>
-              <th className="px-4 py-3 text-center">{copy.colCourses}</th>
+              <th className="px-4 py-3">{copy.colJoined}</th>
               <th className="px-4 py-3 text-right">
                 <span className="sr-only">{copy.colActions}</span>
               </th>
@@ -179,7 +206,7 @@ export function TeachersTable({
                     <TeacherAvatarBadge
                       name={teacher.name}
                       avatarInitials={teacher.avatarInitials}
-                      avatarUrl={teacher.avatarUrl}
+                      avatarUrl={teacher.avatarUrl ?? undefined}
                     />
                     <div className="min-w-0">
                       <p className="truncate font-bold text-[var(--sn-text-main)]">
@@ -206,14 +233,18 @@ export function TeachersTable({
                     active={teacher.status === "active"}
                   />
                 </td>
-                <td className="px-4 py-3 text-center font-bold text-[var(--sn-text-secondary)]">
-                  {courseCounts.get(teacher.id) ?? 0}
+                <td className="px-4 py-3 text-xs font-semibold text-[var(--sn-text-muted)]">
+                  {formatDate(teacher.createdAt)}
                 </td>
                 <td className="px-4 py-3">
                   <div className="flex justify-end">
                     <TeacherActions
                       copy={copy}
                       teacher={teacher}
+                      canUpdate={canUpdate}
+                      canDisable={canDisable}
+                      canEnable={canEnable}
+                      busy={busyId === teacher.id}
                       onToggleStatus={onToggleStatus}
                     />
                   </div>

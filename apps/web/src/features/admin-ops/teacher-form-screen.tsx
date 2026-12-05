@@ -1,17 +1,19 @@
-import { useState } from "react";
+import type { AdminTeacher } from "@repo/contracts";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, UserX } from "lucide-react";
+import { useState } from "react";
+import { Feedback } from "@/components/app/feedback";
+import { Skeleton } from "@/components/ui/skeleton";
+import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useOptionalRouteParam } from "@/lib/route-params";
 import { normalizeSubjectsList } from "@/lib/subjects";
+import { AdminAccessGuard } from "./admin-access-guard";
 import {
-  createTeacher,
-  updateTeacher,
-  useCoursesStore,
-  type TeacherAccount,
-  TeacherMutationError,
-} from "@/data/courses";
-import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
-import { syncTeacherAuthAccount } from "./teacher-auth-sync";
+  createAdminTeacher,
+  getAdminTeacher,
+  updateAdminTeacher,
+} from "./api-ops";
 import {
   TeacherFormFields,
   type TeacherFormValues,
@@ -20,7 +22,7 @@ import { ADMIN_TEACHERS_COPY } from "./teachers-strings";
 
 export const TEACHER_SAVED_TOAST_KEY = "sn_admin_teacher_saved_toast";
 
-function toValues(teacher?: TeacherAccount | null): TeacherFormValues {
+function toValues(teacher?: AdminTeacher | null): TeacherFormValues {
   return {
     name: teacher?.name ?? "",
     email: teacher?.email ?? "",
@@ -28,7 +30,7 @@ function toValues(teacher?: TeacherAccount | null): TeacherFormValues {
     bio: teacher?.bio ?? "",
     phone: teacher?.phone ?? "",
     avatarInitials: teacher?.avatarInitials ?? "",
-    avatarUrl: teacher?.avatarUrl,
+    avatarUrl: teacher?.avatarUrl ?? undefined,
   };
 }
 
@@ -37,7 +39,7 @@ function TeacherFormBody({
   initial,
 }: {
   mode: "create" | "edit";
-  initial?: TeacherAccount | null;
+  initial?: AdminTeacher | null;
 }) {
   const navigate = useNavigate();
   const copy = ADMIN_TEACHERS_COPY;
@@ -46,41 +48,51 @@ function TeacherFormBody({
   );
   const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = async (event: React.FormEvent) => {
-    event.preventDefault();
-    setError(null);
-    try {
+  const mutation = useMutation({
+    mutationFn: async () => {
       const subjects = normalizeSubjectsList(values.subjects);
       if (mode === "create") {
-        createTeacher({ ...values, subjects });
-        await syncTeacherAuthAccount({
+        return createAdminTeacher({
           name: values.name,
           email: values.email,
-        });
-        sessionStorage.setItem(TEACHER_SAVED_TOAST_KEY, copy.createdToast);
-      } else if (initial) {
-        updateTeacher(initial.id, {
-          ...values,
           subjects,
-          avatarUrl: values.avatarUrl ?? "",
+          bio: values.bio || undefined,
+          phone: values.phone || undefined,
+          avatarInitials: values.avatarInitials || undefined,
+          avatarUrl: values.avatarUrl || undefined,
         });
-        await syncTeacherAuthAccount({
-          name: values.name,
-          email: values.email,
-        });
-        sessionStorage.setItem(TEACHER_SAVED_TOAST_KEY, copy.updatedToast);
       }
-      void navigate({ to: "/admin/teachers" });
-    } catch (err) {
-      setError(
-        err instanceof TeacherMutationError ? err.message : copy.errorGeneric,
+      return updateAdminTeacher(initial!.id, {
+        name: values.name,
+        email: values.email,
+        subjects,
+        bio: values.bio || null,
+        phone: values.phone || null,
+        avatarInitials: values.avatarInitials || "",
+        avatarUrl: values.avatarUrl ?? null,
+      });
+    },
+    onSuccess: () => {
+      sessionStorage.setItem(
+        TEACHER_SAVED_TOAST_KEY,
+        mode === "create" ? copy.createdToast : copy.updatedToast,
       );
-    }
+      void navigate({ to: "/admin/teachers" });
+    },
+    onError: (err) => {
+      setError(err instanceof Error ? err.message : copy.errorGeneric);
+    },
+  });
+
+  const handleSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
+    setError(null);
+    mutation.mutate();
   };
 
   return (
     <form
-      onSubmit={(e) => void handleSubmit(e)}
+      onSubmit={handleSubmit}
       className="rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 shadow-xs sm:p-6"
     >
       <TeacherFormFields copy={copy} values={values} onChange={setValues} />
@@ -100,10 +112,11 @@ function TeacherFormBody({
         </Link>
         <button
           type="submit"
+          disabled={mutation.isPending}
           data-testid="admin-teacher-save"
-          className="inline-flex min-h-11 items-center rounded-xl bg-[var(--sn-primary)] px-6 text-sm font-extrabold text-white"
+          className="inline-flex min-h-11 items-center rounded-xl bg-[var(--sn-primary)] px-6 text-sm font-extrabold text-white disabled:opacity-50"
         >
-          {copy.saveBtn}
+          {mutation.isPending ? "Saving…" : copy.saveBtn}
         </button>
       </div>
     </form>
@@ -116,46 +129,44 @@ export function AdminTeacherNewScreen() {
 
   return (
     <SipNenaPortalShell title={title} roleOverride="admin">
-      <div>
-        <Link
-          to="/admin/teachers"
-          className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--sn-primary)] hover:underline"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          {copy.backToTeachers}
-        </Link>
-        <h2 className="mt-2 text-2xl font-extrabold text-[var(--sn-text-main)]">
-          {title}
-        </h2>
-      </div>
-      <TeacherFormBody key="new" mode="create" initial={null} />
+      <AdminAccessGuard anyOf={["teacher:create"]}>
+        {() => (
+          <>
+            <div>
+              <Link
+                to="/admin/teachers"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--sn-primary)] hover:underline"
+              >
+                <ArrowLeft className="h-4 w-4" />
+                {copy.backToTeachers}
+              </Link>
+              <h2 className="mt-2 text-2xl font-extrabold text-[var(--sn-text-main)]">
+                {title}
+              </h2>
+            </div>
+            <TeacherFormBody key="new" mode="create" initial={null} />
+          </>
+        )}
+      </AdminAccessGuard>
     </SipNenaPortalShell>
   );
 }
 
-export function AdminTeacherEditScreen() {
-  const teacherId = useOptionalRouteParam("teacherId");
-  const { store } = useCoursesStore();
+function AdminTeacherEditBody({ teacherId }: { teacherId: string }) {
   const copy = ADMIN_TEACHERS_COPY;
-  const teacher = store.teachers.find((t) => t.id === teacherId) ?? null;
-  const title = copy.dialogEditTitle;
+  const teacherQuery = useQuery({
+    queryKey: ["admin", "teachers", teacherId],
+    queryFn: () => getAdminTeacher(teacherId),
+    enabled: Boolean(teacherId),
+  });
 
-  return (
-    <SipNenaPortalShell title={title} roleOverride="admin">
-      <div>
-        <Link
-          to="/admin/teachers"
-          className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--sn-primary)] hover:underline"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          {copy.backToTeachers}
-        </Link>
-        <h2 className="mt-2 text-2xl font-extrabold text-[var(--sn-text-main)]">
-          {title}
-        </h2>
-      </div>
-
-      {!teacher ? (
+  if (teacherQuery.isPending) {
+    return <Skeleton className="h-72 w-full rounded-3xl" />;
+  }
+  if (teacherQuery.isError) {
+    return (
+      <div className="space-y-4">
+        <Feedback error={teacherQuery.error} />
         <section className="rounded-3xl border border-dashed border-[var(--sn-border)] bg-[var(--sn-surface)] p-8 text-center">
           <UserX className="mx-auto h-10 w-10 text-[var(--sn-text-muted)]" />
           <h3 className="mt-3 text-lg font-extrabold text-[var(--sn-text-main)]">
@@ -171,9 +182,44 @@ export function AdminTeacherEditScreen() {
             {copy.backToTeachers}
           </Link>
         </section>
-      ) : (
-        <TeacherFormBody key={teacher.id} mode="edit" initial={teacher} />
-      )}
+      </div>
+    );
+  }
+  return (
+    <TeacherFormBody
+      key={teacherQuery.data.id}
+      mode="edit"
+      initial={teacherQuery.data}
+    />
+  );
+}
+
+export function AdminTeacherEditScreen() {
+  const teacherId = useOptionalRouteParam("teacherId") ?? "";
+  const copy = ADMIN_TEACHERS_COPY;
+  const title = copy.dialogEditTitle;
+
+  return (
+    <SipNenaPortalShell title={title} roleOverride="admin">
+      <AdminAccessGuard anyOf={["teacher:update"]}>
+        {() => (
+          <>
+            <div>
+              <Link
+                to="/admin/teachers"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--sn-primary)] hover:underline"
+              >
+                <ArrowLeft className="h-4 w-4" />
+                {copy.backToTeachers}
+              </Link>
+              <h2 className="mt-2 text-2xl font-extrabold text-[var(--sn-text-main)]">
+                {title}
+              </h2>
+            </div>
+            <AdminTeacherEditBody teacherId={teacherId} />
+          </>
+        )}
+      </AdminAccessGuard>
     </SipNenaPortalShell>
   );
 }
