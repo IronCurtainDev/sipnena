@@ -49,14 +49,17 @@ export function AssignStudentPanel({
   };
 
   return (
-    <section className="rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-4">
-      <h2 className="flex items-center gap-2 text-sm font-extrabold text-[var(--nl-primary)]">
+    <section
+      id="assign-student"
+      className="scroll-mt-24 rounded-2xl border-2 border-[var(--nl-primary)]/30 bg-[var(--nl-cream)] p-4 sm:p-5"
+    >
+      <h2 className="flex items-center gap-2 text-base font-extrabold text-[var(--nl-primary)]">
         <UserPlus className="h-4 w-4" aria-hidden="true" />
-        Assign student
+        Assign student by email
       </h2>
-      <p className="mt-1 text-xs text-[var(--nl-text-secondary)]">
-        Enter the student&apos;s account email to grant course access. Needed
-        for Assigned only courses.
+      <p className="mt-1 text-sm text-[var(--nl-text-secondary)]">
+        Type the student&apos;s NenaLoka account email, then Assign. Required
+        for Assigned only courses before they can open lessons.
       </p>
       <form
         className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center"

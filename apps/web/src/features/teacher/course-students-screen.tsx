@@ -25,6 +25,7 @@ export function CourseStudentsScreen() {
   const [query, setQuery] = useState("");
   const me = useTeacherMe();
   const active = Boolean(me.data?.status === "active");
+  const teacherReady = !me.isPending;
 
   const coursesQuery = useQuery({
     queryKey: teacherKeys.courses(),
@@ -61,11 +62,11 @@ export function CourseStudentsScreen() {
     [pendingRequests],
   );
 
-  if (!courseId || (!coursesQuery.isLoading && !scopedCourse)) {
+  if (!courseId) {
     return <CourseStudentsMissing toast={toast} />;
   }
 
-  if (!scopedCourse) {
+  if (!teacherReady || (active && coursesQuery.isPending)) {
     return (
       <NenaLokaPortalShell title="Students" roleOverride="teacher">
         <p className="text-sm font-bold text-[var(--nl-text-secondary)]">
@@ -73,6 +74,10 @@ export function CourseStudentsScreen() {
         </p>
       </NenaLokaPortalShell>
     );
+  }
+
+  if (!active || !scopedCourse) {
+    return <CourseStudentsMissing toast={toast} />;
   }
 
   const enrollments = enrollmentsQuery.data?.data ?? [];

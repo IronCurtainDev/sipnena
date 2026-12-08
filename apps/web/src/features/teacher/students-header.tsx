@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ChevronRight, Edit3 } from "lucide-react";
+import { ChevronRight, Edit3, UserPlus } from "lucide-react";
 import type { Course } from "@repo/contracts";
 import { formatGrade, formatMedium, formatSubject } from "@/lib/i18n-common";
 
@@ -55,14 +55,23 @@ export function StudentsHeader({
           </p>
         </div>
 
-        <Link
-          to="/teacher/courses/$courseId"
-          params={{ courseId: scopedCourse.id }}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[var(--nl-primary)] px-4 text-xs font-bold text-white hover:bg-[var(--nl-primary-hover)]"
-        >
-          <Edit3 className="h-4 w-4" />
-          Edit Course
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          <a
+            href="#assign-student"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[var(--nl-primary)] px-4 text-xs font-bold text-white hover:bg-[var(--nl-primary-hover)]"
+          >
+            <UserPlus className="h-4 w-4" />
+            Assign student
+          </a>
+          <Link
+            to="/teacher/courses/$courseId"
+            params={{ courseId: scopedCourse.id }}
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-4 text-xs font-bold text-[var(--nl-primary)] hover:bg-[var(--nl-olive)]"
+          >
+            <Edit3 className="h-4 w-4" />
+            Edit Course
+          </Link>
+        </div>
       </div>
     </section>
   );

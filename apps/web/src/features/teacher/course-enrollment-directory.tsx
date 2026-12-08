@@ -138,9 +138,21 @@ export function CourseEnrollmentDirectory({
           Loading student progress…
         </p>
       ) : visible.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-[var(--nl-border)] p-6 text-center text-sm text-[var(--nl-text-muted)]">
-          No enrolled students match this filter.
-        </p>
+        <div className="rounded-xl border border-dashed border-[var(--nl-border)] p-6 text-center">
+          <p className="text-sm font-semibold text-[var(--nl-text-muted)]">
+            {students.length === 0
+              ? "No students assigned yet."
+              : "No enrolled students match this filter."}
+          </p>
+          {students.length === 0 ? (
+            <a
+              href="#assign-student"
+              className="mt-3 inline-flex min-h-11 items-center rounded-xl bg-[var(--nl-primary)] px-4 text-xs font-bold text-white hover:bg-[var(--nl-primary-hover)]"
+            >
+              Assign a student
+            </a>
+          ) : null}
+        </div>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full min-w-[52rem] text-left text-sm">
