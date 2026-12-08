@@ -1,32 +1,13 @@
-import { expect, type APIRequestContext, type Page } from "@playwright/test";
-import { account, password } from "./helpers";
+import { expect, type Page } from "@playwright/test";
+import {
+  account,
+  adminSession,
+  E2E_HEADERS,
+  E2E_ORIGIN,
+  signInEmail,
+} from "./helpers";
 
-export const E2E_ORIGIN = "http://127.0.0.1:4173";
-export const E2E_HEADERS = {
-  origin: E2E_ORIGIN,
-  "x-api-key": "dev-demo-api-key",
-  "content-type": "application/json",
-};
-
-export async function adminSession(request: APIRequestContext) {
-  await request.post("/api/dev/bootstrap-admin", { headers: E2E_HEADERS });
-  const login = await request.post("/api/auth/sign-in/email", {
-    headers: E2E_HEADERS,
-    data: {
-      email: "admin@example.test",
-      password: "test-admin-password-123",
-    },
-  });
-  expect(login.ok(), await login.text()).toBe(true);
-}
-
-export async function signInEmail(page: Page, email: string) {
-  const login = await page.request.post("/api/auth/sign-in/email", {
-    headers: E2E_HEADERS,
-    data: { email, password },
-  });
-  expect(login.ok(), await login.text()).toBe(true);
-}
+export { adminSession, E2E_HEADERS, E2E_ORIGIN, signInEmail };
 
 export async function setupTracingCourse(page: Page) {
   await adminSession(page.request);

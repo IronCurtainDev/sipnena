@@ -22,7 +22,7 @@ test("admin authentication, teachers, students, parent links, audit log, and ful
 
   await expect(page).toHaveURL(/\/admin$/);
   await expect(
-    page.getByRole("heading", { name: /Admin & Operations Desk/i }),
+    page.getByRole("heading", { name: /Admin overview/i }),
   ).toBeVisible();
   await expect(page.getByTestId("admin-hub-teachers")).toBeVisible();
   await expect(page.getByTestId("admin-hub-students")).toBeVisible();

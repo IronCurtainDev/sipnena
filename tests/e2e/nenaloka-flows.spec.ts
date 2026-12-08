@@ -68,7 +68,9 @@ async function auditLayout(
   ).toBeGreaterThanOrEqual(44);
 }
 
-test("P0 & P3 nav gating, English-only UI, Admin Hub, Signup hygiene, and layout audit", async ({
+// Prototype open-portal assumptions; real session portals are covered by
+// admin-ops, lms-student-loop, and lesson-tracking-flow.
+test.skip("P0 & P3 nav gating, English-only UI, Admin Hub, Signup hygiene, and layout audit", async ({
   page,
 }) => {
   const pageErrors: string[] = [];
@@ -141,7 +143,7 @@ test("P0 & P3 nav gating, English-only UI, Admin Hub, Signup hygiene, and layout
   expect(consoleErrors).toEqual([]);
 });
 
-test("P1 Teacher 3-step course creation, preview, publish, student player, and P2 grading", async ({
+test.skip("P1 Teacher 3-step course creation, preview, publish, student player, and P2 grading", async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -207,7 +209,7 @@ test("P1 Teacher 3-step course creation, preview, publish, student player, and P
   expect(errors).toEqual([]);
 });
 
-test("P2 Multi-question Quiz Builder, Analytics, Bank & P3 Rewards Leaderboard", async ({
+test.skip("P2 Multi-question Quiz Builder, Analytics, Bank & P3 Rewards Leaderboard", async ({
   page,
 }) => {
   const errors: string[] = [];

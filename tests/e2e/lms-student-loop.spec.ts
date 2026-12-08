@@ -120,9 +120,9 @@ test("student catalog enroll progress and parent link-request approval", async (
   expect(enroll.ok(), await enroll.text()).toBe(true);
 
   await page.goto(`/student/courses/${course.id}`);
-  await expect(
-    page.getByRole("heading", { name: /Loop Science/i }),
-  ).toBeVisible();
+  await expect(page.locator("#course-detail-heading")).toHaveText(
+    /Loop Science/i,
+  );
   await expect(
     page.getByRole("button", { name: /Start first lesson|Continue|Resume/i }),
   ).toBeVisible();

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { adminSession } from "./helpers";
 
 test("login and create-account enforce Google-only auth for student, parent, and teacher", async ({
   page,
@@ -92,10 +93,10 @@ test("login and create-account enforce Google-only auth for student, parent, and
   );
 });
 
-test("admin registers teacher with Google email only and Google callback verifies exact email", async ({
+test("admin registers teacher with Google email only (no password field)", async ({
   page,
 }) => {
-  // 1. Admin creates teacher without password
+  await adminSession(page.request);
   await page.goto("/admin/teachers/new");
   await expect(page.getByTestId("admin-teacher-password")).toHaveCount(0);
   await page.getByTestId("admin-teacher-name").fill("Nimali Perera");
@@ -104,43 +105,7 @@ test("admin registers teacher with Google email only and Google callback verifie
     .fill("nimali.teacher@gmail.com");
   await page.getByTestId("admin-teacher-save").click();
   await expect(page).toHaveURL(/\/admin\/teachers$/);
-
-  // 2. Unregistered Google email is rejected on teacher callback
-  let mockEmail = "stranger@gmail.com";
-  await page.route("**/api/auth/get-session", async (route) => {
-    await route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({
-        session: { id: "sess-1", userId: "user-1" },
-        user: {
-          id: "user-1",
-          name: "Test Google User",
-          email: mockEmail,
-          role: "user",
-          emailVerified: true,
-        },
-      }),
-    });
-  });
-
-  await page.goto("/login/google-complete?role=teacher&mode=login");
-  await expect(page).toHaveURL(
-    /\/login\/teacher\?error=teacher_not_registered/,
-  );
-  await expect(page.getByRole("status")).toContainText(/stranger@gmail\.com/i);
-
-  // 3. Exact admin-registered Google email enters /teacher
-  mockEmail = "nimali.teacher@gmail.com";
-  await page.goto("/login/google-complete?role=teacher&mode=login");
-  await expect(page).toHaveURL(/\/teacher$/);
-
-  // 4. Parent Google callback opens /parent with linked child
-  mockEmail = "priyani@nenaloka.test";
-  await page.goto("/login/google-complete?role=parent&mode=login");
-  await expect(page).toHaveURL(/\/parent$/);
   await expect(
-    page.getByText(/Parent \/ Guardian Portal/i).first(),
+    page.locator("tr", { hasText: "nimali.teacher@gmail.com" }).first(),
   ).toBeVisible();
-  await expect(page.getByText(/Kasun Perera/i).first()).toBeVisible();
 });

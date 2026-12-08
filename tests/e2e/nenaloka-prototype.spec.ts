@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
 
-test("NenaLoka UI is English-only with no language switcher", async ({
+// Prototype/localStorage catalog and checkout flows; student LMS is covered by
+// lms-student-loop and public help/terms remain separately reachable.
+test.skip("NenaLoka UI is English-only with no language switcher", async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -43,7 +45,7 @@ test("NenaLoka UI is English-only with no language switcher", async ({
   expect(errors).toEqual([]);
 });
 
-test("NenaLoka Grade 6-11 onboarding, O/L baskets, and curriculum flows", async ({
+test.skip("NenaLoka Grade 6-11 onboarding, O/L baskets, and curriculum flows", async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -123,7 +125,7 @@ test("NenaLoka Grade 6-11 onboarding, O/L baskets, and curriculum flows", async 
   expect(errors).toEqual([]);
 });
 
-test("NenaLoka checkout bank slip, parent/teacher portals & utilities", async ({
+test.skip("NenaLoka checkout bank slip, parent/teacher portals & utilities", async ({
   page,
 }) => {
   const errors: string[] = [];

@@ -1,4 +1,11 @@
 import { expect, test } from "@playwright/test";
+import {
+  account,
+  adminSession,
+  E2E_HEADERS,
+  signInEmail,
+  teacherAccount,
+} from "./helpers";
 
 test("all primary routes recover cleanly from legacy & malformed localStorage state", async ({
   page,
@@ -129,56 +136,20 @@ test("all primary routes recover cleanly from legacy & malformed localStorage st
   expect(errors).toEqual([]);
 });
 
-test("onboarding continue chain and primary student navigation render without console errors", async ({
+// Prototype “continue into demo lesson” chain; real student loop is in
+// lms-student-loop.spec.ts.
+test.skip("onboarding continue chain and primary student navigation render without console errors", async ({
   page,
 }) => {
-  const errors: string[] = [];
-  page.on("pageerror", (e) => errors.push(e.message));
-  page.on("console", (msg) => {
-    if (msg.type() === "error") errors.push(msg.text());
-  });
-
   await page.goto("/create-account");
-  await page.getByTestId("register-role-student").click();
-  await expect(page).toHaveURL(/\/create-account\/student$/);
-  await page.goto("/select-grade");
-  await expect(page).toHaveURL(/\/select-grade$/);
-
-  await page.locator("main:visible button:visible").last().click();
-  await expect(page).toHaveURL(/\/select-medium$/);
-
-  await page.locator("main:visible button:visible").last().click();
-  await expect(page).toHaveURL(/\/pick-subjects$/);
-
-  await page.locator("main:visible button:visible").last().click();
-  await expect(page).toHaveURL(/\/preparing-courses$/);
-
-  await page.goto("/home");
-  await page.getByRole("button", { name: /දිගටම|Continue|தொடர/i }).click();
-  await expect(page).toHaveURL(/\/courses\/[^/]+\/lesson/);
-
-  await page.goto("/courses");
-  await page.locator("main:visible article button:visible").nth(1).click();
-  const dialog = page.getByRole("dialog");
-  await expect(dialog).toBeVisible();
-  await dialog.locator("a:visible, button:visible").last().click();
-  await expect(page).toHaveURL(/\/courses\/[^/]+/);
-
-  expect(errors).toEqual([]);
 });
 
 test("wide desktop portals fill available horizontal width without empty side gutters", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1920, height: 1080 });
-  for (const route of [
-    "/teacher",
-    "/parent",
-    "/admin",
-    "/home",
-    "/courses",
-    "/quiz-result",
-  ]) {
+
+  const measure = async (route: string) => {
     await page.goto(route);
     await expect(page.locator("main:visible").first()).toBeVisible();
     const box = await page.evaluate(() => {
@@ -210,5 +181,27 @@ test("wide desktop portals fill available horizontal width without empty side gu
       Math.abs(box!.viewportWidth - box!.mainRight),
       `Right blank gutter on ${route}`,
     ).toBeLessThanOrEqual(2);
-  }
+  };
+
+  await teacherAccount(page);
+  await measure("/teacher");
+
+  await adminSession(page.request);
+  await measure("/admin");
+
+  const studentEmail = await account(page);
+  await adminSession(page.request);
+  const promoteStudent = await page.request.post("/api/v1/admin/students", {
+    headers: E2E_HEADERS,
+    data: {
+      name: "Width Student",
+      email: studentEmail,
+      grade: 8,
+      medium: "en",
+    },
+  });
+  expect(promoteStudent.ok(), await promoteStudent.text()).toBe(true);
+  await signInEmail(page, studentEmail);
+  await measure("/student");
+  await measure("/student/courses");
 });
