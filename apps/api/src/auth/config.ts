@@ -72,11 +72,15 @@ function computeAuthSettings(env: Bindings) {
   const baseURL = url.origin;
   const development = env.ENVIRONMENT === "development";
   const staging = env.ENVIRONMENT === "staging";
+  // Production normally requires Resend. Allow explicit `preview` so Google
+  // sign-in can go live before a verified sending domain is ready.
   if (
     !["http:", "https:"].includes(url.protocol) ||
     (!development &&
       (!baseURL.startsWith("https://") ||
-        (!staging && env.EMAIL_MODE !== "resend")))
+        (!staging &&
+          env.EMAIL_MODE !== "resend" &&
+          env.EMAIL_MODE !== "preview")))
   ) {
     throw new AppError(
       "AUTH_NOT_CONFIGURED",

@@ -139,8 +139,8 @@ describe("authentication in the Worker runtime", () => {
     ).toBe("EMAIL_NOT_VERIFIED");
   });
 
-  it("fails closed with production preview mode or missing production rate-limit bindings", async () => {
-    const response = await request(
+  it("allows production preview mode and fails closed without rate-limit bindings", async () => {
+    const preview = await request(
       "/api/auth/get-session",
       {},
       {
@@ -149,7 +149,7 @@ describe("authentication in the Worker runtime", () => {
         BETTER_AUTH_URL: "https://app.example.com",
       },
     );
-    expect(response.status).toBe(503);
+    expect(preview.status).toBe(200);
     const limited = await request(
       "/api/auth/sign-in/email",
       {
