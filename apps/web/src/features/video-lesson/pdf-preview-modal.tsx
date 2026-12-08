@@ -12,26 +12,6 @@ export function canPreviewLessonFile(item: LessonFileItem) {
   );
 }
 
-/** Chrome blocks data: PDFs in iframes; blob: URLs preview reliably. */
-function dataUrlToObjectUrl(dataUrl: string): string | null {
-  const comma = dataUrl.indexOf(",");
-  if (comma < 0) return null;
-  const header = dataUrl.slice(0, comma);
-  const payload = dataUrl.slice(comma + 1);
-  const mimeMatch = /^data:([^;,]+)/i.exec(header);
-  const mime = mimeMatch?.[1] || "application/octet-stream";
-  try {
-    const binary = header.includes(";base64")
-      ? atob(payload)
-      : decodeURIComponent(payload);
-    const bytes = new Uint8Array(binary.length);
-    for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
-    return URL.createObjectURL(new Blob([bytes], { type: mime }));
-  } catch {
-    return null;
-  }
-}
-
 export function PdfPreviewModal({
   item,
   onClose,
@@ -41,27 +21,64 @@ export function PdfPreviewModal({
 }) {
   const rawUrl = item.url;
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-  const [failed, setFailed] = useState(false);
+  const [status, setStatus] = useState<"loading" | "ready" | "failed">(
+    "loading",
+  );
 
   useEffect(() => {
-    if (!rawUrl) {
+    let revoked: string | null = null;
+    let cancelled = false;
+
+    async function prepare() {
+      if (!rawUrl) {
+        setStatus("failed");
+        setPreviewUrl(null);
+        return;
+      }
+      setStatus("loading");
       setPreviewUrl(null);
-      setFailed(true);
-      return;
+
+      if (!rawUrl.startsWith("data:")) {
+        if (!cancelled) {
+          setPreviewUrl(rawUrl);
+          setStatus("ready");
+        }
+        return;
+      }
+
+      try {
+        // Chrome blocks data: PDF iframes; CSP allows blob: frame-src.
+        const res = await fetch(rawUrl);
+        const blob = await res.blob();
+        const typed =
+          blob.type && blob.type !== "application/octet-stream"
+            ? blob
+            : new Blob([await blob.arrayBuffer()], {
+                type: rawUrl.startsWith("data:image/")
+                  ? "image/png"
+                  : "application/pdf",
+              });
+        const objectUrl = URL.createObjectURL(typed);
+        revoked = objectUrl;
+        if (cancelled) {
+          URL.revokeObjectURL(objectUrl);
+          return;
+        }
+        setPreviewUrl(objectUrl);
+        setStatus("ready");
+      } catch {
+        if (!cancelled) {
+          setPreviewUrl(null);
+          setStatus("failed");
+        }
+      }
     }
-    setFailed(false);
-    if (!rawUrl.startsWith("data:")) {
-      setPreviewUrl(rawUrl);
-      return;
-    }
-    const objectUrl = dataUrlToObjectUrl(rawUrl);
-    if (!objectUrl) {
-      setPreviewUrl(null);
-      setFailed(true);
-      return;
-    }
-    setPreviewUrl(objectUrl);
-    return () => URL.revokeObjectURL(objectUrl);
+
+    void prepare();
+    return () => {
+      cancelled = true;
+      if (revoked) URL.revokeObjectURL(revoked);
+    };
   }, [rawUrl]);
 
   if (!rawUrl) return null;
@@ -98,7 +115,11 @@ export function PdfPreviewModal({
           </div>
         </div>
         <div className="flex flex-1 items-center justify-center bg-slate-100 p-2">
-          {failed || !previewUrl ? (
+          {status === "loading" ? (
+            <p className="text-sm font-semibold text-[var(--nl-text-muted)]">
+              Opening preview…
+            </p>
+          ) : status === "failed" || !previewUrl ? (
             <div className="space-y-3 px-6 text-center">
               <p className="text-base font-semibold text-[var(--nl-text-main)]">
                 Preview could not open in the browser.
