@@ -35,7 +35,7 @@ export function NewCourseDetailsFields({
           value={titleText}
           onChange={(e) => onTitleChange(e.target.value)}
           placeholder={`${formatGrade("en", grade)} ${formatSubject("en", subject)}`}
-          className="min-h-12 w-full rounded-xl border border-[var(--sn-border)] px-3 text-base"
+          className="min-h-12 w-full rounded-xl border border-[var(--nl-border)] px-3 text-base"
         />
       </label>
       <label className="block space-y-1 text-sm font-bold">
@@ -44,7 +44,7 @@ export function NewCourseDetailsFields({
           rows={3}
           value={descText}
           onChange={(e) => onDescChange(e.target.value)}
-          className="w-full rounded-xl border border-[var(--sn-border)] p-3 text-base"
+          className="w-full rounded-xl border border-[var(--nl-border)] p-3 text-base"
         />
       </label>
       <CourseCoverField

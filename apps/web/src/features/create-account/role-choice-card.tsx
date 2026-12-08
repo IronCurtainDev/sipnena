@@ -34,16 +34,16 @@ export function RoleChoiceCard({
 
   return (
     <div
-      className={`flex min-h-28 flex-col gap-3 rounded-3xl border border-[var(--sn-border)] p-5 ${
-        emphasize ? "bg-[var(--sn-olive)]/50" : "bg-[var(--sn-surface)]"
+      className={`flex min-h-28 flex-col gap-3 rounded-3xl border border-[var(--nl-border)] p-5 ${
+        emphasize ? "bg-[var(--nl-olive)]/50" : "bg-[var(--nl-surface)]"
       }`}
     >
       <div className="flex flex-col gap-2 text-left">
         {icon}
-        <span className="text-lg font-extrabold text-[var(--sn-text-main)]">
+        <span className="text-lg font-extrabold text-[var(--nl-text-main)]">
           {title}
         </span>
-        <span className="text-sm text-[var(--sn-text-secondary)]">
+        <span className="text-sm text-[var(--nl-text-secondary)]">
           {subtitle}
         </span>
       </div>
@@ -52,7 +52,7 @@ export function RoleChoiceCard({
           <Link
             to={createTo}
             data-testid={createTestId}
-            className="inline-flex min-h-11 items-center justify-center rounded-2xl bg-[var(--sn-primary)] px-4 text-sm font-bold text-white hover:bg-[var(--sn-primary-hover)]"
+            className="inline-flex min-h-11 items-center justify-center rounded-2xl bg-[var(--nl-primary)] px-4 text-sm font-bold text-white hover:bg-[var(--nl-primary-hover)]"
           >
             {createLabel}
           </Link>
@@ -63,14 +63,14 @@ export function RoleChoiceCard({
           data-testid={signInTestId}
           className={
             hasCreate
-              ? "inline-flex min-h-11 items-center justify-center rounded-2xl border border-[var(--sn-border)] bg-white px-4 text-sm font-bold text-[var(--sn-primary)] hover:border-[var(--sn-primary)]"
-              : "inline-flex min-h-11 items-center justify-center rounded-2xl bg-[var(--sn-primary)] px-4 text-sm font-bold text-white hover:bg-[var(--sn-primary-hover)]"
+              ? "inline-flex min-h-11 items-center justify-center rounded-2xl border border-[var(--nl-border)] bg-white px-4 text-sm font-bold text-[var(--nl-primary)] hover:border-[var(--nl-primary)]"
+              : "inline-flex min-h-11 items-center justify-center rounded-2xl bg-[var(--nl-primary)] px-4 text-sm font-bold text-white hover:bg-[var(--nl-primary-hover)]"
           }
         >
           {signInLabel}
         </Link>
         {note ? (
-          <p className="text-center text-xs font-medium text-[var(--sn-text-muted)]">
+          <p className="text-center text-xs font-medium text-[var(--nl-text-muted)]">
             {note}
           </p>
         ) : null}

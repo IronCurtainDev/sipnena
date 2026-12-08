@@ -15,10 +15,10 @@ export function StudentsHubCard({
   approvedCount,
 }: StudentsHubCardProps) {
   return (
-    <article className="flex flex-col justify-between rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5">
+    <article className="flex flex-col justify-between rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5">
       <div>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <span className="rounded-full border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] px-2.5 py-0.5 text-xs font-bold text-[var(--sn-primary)] uppercase">
+          <span className="rounded-full border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] px-2.5 py-0.5 text-xs font-bold text-[var(--nl-primary)] uppercase">
             {course.status}
           </span>
           {pendingCount > 0 ? (
@@ -29,10 +29,10 @@ export function StudentsHubCard({
           ) : null}
         </div>
 
-        <h2 className="text-lg font-extrabold leading-snug text-[var(--sn-primary)]">
+        <h2 className="text-lg font-extrabold leading-snug text-[var(--nl-primary)]">
           {course.title}
         </h2>
-        <p className="mt-1.5 text-sm text-[var(--sn-text-muted)]">
+        <p className="mt-1.5 text-sm text-[var(--nl-text-muted)]">
           {formatGrade("en", course.grade)} ·{" "}
           {formatSubject("en", course.subject)} ·{" "}
           {formatMedium("en", course.medium)}
@@ -43,8 +43,8 @@ export function StudentsHubCard({
             <ShieldCheck className="h-3.5 w-3.5" />
             {approvedCount} approved
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--sn-surface-muted)] px-2.5 py-1 text-xs font-bold text-[var(--sn-text-main)]">
-            <Users className="h-3.5 w-3.5 text-[var(--sn-primary)]" />
+          <span className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--nl-surface-muted)] px-2.5 py-1 text-xs font-bold text-[var(--nl-text-main)]">
+            <Users className="h-3.5 w-3.5 text-[var(--nl-primary)]" />
             Manage access
           </span>
         </div>
@@ -53,7 +53,7 @@ export function StudentsHubCard({
       <Link
         to="/teacher/courses/$courseId/students"
         params={{ courseId: course.id }}
-        className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[var(--sn-primary)] px-4 text-sm font-bold text-white hover:bg-[var(--sn-primary-hover)]"
+        className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[var(--nl-primary)] px-4 text-sm font-bold text-white hover:bg-[var(--nl-primary-hover)]"
       >
         Manage students
       </Link>

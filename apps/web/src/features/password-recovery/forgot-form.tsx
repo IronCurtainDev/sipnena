@@ -43,7 +43,7 @@ export function ForgotPasswordForm({ t }: Props) {
     <div className="p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
       <div className="max-w-md mx-auto w-full space-y-6">
         <div>
-          <div className="w-10 h-10 rounded-xl bg-[var(--sn-olive)] text-[var(--sn-primary)] flex items-center justify-center mb-4">
+          <div className="w-10 h-10 rounded-xl bg-[var(--nl-olive)] text-[var(--nl-primary)] flex items-center justify-center mb-4">
             <KeyRound className="w-5 h-5" aria-hidden="true" />
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -68,7 +68,7 @@ export function ForgotPasswordForm({ t }: Props) {
 
             <Link
               to="/login"
-              className="w-full min-h-[48px] rounded-xl font-bold flex items-center justify-center gap-2 bg-[var(--sn-primary)] text-white hover:bg-[var(--sn-primary-hover)] transition-all shadow-xs"
+              className="w-full min-h-[48px] rounded-xl font-bold flex items-center justify-center gap-2 bg-[var(--nl-primary)] text-white hover:bg-[var(--nl-primary-hover)] transition-all shadow-xs"
             >
               <span>{t.backToLoginLink}</span>
               <ArrowRight className="w-4 h-4" />
@@ -97,7 +97,7 @@ export function ForgotPasswordForm({ t }: Props) {
                   className={`w-full min-h-[46px] pl-3.5 pr-10 rounded-xl text-sm sm:text-base text-slate-900 placeholder:text-slate-400 border focus:outline-none focus:ring-2 transition-colors ${
                     emailError
                       ? "bg-amber-50 border-amber-400 text-amber-900"
-                      : "bg-slate-100 border-transparent focus:border-[var(--sn-primary)] focus:bg-white focus:ring-[var(--sn-primary)]/20"
+                      : "bg-slate-100 border-transparent focus:border-[var(--nl-primary)] focus:bg-white focus:ring-[var(--nl-primary)]/20"
                   }`}
                 />
                 {emailError ? (
@@ -130,7 +130,7 @@ export function ForgotPasswordForm({ t }: Props) {
             <button
               type="submit"
               disabled={action.pending}
-              className="w-full min-h-[48px] rounded-xl font-bold flex items-center justify-center gap-2 bg-[var(--sn-primary)] text-white hover:bg-[var(--sn-primary-hover)] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed transition-all shadow-xs"
+              className="w-full min-h-[48px] rounded-xl font-bold flex items-center justify-center gap-2 bg-[var(--nl-primary)] text-white hover:bg-[var(--nl-primary-hover)] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed transition-all shadow-xs"
             >
               <span>{action.pending ? t.sendingBtn : t.sendLinkBtn}</span>
               <ArrowRight className="w-4 h-4" />
@@ -141,7 +141,7 @@ export function ForgotPasswordForm({ t }: Props) {
                 {t.rememberPasswordPrompt}{" "}
                 <Link
                   to="/login"
-                  className="font-bold text-[var(--sn-primary)] hover:text-[var(--sn-primary)] hover:underline inline-flex items-center gap-1"
+                  className="font-bold text-[var(--nl-primary)] hover:text-[var(--nl-primary)] hover:underline inline-flex items-center gap-1"
                 >
                   {t.backToLoginLink}
                 </Link>

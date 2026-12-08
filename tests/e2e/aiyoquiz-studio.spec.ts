@@ -14,7 +14,7 @@ test("AiyoQuiz Studio is English-only with easy options, management, and status 
 
   await account(page);
 
-  // Even when SipNena's global language is Sinhala, /aiyoquiz stays English-only.
+  // Even when NenaLoka's global language is Sinhala, /aiyoquiz stays English-only.
   await page.goto("/signup");
   await expect(page.locator("html")).toHaveAttribute("lang", "si");
 

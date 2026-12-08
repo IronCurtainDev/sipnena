@@ -9,10 +9,11 @@ import { PARENT_LINKED_CHILDREN } from "./parent-linked-students";
 export const DEFAULT_TEST_TEACHER: TeacherAccount = {
   id: "tt-test-default",
   name: "Test Teacher",
-  email: "teacher@sipnena.test",
+  email: "teacher@nenaloka.test",
   password: "password123",
   subjects: ["Science", "Mathematics", "ICT", "History"],
   avatarInitials: "TT",
+  avatarUrl: "/teachers/tt-test-default.jpg",
   status: "active",
   createdAt: "2026-01-01T00:00:00Z",
   updatedAt: "2026-01-01T00:00:00Z",
@@ -22,7 +23,7 @@ export const DEFAULT_TEST_TEACHER: TeacherAccount = {
 export const DEFAULT_TEST_STUDENT: StudentAccount = {
   id: "stu-test-default",
   name: "Test Student",
-  email: "student@sipnena.test",
+  email: "student@nenaloka.test",
   password: "password123",
   grade: 8,
   medium: "en",

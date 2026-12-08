@@ -123,7 +123,7 @@ export function RatingModal({ isOpen, onClose, strings }: RatingModalProps) {
                       onClick={() => toggleTag(tag)}
                       className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
                         isSelected
-                          ? "bg-[var(--sn-primary)] text-white"
+                          ? "bg-[var(--nl-primary)] text-white"
                           : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                       }`}
                     >
@@ -148,14 +148,14 @@ export function RatingModal({ isOpen, onClose, strings }: RatingModalProps) {
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}
                 placeholder="I really understood concave mirror reflections clearly!"
-                className="w-full rounded-2xl border border-slate-200 p-3 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[var(--sn-primary)] focus:outline-none focus:ring-1 focus:ring-[var(--sn-primary)]"
+                className="w-full rounded-2xl border border-slate-200 p-3 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[var(--nl-primary)] focus:outline-none focus:ring-1 focus:ring-[var(--nl-primary)]"
               />
             </div>
 
             {/* Submit Action */}
             <button
               type="submit"
-              className="w-full rounded-2xl bg-[var(--sn-primary)] py-3 text-sm font-semibold text-white shadow-sm hover:bg-[var(--sn-primary-hover)]"
+              className="w-full rounded-2xl bg-[var(--nl-primary)] py-3 text-sm font-semibold text-white shadow-sm hover:bg-[var(--nl-primary-hover)]"
             >
               {strings.submitFeedback}
             </button>

@@ -115,9 +115,9 @@ export function AssignmentCreateForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-4 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5"
+      className="space-y-4 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5"
     >
-      <h2 className="text-lg font-extrabold text-[var(--sn-primary)]">
+      <h2 className="text-lg font-extrabold text-[var(--nl-primary)]">
         {t.heading}
       </h2>
 
@@ -129,7 +129,7 @@ export function AssignmentCreateForm({
             onChange={(e) =>
               syncCourseForGrade(Number(e.target.value) as Grade)
             }
-            className="min-h-11 w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 text-base"
+            className="min-h-11 w-full rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3 text-base"
           >
             {ASSIGNMENT_GRADES.map((g) => (
               <option key={g} value={g}>
@@ -151,7 +151,7 @@ export function AssignmentCreateForm({
                 .sort((a, b) => a.order - b.order)[0];
               setUnitId(firstUnit?.id ?? "");
             }}
-            className="min-h-11 w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 text-base"
+            className="min-h-11 w-full rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3 text-base"
           >
             {gradeCourses.length === 0 ? (
               <option value="">{t.noCourses}</option>
@@ -170,7 +170,7 @@ export function AssignmentCreateForm({
             required
             value={unitId || courseUnits[0]?.id || ""}
             onChange={(e) => setUnitId(e.target.value)}
-            className="min-h-11 w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 text-base"
+            className="min-h-11 w-full rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3 text-base"
           >
             {courseUnits.map((u) => (
               <option key={u.id} value={u.id}>
@@ -189,7 +189,7 @@ export function AssignmentCreateForm({
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder={t.titlePlaceholder}
-          className="min-h-11 w-full rounded-xl border border-[var(--sn-border)] px-3 text-base"
+          className="min-h-11 w-full rounded-xl border border-[var(--nl-border)] px-3 text-base"
         />
       </label>
 
@@ -201,7 +201,7 @@ export function AssignmentCreateForm({
           value={instructions}
           onChange={(e) => setInstructions(e.target.value)}
           placeholder={t.instructionsPlaceholder}
-          className="w-full rounded-xl border border-[var(--sn-border)] p-3 text-base"
+          className="w-full rounded-xl border border-[var(--nl-border)] p-3 text-base"
         />
       </label>
 
@@ -215,7 +215,7 @@ export function AssignmentCreateForm({
                 e.target.value as "both" | "text_only" | "image_only",
               )
             }
-            className="min-h-11 w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 text-base"
+            className="min-h-11 w-full rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3 text-base"
           >
             <option value="both">{t.modeBoth}</option>
             <option value="text_only">{t.modeText}</option>
@@ -230,7 +230,7 @@ export function AssignmentCreateForm({
             max={100}
             value={maxScore}
             onChange={(e) => setMaxScore(e.target.value)}
-            className="min-h-11 w-full rounded-xl border border-[var(--sn-border)] px-3 text-base"
+            className="min-h-11 w-full rounded-xl border border-[var(--nl-border)] px-3 text-base"
           />
         </label>
         <label className="space-y-1 text-sm font-bold">
@@ -239,7 +239,7 @@ export function AssignmentCreateForm({
             type="date"
             value={dueAt}
             onChange={(e) => setDueAt(e.target.value)}
-            className="min-h-11 w-full rounded-xl border border-[var(--sn-border)] px-3 text-base"
+            className="min-h-11 w-full rounded-xl border border-[var(--nl-border)] px-3 text-base"
           />
         </label>
       </div>
@@ -263,7 +263,7 @@ export function AssignmentCreateForm({
         <button
           type="submit"
           disabled={!courseId || gradeCourses.length === 0}
-          className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[var(--sn-primary)] px-5 text-sm font-bold text-white disabled:opacity-50"
+          className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[var(--nl-primary)] px-5 text-sm font-bold text-white disabled:opacity-50"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
           {t.submitBtn}
@@ -271,7 +271,7 @@ export function AssignmentCreateForm({
         <button
           type="button"
           onClick={onCancel}
-          className="min-h-11 rounded-xl border border-[var(--sn-border)] px-4 text-sm font-bold text-[var(--sn-text-main)]"
+          className="min-h-11 rounded-xl border border-[var(--nl-border)] px-4 text-sm font-bold text-[var(--nl-text-main)]"
         >
           {t.cancelBtn}
         </button>

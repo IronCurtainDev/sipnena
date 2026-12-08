@@ -1,8 +1,9 @@
-import { createRoute } from "@hono/zod-openapi";
+import { createRoute, z } from "@hono/zod-openapi";
 import {
   createParentLinkRequestBodySchema,
   parentChildCoursesResponseSchema,
   parentChildParamsSchema,
+  parentChildReportResponseSchema,
   parentMeResponseSchema,
   parentOwnLinkRequestResponseSchema,
   parentOwnLinkRequestsListResponseSchema,
@@ -22,6 +23,11 @@ import {
   listOwnParentLinkRequests,
 } from "./parent.link-requests";
 import { getParentMe, listChildCourses } from "./parent.queries";
+import { getParentChildReport } from "./parent.report";
+
+const parentReportQuerySchema = z.object({
+  courseId: z.string().min(1).max(128).optional(),
+});
 
 const json = <T>(schema: T) => ({ "application/json": { schema } });
 const tag = { tags: ["Parent"], security: privateSecurity };
@@ -71,6 +77,39 @@ export const parentRoutes = router
             c.env,
             c.get("session").user.id,
             c.req.valid("param").studentUserId,
+          ),
+        },
+        200,
+      ),
+  )
+  .openapi(
+    createRoute({
+      ...tag,
+      method: "get",
+      path: "/children/{studentUserId}/report",
+      operationId: "getParentChildDetailedReport",
+      middleware: [requirePermission("parent-child:view-progress")] as const,
+      request: {
+        params: parentChildParamsSchema,
+        query: parentReportQuerySchema,
+      },
+      responses: {
+        200: {
+          description:
+            "Detailed linked child report covering lessons, watch time, quizzes, assignments, doubts, and activity trace",
+          content: json(parentChildReportResponseSchema),
+        },
+        ...errorResponses,
+      },
+    }),
+    async (c) =>
+      c.json(
+        {
+          data: await getParentChildReport(
+            c.env,
+            c.get("session").user.id,
+            c.req.valid("param").studentUserId,
+            c.req.valid("query").courseId,
           ),
         },
         200,

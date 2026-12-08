@@ -15,13 +15,13 @@ export function LivePlayerModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs">
-      <div className="w-full max-w-2xl overflow-hidden rounded-3xl border border-[var(--sn-border)] bg-white shadow-2xl">
+      <div className="w-full max-w-2xl overflow-hidden rounded-3xl border border-[var(--nl-border)] bg-white shadow-2xl">
         <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3">
           <div className="flex items-center gap-2">
             <span className="rounded-full bg-rose-600 px-2.5 py-0.5 text-xs font-bold text-white">
               {copy.liveStreamBadge}
             </span>
-            <p className="truncate text-sm font-extrabold text-[var(--sn-text-main)]">
+            <p className="truncate text-sm font-extrabold text-[var(--nl-text-main)]">
               {session.topic}
             </p>
           </div>

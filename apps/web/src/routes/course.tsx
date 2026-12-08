@@ -1,5 +1,5 @@
-import { SipNenaCourseDetailScreen } from "@/features/course-detail/screen";
+import { NenaLokaCourseDetailScreen } from "@/features/course-detail/screen";
 
 export function CourseDetailPage() {
-  return <SipNenaCourseDetailScreen />;
+  return <NenaLokaCourseDetailScreen />;
 }

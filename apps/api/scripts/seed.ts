@@ -2,11 +2,12 @@ import { hashPassword } from "better-auth/crypto";
 import { spawnSync } from "node:child_process";
 import { rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import { SAMPLE_COURSE } from "./seed-sample-course";
 
 const DEFAULT_PASSWORD = "Password1234!";
 const TEACHER_EMAIL = "alokadevapriya7@gmail.com";
 const TEACHER_PASSWORD = "12345678";
-const PROTOTYPE_TEACHER_EMAIL = "teacher@sipnena.test";
+const PROTOTYPE_TEACHER_EMAIL = "teacher@nenaloka.test";
 const PROTOTYPE_TEACHER_PASSWORD = "password123";
 
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL?.trim();
@@ -41,7 +42,7 @@ const USERS = [
   },
   {
     id: "00000000-0000-4000-8000-000000000006",
-    name: "SipNena Test Teacher",
+    name: "NenaLoka Test Teacher",
     email: PROTOTYPE_TEACHER_EMAIL,
     role: "teacher,user",
     password: PROTOTYPE_TEACHER_PASSWORD,
@@ -177,6 +178,51 @@ async function generateSeedSql() {
      VALUES ('00000000-0000-4000-8000-000000000041', '00000000-0000-4000-8000-000000000008', '00000000-0000-4000-8000-000000000005', '00000000-0000-4000-8000-000000000009', 'Sunil Perera', 'wrong-relationship', 'Please confirm co-guardian contact details with school office.', 'open', ${sqlString(isoNow)});`,
   );
 
+  const c = SAMPLE_COURSE;
+  statements.push(
+    `INSERT INTO course (id, owner_user_id, title, subject, grade, medium, term, description, is_free, status, visibility, audience, teacher_name, hours_label, created_at, updated_at)
+     VALUES (${sqlString(c.id)}, ${sqlString(c.ownerUserId)}, ${sqlString(c.title)}, ${sqlString(c.subject)}, ${c.grade}, ${sqlString(c.medium)}, 1, ${sqlString("Free Grade 10 ICT course with video lessons, readings, checkpoint quizzes, and graded assignments.")}, 1, 'published', 'public', 'student', ${sqlString(c.teacherName)}, ${sqlString(`${c.lessons.length} lessons`)}, ${sqlString(isoNow)}, ${sqlString(isoNow)});`,
+  );
+  for (const unit of c.units) {
+    statements.push(
+      `INSERT INTO course_unit (id, course_id, title, sort_order, status, created_at, updated_at)
+       VALUES (${sqlString(unit.id)}, ${sqlString(c.id)}, ${sqlString(unit.title)}, ${unit.sortOrder}, 'published', ${sqlString(isoNow)}, ${sqlString(isoNow)});`,
+    );
+  }
+  for (const quiz of c.quizzes) {
+    statements.push(
+      `INSERT INTO course_quiz (id, owner_user_id, course_id, unit_id, title, subject, grade, pass_mark, time_limit_min, retries_allowed, status, created_at, updated_at)
+       VALUES (${sqlString(quiz.id)}, ${sqlString(c.ownerUserId)}, ${sqlString(c.id)}, ${sqlString(quiz.unitId)}, ${sqlString(quiz.title)}, ${sqlString(c.subject)}, ${c.grade}, ${quiz.passMark}, ${quiz.timeLimitMin}, 'unlimited', 'published', ${sqlString(isoNow)}, ${sqlString(isoNow)});`,
+    );
+    for (const q of quiz.questions) {
+      statements.push(
+        `INSERT INTO course_question (id, owner_user_id, quiz_id, prompt, options_json, correct_index, explanation, subject, grade, created_at, updated_at)
+         VALUES (${sqlString(q.id)}, ${sqlString(c.ownerUserId)}, ${sqlString(quiz.id)}, ${sqlString(q.prompt)}, ${sqlString(JSON.stringify(q.options))}, ${q.correctIndex}, ${sqlString(q.explanation)}, ${sqlString(c.subject)}, ${c.grade}, ${sqlString(isoNow)}, ${sqlString(isoNow)});`,
+      );
+    }
+  }
+  for (const lesson of c.lessons) {
+    const dueAtSql =
+      lesson.dueInDays !== undefined
+        ? sqlString(new Date(now + lesson.dueInDays * 86_400_000).toISOString())
+        : "NULL";
+    const quizIdSql = lesson.quizId ? sqlString(lesson.quizId) : "NULL";
+    statements.push(
+      `INSERT INTO course_lesson (id, course_id, unit_id, title, kind, sort_order, status, duration_min, due_at, is_free_preview, items_json, quiz_id, created_at, updated_at)
+       VALUES (${sqlString(lesson.id)}, ${sqlString(c.id)}, ${sqlString(lesson.unitId)}, ${sqlString(lesson.title)}, ${sqlString(lesson.kind)}, ${lesson.sortOrder}, 'published', ${lesson.durationMin}, ${dueAtSql}, ${lesson.freePreview ? 1 : 0}, ${sqlString(JSON.stringify(lesson.items))}, ${quizIdSql}, ${sqlString(isoNow)}, ${sqlString(isoNow)});`,
+    );
+  }
+  statements.push(
+    `INSERT INTO course_enrollment (id, course_id, student_user_id, source, enrolled_at)
+     VALUES (${sqlString(c.enrollmentId)}, ${sqlString(c.id)}, ${sqlString(c.studentUserId)}, 'free', ${sqlString(isoNow)});`,
+  );
+  for (const extra of c.extraEnrollments) {
+    statements.push(
+      `INSERT INTO course_enrollment (id, course_id, student_user_id, source, enrolled_at)
+       VALUES (${sqlString(extra.id)}, ${sqlString(c.id)}, ${sqlString(extra.studentUserId)}, 'free', ${sqlString(isoNow)});`,
+    );
+  }
+
   return statements.join("\n");
 }
 
@@ -225,9 +271,14 @@ async function main() {
       `  ${TEACHER_EMAIL} (teacher+user) — AiyoQuiz host, password ${TEACHER_PASSWORD}`,
     );
     console.log(
-      `  ${PROTOTYPE_TEACHER_EMAIL} (teacher+user) — UI test + AiyoQuiz host, password ${PROTOTYPE_TEACHER_PASSWORD}`,
+      `  ${PROTOTYPE_TEACHER_EMAIL} (teacher+user) — sample ICT course + AiyoQuiz host, password ${PROTOTYPE_TEACHER_PASSWORD}`,
     );
-    console.log("  student@example.com (user) — AiyoQuiz join");
+    console.log(
+      "  student@example.com (student+user) — enrolled in sample ICT course; AiyoQuiz join",
+    );
+    console.log(
+      `Sample course: ${SAMPLE_COURSE.title} (${SAMPLE_COURSE.lessons.length} lessons across ${SAMPLE_COURSE.units.length} units, free)`,
+    );
     console.log("Organization: Acme Corporation (acme-corp)");
   } finally {
     await rm(tempPath, { force: true }).catch(() => undefined);

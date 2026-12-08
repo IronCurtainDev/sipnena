@@ -7,7 +7,7 @@ import type { AdminTeachersCopy } from "./teachers-strings";
 
 function SubjectChips({ subjects }: { subjects: string[] }) {
   if (subjects.length === 0) {
-    return <span className="text-sm text-[var(--sn-text-muted)]">—</span>;
+    return <span className="text-sm text-[var(--nl-text-muted)]">—</span>;
   }
   const visible = subjects.slice(0, 2);
   return (
@@ -15,7 +15,7 @@ function SubjectChips({ subjects }: { subjects: string[] }) {
       {visible.map((subject) => (
         <span
           key={subject}
-          className="rounded-full bg-[var(--sn-cream)] px-2.5 py-0.5 text-xs font-bold text-[var(--sn-text-secondary)]"
+          className="rounded-full bg-[var(--nl-cream)] px-2.5 py-0.5 text-xs font-bold text-[var(--nl-text-secondary)]"
         >
           {subject}
         </span>
@@ -23,7 +23,7 @@ function SubjectChips({ subjects }: { subjects: string[] }) {
       {subjects.length > visible.length ? (
         <span
           title={subjects.slice(visible.length).join(", ")}
-          className="rounded-full bg-[var(--sn-olive)] px-2 py-0.5 text-xs font-bold text-[var(--sn-text-secondary)]"
+          className="rounded-full bg-[var(--nl-olive)] px-2 py-0.5 text-xs font-bold text-[var(--nl-text-secondary)]"
         >
           +{subjects.length - visible.length}
         </span>
@@ -44,7 +44,7 @@ function StatusBadge({
       className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold ${
         active
           ? "bg-emerald-100 text-emerald-900"
-          : "bg-[var(--sn-olive)] text-[var(--sn-text-secondary)]"
+          : "bg-[var(--nl-olive)] text-[var(--nl-text-secondary)]"
       }`}
     >
       <span
@@ -84,7 +84,7 @@ function TeacherActions({
           to="/admin/teachers/$teacherId/edit"
           params={{ teacherId: teacher.id }}
           data-testid={`admin-edit-teacher-${teacher.id}`}
-          className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[var(--sn-border)] px-3 text-xs font-bold text-[var(--sn-text-main)] hover:bg-[var(--sn-cream)]"
+          className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[var(--nl-border)] px-3 text-xs font-bold text-[var(--nl-text-main)] hover:bg-[var(--nl-cream)]"
         >
           <Pencil className="h-3.5 w-3.5" />
           {copy.editBtn}
@@ -132,8 +132,8 @@ export function TeachersTable({
   onToggleStatus: (teacher: AdminTeacher) => void;
 }) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)]">
-      <div className="divide-y divide-[var(--sn-border)] md:hidden">
+    <div className="overflow-hidden rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)]">
+      <div className="divide-y divide-[var(--nl-border)] md:hidden">
         {teachers.map((teacher) => (
           <div
             key={teacher.id}
@@ -147,14 +147,14 @@ export function TeachersTable({
                 avatarUrl={teacher.avatarUrl ?? undefined}
               />
               <div className="min-w-0 flex-1">
-                <p className="truncate font-bold text-[var(--sn-text-main)]">
+                <p className="truncate font-bold text-[var(--nl-text-main)]">
                   {teacher.name}
                 </p>
-                <p className="truncate text-xs text-[var(--sn-text-muted)]">
+                <p className="truncate text-xs text-[var(--nl-text-muted)]">
                   {teacher.email}
                 </p>
                 {teacher.phone ? (
-                  <p className="mt-0.5 flex items-center gap-1 text-xs text-[var(--sn-text-muted)]">
+                  <p className="mt-0.5 flex items-center gap-1 text-xs text-[var(--nl-text-muted)]">
                     <Phone className="h-3 w-3" />
                     {teacher.phone}
                   </p>
@@ -164,7 +164,7 @@ export function TeachersTable({
             </div>
             <SubjectChips subjects={teacher.subjects} />
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-semibold text-[var(--sn-text-muted)]">
+              <span className="text-xs font-semibold text-[var(--nl-text-muted)]">
                 {copy.colJoined}: {formatDate(teacher.createdAt)}
               </span>
               <TeacherActions
@@ -183,7 +183,7 @@ export function TeachersTable({
 
       <div className="hidden overflow-x-auto md:block">
         <table className="min-w-full text-left text-sm">
-          <thead className="border-b border-[var(--sn-border)] bg-[var(--sn-cream)]/60 text-xs font-bold uppercase tracking-wide text-[var(--sn-text-muted)]">
+          <thead className="border-b border-[var(--nl-border)] bg-[var(--nl-cream)]/60 text-xs font-bold uppercase tracking-wide text-[var(--nl-text-muted)]">
             <tr>
               <th className="px-4 py-3">{copy.colName}</th>
               <th className="px-4 py-3">{copy.colSubjects}</th>
@@ -194,12 +194,12 @@ export function TeachersTable({
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[var(--sn-border)]">
+          <tbody className="divide-y divide-[var(--nl-border)]">
             {teachers.map((teacher) => (
               <tr
                 key={teacher.id}
                 data-testid={`admin-teacher-row-${teacher.id}`}
-                className="align-top transition hover:bg-[var(--sn-cream)]/50"
+                className="align-top transition hover:bg-[var(--nl-cream)]/50"
               >
                 <td className="px-4 py-3">
                   <div className="flex items-start gap-3">
@@ -209,14 +209,14 @@ export function TeachersTable({
                       avatarUrl={teacher.avatarUrl ?? undefined}
                     />
                     <div className="min-w-0">
-                      <p className="truncate font-bold text-[var(--sn-text-main)]">
+                      <p className="truncate font-bold text-[var(--nl-text-main)]">
                         {teacher.name}
                       </p>
-                      <p className="truncate text-xs text-[var(--sn-text-muted)]">
+                      <p className="truncate text-xs text-[var(--nl-text-muted)]">
                         {teacher.email}
                       </p>
                       {teacher.phone ? (
-                        <p className="mt-0.5 flex items-center gap-1 text-xs text-[var(--sn-text-muted)]">
+                        <p className="mt-0.5 flex items-center gap-1 text-xs text-[var(--nl-text-muted)]">
                           <Phone className="h-3 w-3" />
                           {teacher.phone}
                         </p>
@@ -233,7 +233,7 @@ export function TeachersTable({
                     active={teacher.status === "active"}
                   />
                 </td>
-                <td className="px-4 py-3 text-xs font-semibold text-[var(--sn-text-muted)]">
+                <td className="px-4 py-3 text-xs font-semibold text-[var(--nl-text-muted)]">
                   {formatDate(teacher.createdAt)}
                 </td>
                 <td className="px-4 py-3">

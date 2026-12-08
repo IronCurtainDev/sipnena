@@ -6,7 +6,7 @@ import {
   MessageCirclePlus,
   ThumbsUp,
 } from "lucide-react";
-import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
+import { NenaLokaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import {
   useCreateDoubtMutation,
@@ -56,27 +56,27 @@ export function DoubtsAndQaScreen({
 
   if (courseAccessDenied) {
     return (
-      <SipNenaPortalShell title={copy.courseQaTitle} roleOverride="student">
-        <div className="rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-8 text-center">
-          <h2 className="text-lg font-extrabold text-[var(--sn-text-main)]">
+      <NenaLokaPortalShell title={copy.courseQaTitle} roleOverride="student">
+        <div className="rounded-3xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-8 text-center">
+          <h2 className="text-lg font-extrabold text-[var(--nl-text-main)]">
             Course Access Required
           </h2>
-          <p className="mt-2 text-sm text-[var(--sn-text-secondary)]">
+          <p className="mt-2 text-sm text-[var(--nl-text-secondary)]">
             Only enrolled students can view course Q&amp;A.
           </p>
           <Link
             to="/student/courses"
-            className="mt-4 inline-flex min-h-[44px] items-center rounded-xl bg-[var(--sn-primary)] px-5 text-sm font-bold text-white"
+            className="mt-4 inline-flex min-h-[44px] items-center rounded-xl bg-[var(--nl-primary)] px-5 text-sm font-bold text-white"
           >
             Back to My Courses
           </Link>
         </div>
-      </SipNenaPortalShell>
+      </NenaLokaPortalShell>
     );
   }
 
   return (
-    <SipNenaPortalShell
+    <NenaLokaPortalShell
       title={courseScoped ? copy.courseQaTitle : copy.pageTitle}
       roleOverride="student"
       toastMessage={toast}
@@ -86,7 +86,7 @@ export function DoubtsAndQaScreen({
           <Link
             to="/student/courses/$courseId"
             params={{ courseId: scopedCourseId ?? "" }}
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--sn-primary)] hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--nl-primary)] hover:underline"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>{copy.backToCourse}</span>
@@ -94,27 +94,27 @@ export function DoubtsAndQaScreen({
         </div>
       ) : null}
 
-      <section className="rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 shadow-xs">
+      <section className="rounded-3xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-xl font-extrabold text-[var(--sn-text-main)]">
+            <h2 className="text-xl font-extrabold text-[var(--nl-text-main)]">
               {copy.heroTitle}
             </h2>
-            <p className="mt-0.5 text-xs text-[var(--sn-text-secondary)]">
+            <p className="mt-0.5 text-xs text-[var(--nl-text-secondary)]">
               {copy.heroSub}
             </p>
           </div>
           <button
             type="button"
             onClick={() => setIsAskOpen(true)}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-2xl bg-[var(--sn-primary)] px-5 text-xs font-bold text-white shadow-sm hover:bg-[var(--sn-primary-hover)]"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-2xl bg-[var(--nl-primary)] px-5 text-xs font-bold text-white shadow-sm hover:bg-[var(--nl-primary-hover)]"
           >
             <MessageCirclePlus className="h-4 w-4" />
             <span>{copy.askDoubtBtn}</span>
           </button>
         </div>
 
-        <div className="mt-4 inline-flex rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] p-0.5 text-xs font-bold">
+        <div className="mt-4 inline-flex rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] p-0.5 text-xs font-bold">
           {(
             [
               { id: "all", label: copy.statusAll },
@@ -128,8 +128,8 @@ export function DoubtsAndQaScreen({
               onClick={() => setStatusFilter(st.id)}
               className={`rounded-lg px-3 py-1.5 ${
                 statusFilter === st.id
-                  ? "bg-white text-[var(--sn-primary)] shadow-2xs"
-                  : "text-[var(--sn-text-secondary)]"
+                  ? "bg-white text-[var(--nl-primary)] shadow-2xs"
+                  : "text-[var(--nl-text-secondary)]"
               }`}
             >
               {st.label}
@@ -142,10 +142,10 @@ export function DoubtsAndQaScreen({
         {filteredDoubts.map((d) => (
           <article
             key={d.id}
-            className="rounded-3xl border border-[var(--sn-border)] bg-white p-5 shadow-xs"
+            className="rounded-3xl border border-[var(--nl-border)] bg-white p-5 shadow-xs"
           >
             <div className="flex flex-wrap items-start justify-between gap-2">
-              <p className="text-xs font-semibold text-[var(--sn-text-muted)]">
+              <p className="text-xs font-semibold text-[var(--nl-text-muted)]">
                 {d.authorName} · {d.createdAt.slice(0, 10)}
               </p>
               <button
@@ -159,16 +159,16 @@ export function DoubtsAndQaScreen({
                 </span>
               </button>
             </div>
-            <p className="mt-2 text-sm font-bold leading-relaxed text-[var(--sn-text-main)]">
+            <p className="mt-2 text-sm font-bold leading-relaxed text-[var(--nl-text-main)]">
               {d.body}
             </p>
             {d.replyBody ? (
-              <div className="mt-3 rounded-2xl border border-emerald-200 bg-[var(--sn-olive)]/55 p-4">
-                <div className="flex items-center gap-1.5 text-xs font-extrabold text-[var(--sn-primary)]">
+              <div className="mt-3 rounded-2xl border border-emerald-200 bg-[var(--nl-olive)]/55 p-4">
+                <div className="flex items-center gap-1.5 text-xs font-extrabold text-[var(--nl-primary)]">
                   <BadgeCheck className="h-4 w-4 text-emerald-700" />
                   <span>{copy.verifiedTeacherBadge}</span>
                 </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-[var(--sn-text-main)] sm:text-sm">
+                <p className="mt-1.5 text-xs leading-relaxed text-[var(--nl-text-main)] sm:text-sm">
                   {d.replyBody}
                 </p>
               </div>
@@ -192,6 +192,6 @@ export function DoubtsAndQaScreen({
           );
         }}
       />
-    </SipNenaPortalShell>
+    </NenaLokaPortalShell>
   );
 }

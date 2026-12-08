@@ -11,7 +11,7 @@ interface CoursesAndSubjectsProps {
 
 function getChosenSubjectsFromStorage(): string[] {
   try {
-    const raw = window.localStorage.getItem("sipnena_chosen_subjects");
+    const raw = window.localStorage.getItem("nenaloka_chosen_subjects");
     if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);
     return Array.isArray(parsed)
@@ -50,7 +50,7 @@ export function MySubjectsSection({ onSubjectClick }: CoursesAndSubjectsProps) {
       <div className="flex items-center justify-between gap-2">
         <h2
           id="subjects-heading"
-          className="text-lg font-bold leading-normal text-[var(--sn-text-main)] sm:text-xl"
+          className="text-lg font-bold leading-normal text-[var(--nl-text-main)] sm:text-xl"
         >
           {t.mySubjectsTitle}
         </h2>
@@ -58,7 +58,7 @@ export function MySubjectsSection({ onSubjectClick }: CoursesAndSubjectsProps) {
         <button
           type="button"
           onClick={() => onSubjectClick("all")}
-          className="inline-flex min-h-[44px] items-center gap-1 rounded-xl px-2.5 py-1 text-sm font-bold text-[var(--sn-primary)] transition hover:bg-[var(--sn-surface-selected)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)]"
+          className="inline-flex min-h-[44px] items-center gap-1 rounded-xl px-2.5 py-1 text-sm font-bold text-[var(--nl-primary)] transition hover:bg-[var(--nl-surface-selected)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)]"
         >
           <span>{t.viewAllBtn}</span>
           <ChevronRight
@@ -69,7 +69,7 @@ export function MySubjectsSection({ onSubjectClick }: CoursesAndSubjectsProps) {
       </div>
 
       {visibleSubjects.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-[var(--sn-border)] bg-[var(--sn-surface)] p-4 text-sm text-[var(--sn-text-secondary)]">
+        <p className="rounded-2xl border border-dashed border-[var(--nl-border)] bg-[var(--nl-surface)] p-4 text-sm text-[var(--nl-text-secondary)]">
           {t.emptySubjects}
         </p>
       ) : (
@@ -83,7 +83,7 @@ export function MySubjectsSection({ onSubjectClick }: CoursesAndSubjectsProps) {
                 key={sub.id}
                 type="button"
                 onClick={() => onSubjectClick(sub.id)}
-                className="group flex min-h-[80px] flex-col items-center justify-center gap-1.5 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-2.5 py-2.5 text-center transition hover:border-[var(--sn-border-selected)] hover:bg-[var(--sn-surface-selected)] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] sm:min-h-[92px] sm:items-start sm:px-3 sm:py-3 sm:text-left"
+                className="group flex min-h-[80px] flex-col items-center justify-center gap-1.5 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-2.5 py-2.5 text-center transition hover:border-[var(--nl-border-selected)] hover:bg-[var(--nl-surface-selected)] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)] sm:min-h-[92px] sm:items-start sm:px-3 sm:py-3 sm:text-left"
               >
                 <span
                   aria-hidden="true"
@@ -93,11 +93,11 @@ export function MySubjectsSection({ onSubjectClick }: CoursesAndSubjectsProps) {
                 </span>
 
                 <div className="w-full min-w-0">
-                  <div className="truncate text-xs font-bold text-[var(--sn-text-main)] sm:text-sm">
+                  <div className="truncate text-xs font-bold text-[var(--nl-text-main)] sm:text-sm">
                     <span className="sm:hidden">{sub.mobileLabel}</span>
                     <span className="hidden sm:inline">{label}</span>
                   </div>
-                  <div className="hidden truncate text-xs font-medium text-[var(--sn-text-muted)] sm:block">
+                  <div className="hidden truncate text-xs font-medium text-[var(--nl-text-muted)] sm:block">
                     {sub.nativeScript}
                   </div>
                 </div>

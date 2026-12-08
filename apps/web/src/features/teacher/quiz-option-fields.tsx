@@ -29,8 +29,8 @@ export function QuizOptionFields({
             key={letter}
             className={`flex min-h-12 items-center gap-3 rounded-2xl border px-4 py-3 text-base ${
               selected
-                ? "border-[var(--sn-primary)] bg-[var(--sn-olive)]/70"
-                : "border-[var(--sn-border)] bg-[var(--sn-surface)]"
+                ? "border-[var(--nl-primary)] bg-[var(--nl-olive)]/70"
+                : "border-[var(--nl-border)] bg-[var(--nl-surface)]"
             }`}
           >
             <input
@@ -40,7 +40,7 @@ export function QuizOptionFields({
               onChange={() => onCorrectChange(index)}
               aria-label={`${markCorrectPrefix} ${letter}`}
             />
-            <span className="font-bold text-[var(--sn-primary)]">{letter}</span>
+            <span className="font-bold text-[var(--nl-primary)]">{letter}</span>
             <input
               type="text"
               required={index < 2}
@@ -51,7 +51,7 @@ export function QuizOptionFields({
               className="w-full bg-transparent text-base focus:outline-none"
             />
             {selected ? (
-              <CheckCircle2 className="h-5 w-5 shrink-0 text-[var(--sn-primary)]" />
+              <CheckCircle2 className="h-5 w-5 shrink-0 text-[var(--nl-primary)]" />
             ) : null}
           </label>
         );

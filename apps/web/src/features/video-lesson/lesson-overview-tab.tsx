@@ -21,26 +21,26 @@ export function LessonOverviewTab({
       authored.rules.some((rule) => rule.title || rule.body);
     if (!hasOverview) {
       return (
-        <p className="text-base text-[var(--sn-text-secondary)]">
+        <p className="text-base text-[var(--nl-text-secondary)]">
           {emptyLabel}
         </p>
       );
     }
     return (
       <div className="space-y-6">
-        <section className="space-y-2 border-t border-[var(--sn-border)] pt-4">
+        <section className="space-y-2 border-t border-[var(--nl-border)] pt-4">
           {authored.overviewTitle ? (
-            <h3 className="text-base font-bold text-[var(--sn-text-main)]">
+            <h3 className="text-base font-bold text-[var(--nl-text-main)]">
               {authored.overviewTitle}
             </h3>
           ) : null}
           {authored.overviewBody ? (
-            <p className="text-base leading-relaxed text-[var(--sn-text-secondary)]">
+            <p className="text-base leading-relaxed text-[var(--nl-text-secondary)]">
               {authored.overviewBody}
             </p>
           ) : null}
           {authored.formula ? (
-            <p className="rounded-xl bg-[var(--sn-olive)] px-4 py-3 text-sm font-bold leading-snug text-[var(--sn-text-main)]">
+            <p className="rounded-xl bg-[var(--nl-olive)] px-4 py-3 text-sm font-bold leading-snug text-[var(--nl-text-main)]">
               {authored.formula}
             </p>
           ) : null}
@@ -50,12 +50,12 @@ export function LessonOverviewTab({
             {authored.rules.map((rule, index) => (
               <li
                 key={`${rule.title}-${index}`}
-                className="border-t border-[var(--sn-border)] pt-3 first:border-t-0 first:pt-0"
+                className="border-t border-[var(--nl-border)] pt-3 first:border-t-0 first:pt-0"
               >
-                <p className="text-sm font-bold text-[var(--sn-primary)]">
+                <p className="text-sm font-bold text-[var(--nl-primary)]">
                   {index + 1}. {rule.title.replace(/^\d+\.\s*/, "")}
                 </p>
-                <p className="mt-1 text-base leading-relaxed text-[var(--sn-text-secondary)]">
+                <p className="mt-1 text-base leading-relaxed text-[var(--nl-text-secondary)]">
                   {rule.body}
                 </p>
               </li>
@@ -63,8 +63,8 @@ export function LessonOverviewTab({
           </ol>
         ) : null}
         {authored.educatorNote ? (
-          <section className="space-y-2 rounded-2xl bg-[var(--sn-olive)]/50 p-5">
-            <p className="text-base leading-relaxed text-[var(--sn-text-secondary)]">
+          <section className="space-y-2 rounded-2xl bg-[var(--nl-olive)]/50 p-5">
+            <p className="text-base leading-relaxed text-[var(--nl-text-secondary)]">
               {authored.educatorNote}
             </p>
           </section>
@@ -84,15 +84,15 @@ export function LessonOverviewTab({
     <div className="space-y-6">
       <section
         aria-label="Formula summary"
-        className="space-y-2 border-t border-[var(--sn-border)] pt-4"
+        className="space-y-2 border-t border-[var(--nl-border)] pt-4"
       >
-        <h3 className="text-base font-bold text-[var(--sn-text-main)]">
+        <h3 className="text-base font-bold text-[var(--nl-text-main)]">
           {t.ruleCardTitle}
         </h3>
-        <p className="text-base leading-relaxed text-[var(--sn-text-secondary)]">
+        <p className="text-base leading-relaxed text-[var(--nl-text-secondary)]">
           {t.ruleCardBody}
         </p>
-        <p className="rounded-xl bg-[var(--sn-olive)] px-4 py-3 text-sm font-bold leading-snug text-[var(--sn-text-main)]">
+        <p className="rounded-xl bg-[var(--nl-olive)] px-4 py-3 text-sm font-bold leading-snug text-[var(--nl-text-main)]">
           {t.formulaBox}
         </p>
       </section>
@@ -100,7 +100,7 @@ export function LessonOverviewTab({
       <section aria-labelledby="ray-rules-heading" className="space-y-3">
         <h3
           id="ray-rules-heading"
-          className="text-base font-bold text-[var(--sn-text-main)]"
+          className="text-base font-bold text-[var(--nl-text-main)]"
         >
           {t.essentialRulesHeading}
         </h3>
@@ -108,12 +108,12 @@ export function LessonOverviewTab({
           {rules.map((rule, index) => (
             <li
               key={rule.title}
-              className="border-t border-[var(--sn-border)] pt-3 first:border-t-0 first:pt-0"
+              className="border-t border-[var(--nl-border)] pt-3 first:border-t-0 first:pt-0"
             >
-              <p className="text-sm font-bold text-[var(--sn-primary)]">
+              <p className="text-sm font-bold text-[var(--nl-primary)]">
                 {index + 1}. {rule.title}
               </p>
-              <p className="mt-1 text-base leading-relaxed text-[var(--sn-text-secondary)]">
+              <p className="mt-1 text-base leading-relaxed text-[var(--nl-text-secondary)]">
                 {rule.desc}
               </p>
             </li>
@@ -123,19 +123,19 @@ export function LessonOverviewTab({
 
       <section
         aria-label="Teacher note"
-        className="space-y-2 rounded-2xl bg-[var(--sn-olive)]/50 p-5"
+        className="space-y-2 rounded-2xl bg-[var(--nl-olive)]/50 p-5"
       >
-        <h4 className="text-base font-bold text-[var(--sn-text-main)]">
+        <h4 className="text-base font-bold text-[var(--nl-text-main)]">
           {t.educatorHeading}
         </h4>
-        <p className="text-base leading-relaxed text-[var(--sn-text-secondary)]">
+        <p className="text-base leading-relaxed text-[var(--nl-text-secondary)]">
           {t.educatorQuote}
         </p>
         <a
           href="https://wa.me/94771234567"
           target="_blank"
           rel="noreferrer"
-          className="inline-flex min-h-[48px] items-center rounded-2xl bg-[var(--sn-primary)] px-4 text-sm font-bold leading-snug text-[var(--sn-cream)] transition hover:bg-[var(--sn-primary-hover)]"
+          className="inline-flex min-h-[48px] items-center rounded-2xl bg-[var(--nl-primary)] px-4 text-sm font-bold leading-snug text-[var(--nl-cream)] transition hover:bg-[var(--nl-primary-hover)]"
         >
           {t.askTeacherWhatsApp}
         </a>

@@ -62,7 +62,7 @@ export function ParentLinkRequestForm({ copy }: Props) {
           },
         );
       }}
-      className="space-y-4 rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-6 shadow-xs"
+      className="space-y-4 rounded-3xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-6 shadow-xs"
       data-testid="parent-link-request-form"
     >
       <div
@@ -82,17 +82,17 @@ export function ParentLinkRequestForm({ copy }: Props) {
       </div>
 
       <div>
-        <h2 className="text-xl font-extrabold text-[var(--sn-text-main)]">
+        <h2 className="text-xl font-extrabold text-[var(--nl-text-main)]">
           {copy.formTitle}
         </h2>
-        <p className="mt-1 text-sm text-[var(--sn-text-secondary)]">
+        <p className="mt-1 text-sm text-[var(--nl-text-secondary)]">
           {copy.formSub}
         </p>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <label className="block space-y-1.5">
-          <span className="text-sm font-bold text-[var(--sn-text-main)]">
+          <span className="text-sm font-bold text-[var(--nl-text-main)]">
             {copy.childNameLabel}
           </span>
           <input
@@ -102,13 +102,13 @@ export function ParentLinkRequestForm({ copy }: Props) {
             placeholder={copy.childNamePlaceholder}
             autoComplete="off"
             data-testid="parent-link-child-name"
-            className="h-12 w-full rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-4 text-sm text-[var(--sn-text-main)]"
+            className="h-12 w-full rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-4 text-sm text-[var(--nl-text-main)]"
             required
           />
         </label>
 
         <label className="block space-y-1.5">
-          <span className="text-sm font-bold text-[var(--sn-text-main)]">
+          <span className="text-sm font-bold text-[var(--nl-text-main)]">
             {copy.childEmailLabel}
           </span>
           <input
@@ -118,9 +118,9 @@ export function ParentLinkRequestForm({ copy }: Props) {
             placeholder={copy.childEmailPlaceholder}
             autoComplete="off"
             data-testid="parent-link-child-email"
-            className="h-12 w-full rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-4 text-sm text-[var(--sn-text-main)]"
+            className="h-12 w-full rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-4 text-sm text-[var(--nl-text-main)]"
           />
-          <span className="block text-xs text-[var(--sn-text-secondary)]">
+          <span className="block text-xs text-[var(--nl-text-secondary)]">
             {copy.childEmailHint}
           </span>
         </label>
@@ -128,14 +128,14 @@ export function ParentLinkRequestForm({ copy }: Props) {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <label className="block space-y-1.5">
-          <span className="text-sm font-bold text-[var(--sn-text-main)]">
+          <span className="text-sm font-bold text-[var(--nl-text-main)]">
             {copy.childGradeLabel}
           </span>
           <select
             value={childGrade}
             onChange={(e) => setChildGrade(e.target.value)}
             data-testid="parent-link-child-grade"
-            className="h-12 w-full rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-4 text-sm text-[var(--sn-text-main)]"
+            className="h-12 w-full rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-4 text-sm text-[var(--nl-text-main)]"
           >
             <option value="">{copy.childGradeNone}</option>
             {STATIC_GRADES.map((grade) => (
@@ -147,7 +147,7 @@ export function ParentLinkRequestForm({ copy }: Props) {
         </label>
 
         <label className="block space-y-1.5">
-          <span className="text-sm font-bold text-[var(--sn-text-main)]">
+          <span className="text-sm font-bold text-[var(--nl-text-main)]">
             {copy.childMediumLabel}
           </span>
           <select
@@ -156,7 +156,7 @@ export function ParentLinkRequestForm({ copy }: Props) {
               setChildMedium(e.target.value as "" | "si" | "ta" | "en")
             }
             data-testid="parent-link-child-medium"
-            className="h-12 w-full rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-4 text-sm text-[var(--sn-text-main)]"
+            className="h-12 w-full rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-4 text-sm text-[var(--nl-text-main)]"
           >
             <option value="">{copy.childMediumNone}</option>
             <option value="si">{copy.medium.si}</option>
@@ -168,7 +168,7 @@ export function ParentLinkRequestForm({ copy }: Props) {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <label className="block space-y-1.5">
-          <span className="text-sm font-bold text-[var(--sn-text-main)]">
+          <span className="text-sm font-bold text-[var(--nl-text-main)]">
             {copy.relationshipLabel}
           </span>
           <select
@@ -177,7 +177,7 @@ export function ParentLinkRequestForm({ copy }: Props) {
               setRelationship(e.target.value as GuardianRelationship)
             }
             data-testid="parent-link-relationship"
-            className="h-12 w-full rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-4 text-sm text-[var(--sn-text-main)]"
+            className="h-12 w-full rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-4 text-sm text-[var(--nl-text-main)]"
           >
             <option value="mother">{copy.relationship.mother}</option>
             <option value="father">{copy.relationship.father}</option>
@@ -186,7 +186,7 @@ export function ParentLinkRequestForm({ copy }: Props) {
         </label>
 
         <label className="block space-y-1.5">
-          <span className="text-sm font-bold text-[var(--sn-text-main)]">
+          <span className="text-sm font-bold text-[var(--nl-text-main)]">
             {copy.phoneLabel}
           </span>
           <input
@@ -196,16 +196,16 @@ export function ParentLinkRequestForm({ copy }: Props) {
             placeholder={copy.phonePlaceholder}
             autoComplete="tel"
             data-testid="parent-link-phone"
-            className="h-12 w-full rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-4 text-sm text-[var(--sn-text-main)]"
+            className="h-12 w-full rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-4 text-sm text-[var(--nl-text-main)]"
           />
-          <span className="block text-xs text-[var(--sn-text-secondary)]">
+          <span className="block text-xs text-[var(--nl-text-secondary)]">
             {copy.phoneHint}
           </span>
         </label>
       </div>
 
       <label className="block space-y-1.5">
-        <span className="text-sm font-bold text-[var(--sn-text-main)]">
+        <span className="text-sm font-bold text-[var(--nl-text-main)]">
           {copy.noteLabel}
         </span>
         <textarea
@@ -214,7 +214,7 @@ export function ParentLinkRequestForm({ copy }: Props) {
           placeholder={copy.notePlaceholder}
           rows={3}
           data-testid="parent-link-note"
-          className="w-full rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-4 py-3 text-sm text-[var(--sn-text-main)]"
+          className="w-full rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-4 py-3 text-sm text-[var(--nl-text-main)]"
         />
       </label>
 
@@ -241,7 +241,7 @@ export function ParentLinkRequestForm({ copy }: Props) {
         type="submit"
         disabled={createRequest.isPending}
         data-testid="parent-link-submit"
-        className="inline-flex h-12 items-center justify-center rounded-2xl bg-[var(--sn-primary)] px-6 text-sm font-bold text-white transition-colors hover:bg-[var(--sn-primary-hover)] disabled:opacity-60"
+        className="inline-flex h-12 items-center justify-center rounded-2xl bg-[var(--nl-primary)] px-6 text-sm font-bold text-white transition-colors hover:bg-[var(--nl-primary-hover)] disabled:opacity-60"
       >
         {copy.submitBtn}
       </button>

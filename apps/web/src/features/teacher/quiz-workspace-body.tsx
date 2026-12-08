@@ -54,7 +54,7 @@ export function QuizWorkspaceBody(props: Props) {
   return (
     <div className="space-y-4" data-testid="teacher-quiz-workspace">
       {props.mode === "list" && !props.embedTab ? (
-        <div className="flex gap-2 border-b border-[var(--sn-border)]">
+        <div className="flex gap-2 border-b border-[var(--nl-border)]">
           {(
             [
               ["quizzes", `${copy.quizzesTab} (${props.quizzes.length})`],
@@ -67,8 +67,8 @@ export function QuizWorkspaceBody(props: Props) {
               onClick={() => props.setTab(id)}
               className={`min-h-12 border-b-2 px-4 text-base font-bold ${
                 props.activeTab === id
-                  ? "border-[var(--sn-primary)] text-[var(--sn-primary)]"
-                  : "border-transparent text-[var(--sn-text-secondary)]"
+                  ? "border-[var(--nl-primary)] text-[var(--nl-primary)]"
+                  : "border-transparent text-[var(--nl-text-secondary)]"
               }`}
             >
               {text}
@@ -81,7 +81,7 @@ export function QuizWorkspaceBody(props: Props) {
         <button
           type="button"
           onClick={props.backToList}
-          className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-[var(--sn-primary)]"
+          className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-[var(--nl-primary)]"
         >
           <ArrowLeft className="h-4 w-4" />
           {copy.backToQuizList}

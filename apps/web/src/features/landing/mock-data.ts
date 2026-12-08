@@ -90,8 +90,8 @@ export const LANDING_SUBJECTS: LandingSubjectItem[] = [
     titleEn: "English",
     titleSi: "ඉංග්‍රීසි",
     titleTa: "ஆங்கிலம்",
-    colorClass: "text-[var(--sn-text-secondary)]",
-    iconBg: "bg-[var(--sn-sage)] border-[var(--sn-border)]",
+    colorClass: "text-[var(--nl-text-secondary)]",
+    iconBg: "bg-[var(--nl-sage)] border-[var(--nl-border)]",
   },
   {
     id: "first-lang",
@@ -122,8 +122,8 @@ export const LANDING_SUBJECTS: LandingSubjectItem[] = [
     titleEn: "ICT / Computer Studies",
     titleSi: "තොරතුරු තාක්ෂණය",
     titleTa: "தகவல் தொடர்பு",
-    colorClass: "text-[var(--sn-primary)]",
-    iconBg: "bg-[var(--sn-olive)] border-[var(--sn-border)]",
+    colorClass: "text-[var(--nl-primary)]",
+    iconBg: "bg-[var(--nl-olive)] border-[var(--nl-border)]",
   },
 ];
 
@@ -134,7 +134,7 @@ export const LANDING_STEPS: LandingStepItem[] = [
     titleSi: "ඔබට අවශ්‍ය පාඩම තෝරන්න.",
     descEn: "Pick any lesson or term subject aligned with your term syllabus.",
     descSi: "පාසල් වාර විභාගයට අදාළ නිවැරදි විෂය නිර්දේශය තෝරාගන්න.",
-    badgeBg: "bg-[var(--sn-sage)] text-[var(--sn-primary)]",
+    badgeBg: "bg-[var(--nl-sage)] text-[var(--nl-primary)]",
   },
   {
     step: 2,

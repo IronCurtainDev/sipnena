@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useQueries, useQuery } from "@tanstack/react-query";
 import type { CourseAccessRequest } from "@repo/contracts";
-import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
+import { NenaLokaPortalShell } from "@/features/portal-shell/portal-shell";
 import { listOwnCourses } from "./api-courses";
 import {
   listCourseAccessRequests,
@@ -121,7 +121,7 @@ export function TeacherStudioHomeScreen() {
   );
 
   return (
-    <SipNenaPortalShell title={copy.homeTitle} roleOverride="teacher">
+    <NenaLokaPortalShell title={copy.homeTitle} roleOverride="teacher">
       <div className="space-y-5">
         {!activeTeacher ? <TeacherHomeNoAccountBanner /> : null}
 
@@ -176,6 +176,6 @@ export function TeacherStudioHomeScreen() {
 
         <TeacherHomeModules copy={copy} />
       </div>
-    </SipNenaPortalShell>
+    </NenaLokaPortalShell>
   );
 }

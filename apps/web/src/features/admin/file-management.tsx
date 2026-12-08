@@ -33,7 +33,7 @@ export function FileManagement() {
   const { can } = useAccess();
   return (
     <section className="grid grid-cols-1 gap-4">
-      <p className="text-sm text-[var(--sn-text-secondary)]">
+      <p className="text-sm text-[var(--nl-text-secondary)]">
         Every uploaded file, newest first.
       </p>
       <Feedback error={action.error} message={action.message} />
@@ -44,7 +44,7 @@ export function FileManagement() {
       ) : !rows.length ? (
         <EmptyState icon={FolderOpen} title="No uploaded files." />
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)]">
+        <div className="overflow-hidden rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)]">
           <Table>
             <TableHeader>
               <TableRow>

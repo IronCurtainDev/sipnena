@@ -50,7 +50,7 @@ export function AuditLogManagement() {
   return (
     <section className="grid grid-cols-1 gap-4" data-testid="admin-audit-log">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <p className="text-sm text-[var(--sn-text-secondary)]">
+        <p className="text-sm text-[var(--nl-text-secondary)]">
           Recorded admin actions across accounts, roles, teachers, students, and
           parent links.
         </p>
@@ -62,7 +62,7 @@ export function AuditLogManagement() {
               setTargetType(e.target.value as "all" | AdminAuditTargetType)
             }
             data-testid="admin-audit-filter"
-            className="h-9 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 text-sm"
+            className="h-9 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3 text-sm"
           >
             {TARGET_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>
@@ -93,7 +93,7 @@ export function AuditLogManagement() {
           description="Admin mutations appear here automatically."
         />
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)]">
+        <div className="overflow-x-auto rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)]">
           <Table>
             <TableHeader>
               <TableRow>

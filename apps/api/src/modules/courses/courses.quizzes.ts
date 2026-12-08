@@ -24,7 +24,7 @@ function serializeRetries(value: SaveCourseQuizRequest["retriesAllowed"]) {
   return value === "unlimited" ? "unlimited" : String(value);
 }
 
-function mapQuestion(row: QuestionRow) {
+export function mapQuestion(row: QuestionRow) {
   let options: string[] = [];
   try {
     const parsed: unknown = JSON.parse(row.optionsJson);
@@ -54,7 +54,7 @@ function mapQuestion(row: QuestionRow) {
   };
 }
 
-function mapQuiz(row: QuizRow, questionIds: string[]) {
+export function mapQuiz(row: QuizRow, questionIds: string[]) {
   return {
     id: row.id,
     ownerUserId: row.ownerUserId,

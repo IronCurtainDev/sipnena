@@ -43,11 +43,11 @@ export function TeacherAvatarField({
 
   return (
     <div className="space-y-2">
-      <p className="text-sm font-semibold text-[var(--sn-text-main)]">
+      <p className="text-sm font-semibold text-[var(--nl-text-main)]">
         {copy.photoLabel}
       </p>
-      <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-cream)]/40 p-4">
-        <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--sn-border)] bg-[var(--sn-primary)] text-lg font-extrabold text-white">
+      <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-cream)]/40 p-4">
+        <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--nl-border)] bg-[var(--nl-primary)] text-lg font-extrabold text-white">
           {value ? (
             <img
               src={value}
@@ -66,9 +66,9 @@ export function TeacherAvatarField({
               disabled={busy}
               onClick={() => inputRef.current?.click()}
               data-testid="admin-teacher-photo-upload"
-              className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--sn-border)] bg-white px-4 text-sm font-bold text-[var(--sn-text-main)] hover:bg-[var(--sn-cream)]"
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--nl-border)] bg-white px-4 text-sm font-bold text-[var(--nl-text-main)] hover:bg-[var(--nl-cream)]"
             >
-              <ImagePlus className="h-4 w-4 text-[var(--sn-primary)]" />
+              <ImagePlus className="h-4 w-4 text-[var(--nl-primary)]" />
               <span>
                 {busy ? "…" : value ? copy.photoChangeBtn : copy.photoLabel}
               </span>
@@ -85,7 +85,7 @@ export function TeacherAvatarField({
               </button>
             ) : null}
           </div>
-          <p className="text-xs text-[var(--sn-text-secondary)]">
+          <p className="text-xs text-[var(--nl-text-secondary)]">
             {copy.photoHint}
           </p>
           {error ? (

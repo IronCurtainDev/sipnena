@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
-import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
+import { NenaLokaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useOptionalRouteParam } from "@/lib/route-params";
 import { ParentApiProgressChildCard } from "./api-progress-child-card";
 import { ParentUnlinkedChildNotice } from "./issues-panels";
@@ -24,14 +24,14 @@ export function ParentProgressScreen() {
 
   if (routeStudentId && !me.isPending && !scopedChild) {
     return (
-      <SipNenaPortalShell title="Student Progress" roleOverride="parent">
+      <NenaLokaPortalShell title="Student Progress" roleOverride="parent">
         <ParentUnlinkedChildNotice />
-      </SipNenaPortalShell>
+      </NenaLokaPortalShell>
     );
   }
 
   return (
-    <SipNenaPortalShell
+    <NenaLokaPortalShell
       title={
         scopedChild ? `${scopedChild.name} · Progress` : "Student Progress"
       }
@@ -43,17 +43,17 @@ export function ParentProgressScreen() {
             <Link
               to="/parent/child/$studentId"
               params={{ studentId: routeStudentId }}
-              className="inline-flex min-h-11 items-center gap-2 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-4 text-sm font-bold text-[var(--sn-text-main)]"
+              className="inline-flex min-h-11 items-center gap-2 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-4 text-sm font-bold text-[var(--nl-text-main)]"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden />
               <span>Back to child overview</span>
             </Link>
           ) : (
             <>
-              <h2 className="text-2xl font-extrabold text-[var(--sn-text-main)]">
+              <h2 className="text-2xl font-extrabold text-[var(--nl-text-main)]">
                 Student Progress Report
               </h2>
-              <p className="mt-0.5 text-sm text-[var(--sn-text-secondary)]">
+              <p className="mt-0.5 text-sm text-[var(--nl-text-secondary)]">
                 Course completion for your linked children.
               </p>
             </>
@@ -68,8 +68,8 @@ export function ParentProgressScreen() {
             onClick={() => setPickedId("all")}
             className={`rounded-full px-3 py-1.5 text-xs font-bold ${
               activeFilter === "all"
-                ? "bg-[var(--sn-primary)] text-white"
-                : "border border-[var(--sn-border)] bg-[var(--sn-surface)]"
+                ? "bg-[var(--nl-primary)] text-white"
+                : "border border-[var(--nl-border)] bg-[var(--nl-surface)]"
             }`}
           >
             All children
@@ -81,8 +81,8 @@ export function ParentProgressScreen() {
               onClick={() => setPickedId(child.studentUserId)}
               className={`rounded-full px-3 py-1.5 text-xs font-bold ${
                 activeFilter === child.studentUserId
-                  ? "bg-[var(--sn-primary)] text-white"
-                  : "border border-[var(--sn-border)] bg-[var(--sn-surface)]"
+                  ? "bg-[var(--nl-primary)] text-white"
+                  : "border border-[var(--nl-border)] bg-[var(--nl-surface)]"
               }`}
             >
               {child.name}
@@ -93,9 +93,9 @@ export function ParentProgressScreen() {
 
       <div className="mt-6 space-y-4">
         {me.isPending ? (
-          <p className="text-sm text-[var(--sn-text-secondary)]">Loading…</p>
+          <p className="text-sm text-[var(--nl-text-secondary)]">Loading…</p>
         ) : visibleRows.length === 0 ? (
-          <p className="text-sm text-[var(--sn-text-secondary)]">
+          <p className="text-sm text-[var(--nl-text-secondary)]">
             No linked children yet.
           </p>
         ) : (
@@ -107,6 +107,6 @@ export function ParentProgressScreen() {
           ))
         )}
       </div>
-    </SipNenaPortalShell>
+    </NenaLokaPortalShell>
   );
 }

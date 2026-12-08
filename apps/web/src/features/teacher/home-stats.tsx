@@ -61,17 +61,17 @@ function StatCard({
         >
           <Icon className="size-5" aria-hidden />
         </span>
-        <span className="flex size-8 items-center justify-center rounded-full border border-white bg-white/70 text-[var(--sn-text-muted)] transition-colors group-hover:border-[var(--sn-primary)]/20 group-hover:text-[var(--sn-primary)]">
+        <span className="flex size-8 items-center justify-center rounded-full border border-white bg-white/70 text-[var(--nl-text-muted)] transition-colors group-hover:border-[var(--nl-primary)]/20 group-hover:text-[var(--nl-primary)]">
           <ArrowUpRight className="size-4" aria-hidden />
         </span>
       </div>
       <p className={`mt-4 text-4xl leading-none font-black ${styles.value}`}>
         {value}
       </p>
-      <p className="mt-1 text-xs font-bold tracking-wide text-[var(--sn-text-muted)] uppercase">
+      <p className="mt-1 text-xs font-bold tracking-wide text-[var(--nl-text-muted)] uppercase">
         {label}
       </p>
-      <p className="mt-3 text-xs leading-relaxed font-semibold text-[var(--sn-text-secondary)]">
+      <p className="mt-3 text-xs leading-relaxed font-semibold text-[var(--nl-text-secondary)]">
         {sub}
       </p>
       <span
@@ -165,7 +165,7 @@ export function TeacherHomeModules({ copy }: { copy: TeacherCopy }) {
         <Link
           key={to}
           to={to}
-          className="group relative overflow-hidden rounded-3xl border border-[var(--sn-border)] bg-white p-5 shadow-[0_1px_2px_rgba(1,71,46,0.04)] transition duration-200 hover:-translate-y-0.5 hover:border-[var(--sn-primary)]/25 hover:shadow-[0_24px_45px_-32px_rgba(1,71,46,0.45)]"
+          className="group relative overflow-hidden rounded-3xl border border-[var(--nl-border)] bg-white p-5 shadow-[0_1px_2px_rgba(1,71,46,0.04)] transition duration-200 hover:-translate-y-0.5 hover:border-[var(--nl-primary)]/25 hover:shadow-[0_24px_45px_-32px_rgba(1,71,46,0.45)]"
         >
           <div
             aria-hidden
@@ -178,12 +178,12 @@ export function TeacherHomeModules({ copy }: { copy: TeacherCopy }) {
               >
                 <Icon className="size-5" aria-hidden />
               </span>
-              <ArrowUpRight className="size-4 text-[var(--sn-text-muted)] opacity-0 transition-opacity group-hover:opacity-100" />
+              <ArrowUpRight className="size-4 text-[var(--nl-text-muted)] opacity-0 transition-opacity group-hover:opacity-100" />
             </div>
-            <h3 className="mt-4 text-base font-extrabold text-[var(--sn-text-main)]">
+            <h3 className="mt-4 text-base font-extrabold text-[var(--nl-text-main)]">
               {copy[titleKey]}
             </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-[var(--sn-text-secondary)]">
+            <p className="mt-1.5 text-xs leading-relaxed text-[var(--nl-text-secondary)]">
               {copy[descKey]}
             </p>
           </div>

@@ -1,55 +1,56 @@
 import { useCallback, useMemo, useState } from "react";
 import { useNavigate, useSearch } from "@tanstack/react-router";
-import { resolveActiveStudentId, useCoursesStore } from "@/data/courses";
+import {
+  useStudentCourse,
+  useStudentProgress,
+} from "@/features/student/use-student-courses";
+import { useStudentQuiz } from "@/features/student/use-student-quiz";
 import { DesktopQuizResultView } from "./desktop-quiz-result-view";
 import { MobileQuizResultView } from "./mobile-quiz-result-view";
-import { getQuizResultMock } from "./result-mock-data";
 import {
-  buildQuizResultFromAttempt,
-  findLatestQuizAttempt,
-  nextLessonAfter,
-} from "./quiz-result-from-store";
+  buildQuizResultFromStoredAttempt,
+  findLatestQuizAttemptInProgress,
+  nextLessonAfterInCourse,
+} from "./quiz-result-from-progress";
 import { parseQuizSearch } from "./quiz-search";
 import { QUIZ_RESULT_STRINGS } from "./result-strings";
 
-export function SipNenaQuizResultScreen() {
+export function NenaLokaQuizResultScreen() {
   const navigate = useNavigate();
   const search = parseQuizSearch(useSearch({ strict: false }));
-  const { store } = useCoursesStore();
+  const progress = useStudentProgress();
+  const quizQuery = useStudentQuiz(search.quizId);
+  const courseQuery = useStudentCourse(search.courseId);
   const [activeNav, setActiveNav] = useState("courses");
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   const t = QUIZ_RESULT_STRINGS;
-  const studentId = resolveActiveStudentId(store.activeStudentId);
 
   const resolved = useMemo(() => {
-    const quizId =
-      search.quizId ??
-      store.quizzes.find((q) => q.status === "published")?.id ??
-      "";
+    const quizId = search.quizId ?? "";
     if (!quizId) return null;
-    const quiz = store.quizzes.find((q) => q.id === quizId);
-    if (!quiz) return null;
-    const latest = findLatestQuizAttempt(store, studentId, quizId);
-    if (!latest) return { quiz, attempt: null, courseId: "", lessonId: "" };
+    const latest = findLatestQuizAttemptInProgress(
+      progress.data?.data ?? [],
+      quizId,
+    );
+    if (!latest) return null;
     return {
-      quiz,
       attempt: latest.attempt,
       courseId: search.courseId ?? latest.courseId,
       lessonId: search.lessonId ?? latest.lessonId,
     };
-  }, [search.courseId, search.lessonId, search.quizId, store, studentId]);
+  }, [progress.data?.data, search.courseId, search.lessonId, search.quizId]);
 
   const result = useMemo(() => {
-    if (resolved?.quiz && resolved.attempt) {
-      return buildQuizResultFromAttempt(store, resolved.quiz, resolved.attempt);
-    }
-    return getQuizResultMock(false);
-  }, [resolved, store]);
+    if (!resolved) return null;
+    const title = quizQuery.data?.title ?? "Quiz";
+    const passMark = quizQuery.data?.passMark ?? 0;
+    return buildQuizResultFromStoredAttempt(resolved.attempt, title, passMark);
+  }, [quizQuery.data?.passMark, quizQuery.data?.title, resolved]);
 
   const courseId = resolved?.courseId || search.courseId || "";
   const lessonId = resolved?.lessonId || search.lessonId || "";
-  const quizId = resolved?.quiz?.id || search.quizId;
+  const quizId = search.quizId ?? quizQuery.data?.id;
   const quizSearch = {
     courseId: courseId || undefined,
     lessonId: lessonId || undefined,
@@ -87,19 +88,40 @@ export function SipNenaQuizResultScreen() {
     void navigate({ to: "/student/quiz", search: quizSearch });
   };
 
+  if (!result) {
+    const message =
+      progress.isLoading || quizQuery.isLoading
+        ? "Loading results…"
+        : "Complete a quiz to see your results here.";
+    return (
+      <div className="flex min-h-svh flex-col items-center justify-center bg-slate-50 p-6 text-center">
+        <p className="text-sm text-slate-600">{message}</p>
+        <button
+          type="button"
+          onClick={() => void navigate({ to: "/student/courses" })}
+          className="mt-4 rounded-xl bg-[var(--nl-primary)] px-4 py-2 text-sm font-bold text-white"
+        >
+          Back to courses
+        </button>
+      </div>
+    );
+  }
+
   const handleNextLesson = () => {
     if (!result.isPassed) {
       showToast(t.nextSectionToast);
       goLesson(lessonId || undefined);
       return;
     }
-    const nextId =
-      courseId && lessonId ? nextLessonAfter(store, courseId, lessonId) : null;
+    const nextId = nextLessonAfterInCourse(courseQuery.data, lessonId);
     if (nextId) {
       goLesson(nextId);
       return;
     }
-    void navigate({ to: "/student/course-completed" });
+    void navigate({
+      to: "/student/course-completed",
+      search: courseId ? { courseId } : undefined,
+    });
   };
 
   const handleReviewLesson = (ref: string) => {
@@ -108,7 +130,7 @@ export function SipNenaQuizResultScreen() {
   };
 
   return (
-    <div className="sipnena-onboarding flex min-h-svh flex-col bg-slate-50 font-sans text-slate-900 antialiased">
+    <div className="nenaloka-onboarding flex min-h-svh flex-col bg-slate-50 font-sans text-slate-900 antialiased">
       <div className="block lg:hidden">
         <MobileQuizResultView
           t={t}
@@ -144,7 +166,7 @@ export function SipNenaQuizResultScreen() {
         onToast={showToast}
       />
 
-      {toastMsg && (
+      {toastMsg ? (
         <aside
           role="status"
           aria-live="polite"
@@ -152,11 +174,11 @@ export function SipNenaQuizResultScreen() {
         >
           <span
             aria-hidden="true"
-            className="h-2 w-2 shrink-0 rounded-full bg-[var(--sn-primary)]"
+            className="h-2 w-2 shrink-0 rounded-full bg-[var(--nl-primary)]"
           />
           <span>{toastMsg}</span>
         </aside>
-      )}
+      ) : null}
     </div>
   );
 }

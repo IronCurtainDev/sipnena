@@ -39,8 +39,8 @@ export const HOME_SUBJECTS: HomeSubject[] = [
     icon: Calculator,
     nativeScript: "ගණිතය",
     mobileLabel: "Maths",
-    iconBg: "bg-[var(--sn-olive)] text-[var(--sn-primary)]",
-    iconColor: "text-[var(--sn-primary)]",
+    iconBg: "bg-[var(--nl-olive)] text-[var(--nl-primary)]",
+    iconColor: "text-[var(--nl-primary)]",
   },
   {
     id: "science",
@@ -55,8 +55,8 @@ export const HOME_SUBJECTS: HomeSubject[] = [
     icon: Languages,
     nativeScript: "ඉංග්‍රීසි",
     mobileLabel: "English",
-    iconBg: "bg-[var(--sn-sage)] text-[var(--sn-primary)]",
-    iconColor: "text-[var(--sn-primary)]",
+    iconBg: "bg-[var(--nl-sage)] text-[var(--nl-primary)]",
+    iconColor: "text-[var(--nl-primary)]",
   },
   {
     id: "sinhala",
@@ -71,8 +71,8 @@ export const HOME_SUBJECTS: HomeSubject[] = [
     icon: Terminal,
     nativeScript: "තොරතුරු තාක්ෂණය",
     mobileLabel: "ICT",
-    iconBg: "bg-[var(--sn-olive)] text-[var(--sn-primary)]",
-    iconColor: "text-[var(--sn-primary)]",
+    iconBg: "bg-[var(--nl-olive)] text-[var(--nl-primary)]",
+    iconColor: "text-[var(--nl-primary)]",
   },
 ];
 

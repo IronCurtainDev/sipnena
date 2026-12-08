@@ -70,7 +70,7 @@ export function CourseAccessCell({
         <button
           type="button"
           onClick={() => setConfirmRevoke(false)}
-          className="inline-flex min-h-10 items-center rounded-xl border border-[var(--sn-border)] px-3 text-xs font-bold text-[var(--sn-text-secondary)]"
+          className="inline-flex min-h-10 items-center rounded-xl border border-[var(--nl-border)] px-3 text-xs font-bold text-[var(--nl-text-secondary)]"
         >
           Cancel
         </button>
@@ -104,7 +104,7 @@ export function CourseAccessCell({
       className={`inline-flex min-h-10 items-center gap-1.5 rounded-xl border px-3 text-xs font-bold transition ${
         isPending
           ? "border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100"
-          : "border-[var(--sn-border)] bg-[var(--sn-surface)] text-[var(--sn-text-secondary)] hover:bg-[var(--sn-olive)] hover:text-[var(--sn-primary)]"
+          : "border-[var(--nl-border)] bg-[var(--nl-surface)] text-[var(--nl-text-secondary)] hover:bg-[var(--nl-olive)] hover:text-[var(--nl-primary)]"
       }`}
     >
       {isPending ? (

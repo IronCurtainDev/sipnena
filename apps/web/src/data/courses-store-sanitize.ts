@@ -16,6 +16,7 @@ import {
 import {
   ensureLocalized,
   isRecord,
+  ensureSeedTeacherAvatars,
   normalizeClass,
   normalizeProgressRows,
   normalizeStudent,
@@ -215,9 +216,10 @@ export function normalizeCourseStore(raw: CourseStoreState): CourseStoreState {
       t.id === DEFAULT_TEST_TEACHER.id ||
       t.email.toLowerCase() === DEFAULT_TEST_TEACHER.email,
   );
-  const teachers = hasTestTeacher
-    ? parsedTeachers
-    : [...parsedTeachers, DEFAULT_TEST_TEACHER];
+  const teachers = ensureSeedTeacherAvatars(
+    hasTestTeacher ? parsedTeachers : [...parsedTeachers, DEFAULT_TEST_TEACHER],
+    DEFAULT_TEST_TEACHER,
+  );
   const activeTeacherId =
     parsedTeachers.length === 0
       ? DEFAULT_TEST_TEACHER.id

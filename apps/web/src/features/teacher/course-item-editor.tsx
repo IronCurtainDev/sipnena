@@ -21,7 +21,7 @@ interface CourseItemEditorProps {
 export function CourseItemEditor(props: CourseItemEditorProps) {
   if (!props.lesson) {
     return (
-      <div className="rounded-2xl border border-dashed border-[var(--sn-border)] bg-[var(--sn-surface)] p-8 text-base text-[var(--sn-text-muted)]">
+      <div className="rounded-2xl border border-dashed border-[var(--nl-border)] bg-[var(--nl-surface)] p-8 text-base text-[var(--nl-text-muted)]">
         {props.copy.selectLectureHint}
       </div>
     );
@@ -101,16 +101,16 @@ function CourseItemForm({
   if (draft.kind === "quiz") {
     return (
       <section
-        className="space-y-4 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5"
+        className="space-y-4 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5"
         data-testid="teacher-quiz-slot"
       >
-        <h3 className="text-lg font-bold text-[var(--sn-text-main)]">
+        <h3 className="text-lg font-bold text-[var(--nl-text-main)]">
           {content.quizSlotHeading}
         </h3>
-        <p className="text-base font-bold text-[var(--sn-primary)]">
+        <p className="text-base font-bold text-[var(--nl-primary)]">
           {quiz ? pickLocalized(quiz.title) : pickLocalized(draft.title)}
         </p>
-        <p className="text-sm text-[var(--sn-text-secondary)]">
+        <p className="text-sm text-[var(--nl-text-secondary)]">
           {quiz?.questionIds.length ?? 0} {content.questionsWord}
         </p>
         <label className="block max-w-xs space-y-1 text-sm font-bold">
@@ -122,7 +122,7 @@ function CourseItemForm({
             onChange={(e) =>
               handlePatch({ dueAt: e.target.value || undefined })
             }
-            className="min-h-12 w-full rounded-xl border border-[var(--sn-border)] px-3 text-base"
+            className="min-h-12 w-full rounded-xl border border-[var(--nl-border)] px-3 text-base"
           />
         </label>
         <div className="flex flex-wrap gap-3">
@@ -130,7 +130,7 @@ function CourseItemForm({
             <button
               type="button"
               onClick={() => onOpenQuizEditor(quiz.id)}
-              className="min-h-12 rounded-xl bg-[var(--sn-primary)] px-4 text-sm font-bold text-white"
+              className="min-h-12 rounded-xl bg-[var(--nl-primary)] px-4 text-sm font-bold text-white"
             >
               {content.editQuestions}
             </button>
@@ -138,7 +138,7 @@ function CourseItemForm({
           <button
             type="button"
             onClick={() => onRemove(draft.id)}
-            className="inline-flex min-h-12 items-center gap-1.5 rounded-xl border border-[var(--sn-border)] px-4 text-sm font-bold text-red-700"
+            className="inline-flex min-h-12 items-center gap-1.5 rounded-xl border border-[var(--nl-border)] px-4 text-sm font-bold text-red-700"
           >
             <Trash2 className="h-4 w-4" />
             <span>{copy.removeLectureBtn}</span>
@@ -156,10 +156,10 @@ function CourseItemForm({
           flushPendingSave(true);
         }
       }}
-      className="space-y-4 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 pb-20 sm:pb-5"
+      className="space-y-4 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5 pb-20 sm:pb-5"
       data-testid="teacher-lesson-editor"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--sn-border)] pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--nl-border)] pb-3">
         <div className="flex flex-wrap gap-1.5">
           {(
             [
@@ -175,8 +175,8 @@ function CourseItemForm({
               onClick={() => setActiveTab(id)}
               className={`min-h-11 rounded-xl px-3.5 text-sm font-bold ${
                 activeTab === id
-                  ? "bg-[var(--sn-primary)] text-white"
-                  : "border border-[var(--sn-border)] text-[var(--sn-text-secondary)]"
+                  ? "bg-[var(--nl-primary)] text-white"
+                  : "border border-[var(--nl-border)] text-[var(--nl-text-secondary)]"
               }`}
             >
               {label}
@@ -193,18 +193,18 @@ function CourseItemForm({
         onPatch={handlePatch}
       />
 
-      <div className="sticky bottom-16 z-20 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-cream)] p-3 sm:static sm:border-0 sm:bg-transparent sm:p-0">
+      <div className="sticky bottom-16 z-20 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-cream)] p-3 sm:static sm:border-0 sm:bg-transparent sm:p-0">
         <button
           type="submit"
           data-testid="teacher-lesson-save"
-          className="min-h-12 rounded-xl bg-[var(--sn-primary)] px-5 text-sm font-bold text-white"
+          className="min-h-12 rounded-xl bg-[var(--nl-primary)] px-5 text-sm font-bold text-white"
         >
           {copy.saveCourseInfoBtn}
         </button>
         <button
           type="button"
           onClick={() => onRemove(draft.id)}
-          className="inline-flex min-h-12 items-center gap-1.5 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-4 text-sm font-bold text-red-700"
+          className="inline-flex min-h-12 items-center gap-1.5 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-4 text-sm font-bold text-red-700"
         >
           <Trash2 className="h-4 w-4" />
           <span>{copy.removeLectureBtn}</span>

@@ -1,40 +1,5 @@
 import { Check } from "lucide-react";
 
-export function OpticsRayDiagramThumbnail({
-  className = "w-14 h-14",
-}: {
-  className?: string;
-}) {
-  return (
-    <div
-      className={`relative select-none overflow-hidden rounded-xl border border-slate-200 bg-[var(--sn-olive)] shadow-2xs shrink-0 ${className}`}
-      aria-hidden="true"
-    >
-      <svg viewBox="0 0 100 100" className="block h-full w-full">
-        <defs>
-          <linearGradient id="snEnrollThumbBg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#dce8df" />
-            <stop offset="100%" stopColor="#b7cfc0" />
-          </linearGradient>
-        </defs>
-        <rect width="100" height="100" fill="url(#snEnrollThumbBg)" />
-        <circle cx="72" cy="28" r="22" fill="#166534" opacity="0.12" />
-        <circle cx="28" cy="74" r="18" fill="#14532d" opacity="0.1" />
-        <rect
-          x="22"
-          y="30"
-          width="56"
-          height="40"
-          rx="8"
-          fill="#14532d"
-          opacity="0.18"
-        />
-        <polygon points="42,42 42,58 58,50" fill="#14532d" opacity="0.55" />
-      </svg>
-    </div>
-  );
-}
-
 export function CelebrationCheckGraphic() {
   return (
     <div className="relative mx-auto my-1 flex h-20 w-20 select-none items-center justify-center">

@@ -1,7 +1,8 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQueries, useQuery } from "@tanstack/react-query";
 import type { CreateParentOwnLinkRequest } from "@repo/contracts";
 import {
   createParentLinkRequest,
+  getParentChildReport,
   getParentMe,
   listParentChildCourses,
   listParentLinkRequests,
@@ -24,6 +25,30 @@ export function useParentChildCourses(studentUserId: string | undefined) {
     enabled: Boolean(studentUserId),
     staleTime: 30_000,
     retry: false,
+  });
+}
+
+export function useParentChildReport(
+  studentUserId: string | undefined,
+  courseId?: string | null,
+) {
+  return useQuery({
+    queryKey: parentKeys.childReport(studentUserId ?? "", courseId),
+    queryFn: () => getParentChildReport(studentUserId!, courseId),
+    enabled: Boolean(studentUserId),
+    staleTime: 20_000,
+    retry: false,
+  });
+}
+
+export function useParentChildrenReports(studentUserIds: string[]) {
+  return useQueries({
+    queries: studentUserIds.map((studentUserId) => ({
+      queryKey: parentKeys.childReport(studentUserId),
+      queryFn: () => getParentChildReport(studentUserId),
+      staleTime: 20_000,
+      retry: false,
+    })),
   });
 }
 

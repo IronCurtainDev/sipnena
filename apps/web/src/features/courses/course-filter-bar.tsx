@@ -85,7 +85,7 @@ export function CourseFilterBar({
     <div className="space-y-3">
       <section
         aria-label="Search and filter courses"
-        className="space-y-3.5 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-4"
+        className="space-y-3.5 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-4"
       >
         <div className="flex flex-wrap items-center gap-2">
           {trackOptions.map((opt) => (
@@ -95,10 +95,10 @@ export function CourseFilterBar({
               onClick={() => onTrackChange(opt.id)}
               aria-pressed={selectedTrack === opt.id}
               data-testid={`course-track-${opt.id}`}
-              className={`min-h-11 rounded-xl px-4 text-sm font-bold transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] motion-reduce:transition-none ${
+              className={`min-h-11 rounded-xl px-4 text-sm font-bold transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)] motion-reduce:transition-none ${
                 selectedTrack === opt.id
-                  ? "bg-[var(--sn-primary)] text-[var(--sn-cream)]"
-                  : "border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] text-[var(--sn-text-main)] hover:bg-[var(--sn-olive)]"
+                  ? "bg-[var(--nl-primary)] text-[var(--nl-cream)]"
+                  : "border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] text-[var(--nl-text-main)] hover:bg-[var(--nl-olive)]"
               }`}
             >
               {opt.label}
@@ -109,7 +109,7 @@ export function CourseFilterBar({
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
           <div className="relative flex-1">
             <Search
-              className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[var(--sn-text-muted)]"
+              className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[var(--nl-text-muted)]"
               aria-hidden="true"
             />
             <input
@@ -119,14 +119,14 @@ export function CourseFilterBar({
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder={t.searchPlaceholder}
               aria-label={t.searchLabel}
-              className="min-h-[48px] w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] pl-11 pr-12 text-base text-[var(--sn-text-main)] placeholder:text-[var(--sn-text-muted)] focus:bg-[var(--sn-surface)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)]"
+              className="min-h-[48px] w-full rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] pl-11 pr-12 text-base text-[var(--nl-text-main)] placeholder:text-[var(--nl-text-muted)] focus:bg-[var(--nl-surface)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)]"
             />
             {searchQuery ? (
               <button
                 type="button"
                 onClick={() => onSearchChange("")}
                 aria-label={t.clearSearchAria}
-                className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-[var(--sn-text-muted)] hover:text-[var(--sn-text-main)]"
+                className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-[var(--nl-text-muted)] hover:text-[var(--nl-text-main)]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -140,7 +140,7 @@ export function CourseFilterBar({
                 aria-label="Filter by subject"
                 value={selectedSubject}
                 onChange={(e) => onSubjectChange(e.target.value)}
-                className="min-h-[48px] w-full cursor-pointer appearance-none rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] pl-3.5 pr-9 text-sm font-bold text-[var(--sn-text-main)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)]"
+                className="min-h-[48px] w-full cursor-pointer appearance-none rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] pl-3.5 pr-9 text-sm font-bold text-[var(--nl-text-main)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)]"
               >
                 <option value="all">All Subjects</option>
                 {availableSubjects.map((subject) => (
@@ -150,7 +150,7 @@ export function CourseFilterBar({
                 ))}
               </select>
               <ChevronDown
-                className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--sn-text-muted)]"
+                className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--nl-text-muted)]"
                 aria-hidden="true"
               />
             </div>
@@ -161,7 +161,7 @@ export function CourseFilterBar({
                 aria-label={t.mediumFilterLabel}
                 value={selectedMedium}
                 onChange={(e) => onMediumChange(e.target.value)}
-                className="min-h-[48px] w-full cursor-pointer appearance-none rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] pl-3.5 pr-9 text-sm font-bold text-[var(--sn-text-main)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)]"
+                className="min-h-[48px] w-full cursor-pointer appearance-none rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] pl-3.5 pr-9 text-sm font-bold text-[var(--nl-text-main)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)]"
               >
                 <option value="all">{t.allMediumsOption}</option>
                 <option value="si">{t.mediumSinhalaDesktop}</option>
@@ -169,7 +169,7 @@ export function CourseFilterBar({
                 <option value="en">{t.mediumEnglishDesktop}</option>
               </select>
               <ChevronDown
-                className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--sn-text-muted)]"
+                className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--nl-text-muted)]"
                 aria-hidden="true"
               />
             </div>
@@ -177,9 +177,9 @@ export function CourseFilterBar({
             <button
               type="button"
               onClick={onSortToggle}
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3.5 text-sm font-bold text-[var(--sn-text-main)] transition hover:bg-[var(--sn-olive)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)]"
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3.5 text-sm font-bold text-[var(--nl-text-main)] transition hover:bg-[var(--nl-olive)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)]"
             >
-              <ArrowUpDown className="h-4 w-4 text-[var(--sn-text-muted)]" />
+              <ArrowUpDown className="h-4 w-4 text-[var(--nl-text-muted)]" />
               <span>
                 {sortBy === "popular" ? t.sortPopular : t.sortLessons}
               </span>
@@ -194,10 +194,10 @@ export function CourseFilterBar({
               type="button"
               onClick={() => onPriceFilterChange(opt.id)}
               aria-pressed={priceFilter === opt.id}
-              className={`min-h-11 rounded-xl px-4 text-sm font-bold transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] motion-reduce:transition-none ${
+              className={`min-h-11 rounded-xl px-4 text-sm font-bold transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)] motion-reduce:transition-none ${
                 priceFilter === opt.id
-                  ? "bg-[var(--sn-primary)] text-[var(--sn-cream)]"
-                  : "border border-[var(--sn-border)] bg-[var(--sn-surface)] text-[var(--sn-text-main)] hover:bg-[var(--sn-olive)]"
+                  ? "bg-[var(--nl-primary)] text-[var(--nl-cream)]"
+                  : "border border-[var(--nl-border)] bg-[var(--nl-surface)] text-[var(--nl-text-main)] hover:bg-[var(--nl-olive)]"
               }`}
             >
               {opt.label}
@@ -210,10 +210,10 @@ export function CourseFilterBar({
                   type="button"
                   onClick={() => onAccessFilterChange(opt.id)}
                   aria-pressed={accessFilter === opt.id}
-                  className={`min-h-11 rounded-xl px-4 text-sm font-bold transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] motion-reduce:transition-none ${
+                  className={`min-h-11 rounded-xl px-4 text-sm font-bold transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)] motion-reduce:transition-none ${
                     accessFilter === opt.id
-                      ? "bg-[var(--sn-primary)] text-[var(--sn-cream)]"
-                      : "border border-[var(--sn-border)] bg-[var(--sn-surface)] text-[var(--sn-text-main)] hover:bg-[var(--sn-olive)]"
+                      ? "bg-[var(--nl-primary)] text-[var(--nl-cream)]"
+                      : "border border-[var(--nl-border)] bg-[var(--nl-surface)] text-[var(--nl-text-main)] hover:bg-[var(--nl-olive)]"
                   }`}
                 >
                   {opt.label}
@@ -223,7 +223,7 @@ export function CourseFilterBar({
         </div>
 
         <div>
-          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-[var(--sn-text-muted)]">
+          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-[var(--nl-text-muted)]">
             {t.gradeFilterLabel}
           </p>
           <div
@@ -235,10 +235,10 @@ export function CourseFilterBar({
               type="button"
               onClick={() => onGradeChange("all")}
               aria-pressed={selectedGrade === "all"}
-              className={`min-h-12 rounded-xl px-3.5 text-sm font-bold transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] motion-reduce:transition-none ${
+              className={`min-h-12 rounded-xl px-3.5 text-sm font-bold transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)] motion-reduce:transition-none ${
                 selectedGrade === "all"
-                  ? "bg-[var(--sn-primary)] text-[var(--sn-cream)]"
-                  : "border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] text-[var(--sn-text-main)] hover:bg-[var(--sn-olive)]"
+                  ? "bg-[var(--nl-primary)] text-[var(--nl-cream)]"
+                  : "border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] text-[var(--nl-text-main)] hover:bg-[var(--nl-olive)]"
               }`}
             >
               {extra.allGrades}
@@ -252,10 +252,10 @@ export function CourseFilterBar({
                   type="button"
                   onClick={() => onGradeChange(g)}
                   aria-pressed={active}
-                  className={`min-h-12 rounded-xl px-3.5 text-sm font-bold transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] motion-reduce:transition-none ${
+                  className={`min-h-12 rounded-xl px-3.5 text-sm font-bold transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)] motion-reduce:transition-none ${
                     active
-                      ? "bg-[var(--sn-primary)] text-[var(--sn-cream)]"
-                      : "border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] text-[var(--sn-text-main)] hover:bg-[var(--sn-olive)]"
+                      ? "bg-[var(--nl-primary)] text-[var(--nl-cream)]"
+                      : "border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] text-[var(--nl-text-main)] hover:bg-[var(--nl-olive)]"
                   }`}
                 >
                   {label}
@@ -266,7 +266,7 @@ export function CourseFilterBar({
         </div>
       </section>
 
-      <p className="text-sm font-bold text-[var(--sn-text-secondary)]">
+      <p className="text-sm font-bold text-[var(--nl-text-secondary)]">
         {countText}
       </p>
     </div>

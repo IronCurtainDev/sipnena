@@ -47,10 +47,10 @@ export function TeacherSubjectsField({
   return (
     <div className="grid gap-2">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <span className="text-sm font-semibold text-[var(--sn-text-main)]">
+        <span className="text-sm font-semibold text-[var(--nl-text-main)]">
           {copy.subjectsLabel}
         </span>
-        <span className="text-xs font-semibold text-[var(--sn-text-secondary)]">
+        <span className="text-xs font-semibold text-[var(--nl-text-secondary)]">
           {selected.length} selected
         </span>
       </div>
@@ -72,8 +72,8 @@ export function TeacherSubjectsField({
               data-testid={`admin-teacher-subject-${subject.toLowerCase().replace(/\s+/g, "-")}`}
               className={`inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 text-sm font-bold transition ${
                 active
-                  ? "border-[var(--sn-primary)] bg-[var(--sn-primary)] text-white"
-                  : "border-[var(--sn-border)] bg-white text-[var(--sn-text-main)] hover:bg-[var(--sn-cream)]"
+                  ? "border-[var(--nl-primary)] bg-[var(--nl-primary)] text-white"
+                  : "border-[var(--nl-border)] bg-white text-[var(--nl-text-main)] hover:bg-[var(--nl-cream)]"
               }`}
             >
               {active ? <Check className="h-3.5 w-3.5" /> : null}
@@ -103,14 +103,14 @@ export function TeacherSubjectsField({
           type="button"
           onClick={addCustom}
           data-testid="admin-teacher-subject-add"
-          className="inline-flex min-h-10 items-center gap-1 rounded-xl border border-[var(--sn-border)] bg-white px-3.5 text-sm font-bold text-[var(--sn-text-main)] hover:bg-[var(--sn-cream)]"
+          className="inline-flex min-h-10 items-center gap-1 rounded-xl border border-[var(--nl-border)] bg-white px-3.5 text-sm font-bold text-[var(--nl-text-main)] hover:bg-[var(--nl-cream)]"
         >
           <Plus className="h-4 w-4" />
           <span>{copy.subjectsAddBtn}</span>
         </button>
       </div>
 
-      <span className="text-xs font-normal text-[var(--sn-text-secondary)]">
+      <span className="text-xs font-normal text-[var(--nl-text-secondary)]">
         {copy.subjectsHint}
       </span>
     </div>

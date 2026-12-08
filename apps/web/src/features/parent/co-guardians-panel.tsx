@@ -47,7 +47,7 @@ export function ParentCoGuardiansPanel({
   const body = (
     <>
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs font-bold uppercase tracking-wide text-[var(--sn-text-secondary)]">
+        <p className="text-xs font-bold uppercase tracking-wide text-[var(--nl-text-secondary)]">
           {copy.alsoLinkedHeading}
         </p>
         <button
@@ -80,17 +80,17 @@ export function ParentCoGuardiansPanel({
             return (
               <li
                 key={guardian.id}
-                className="flex flex-wrap items-center gap-2 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] px-3 py-2"
+                className="flex flex-wrap items-center gap-2 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] px-3 py-2"
               >
                 <span className="inline-flex items-center gap-1.5">
                   <User
-                    className="h-4 w-4 text-[var(--sn-text-secondary)]"
+                    className="h-4 w-4 text-[var(--nl-text-secondary)]"
                     aria-hidden
                   />
-                  <span className="text-sm font-bold text-[var(--sn-text-main)]">
+                  <span className="text-sm font-bold text-[var(--nl-text-main)]">
                     {guardian.name}
                   </span>
-                  <span className="text-xs font-medium text-[var(--sn-text-secondary)]">
+                  <span className="text-xs font-medium text-[var(--nl-text-secondary)]">
                     · {relLabel} · {maskGuardianEmail(guardian.email)}
                   </span>
                 </span>
@@ -132,7 +132,7 @@ export function ParentCoGuardiansPanel({
   if (embedded) {
     return (
       <div
-        className="mt-2 border-t border-[var(--sn-border)] pt-4"
+        className="mt-2 border-t border-[var(--nl-border)] pt-4"
         data-testid="parent-co-guardians"
       >
         {body}
@@ -142,7 +142,7 @@ export function ParentCoGuardiansPanel({
 
   return (
     <section
-      className="rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 shadow-xs"
+      className="rounded-3xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5 shadow-xs"
       data-testid="parent-co-guardians"
     >
       {body}

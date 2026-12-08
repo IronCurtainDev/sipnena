@@ -5,7 +5,7 @@ import { Flag } from "lucide-react";
 import type { ReactNode } from "react";
 import { EmptyState } from "@/components/app/empty-state";
 import type { Access } from "@/features/access/use-access";
-import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
+import { NenaLokaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { AdminAccessGuard } from "./admin-access-guard";
 import { listAdminParentLinks, listAdminParents } from "./api-links";
@@ -28,18 +28,22 @@ function OperationFrame({
   const { toast, showToast } = useToastMessage();
   const copy = ADMIN_PARENT_LINKS_COPY;
   return (
-    <SipNenaPortalShell title={title} roleOverride="admin" toastMessage={toast}>
+    <NenaLokaPortalShell
+      title={title}
+      roleOverride="admin"
+      toastMessage={toast}
+    >
       <AdminAccessGuard anyOf={anyOf}>
         {(access) => (
           <div className="space-y-5">
             <div>
               <Link
                 to="/admin/links"
-                className="text-sm font-bold text-[var(--sn-primary)] hover:underline"
+                className="text-sm font-bold text-[var(--nl-primary)] hover:underline"
               >
                 {copy.backLinks}
               </Link>
-              <h2 className="mt-2 text-xl font-extrabold text-[var(--sn-text-main)]">
+              <h2 className="mt-2 text-xl font-extrabold text-[var(--nl-text-main)]">
                 {title}
               </h2>
             </div>
@@ -47,7 +51,7 @@ function OperationFrame({
           </div>
         )}
       </AdminAccessGuard>
-    </SipNenaPortalShell>
+    </NenaLokaPortalShell>
   );
 }
 

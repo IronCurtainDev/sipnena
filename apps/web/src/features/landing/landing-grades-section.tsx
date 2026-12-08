@@ -22,21 +22,21 @@ export function LandingGradesSection({
   return (
     <section id="grades" className="py-8 sm:py-12">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-6 shadow-xs sm:p-8">
+        <div className="rounded-3xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-6 shadow-xs sm:p-8">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
-              <div className="flex items-center gap-2 text-xs font-bold text-[var(--sn-primary)] uppercase tracking-wider">
+              <div className="flex items-center gap-2 text-xs font-bold text-[var(--nl-primary)] uppercase tracking-wider">
                 <GraduationCap className="h-4 w-4" />
                 <span>Schools, A/L &amp; Adult Learning</span>
               </div>
-              <h2 className="mt-1 text-xl font-extrabold text-[var(--sn-text-main)] sm:text-2xl">
+              <h2 className="mt-1 text-xl font-extrabold text-[var(--nl-text-main)] sm:text-2xl">
                 {t.chooseGradeTitle}
               </h2>
-              <p className="mt-0.5 text-xs text-[var(--sn-text-secondary)] sm:text-sm">
+              <p className="mt-0.5 text-xs text-[var(--nl-text-secondary)] sm:text-sm">
                 {t.chooseGradeSubtitle}
               </p>
             </div>
-            <span className="self-start rounded-full bg-[var(--sn-olive)] px-3 py-1 text-xs font-bold text-[var(--sn-primary)] sm:self-auto">
+            <span className="self-start rounded-full bg-[var(--nl-olive)] px-3 py-1 text-xs font-bold text-[var(--nl-primary)] sm:self-auto">
               {t.chooseGradeBadge}
             </span>
           </div>
@@ -51,8 +51,8 @@ export function LandingGradesSection({
                   onClick={() => handleGradeClick(g.gradeNumber)}
                   className={`group relative flex flex-col items-center justify-center rounded-2xl border p-4 text-center transition-all active:scale-[0.98] ${
                     isSelected
-                      ? "border-[var(--sn-primary)] bg-[var(--sn-surface-selected)] shadow-md ring-2 ring-[var(--sn-primary)]/20"
-                      : "border-[var(--sn-border)] bg-[var(--sn-surface)] hover:border-[var(--sn-border-selected)] hover:bg-slate-50"
+                      ? "border-[var(--nl-primary)] bg-[var(--nl-surface-selected)] shadow-md ring-2 ring-[var(--nl-primary)]/20"
+                      : "border-[var(--nl-border)] bg-[var(--nl-surface)] hover:border-[var(--nl-border-selected)] hover:bg-slate-50"
                   }`}
                 >
                   {g.isOL && (
@@ -64,8 +64,8 @@ export function LandingGradesSection({
                   <span
                     className={`text-base font-extrabold ${
                       isSelected
-                        ? "text-[var(--sn-primary)]"
-                        : "text-[var(--sn-text-main)]"
+                        ? "text-[var(--nl-primary)]"
+                        : "text-[var(--nl-text-main)]"
                     }`}
                   >
                     {g.labelEn}
@@ -77,7 +77,7 @@ export function LandingGradesSection({
                     {g.labelTa}
                   </span>
 
-                  <span className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-[var(--sn-primary)] opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-[var(--nl-primary)] opacity-0 group-hover:opacity-100 transition-opacity">
                     <span>Explore</span>
                     <ArrowRight className="h-3 w-3" />
                   </span>

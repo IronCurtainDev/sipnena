@@ -2,13 +2,13 @@
 
 Router: `apps/web/src/router.tsx` (TanStack Router, lazyRouteComponent).
 
-## SipNena onboarding (rootRoute, full-bleed)
+## NenaLoka onboarding (rootRoute, full-bleed)
 
 | Path                 | Component                                                                     |
 | -------------------- | ----------------------------------------------------------------------------- |
 | `/create-account`    | English-only entry (former `/welcome-language` removed)                       |
 | `/create-account`    | `apps/web/src/routes/create-account.tsx` → `CreateAccountScreen`              |
-| `/login`             | `apps/web/src/routes/login.tsx` → `SipNenaLoginScreen`                        |
+| `/login`             | `apps/web/src/routes/login.tsx` → `NenaLokaLoginScreen`                       |
 | `/preparing-courses` | `apps/web/src/routes/preparing-courses.tsx` → `PreparingCoursesLoadingScreen` |
 
 ## Legacy auth (authLayout / AuthLayout)

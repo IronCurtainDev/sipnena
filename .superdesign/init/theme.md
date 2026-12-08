@@ -1,6 +1,6 @@
 # Theme
 
-## Compact token summary (SipNena Lanka Grove)
+## Compact token summary (NenaLoka Lanka Grove)
 
 - pageBg / cream: #FEFAE0 · auth / olive: #E9EDC9 · sage: #CCD5AE · moss: #A3B18A
 - surface: #FFFFFF
@@ -48,7 +48,7 @@ export const TOKENS = {
 } as const;
 
 export const ONBOARDING_CONFIG = {
-  brandName: "SipNena",
+  brandName: "NenaLoka",
   gradesRange: "Grades 6–11",
   languages: [
     {

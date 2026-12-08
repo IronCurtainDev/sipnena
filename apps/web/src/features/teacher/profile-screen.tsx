@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { LogOut } from "lucide-react";
 import type { TeacherMeProfile } from "@repo/contracts";
 import type { TeacherAccount } from "@/data/courses";
-import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
+import { NenaLokaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { authClient } from "@/lib/auth/client";
 import { ProfileEditForm } from "./profile-edit-form";
@@ -39,19 +39,19 @@ export function TeacherProfileScreen() {
   };
 
   return (
-    <SipNenaPortalShell
+    <NenaLokaPortalShell
       title={copy.pageTitle}
       roleOverride="teacher"
       toastMessage={toast}
     >
       {me.isLoading ? (
-        <p className="text-sm text-[var(--sn-text-secondary)]">
+        <p className="text-sm text-[var(--nl-text-secondary)]">
           Loading profile…
         </p>
       ) : !teacher || !me.data ? (
         <section className="rounded-3xl border border-dashed border-slate-300 bg-white p-8 text-center">
           <h2 className="text-lg font-extrabold">{copy.noTeacherTitle}</h2>
-          <p className="mt-2 text-sm text-[var(--sn-text-secondary)]">
+          <p className="mt-2 text-sm text-[var(--nl-text-secondary)]">
             {copy.noTeacherDesc}
           </p>
           <Link
@@ -64,7 +64,7 @@ export function TeacherProfileScreen() {
       ) : teacher.status !== "active" ? (
         <section className="rounded-3xl border border-slate-300 bg-white p-8 text-center">
           <h2 className="text-lg font-extrabold">{copy.disabledTitle}</h2>
-          <p className="mt-2 text-sm text-[var(--sn-text-secondary)]">
+          <p className="mt-2 text-sm text-[var(--nl-text-secondary)]">
             {copy.disabledDesc}
           </p>
         </section>
@@ -72,10 +72,10 @@ export function TeacherProfileScreen() {
         <div className="w-full space-y-4">
           <section className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-slate-300 bg-white p-5 shadow-xs sm:p-6">
             <div>
-              <h1 className="text-2xl font-extrabold text-[var(--sn-primary)]">
+              <h1 className="text-2xl font-extrabold text-[var(--nl-primary)]">
                 {copy.heading}
               </h1>
-              <p className="mt-1 max-w-2xl text-sm text-[var(--sn-text-secondary)]">
+              <p className="mt-1 max-w-2xl text-sm text-[var(--nl-text-secondary)]">
                 {copy.sub}
               </p>
             </div>
@@ -98,8 +98,8 @@ export function TeacherProfileScreen() {
                 copy={copy}
                 onSaved={showToast}
               />
-              <section className="rounded-3xl border border-slate-300 bg-white p-5 text-sm text-[var(--sn-text-secondary)] sm:p-6">
-                <h2 className="text-lg font-extrabold text-[var(--sn-text-main)]">
+              <section className="rounded-3xl border border-slate-300 bg-white p-5 text-sm text-[var(--nl-text-secondary)] sm:p-6">
+                <h2 className="text-lg font-extrabold text-[var(--nl-text-main)]">
                   {copy.passwordHeading}
                 </h2>
                 <p className="mt-2 leading-relaxed">
@@ -111,6 +111,6 @@ export function TeacherProfileScreen() {
           </div>
         </div>
       )}
-    </SipNenaPortalShell>
+    </NenaLokaPortalShell>
   );
 }

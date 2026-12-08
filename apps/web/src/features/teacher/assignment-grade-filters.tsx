@@ -19,8 +19,8 @@ export function AssignmentGradeFilters({
         onClick={() => onChange("all")}
         className={`min-h-10 rounded-full px-4 text-xs font-bold ${
           gradeFilter === "all"
-            ? "bg-[var(--sn-primary)] text-white"
-            : "border border-[var(--sn-border)] bg-[var(--sn-surface)] text-[var(--sn-text-main)]"
+            ? "bg-[var(--nl-primary)] text-white"
+            : "border border-[var(--nl-border)] bg-[var(--nl-surface)] text-[var(--nl-text-main)]"
         }`}
       >
         {allGradesLabel}
@@ -32,8 +32,8 @@ export function AssignmentGradeFilters({
           onClick={() => onChange(g)}
           className={`min-h-10 rounded-full px-4 text-xs font-bold ${
             gradeFilter === g
-              ? "bg-[var(--sn-primary)] text-white"
-              : "border border-[var(--sn-border)] bg-[var(--sn-surface)] text-[var(--sn-text-main)]"
+              ? "bg-[var(--nl-primary)] text-white"
+              : "border border-[var(--nl-border)] bg-[var(--nl-surface)] text-[var(--nl-text-main)]"
           }`}
         >
           {formatGrade("en", g)}

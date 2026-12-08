@@ -8,6 +8,7 @@ import {
 import { requirePermission } from "../../middleware/auth.middleware";
 import { createRouter, errorResponses } from "../../openapi/router";
 import { studentCommsRoutes } from "./courses.learning.comms.student.routes";
+import { studentQuizzesRoutes } from "./courses.learning.quizzes.student.routes";
 import { studentProgressRoutes } from "./courses.learning.progress.student.routes";
 import { studentEnrollmentRoutes } from "./courses.ops.enrollment.student.routes";
 import { getCourseDetail, listCatalogCourses } from "./courses.queries";
@@ -29,7 +30,8 @@ export const studentCoursesRoutes = createRouter()
       request: { query: courseCatalogQuerySchema },
       responses: {
         200: {
-          description: "Published public courses",
+          description:
+            "Published courses the student is enrolled in (teacher-assigned)",
           content: json(courseCatalogListResponseSchema),
         },
         ...errorResponses,
@@ -48,6 +50,7 @@ export const studentCoursesRoutes = createRouter()
   .route("/", studentEnrollmentRoutes)
   .route("/", studentProgressRoutes)
   .route("/", studentCommsRoutes)
+  .route("/", studentQuizzesRoutes)
   .openapi(
     createRoute({
       ...studentCoursesOpenApi,

@@ -49,7 +49,7 @@ export function InlineQuizPlayer({
   const question = bank[currentQuestionIndex] ?? bank[0];
   if (!question) {
     return (
-      <p className="text-base text-[var(--sn-text-secondary)]">{introTitle}</p>
+      <p className="text-base text-[var(--nl-text-secondary)]">{introTitle}</p>
     );
   }
   const result: QuizResultSummary = scoredResult ?? MOCK_FAIL_RESULT;
@@ -99,12 +99,12 @@ export function InlineQuizPlayer({
 
   if (step === "intro") {
     return (
-      <div className="space-y-5 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-6 sm:p-8">
+      <div className="space-y-5 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-6 sm:p-8">
         <div className="space-y-2">
-          <p className="text-sm font-semibold text-[var(--sn-primary)]">
+          <p className="text-sm font-semibold text-[var(--nl-primary)]">
             {`${bank.length} questions`}
           </p>
-          <h2 className="text-2xl font-bold text-[var(--sn-text-main)]">
+          <h2 className="text-2xl font-bold text-[var(--nl-text-main)]">
             {introTitle ?? "Section Quiz"}
           </h2>
         </div>
@@ -112,7 +112,7 @@ export function InlineQuizPlayer({
         <button
           type="button"
           onClick={() => setStep("questions")}
-          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-[var(--sn-primary)] px-8 text-sm font-bold text-[var(--sn-cream)] transition hover:bg-[var(--sn-primary-hover)] active:scale-[0.99] sm:w-auto"
+          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-[var(--nl-primary)] px-8 text-sm font-bold text-[var(--nl-cream)] transition hover:bg-[var(--nl-primary-hover)] active:scale-[0.99] sm:w-auto"
         >
           <span>Start quiz</span>
           <ArrowRight className="h-4 w-4" />
@@ -124,7 +124,7 @@ export function InlineQuizPlayer({
   if (step === "result") {
     return (
       <div className="space-y-6">
-        <div className="space-y-6 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-6 sm:p-8">
+        <div className="space-y-6 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-6 sm:p-8">
           <div className="flex flex-col items-center gap-6 sm:flex-row">
             <ScoreMeter
               score={result.score}
@@ -133,17 +133,17 @@ export function InlineQuizPlayer({
               passMark={result.passScore}
             />
             <div className="min-w-0 flex-1 space-y-2 text-center sm:text-left">
-              <p className="text-sm font-semibold text-[var(--sn-primary)]">
+              <p className="text-sm font-semibold text-[var(--nl-primary)]">
                 {result.isPassed ? "Passed" : "Needs more practice"}
               </p>
-              <h2 className="text-2xl font-bold text-[var(--sn-text-main)]">
+              <h2 className="text-2xl font-bold text-[var(--nl-text-main)]">
                 {scoredResult
                   ? (introTitle ?? "")
                   : result.isPassed
                     ? tResult.wellDoneTitle
                     : tResult.almostThereTitle}
               </h2>
-              <p className="text-base text-[var(--sn-text-secondary)]">
+              <p className="text-base text-[var(--nl-text-secondary)]">
                 {scoredResult
                   ? `${scoreLabel} ${scoredResult.score} / ${scoredResult.totalQuestions}`
                   : result.isPassed
@@ -153,11 +153,11 @@ export function InlineQuizPlayer({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--sn-border)] pt-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--nl-border)] pt-5">
             <button
               type="button"
               onClick={handleTryAgain}
-              className="flex min-h-[48px] items-center gap-2 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-5 text-sm font-bold text-[var(--sn-text-main)]"
+              className="flex min-h-[48px] items-center gap-2 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-5 text-sm font-bold text-[var(--nl-text-main)]"
             >
               <RotateCcw className="h-4 w-4" />
               <span>Try again</span>
@@ -166,7 +166,7 @@ export function InlineQuizPlayer({
             <button
               type="button"
               onClick={onNextLesson}
-              className="flex min-h-[48px] items-center gap-2 rounded-2xl bg-[var(--sn-primary)] px-6 text-sm font-bold text-[var(--sn-cream)] transition hover:bg-[var(--sn-primary-hover)]"
+              className="flex min-h-[48px] items-center gap-2 rounded-2xl bg-[var(--nl-primary)] px-6 text-sm font-bold text-[var(--nl-cream)] transition hover:bg-[var(--nl-primary-hover)]"
             >
               <span>
                 {questions
@@ -185,16 +185,16 @@ export function InlineQuizPlayer({
             {scoredResult.questions.map((item) => (
               <li
                 key={item.id}
-                className="rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-4"
+                className="rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-4"
               >
-                <p className="text-base font-bold text-[var(--sn-text-main)]">
+                <p className="text-base font-bold text-[var(--nl-text-main)]">
                   {item.questionNumber}. {item.title}
                 </p>
-                <p className="mt-1 text-base text-[var(--sn-text-secondary)]">
+                <p className="mt-1 text-base text-[var(--nl-text-secondary)]">
                   {item.isCorrect ? item.userAnswer : item.correctAnswer}
                 </p>
                 {item.teacherTip ? (
-                  <p className="mt-1 text-base text-[var(--sn-text-main)]">
+                  <p className="mt-1 text-base text-[var(--nl-text-main)]">
                     {item.teacherTip}
                   </p>
                 ) : null}
@@ -220,12 +220,12 @@ export function InlineQuizPlayer({
         <button
           type="button"
           onClick={() => setStep("intro")}
-          className="flex min-h-[44px] items-center gap-1.5 text-[var(--sn-text-secondary)] hover:text-[var(--sn-text-main)]"
+          className="flex min-h-[44px] items-center gap-1.5 text-[var(--nl-text-secondary)] hover:text-[var(--nl-text-main)]"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back</span>
         </button>
-        <span className="text-[var(--sn-primary)]">
+        <span className="text-[var(--nl-primary)]">
           Question {question.questionNumber} of {question.totalQuestions}
         </span>
       </div>

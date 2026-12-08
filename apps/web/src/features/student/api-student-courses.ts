@@ -6,8 +6,10 @@ import type {
   CourseDetail,
   CourseDoubt,
   CourseEnrollment,
+  CourseLiveSession,
   CourseProgress,
   StudentEnrollmentItem,
+  WatchRange,
 } from "@repo/contracts";
 import { queryClient } from "@/lib/api/query-client";
 import { request } from "@/lib/api/request";
@@ -91,6 +93,22 @@ export async function createStudentAccessRequest(courseId: string) {
   return res.data;
 }
 
+export async function listStudentLiveSessions(
+  filters: {
+    courseId?: string;
+    cursor?: string | null;
+    limit?: number;
+  } = {},
+) {
+  const query = new URLSearchParams({ limit: String(filters.limit ?? 50) });
+  if (filters.courseId) query.set("courseId", filters.courseId);
+  if (filters.cursor) query.set("cursor", filters.cursor);
+  return request<{
+    data: CourseLiveSession[];
+    meta: { nextCursor: string | null };
+  }>(`${base}/live-sessions?${query}`);
+}
+
 export async function listStudentProgress(
   filters: {
     courseId?: string;
@@ -107,17 +125,31 @@ export async function listStudentProgress(
   }>(`${base}/progress?${query}`);
 }
 
-export async function upsertStudentProgress(input: {
-  courseId: string;
-  lessonId: string;
-  status: "not-started" | "in-progress" | "completed";
-  watchedSec?: number;
-}) {
+export async function upsertStudentProgress(
+  input: {
+    courseId: string;
+    lessonId: string;
+    status: "not-started" | "in-progress" | "completed";
+    watchedSec?: number;
+    lastPositionSec?: number;
+    watchedDeltaSec?: number;
+    durationSec?: number;
+    watchedRanges?: WatchRange[];
+    markOpened?: boolean;
+    allowStatusReset?: boolean;
+    studentNotes?: string | null;
+    quizAttempt?: Record<string, unknown>;
+  },
+  options?: { keepalive?: boolean; skipRefresh?: boolean },
+) {
   const res = await request<{ data: CourseProgress }>(`${base}/progress`, {
     method: "POST",
     body: JSON.stringify(input),
+    keepalive: options?.keepalive,
   });
-  await refreshStudent(input.courseId);
+  if (!options?.skipRefresh) {
+    await refreshStudent(input.courseId);
+  }
   return res.data;
 }
 
@@ -194,12 +226,15 @@ export async function submitStudentAssignment(input: {
   courseId: string;
   lessonId: string;
   text?: string;
+  fileId?: string | null;
+  photoLabel?: string | null;
   maxScore?: number;
 }) {
   const res = await request<{ data: CourseAssignmentSubmission }>(
     `${base}/submissions`,
     { method: "POST", body: JSON.stringify(input) },
   );
+  await refreshStudent(input.courseId);
   await queryClient.invalidateQueries({
     queryKey: studentKeys.submissions(),
   });

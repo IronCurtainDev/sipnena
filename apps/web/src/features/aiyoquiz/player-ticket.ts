@@ -1,6 +1,6 @@
 import { defaultAiyoAvatar, isAiyoAvatar, type AiyoAvatar } from "./avatars";
 
-const STORAGE_KEY = "sipnena.aiyoquiz.ticket";
+const STORAGE_KEY = "nenaloka.aiyoquiz.ticket";
 
 export type AiyoPlayerTicket = {
   joinCode: string;

@@ -1,5 +1,5 @@
-import { SipNenaProfileScreen } from "@/features/profile/screen";
+import { NenaLokaProfileScreen } from "@/features/profile/screen";
 
-export function SipNenaProfilePage() {
-  return <SipNenaProfileScreen />;
+export function NenaLokaProfilePage() {
+  return <NenaLokaProfileScreen />;
 }

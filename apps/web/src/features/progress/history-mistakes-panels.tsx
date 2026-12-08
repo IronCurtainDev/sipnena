@@ -11,13 +11,13 @@ export function ProgressHistoryPanel({
   items: QuizHistoryItem[];
 }) {
   return (
-    <section className="space-y-3 rounded-3xl border border-[var(--sn-border)] bg-white p-5 shadow-xs">
-      <h2 className="flex items-center gap-2 text-lg font-extrabold text-[var(--sn-text-main)]">
-        <TrendingUp className="h-5 w-5 text-[var(--sn-primary)]" />
+    <section className="space-y-3 rounded-3xl border border-[var(--nl-border)] bg-white p-5 shadow-xs">
+      <h2 className="flex items-center gap-2 text-lg font-extrabold text-[var(--nl-text-main)]">
+        <TrendingUp className="h-5 w-5 text-[var(--nl-primary)]" />
         <span>{copy.historyHeading}</span>
       </h2>
       {items.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-[var(--sn-border)] bg-[var(--sn-surface-muted)] p-4 text-sm text-[var(--sn-text-secondary)]">
+        <p className="rounded-xl border border-dashed border-[var(--nl-border)] bg-[var(--nl-surface-muted)] p-4 text-sm text-[var(--nl-text-secondary)]">
           {copy.emptyHistory}
         </p>
       ) : (
@@ -28,10 +28,10 @@ export function ProgressHistoryPanel({
               className="flex flex-wrap items-center justify-between gap-2 py-3.5"
             >
               <div>
-                <span className="rounded-full bg-[var(--sn-olive)] px-2.5 py-0.5 text-xs font-bold text-[var(--sn-primary)]">
+                <span className="rounded-full bg-[var(--nl-olive)] px-2.5 py-0.5 text-xs font-bold text-[var(--nl-primary)]">
                   {formatSubject("en", item.subject)} • {item.date}
                 </span>
-                <p className="mt-1 text-sm font-extrabold text-[var(--sn-text-main)]">
+                <p className="mt-1 text-sm font-extrabold text-[var(--nl-text-main)]">
                   {item.title}
                 </p>
               </div>
@@ -39,7 +39,7 @@ export function ProgressHistoryPanel({
                 <span className="text-xs font-bold text-emerald-700">
                   {item.trend}
                 </span>
-                <span className="rounded-xl bg-[var(--sn-surface-selected)] px-3 py-1.5 text-xs font-black text-[var(--sn-primary)]">
+                <span className="rounded-xl bg-[var(--nl-surface-selected)] px-3 py-1.5 text-xs font-black text-[var(--nl-primary)]">
                   {item.score} ({item.pct}%)
                 </span>
               </div>
@@ -85,7 +85,7 @@ export function ProgressMistakesPanel({
           <button
             type="button"
             onClick={onStartRetry}
-            className="inline-flex items-center gap-2 rounded-2xl bg-[var(--sn-primary)] px-5 py-2.5 text-xs font-bold text-white"
+            className="inline-flex items-center gap-2 rounded-2xl bg-[var(--nl-primary)] px-5 py-2.5 text-xs font-bold text-white"
           >
             <RotateCcw className="h-4 w-4" />
             <span>{copy.retryWrongBtn}</span>
@@ -94,7 +94,7 @@ export function ProgressMistakesPanel({
       </div>
 
       {items.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-[var(--sn-border)] bg-white p-5 text-sm text-[var(--sn-text-secondary)]">
+        <p className="rounded-2xl border border-dashed border-[var(--nl-border)] bg-white p-5 text-sm text-[var(--nl-text-secondary)]">
           {copy.emptyMistakes}
         </p>
       ) : (
@@ -105,12 +105,12 @@ export function ProgressMistakesPanel({
             return (
               <article
                 key={q.id}
-                className="rounded-3xl border border-[var(--sn-border)] bg-white p-5 shadow-xs"
+                className="rounded-3xl border border-[var(--nl-border)] bg-white p-5 shadow-xs"
               >
-                <span className="rounded-full bg-[var(--sn-olive)] px-2.5 py-0.5 text-xs font-bold text-[var(--sn-primary)]">
+                <span className="rounded-full bg-[var(--nl-olive)] px-2.5 py-0.5 text-xs font-bold text-[var(--nl-primary)]">
                   {formatSubject("en", q.subject)} • {q.source}
                 </span>
-                <h3 className="mt-2 text-sm font-extrabold text-[var(--sn-text-main)]">
+                <h3 className="mt-2 text-sm font-extrabold text-[var(--nl-text-main)]">
                   {q.prompt}
                 </h3>
 
@@ -132,7 +132,7 @@ export function ProgressMistakesPanel({
                               isRight
                                 ? "border-emerald-500 bg-emerald-50 text-emerald-900"
                                 : selected
-                                  ? "border-2 border-[var(--sn-primary)] bg-[var(--sn-surface-selected)]"
+                                  ? "border-2 border-[var(--nl-primary)] bg-[var(--nl-surface-selected)]"
                                   : "border-slate-200 bg-white"
                             }`}
                           >
@@ -158,7 +158,7 @@ export function ProgressMistakesPanel({
                         {copy.correctAnswerPrefix} {opts[q.correctIndex]}
                       </span>
                     </p>
-                    <p className="text-[var(--sn-text-secondary)]">
+                    <p className="text-[var(--nl-text-secondary)]">
                       {q.explanation}
                     </p>
                   </div>
@@ -170,20 +170,20 @@ export function ProgressMistakesPanel({
       )}
 
       {retryMode && items.length > 0 && (
-        <div className="flex items-center justify-between rounded-2xl border border-[var(--sn-border)] bg-white p-4">
+        <div className="flex items-center justify-between rounded-2xl border border-[var(--nl-border)] bg-white p-4">
           {retrySubmitted ? (
             <p className="text-sm font-extrabold text-emerald-800">
               {copy.retryScorePrefix} {retryCorrect} / {items.length}
             </p>
           ) : (
-            <p className="text-xs text-[var(--sn-text-muted)]">
+            <p className="text-xs text-[var(--nl-text-muted)]">
               {copy.selectOptionHint}
             </p>
           )}
           <button
             type="button"
             onClick={onCheckRetry}
-            className="rounded-xl bg-[var(--sn-primary)] px-5 py-2.5 text-xs font-bold text-white"
+            className="rounded-xl bg-[var(--nl-primary)] px-5 py-2.5 text-xs font-bold text-white"
           >
             {copy.checkRetryBtn}
           </button>

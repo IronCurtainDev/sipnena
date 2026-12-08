@@ -69,29 +69,29 @@ export function AdminParentLinkRequestCard({
 
   return (
     <li
-      className="space-y-4 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] p-4"
+      className="space-y-4 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] p-4"
       data-testid={`admin-pending-link-${r.id}`}
     >
       <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
         <div className="space-y-2.5">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--sn-primary)] text-xs font-extrabold text-white">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--nl-primary)] text-xs font-extrabold text-white">
               {r.guardianInitials}
             </span>
             <div>
-              <p className="text-sm font-extrabold text-[var(--sn-text-main)]">
+              <p className="text-sm font-extrabold text-[var(--nl-text-main)]">
                 {r.guardianName}
-                <span className="ml-2 font-medium text-[var(--sn-text-secondary)]">
+                <span className="ml-2 font-medium text-[var(--nl-text-secondary)]">
                   ({r.guardianEmail})
                 </span>
               </p>
-              <p className="flex flex-wrap items-center gap-2 text-xs text-[var(--sn-text-secondary)]">
+              <p className="flex flex-wrap items-center gap-2 text-xs text-[var(--nl-text-secondary)]">
                 <span className="inline-flex items-center gap-1">
                   <Clock className="h-3.5 w-3.5" aria-hidden />
                   Sent {formatDate(r.createdAt)}
                 </span>
                 {r.contactPhone ? (
-                  <span className="inline-flex items-center gap-1 font-semibold text-[var(--sn-text-main)]">
+                  <span className="inline-flex items-center gap-1 font-semibold text-[var(--nl-text-main)]">
                     <Phone className="h-3.5 w-3.5" aria-hidden />
                     {r.contactPhone}
                   </span>
@@ -100,21 +100,21 @@ export function AdminParentLinkRequestCard({
             </div>
           </div>
 
-          <div className="rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-3 text-xs">
+          <div className="rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-3 text-xs">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-extrabold text-[var(--sn-text-main)]">
+              <span className="font-extrabold text-[var(--nl-text-main)]">
                 Child: {r.childName}
               </span>
-              <span className="rounded-full bg-[var(--sn-olive)] px-2.5 py-0.5 font-bold capitalize text-[var(--sn-primary)]">
+              <span className="rounded-full bg-[var(--nl-olive)] px-2.5 py-0.5 font-bold capitalize text-[var(--nl-primary)]">
                 {r.relationship}
               </span>
               {r.childGrade ? (
-                <span className="rounded-full bg-[var(--sn-olive)] px-2.5 py-0.5 font-bold text-[var(--sn-text-main)]">
+                <span className="rounded-full bg-[var(--nl-olive)] px-2.5 py-0.5 font-bold text-[var(--nl-text-main)]">
                   Grade {r.childGrade}
                 </span>
               ) : null}
               {r.childMedium ? (
-                <span className="rounded-full bg-[var(--sn-olive)] px-2.5 py-0.5 font-bold text-[var(--sn-text-main)]">
+                <span className="rounded-full bg-[var(--nl-olive)] px-2.5 py-0.5 font-bold text-[var(--nl-text-main)]">
                   {formatMedium("en", r.childMedium)}
                 </span>
               ) : null}
@@ -141,14 +141,14 @@ export function AdminParentLinkRequestCard({
                 </span>
               ) : null}
             </div>
-            <p className="mt-1.5 text-[var(--sn-text-secondary)]">
+            <p className="mt-1.5 text-[var(--nl-text-secondary)]">
               Student login email:{" "}
-              <span className="font-semibold text-[var(--sn-text-main)]">
+              <span className="font-semibold text-[var(--nl-text-main)]">
                 {r.childEmail ?? "Not provided"}
               </span>
             </p>
             {r.note ? (
-              <p className="mt-1 text-[var(--sn-text-secondary)]">
+              <p className="mt-1 text-[var(--nl-text-secondary)]">
                 Note: “{r.note}”
               </p>
             ) : null}
@@ -164,7 +164,7 @@ export function AdminParentLinkRequestCard({
                   data-testid={`admin-pending-select-${r.id}`}
                   value={chosenStudentId}
                   onChange={(e) => onSelectStudent(e.target.value)}
-                  className="h-11 w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 text-xs font-semibold text-[var(--sn-text-main)]"
+                  className="h-11 w-full rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3 text-xs font-semibold text-[var(--nl-text-main)]"
                 >
                   <option value="">{copy.matchStudentPlaceholder}</option>
                   {students.map((s) => (
@@ -182,7 +182,7 @@ export function AdminParentLinkRequestCard({
                     type="button"
                     disabled={busy}
                     data-testid={`admin-pending-approve-${r.id}`}
-                    className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--sn-primary)] px-4 text-xs font-bold text-white hover:bg-[var(--sn-primary-hover)] disabled:opacity-50"
+                    className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--nl-primary)] px-4 text-xs font-bold text-white hover:bg-[var(--nl-primary-hover)] disabled:opacity-50"
                     onClick={() => {
                       if (!chosenStudentId) {
                         onNeedStudent();
@@ -200,7 +200,7 @@ export function AdminParentLinkRequestCard({
                     type="button"
                     disabled={busy}
                     data-testid={`admin-pending-reject-${r.id}`}
-                    className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-4 text-xs font-bold text-[var(--sn-text-main)] hover:border-rose-300 hover:text-rose-800 disabled:opacity-50"
+                    className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-4 text-xs font-bold text-[var(--nl-text-main)] hover:border-rose-300 hover:text-rose-800 disabled:opacity-50"
                     onClick={onToggleReject}
                   >
                     <XCircle className="h-4 w-4" aria-hidden />
@@ -240,7 +240,7 @@ export function AdminParentLinkRequestCard({
               </span>
             </span>
             {r.resolvedAt ? (
-              <p className="mt-1 text-[var(--sn-text-muted)]">
+              <p className="mt-1 text-[var(--nl-text-muted)]">
                 {formatDate(r.resolvedAt)}
               </p>
             ) : null}

@@ -10,8 +10,8 @@ interface ProgressBarProps {
 export function ProgressBar({
   value,
   label,
-  barClassName = "fill-[var(--sn-primary)]",
-  trackClassName = "bg-[var(--sn-surface-muted)]",
+  barClassName = "fill-[var(--nl-primary)]",
+  trackClassName = "bg-[var(--nl-surface-muted)]",
   heightClassName = "h-2.5",
 }: ProgressBarProps) {
   const clamped = Math.max(0, Math.min(100, Math.round(value)));

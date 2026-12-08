@@ -2,6 +2,7 @@ import { z } from "zod";
 import { paginationRequestSchema } from "../common/pagination";
 import { COURSE_PROGRESS_STATUSES } from "./schemas";
 import { dataEnvelope, listEnvelope } from "./ops";
+import { watchRangesSchema } from "./watch-ranges";
 
 export const studentProgressListQuerySchema = paginationRequestSchema.extend({
   courseId: z.string().min(1).max(128).optional(),
@@ -15,7 +16,14 @@ export const courseProgressSchema = z
     lessonId: z.string().min(1),
     status: z.enum(COURSE_PROGRESS_STATUSES),
     watchedSec: z.number().int().nullable(),
+    lastPositionSec: z.number().int().nullable(),
+    videoDurationSec: z.number().int().nullable(),
+    watchedRanges: watchRangesSchema,
+    watchedPercent: z.number().int().min(0).max(100),
+    viewCount: z.number().int().nonnegative(),
+    firstStartedAt: z.string().nullable(),
     completedAt: z.string().nullable(),
+    studentNotes: z.string().nullable(),
     quizAttempts: z.array(z.record(z.string(), z.unknown())),
     updatedAt: z.iso.datetime(),
   })
@@ -27,6 +35,13 @@ export const upsertProgressRequestSchema = z
     lessonId: z.string().min(1).max(128),
     status: z.enum(COURSE_PROGRESS_STATUSES),
     watchedSec: z.number().int().min(0).optional(),
+    lastPositionSec: z.number().int().min(0).optional(),
+    watchedDeltaSec: z.number().int().min(0).max(3600).optional(),
+    durationSec: z.number().int().min(1).max(86_400).optional(),
+    watchedRanges: watchRangesSchema.optional(),
+    markOpened: z.boolean().optional(),
+    allowStatusReset: z.boolean().optional(),
+    studentNotes: z.string().max(10_000).nullable().optional(),
     quizAttempt: z.record(z.string(), z.unknown()).optional(),
   })
   .meta({ id: "UpsertCourseProgressRequest" });

@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "react-hono-template",
-  "routes": [{ "pattern": "app.example.com", "custom_domain": true }],
+  "name": "nenaloka",
+  "routes": [{ "pattern": "nenaloka.com", "custom_domain": true }],
   "main": "src/index.ts",
   "compatibility_date": "2026-08-01",
   "compatibility_flags": ["nodejs_compat"],
@@ -13,15 +13,15 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "react-hono-template",
-      "database_id": "replace-with-cloudflare-d1-database-id",
+      "database_name": "nenaloka",
+      "database_id": "4bde2fcf-edc0-4c88-9646-ed5db5ad65bc",
       "migrations_dir": "drizzle/migrations",
     },
   ],
   "r2_buckets": [
     {
       "binding": "FILES",
-      "bucket_name": "react-hono-template-files",
+      "bucket_name": "nenaloka-files",
     },
   ],
   "durable_objects": {
@@ -69,9 +69,10 @@
   ],
   "vars": {
     "ENVIRONMENT": "production",
-    "BETTER_AUTH_URL": "https://app.example.com",
-    "EMAIL_MODE": "resend",
-    "EMAIL_FROM": "MVP <hello@example.com>",
+    "BETTER_AUTH_URL": "https://nenaloka.com",
+    // Preview until Resend is configured for this account.
+    "EMAIL_MODE": "preview",
+    "EMAIL_FROM": "NenaLoka <hello@nenaloka.com>",
     "ENABLE_ORGANIZATIONS": "true",
   },
   "observability": {
@@ -92,14 +93,14 @@
   },
   "env": {
     "dev-sandbox": {
-      "name": "sipnena-sandbox",
+      "name": "nenaloka-sandbox",
       // No custom domain — use the auto-assigned workers.dev URL
       "routes": [],
       "workers_dev": true,
       "d1_databases": [
         {
           "binding": "DB",
-          "database_name": "sipnena-sandbox",
+          "database_name": "nenaloka-sandbox",
           "database_id": "e6b3c866-ad76-4046-bafe-cf298013af9f",
           "migrations_dir": "drizzle/migrations",
         },
@@ -107,7 +108,7 @@
       "r2_buckets": [
         {
           "binding": "FILES",
-          "bucket_name": "sipnena-sandbox-files",
+          "bucket_name": "nenaloka-sandbox-files",
         },
       ],
       "durable_objects": {
@@ -141,9 +142,9 @@
       "vars": {
         "ENVIRONMENT": "staging",
         // BETTER_AUTH_URL will be updated after first deploy reveals the workers.dev URL
-        "BETTER_AUTH_URL": "https://sipnena-sandbox.alokadevapriya.workers.dev",
+        "BETTER_AUTH_URL": "https://nenaloka-sandbox.alokadevapriya.workers.dev",
         "EMAIL_MODE": "preview",
-        "EMAIL_FROM": "SipNena Sandbox <sandbox@sipnena.lk>",
+        "EMAIL_FROM": "NenaLoka Sandbox <sandbox@nenaloka.com>",
         "ENABLE_ORGANIZATIONS": "true",
       },
     },
@@ -197,6 +198,61 @@
         "BETTER_AUTH_URL": "https://develop.example.com",
         "EMAIL_MODE": "resend",
         "EMAIL_FROM": "MVP Develop <develop@example.com>",
+        "ENABLE_ORGANIZATIONS": "true",
+      },
+    },
+    // Shared test host for the `dev` branch (laptop-deployable).
+    "dev-test": {
+      "name": "nenaloka-test",
+      "routes": [{ "pattern": "test.nenaloka.com", "custom_domain": true }],
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "nenaloka-test",
+          "database_id": "d9352309-6c4a-46b3-89c6-12d55c914882",
+          "migrations_dir": "drizzle/migrations",
+        },
+      ],
+      "r2_buckets": [
+        {
+          "binding": "FILES",
+          "bucket_name": "nenaloka-test-files",
+        },
+      ],
+      "durable_objects": {
+        "bindings": [
+          { "name": "AIYO_QUIZ_ROOM", "class_name": "AiyoQuizRoom" },
+        ],
+      },
+      "version_metadata": { "binding": "CF_VERSION_METADATA" },
+      "ratelimits": [
+        {
+          "name": "AUTH_RATE_LIMITER",
+          "namespace_id": "4001",
+          "simple": { "limit": 10, "period": 60 },
+        },
+        {
+          "name": "EMAIL_RATE_LIMITER",
+          "namespace_id": "4002",
+          "simple": { "limit": 3, "period": 60 },
+        },
+        {
+          "name": "UPLOAD_RATE_LIMITER",
+          "namespace_id": "4003",
+          "simple": { "limit": 10, "period": 60 },
+        },
+        {
+          "name": "AIYO_RATE_LIMITER",
+          "namespace_id": "4004",
+          "simple": { "limit": 20, "period": 60 },
+        },
+      ],
+      "vars": {
+        "ENVIRONMENT": "staging",
+        "BETTER_AUTH_URL": "https://test.nenaloka.com",
+        // Preview until Resend is configured for this account.
+        "EMAIL_MODE": "preview",
+        "EMAIL_FROM": "NenaLoka Test <test@nenaloka.com>",
         "ENABLE_ORGANIZATIONS": "true",
       },
     },

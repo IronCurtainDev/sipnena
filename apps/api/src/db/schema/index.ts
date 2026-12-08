@@ -5,5 +5,6 @@ export * from "./audit";
 export * from "./auth.generated";
 export * from "./courses";
 export * from "./courses-ops";
+export * from "./courses-tracing";
 export * from "./files";
 export * from "./idempotency";

@@ -34,8 +34,8 @@ export function AssignmentPdfPicker({
     <div className="space-y-2">
       <span className="block text-sm font-bold">{label}</span>
       {pdfName ? (
-        <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-cream)] px-3 py-2 text-sm">
-          <span className="inline-flex min-w-0 items-center gap-2 font-semibold text-[var(--sn-primary)]">
+        <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-cream)] px-3 py-2 text-sm">
+          <span className="inline-flex min-w-0 items-center gap-2 font-semibold text-[var(--nl-primary)]">
             <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span className="truncate">{pdfName}</span>
           </span>
@@ -50,7 +50,7 @@ export function AssignmentPdfPicker({
           </button>
         </div>
       ) : (
-        <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-dashed border-[var(--sn-border)] px-4 text-sm font-bold text-[var(--sn-primary)] hover:bg-[var(--sn-cream)]">
+        <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-dashed border-[var(--nl-border)] px-4 text-sm font-bold text-[var(--nl-primary)] hover:bg-[var(--nl-cream)]">
           <Upload className="h-4 w-4" aria-hidden="true" />
           <span>{hint}</span>
           <input

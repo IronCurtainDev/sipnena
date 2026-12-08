@@ -1,16 +1,16 @@
 import { CreateAccountRoleChooseScreen } from "@/features/create-account/role-choose-screen";
 import { AdminLoginScreen } from "@/features/login/admin-login-screen";
 import { GoogleCompleteScreen } from "@/features/login/google-complete-screen";
-import { SipNenaLoginScreen } from "@/features/login/screen";
+import { NenaLokaLoginScreen } from "@/features/login/screen";
 import { ParentLoginScreen } from "@/features/login/parent-login-screen";
-import { SipNenaSignupScreen } from "@/features/signup/screen";
+import { NenaLokaSignupScreen } from "@/features/signup/screen";
 
 export function LoginPage() {
   return <CreateAccountRoleChooseScreen mode="login" />;
 }
 
 export function LoginStudentPage() {
-  return <SipNenaLoginScreen />;
+  return <NenaLokaLoginScreen />;
 }
 
 export function LoginParentPage() {
@@ -18,7 +18,7 @@ export function LoginParentPage() {
 }
 
 export function LoginTeacherPage() {
-  return <SipNenaLoginScreen role="teacher" />;
+  return <NenaLokaLoginScreen role="teacher" />;
 }
 
 export function LoginAdminPage() {
@@ -30,5 +30,5 @@ export function GoogleCompletePage() {
 }
 
 export function SignupPage() {
-  return <SipNenaSignupScreen />;
+  return <NenaLokaSignupScreen />;
 }

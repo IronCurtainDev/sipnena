@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { SipNenaOnboardingShell } from "@/components/layout/sipnena-auth-shell";
+import { NenaLokaOnboardingShell } from "@/components/layout/nenaloka-auth-shell";
 import { CreateAccountHighlightCard } from "./highlight-card";
 import { CreateAccountForm } from "./create-account-form";
 import { CREATE_ACCOUNT_STRINGS } from "./strings";
@@ -19,7 +19,7 @@ export function CreateAccountScreen() {
   };
 
   return (
-    <SipNenaOnboardingShell
+    <NenaLokaOnboardingShell
       brandSubtitle={t.brandSubtitle}
       topBadge={t.topBadge}
       footer={t.pageBottomFooter}
@@ -35,6 +35,6 @@ export function CreateAccountScreen() {
           setFormFeedback={setFormFeedback}
         />
       </div>
-    </SipNenaOnboardingShell>
+    </NenaLokaOnboardingShell>
   );
 }

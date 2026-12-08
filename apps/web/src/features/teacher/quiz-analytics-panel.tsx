@@ -72,16 +72,16 @@ export function QuizAnalyticsPanel({
 
   return (
     <section
-      className="space-y-4 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 shadow-sm"
+      className="space-y-4 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5 shadow-sm"
       data-testid="quiz-analytics-panel"
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase text-[var(--sn-primary)]">
+          <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase text-[var(--nl-primary)]">
             <BarChart3 className="h-4 w-4" />
             <span>{t.title}</span>
           </p>
-          <h3 className="mt-1 text-xl font-bold text-[var(--sn-text-main)]">
+          <h3 className="mt-1 text-xl font-bold text-[var(--nl-text-main)]">
             {pickLocalized(quiz.title)}
           </h3>
         </div>
@@ -89,46 +89,46 @@ export function QuizAnalyticsPanel({
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--sn-border)]"
+          className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--nl-border)]"
         >
           <X className="h-5 w-5" />
         </button>
       </div>
 
       <div className="grid grid-cols-3 gap-3">
-        <div className="rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] p-3">
-          <p className="text-xs font-bold text-[var(--sn-text-muted)]">
+        <div className="rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] p-3">
+          <p className="text-xs font-bold text-[var(--nl-text-muted)]">
             {t.attempts}
           </p>
-          <p className="mt-1 text-2xl font-extrabold text-[var(--sn-primary)]">
+          <p className="mt-1 text-2xl font-extrabold text-[var(--nl-primary)]">
             {attemptsCount}
           </p>
         </div>
-        <div className="rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] p-3">
-          <p className="text-xs font-bold text-[var(--sn-text-muted)]">
+        <div className="rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] p-3">
+          <p className="text-xs font-bold text-[var(--nl-text-muted)]">
             {t.avgScore}
           </p>
-          <p className="mt-1 text-2xl font-extrabold text-[var(--sn-primary)]">
+          <p className="mt-1 text-2xl font-extrabold text-[var(--nl-primary)]">
             {avgPct}%
           </p>
         </div>
-        <div className="rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] p-3">
-          <p className="text-xs font-bold text-[var(--sn-text-muted)]">
+        <div className="rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] p-3">
+          <p className="text-xs font-bold text-[var(--nl-text-muted)]">
             {t.passRate}
           </p>
-          <p className="mt-1 text-2xl font-extrabold text-[var(--sn-primary)]">
+          <p className="mt-1 text-2xl font-extrabold text-[var(--nl-primary)]">
             {passRate}%
           </p>
         </div>
       </div>
 
       {attemptsCount === 0 ? (
-        <p className="rounded-xl border border-dashed border-[var(--sn-border)] p-4 text-sm text-[var(--sn-text-muted)]">
+        <p className="rounded-xl border border-dashed border-[var(--nl-border)] p-4 text-sm text-[var(--nl-text-muted)]">
           {t.noAttempts}
         </p>
       ) : (
         <div className="space-y-2">
-          <p className="text-sm font-bold text-[var(--sn-text-secondary)]">
+          <p className="text-sm font-bold text-[var(--nl-text-secondary)]">
             {t.hardestFirst}
           </p>
           <ul className="space-y-2">
@@ -140,10 +140,10 @@ export function QuizAnalyticsPanel({
                   className={`flex flex-col gap-2 rounded-xl border p-3 sm:flex-row sm:items-center sm:justify-between ${
                     hard
                       ? "border-amber-300 bg-amber-50/70"
-                      : "border-[var(--sn-border)] bg-[var(--sn-surface)]"
+                      : "border-[var(--nl-border)] bg-[var(--nl-surface)]"
                   }`}
                 >
-                  <span className="text-sm font-semibold text-[var(--sn-text-main)]">
+                  <span className="text-sm font-semibold text-[var(--nl-text-main)]">
                     {pickLocalized(question.prompt)}
                   </span>
                   <span

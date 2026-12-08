@@ -1,4 +1,4 @@
-import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
+import { NenaLokaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { CourseCatalogGrid } from "./course-catalog-grid";
 import { CourseFilterBar } from "./course-filter-bar";
@@ -7,7 +7,7 @@ import { CourseModal } from "./course-modal";
 import { EmptyCatalogView } from "./empty-catalog-view";
 import { useCoursesCatalog } from "./use-courses-catalog";
 
-export function SipNenaCoursesScreen() {
+export function NenaLokaCoursesScreen() {
   const { toast, showToast } = useToastMessage();
   const catalog = useCoursesCatalog(showToast);
 
@@ -15,7 +15,7 @@ export function SipNenaCoursesScreen() {
   const isZeroResults = catalog.filteredCourses.length === 0;
 
   return (
-    <SipNenaPortalShell
+    <NenaLokaPortalShell
       title={catalog.t.mobilePageTitle}
       roleOverride="student"
       toastMessage={toast}
@@ -90,6 +90,6 @@ export function SipNenaCoursesScreen() {
         }}
         t={catalog.t}
       />
-    </SipNenaPortalShell>
+    </NenaLokaPortalShell>
   );
 }

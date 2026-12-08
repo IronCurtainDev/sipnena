@@ -34,11 +34,11 @@ export function TeacherPickerDialog({
       <div className="w-full max-w-md rounded-3xl bg-white p-5 shadow-lg sm:p-6">
         <h2
           id="teacher-picker-title"
-          className="text-lg font-extrabold text-[var(--sn-text-main)]"
+          className="text-lg font-extrabold text-[var(--nl-text-main)]"
         >
           {copy.title}
         </h2>
-        <p className="mt-1 text-sm text-[var(--sn-text-secondary)]">
+        <p className="mt-1 text-sm text-[var(--nl-text-secondary)]">
           {copy.sub}
         </p>
         <ul className="mt-4 grid gap-2">
@@ -66,7 +66,7 @@ export function TeacherPickerDialog({
                     <span className="block truncate text-sm font-extrabold">
                       {teacher.name}
                     </span>
-                    <span className="block truncate text-xs text-[var(--sn-text-secondary)]">
+                    <span className="block truncate text-xs text-[var(--nl-text-secondary)]">
                       {teacher.email}
                     </span>
                   </span>

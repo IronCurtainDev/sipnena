@@ -1,4 +1,4 @@
-const SESSION_KEY = "sipnena_demo_mode";
+const SESSION_KEY = "nenaloka_demo_mode";
 
 export function isDemoModeEnabled(): boolean {
   if (import.meta.env.VITE_DEMO_MODE === "true") return true;

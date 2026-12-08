@@ -39,12 +39,12 @@ export function StudentsToolbar({
     medium !== "all" ||
     status !== "all";
   const selectClass =
-    "min-h-11 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-2.5 text-sm font-semibold text-[var(--sn-text-secondary)] outline-none focus-visible:border-[var(--sn-primary)]";
+    "min-h-11 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-2.5 text-sm font-semibold text-[var(--nl-text-secondary)] outline-none focus-visible:border-[var(--nl-primary)]";
 
   return (
-    <div className="grid gap-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-3">
+    <div className="grid gap-3 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-3">
       <label className="relative flex items-center">
-        <Search className="pointer-events-none absolute left-3 h-4 w-4 text-[var(--sn-text-muted)]" />
+        <Search className="pointer-events-none absolute left-3 h-4 w-4 text-[var(--nl-text-muted)]" />
         <input
           type="search"
           value={search}
@@ -52,14 +52,14 @@ export function StudentsToolbar({
           placeholder={copy.searchPlaceholder}
           aria-label={copy.searchPlaceholder}
           data-testid="admin-students-search"
-          className="min-h-11 w-full rounded-xl border border-[var(--sn-border)] bg-transparent pl-9 pr-9 text-sm outline-none focus-visible:border-[var(--sn-primary)]"
+          className="min-h-11 w-full rounded-xl border border-[var(--nl-border)] bg-transparent pl-9 pr-9 text-sm outline-none focus-visible:border-[var(--nl-primary)]"
         />
         {search ? (
           <button
             type="button"
             onClick={() => onSearch("")}
             aria-label={copy.clearSearch}
-            className="absolute right-2 grid h-8 w-8 place-items-center rounded-lg text-[var(--sn-text-muted)] hover:bg-[var(--sn-cream)]"
+            className="absolute right-2 grid h-8 w-8 place-items-center rounded-lg text-[var(--nl-text-muted)] hover:bg-[var(--nl-cream)]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -113,8 +113,8 @@ export function StudentsToolbar({
               aria-pressed={status === value}
               className={`min-h-10 rounded-xl px-3 text-sm font-bold transition ${
                 status === value
-                  ? "bg-[var(--sn-primary)] text-white"
-                  : "border border-[var(--sn-border)] text-[var(--sn-text-secondary)] hover:bg-[var(--sn-cream)]"
+                  ? "bg-[var(--nl-primary)] text-white"
+                  : "border border-[var(--nl-border)] text-[var(--nl-text-secondary)] hover:bg-[var(--nl-cream)]"
               }`}
             >
               {label}
@@ -125,7 +125,7 @@ export function StudentsToolbar({
           <button
             type="button"
             onClick={onReset}
-            className="ml-auto inline-flex min-h-10 items-center gap-1.5 rounded-xl px-2 text-sm font-bold text-[var(--sn-text-secondary)] hover:bg-[var(--sn-cream)]"
+            className="ml-auto inline-flex min-h-10 items-center gap-1.5 rounded-xl px-2 text-sm font-bold text-[var(--nl-text-secondary)] hover:bg-[var(--nl-cream)]"
           >
             <RotateCcw className="h-4 w-4" />
             {copy.clearFiltersBtn}

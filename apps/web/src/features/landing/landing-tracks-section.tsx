@@ -21,7 +21,7 @@ const TRACKS = [
     cta: "Explore Student Courses",
     icon: GraduationCap,
     accent:
-      "border-emerald-200/80 bg-gradient-to-br from-emerald-50/70 to-[var(--sn-surface)]",
+      "border-emerald-200/80 bg-gradient-to-br from-emerald-50/70 to-[var(--nl-surface)]",
     badgeClass: "bg-emerald-100 text-emerald-800",
     iconClass: "bg-emerald-600 text-white",
   },
@@ -40,7 +40,7 @@ const TRACKS = [
     cta: "Explore Adult Courses",
     icon: Briefcase,
     accent:
-      "border-sky-200/80 bg-gradient-to-br from-sky-50/70 to-[var(--sn-surface)]",
+      "border-sky-200/80 bg-gradient-to-br from-sky-50/70 to-[var(--nl-surface)]",
     badgeClass: "bg-sky-100 text-sky-800",
     iconClass: "bg-sky-600 text-white",
   },
@@ -74,20 +74,20 @@ export function LandingTracksSection({
                     </span>
                   </div>
 
-                  <h2 className="mt-4 text-xl font-extrabold text-[var(--sn-text-main)] sm:text-2xl">
+                  <h2 className="mt-4 text-xl font-extrabold text-[var(--nl-text-main)] sm:text-2xl">
                     {track.title}
                   </h2>
-                  <p className="mt-0.5 text-xs font-semibold text-[var(--sn-text-secondary)]">
+                  <p className="mt-0.5 text-xs font-semibold text-[var(--nl-text-secondary)]">
                     {track.subtitle}
                   </p>
-                  <p className="mt-3 text-sm leading-relaxed text-[var(--sn-text-secondary)]">
+                  <p className="mt-3 text-sm leading-relaxed text-[var(--nl-text-secondary)]">
                     {track.description}
                   </p>
 
-                  <ul className="mt-4 space-y-1.5 text-xs font-medium text-[var(--sn-text-main)] sm:text-sm">
+                  <ul className="mt-4 space-y-1.5 text-xs font-medium text-[var(--nl-text-main)] sm:text-sm">
                     {track.highlights.map((item) => (
                       <li key={item} className="flex items-center gap-2">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[var(--sn-primary)]" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-[var(--nl-primary)]" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -98,7 +98,7 @@ export function LandingTracksSection({
                   <button
                     type="button"
                     onClick={() => onSelectTrack(track.id)}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--sn-primary)] px-5 py-3 text-sm font-bold text-white shadow-xs transition hover:opacity-95 active:scale-[0.99] sm:w-auto"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--nl-primary)] px-5 py-3 text-sm font-bold text-white shadow-xs transition hover:opacity-95 active:scale-[0.99] sm:w-auto"
                   >
                     <span>{track.cta}</span>
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -106,9 +106,9 @@ export function LandingTracksSection({
                   <Link
                     to="/student/teachers"
                     search={{ track: track.id }}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-4 py-3 text-sm font-bold text-[var(--sn-text-main)] transition hover:bg-[var(--sn-olive)] sm:w-auto"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-4 py-3 text-sm font-bold text-[var(--nl-text-main)] transition hover:bg-[var(--nl-olive)] sm:w-auto"
                   >
-                    <Users className="h-4 w-4 text-[var(--sn-primary)]" />
+                    <Users className="h-4 w-4 text-[var(--nl-primary)]" />
                     <span>Browse Teachers</span>
                   </Link>
                 </div>

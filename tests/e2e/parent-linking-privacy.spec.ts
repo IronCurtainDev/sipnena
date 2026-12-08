@@ -17,7 +17,7 @@ test.skip("parent co-guardian visibility, issue reporting, blind link requests, 
         user: {
           id: "user-parent",
           name: "Priyani Perera",
-          email: "priyani@sipnena.test",
+          email: "priyani@nenaloka.test",
           role: "user",
           emailVerified: true,
         },
@@ -32,8 +32,8 @@ test.skip("parent co-guardian visibility, issue reporting, blind link requests, 
   await expect(coOverview).toBeVisible();
   await expect(coOverview).toContainText("Sunil Perera");
   await expect(coOverview).toContainText("Malini Fernando");
-  await expect(coOverview).toContainText("ma***@sipnena.test");
-  await expect(coOverview).not.toContainText("malini@sipnena.test");
+  await expect(coOverview).toContainText("ma***@nenaloka.test");
+  await expect(coOverview).not.toContainText("malini@nenaloka.test");
 
   await page.getByTestId("parent-report-guardian-guard-aunt-stu-kasun").click();
   await expect(page.getByTestId("parent-guardian-report-modal")).toBeVisible();
@@ -51,7 +51,7 @@ test.skip("parent co-guardian visibility, issue reporting, blind link requests, 
   await expect(page.getByTestId("parent-link-privacy-notice")).toBeVisible();
   const linkReqBody = await page.locator("main").innerText();
   expect(linkReqBody).not.toMatch(
-    /Kavindu Perera|stu-kavindu|kavindu@sipnena\.test|Test Student|stu-test-default/i,
+    /Kavindu Perera|stu-kavindu|kavindu@nenaloka\.test|Test Student|stu-test-default/i,
   );
   const linkReqOptions = await page
     .locator("select option")
@@ -77,7 +77,7 @@ test.skip("parent co-guardian visibility, issue reporting, blind link requests, 
   await page.getByTestId("parent-link-child-name").fill("Kavindu Perera");
   await page
     .getByTestId("parent-link-child-email")
-    .fill("kavindu@sipnena.test");
+    .fill("kavindu@nenaloka.test");
   await page.getByTestId("parent-link-child-grade").selectOption("6");
   await page.getByTestId("parent-link-child-medium").selectOption("si");
   await page.getByTestId("parent-link-submit").click();

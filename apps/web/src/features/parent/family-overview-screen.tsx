@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { AlertTriangle, BarChart3, Plus } from "lucide-react";
-import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
+import { NenaLokaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { ParentChildCard } from "./child-card";
 import {
@@ -54,18 +54,18 @@ export function ParentFamilyOverviewScreen() {
   const children = me.data?.children ?? [];
 
   return (
-    <SipNenaPortalShell
+    <NenaLokaPortalShell
       title={copy.pageTitle}
       roleOverride="parent"
       toastMessage={toast}
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-extrabold text-[var(--sn-text-main)]">
+          <h2 className="text-2xl font-extrabold text-[var(--nl-text-main)]">
             {copy.guardianGreeting}
             {me.data?.name ? ` · ${me.data.name.split(" ")[0]}` : ""}
           </h2>
-          <p className="mt-1 text-base text-[var(--sn-text-secondary)]">
+          <p className="mt-1 text-base text-[var(--nl-text-secondary)]">
             {copy.guardianSub}
           </p>
         </div>
@@ -73,7 +73,7 @@ export function ParentFamilyOverviewScreen() {
           <Link
             to="/parent/progress"
             data-testid="parent-overview-progress-link"
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-4 text-sm font-bold text-[var(--sn-primary)] hover:bg-[var(--sn-olive)]"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-4 text-sm font-bold text-[var(--nl-primary)] hover:bg-[var(--nl-olive)]"
           >
             <BarChart3 className="h-4 w-4" aria-hidden />
             <span>Student progress</span>
@@ -88,7 +88,7 @@ export function ParentFamilyOverviewScreen() {
           </Link>
           <Link
             to="/parent/link-request"
-            className="inline-flex h-12 items-center justify-center rounded-2xl bg-[var(--sn-primary)] px-6 text-sm font-bold text-white transition-colors hover:bg-[var(--sn-primary-hover)]"
+            className="inline-flex h-12 items-center justify-center rounded-2xl bg-[var(--nl-primary)] px-6 text-sm font-bold text-white transition-colors hover:bg-[var(--nl-primary-hover)]"
           >
             <Plus className="mr-2 h-4 w-4" aria-hidden />
             {copy.linkChildBtn}
@@ -97,16 +97,16 @@ export function ParentFamilyOverviewScreen() {
       </div>
 
       {me.isPending ? (
-        <p className="text-sm text-[var(--sn-text-secondary)]">Loading…</p>
+        <p className="text-sm text-[var(--nl-text-secondary)]">Loading…</p>
       ) : children.length === 0 ? (
-        <section className="rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-8 text-center shadow-xs">
-          <h3 className="text-lg font-extrabold text-[var(--sn-text-main)]">
+        <section className="rounded-3xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-8 text-center shadow-xs">
+          <h3 className="text-lg font-extrabold text-[var(--nl-text-main)]">
             {copy.emptyTitle}
           </h3>
-          <p className="mt-2 text-base text-[var(--sn-text-secondary)]">
+          <p className="mt-2 text-base text-[var(--nl-text-secondary)]">
             {copy.emptySub}
           </p>
-          <p className="mt-4 text-sm text-[var(--sn-text-muted)]">
+          <p className="mt-4 text-sm text-[var(--nl-text-muted)]">
             Ask an administrator to link your account to your child.
           </p>
         </section>
@@ -125,6 +125,6 @@ export function ParentFamilyOverviewScreen() {
           ))}
         </section>
       )}
-    </SipNenaPortalShell>
+    </NenaLokaPortalShell>
   );
 }

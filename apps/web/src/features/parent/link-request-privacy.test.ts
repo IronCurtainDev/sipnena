@@ -73,7 +73,7 @@ describe("parent link-request privacy & admin verification workflow", () => {
     const req1 = createParentLinkRequest({
       guardianId: "guard-mother",
       childName: "Kavindu Perera",
-      childEmail: "kavindu@sipnena.test",
+      childEmail: "kavindu@nenaloka.test",
       childGrade: 6,
       childMedium: "si",
       contactPhone: "077 123 4567",
@@ -101,7 +101,7 @@ describe("parent link-request privacy & admin verification workflow", () => {
       createParentLinkRequest({
         guardianId: "guard-mother",
         childName: "Kavindu Perera",
-        childEmail: "kavindu@sipnena.test",
+        childEmail: "kavindu@nenaloka.test",
         relationship: "mother",
         note: "",
       }),
@@ -117,7 +117,7 @@ describe("parent link-request privacy & admin verification workflow", () => {
     const emailReq = createParentLinkRequest({
       guardianId: "guard-mother",
       childName: "Kavindu P.",
-      childEmail: "kavindu@sipnena.test",
+      childEmail: "kavindu@nenaloka.test",
       relationship: "mother",
       note: "",
     });
@@ -251,7 +251,9 @@ describe("parent link-request privacy & admin verification workflow", () => {
       "guard-aunt",
     ]);
     expect(co.some((c) => c.guardian.id === "guard-stranger")).toBe(false);
-    expect(maskGuardianEmail("sunil@sipnena.test")).toBe("su***@sipnena.test");
+    expect(maskGuardianEmail("sunil@nenaloka.test")).toBe(
+      "su***@nenaloka.test",
+    );
 
     // Cannot report on an unlinked student.
     expect(() =>

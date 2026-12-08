@@ -10,7 +10,7 @@ export function TeacherAvatarBadge({
   name,
   avatarInitials,
   avatarUrl,
-  className = "h-10 w-10 bg-[var(--sn-primary)] text-xs font-extrabold text-white",
+  className = "h-10 w-10 bg-[var(--nl-primary)] text-xs font-extrabold text-white",
 }: TeacherAvatarBadgeProps) {
   return (
     <span

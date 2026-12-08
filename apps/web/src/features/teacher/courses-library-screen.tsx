@@ -3,7 +3,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import type { Course } from "@repo/contracts";
 import { Clock, Plus, Search } from "lucide-react";
-import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
+import { NenaLokaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import {
   deleteCourse,
@@ -97,17 +97,17 @@ export function TeacherCoursesLibraryScreen() {
   ];
 
   return (
-    <SipNenaPortalShell
+    <NenaLokaPortalShell
       title={copy.libraryTitle}
       roleOverride="teacher"
       toastMessage={toast}
     >
-      <section className="flex flex-col gap-4 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-cream)] p-5 sm:flex-row sm:items-center sm:justify-between">
+      <section className="flex flex-col gap-4 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-cream)] p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-extrabold text-[var(--sn-primary)]">
+          <h1 className="text-2xl font-extrabold text-[var(--nl-primary)]">
             {copy.libraryTitle}
           </h1>
-          <p className="mt-1 text-sm text-[var(--sn-text-secondary)] sm:text-base">
+          <p className="mt-1 text-sm text-[var(--nl-text-secondary)] sm:text-base">
             Create free tuition courses, publish lessons, and approve student
             access per course.
           </p>
@@ -125,7 +125,7 @@ export function TeacherCoursesLibraryScreen() {
             onClick={() => setDialogOpen(true)}
             disabled={!hasActiveTeacher}
             data-testid="teacher-new-course"
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[var(--sn-primary)] px-5 text-sm font-extrabold text-white shadow-xs hover:bg-[var(--sn-primary-hover)] disabled:opacity-50"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[var(--nl-primary)] px-5 text-sm font-extrabold text-white shadow-xs hover:bg-[var(--nl-primary-hover)] disabled:opacity-50"
           >
             <Plus className="h-4 w-4" />
             <span>{copy.newCourseBtn}</span>
@@ -158,7 +158,7 @@ export function TeacherCoursesLibraryScreen() {
         totalApprovedAccesses={0}
       />
 
-      <div className="flex flex-col gap-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap gap-2">
           {filters.map((item) => (
             <button
@@ -167,8 +167,8 @@ export function TeacherCoursesLibraryScreen() {
               onClick={() => setStatus(item.id)}
               className={`min-h-11 rounded-full px-4 text-sm font-bold transition ${
                 status === item.id
-                  ? "bg-[var(--sn-primary)] text-white"
-                  : "border border-[var(--sn-border)] bg-[var(--sn-surface)] text-[var(--sn-text-main)] hover:bg-[var(--sn-olive)]"
+                  ? "bg-[var(--nl-primary)] text-white"
+                  : "border border-[var(--nl-border)] bg-[var(--nl-surface)] text-[var(--nl-text-main)] hover:bg-[var(--nl-olive)]"
               }`}
             >
               {item.label} ({item.count})
@@ -176,20 +176,20 @@ export function TeacherCoursesLibraryScreen() {
           ))}
         </div>
         <div className="relative sm:w-72">
-          <Search className="pointer-events-none absolute top-3.5 left-3 h-4 w-4 text-[var(--sn-text-muted)]" />
+          <Search className="pointer-events-none absolute top-3.5 left-3 h-4 w-4 text-[var(--nl-text-muted)]" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={copy.searchPlaceholder}
             aria-label={copy.searchPlaceholder}
-            className="min-h-11 w-full rounded-xl border border-[var(--sn-border)] py-2 pr-3 pl-9 text-sm"
+            className="min-h-11 w-full rounded-xl border border-[var(--nl-border)] py-2 pr-3 pl-9 text-sm"
           />
         </div>
       </div>
 
       {coursesQuery.isLoading ? (
-        <p className="text-sm text-[var(--sn-text-secondary)]">
+        <p className="text-sm text-[var(--nl-text-secondary)]">
           Loading courses…
         </p>
       ) : coursesQuery.isError ? (
@@ -241,6 +241,6 @@ export function TeacherCoursesLibraryScreen() {
           });
         }}
       />
-    </SipNenaPortalShell>
+    </NenaLokaPortalShell>
   );
 }

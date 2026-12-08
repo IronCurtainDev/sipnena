@@ -39,17 +39,17 @@ export function CourseSyllabusSection({
   return (
     <section
       aria-labelledby="syllabus-heading"
-      className="space-y-4 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 sm:p-6"
+      className="space-y-4 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5 sm:p-6"
     >
       <div className="flex items-center justify-between gap-3">
         <div>
           <h2
             id="syllabus-heading"
-            className="text-lg font-bold leading-snug text-[var(--sn-text-main)] sm:text-xl"
+            className="text-lg font-bold leading-snug text-[var(--nl-text-main)] sm:text-xl"
           >
             {t.syllabusTitle}
           </h2>
-          <p className="mt-0.5 text-sm text-[var(--sn-text-muted)]">
+          <p className="mt-0.5 text-sm text-[var(--nl-text-muted)]">
             {modules.length} modules ·{" "}
             {modules.reduce((n, m) => n + m.lessons.length, 0)} lessons
           </p>
@@ -58,7 +58,7 @@ export function CourseSyllabusSection({
         <button
           type="button"
           onClick={onExpandCollapseAll}
-          className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl px-3.5 text-sm font-bold text-[var(--sn-primary)] transition hover:bg-[var(--sn-olive)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)]"
+          className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl px-3.5 text-sm font-bold text-[var(--nl-primary)] transition hover:bg-[var(--nl-olive)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)]"
         >
           <span className="sm:hidden">
             {allExpanded ? t.collapseAllBtn : t.expandAllBtn}
@@ -79,14 +79,14 @@ export function CourseSyllabusSection({
           return (
             <div
               key={mod.id}
-              className="overflow-hidden rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)]"
+              className="overflow-hidden rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)]"
             >
               {/* Module Header Button */}
               <button
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => onToggleModule(mod.id)}
-                className="flex min-h-[64px] w-full items-center justify-between gap-3 p-4 text-left transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] sm:px-5"
+                className="flex min-h-[64px] w-full items-center justify-between gap-3 p-4 text-left transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)] sm:px-5"
               >
                 <div className="flex min-w-0 items-start gap-3 sm:items-center">
                   <span
@@ -94,14 +94,14 @@ export function CourseSyllabusSection({
                     className={`hidden h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold sm:flex ${
                       mod.locked
                         ? "bg-slate-100 text-slate-700"
-                        : "bg-[var(--sn-olive)] text-[var(--sn-primary)]"
+                        : "bg-[var(--nl-olive)] text-[var(--nl-primary)]"
                     }`}
                   >
                     {mod.number}
                   </span>
 
                   <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2 text-base font-bold leading-snug text-[var(--sn-text-main)]">
+                    <div className="flex flex-wrap items-center gap-2 text-base font-bold leading-snug text-[var(--nl-text-main)]">
                       <span>{mod.title}</span>
                       {mod.status && mod.status !== "published" ? (
                         <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900">
@@ -109,7 +109,7 @@ export function CourseSyllabusSection({
                         </span>
                       ) : null}
                     </div>
-                    <div className="mt-0.5 text-sm text-[var(--sn-text-muted)]">
+                    <div className="mt-0.5 text-sm text-[var(--nl-text-muted)]">
                       {mod.meta}
                     </div>
                   </div>
@@ -124,12 +124,12 @@ export function CourseSyllabusSection({
                   )}
                   {isOpen ? (
                     <ChevronUp
-                      className="h-5 w-5 text-[var(--sn-text-muted)]"
+                      className="h-5 w-5 text-[var(--nl-text-muted)]"
                       aria-hidden="true"
                     />
                   ) : (
                     <ChevronDown
-                      className="h-5 w-5 text-[var(--sn-text-muted)]"
+                      className="h-5 w-5 text-[var(--nl-text-muted)]"
                       aria-hidden="true"
                     />
                   )}
@@ -147,22 +147,22 @@ export function CourseSyllabusSection({
                         key={lesson.id}
                         type="button"
                         onClick={() => onLessonClick(lesson)}
-                        className="flex min-h-[64px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-[var(--sn-olive)]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] sm:px-5"
+                        className="flex min-h-[64px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-[var(--nl-olive)]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)] sm:px-5"
                       >
                         <div className="flex min-w-0 items-center gap-3.5">
                           <span
                             aria-hidden="true"
                             className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
                               lesson.accessible
-                                ? "border border-[var(--sn-border)] bg-[var(--sn-olive)] text-[var(--sn-primary)]"
-                                : "bg-slate-100 text-[var(--sn-text-muted)]"
+                                ? "border border-[var(--nl-border)] bg-[var(--nl-olive)] text-[var(--nl-primary)]"
+                                : "bg-slate-100 text-[var(--nl-text-muted)]"
                             }`}
                           >
                             <LessonIcon className="h-5 w-5" />
                           </span>
 
                           <div className="min-w-0">
-                            <div className="flex flex-wrap items-center gap-2 line-clamp-2 text-base font-semibold text-[var(--sn-text-main)]">
+                            <div className="flex flex-wrap items-center gap-2 line-clamp-2 text-base font-semibold text-[var(--nl-text-main)]">
                               <span>{lesson.title}</span>
                               {lesson.status &&
                               lesson.status !== "published" ? (
@@ -171,7 +171,7 @@ export function CourseSyllabusSection({
                                 </span>
                               ) : null}
                             </div>
-                            <div className="text-sm text-[var(--sn-text-muted)]">
+                            <div className="text-sm text-[var(--nl-text-muted)]">
                               {lesson.meta}
                             </div>
                           </div>

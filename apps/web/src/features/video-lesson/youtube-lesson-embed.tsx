@@ -1,202 +1,195 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { Maximize2, Minimize2, Pause, Play } from "lucide-react";
+import { Play } from "lucide-react";
+import type { WatchRange } from "@repo/contracts";
+import { parseYoutubeVideoId, youtubePosterUrl } from "@/lib/youtube";
 import {
-  loadYoutubeIframeApi,
-  parseYoutubeVideoId,
-  YOUTUBE_LESSON_PLAYER_VARS,
-  type YoutubePlayer,
-} from "@/lib/youtube";
-import { formatVideoTime } from "./video-player-controls";
-import { YoutubeQualityMenu } from "./youtube-quality-menu";
+  useFullscreenShell,
+  usePlayerShortcuts,
+  useWatchTracker,
+  type WatchCoverageSnapshot,
+  type WatchProgressPayload,
+} from "./use-watch-tracker";
+import { useYoutubePlayer } from "./use-youtube-player";
+import {
+  VideoIncompleteOverlay,
+  YOUTUBE_SPEEDS,
+  YoutubeControlsOverlay,
+  YoutubeResumeChip,
+} from "./youtube-controls-overlay";
 
 interface YoutubeLessonEmbedProps {
   src: string;
   isPlaying: boolean;
+  isDone?: boolean;
+  initialPositionSec?: number;
+  initialWatchedRanges?: WatchRange[];
+  initialDurationSec?: number;
   onTogglePlay: () => void;
+  onLessonFinished?: (payload?: WatchProgressPayload) => void;
+  onIncompleteEnd?: (watchedPercent: number) => void;
+  onProgressReport?: (payload: WatchProgressPayload) => void;
+  onCoverageChange?: (snapshot: WatchCoverageSnapshot) => void;
 }
 
 export function YoutubeLessonEmbed({
   src,
   isPlaying,
+  isDone = false,
+  initialPositionSec = 0,
+  initialWatchedRanges,
+  initialDurationSec = 0,
   onTogglePlay,
+  onLessonFinished,
+  onIncompleteEnd,
+  onProgressReport,
+  onCoverageChange,
 }: YoutubeLessonEmbedProps) {
   const shellRef = useRef<HTMLDivElement | null>(null);
   const mountRef = useRef<HTMLDivElement | null>(null);
-  const playerRef = useRef<YoutubePlayer | null>(null);
-  const isPlayingRef = useRef(isPlaying);
-  const onTogglePlayRef = useRef(onTogglePlay);
-  const [ready, setReady] = useState(false);
-  const [seconds, setSeconds] = useState(0);
-  const [totalSeconds, setTotalSeconds] = useState(0);
-  const [isFullscreen, setIsFullscreen] = useState(false);
-  const [qualityLevels, setQualityLevels] = useState<string[]>([]);
-  const [currentQuality, setCurrentQuality] = useState("auto");
+  const { isFullscreen, toggleFullscreen } = useFullscreenShell(shellRef);
+  const [isMuted, setIsMuted] = useState(false);
+  const [speed, setSpeed] = useState<number>(1);
+  const [resumedAtSec] = useState(initialPositionSec);
+  const [incompleteEndPct, setIncompleteEndPct] = useState<number | null>(null);
+  const trackerRef = useRef<{
+    notifyDuration: (d: number) => void;
+    notifySeek: () => void;
+    handleEnded: (d?: number) => void;
+  }>({
+    notifyDuration: () => undefined,
+    notifySeek: () => undefined,
+    handleEnded: () => undefined,
+  });
 
   const videoId = parseYoutubeVideoId(src);
-  const poster = videoId
-    ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`
-    : undefined;
+  const poster = youtubePosterUrl(src) ?? undefined;
+
+  const yt = useYoutubePlayer({
+    videoId,
+    mountRef,
+    isPlaying,
+    initialPositionSec,
+    initialDurationSec,
+    onTogglePlay,
+    onDuration: (dur) => trackerRef.current.notifyDuration(dur),
+    onSeekReset: () => trackerRef.current.notifySeek(),
+    onPlayingStarted: () => setIncompleteEndPct(null),
+    onEnded: (dur) => trackerRef.current.handleEnded(dur),
+  });
+
+  const tracker = useWatchTracker({
+    lessonKey: src,
+    isPlaying: yt.ready && isPlaying && yt.ytPlaying,
+    currentSec: yt.seconds,
+    durationSec: yt.totalSeconds,
+    playbackRate: speed,
+    getExactPosition: () => yt.playerRef.current?.getCurrentTime() ?? null,
+    initialWatchedRanges,
+    initialDurationSec,
+    initiallyCompleted: isDone,
+    onProgressReport,
+    onThresholdReached: onLessonFinished,
+    onIncompleteEnd: (pct) => {
+      setIncompleteEndPct(pct);
+      onIncompleteEnd?.(pct);
+    },
+    onCoverageChange,
+  });
 
   useEffect(() => {
-    isPlayingRef.current = isPlaying;
-  }, [isPlaying]);
-
-  useEffect(() => {
-    onTogglePlayRef.current = onTogglePlay;
-  }, [onTogglePlay]);
-
-  useEffect(() => {
-    if (!videoId || !mountRef.current) return;
-
-    let cancelled = false;
-    let player: YoutubePlayer | null = null;
-    const host = mountRef.current;
-    const el = document.createElement("div");
-    host.appendChild(el);
-
-    void loadYoutubeIframeApi()
-      .then((YT) => {
-        if (cancelled) return;
-        player = new YT.Player(el, {
-          videoId,
-          width: "100%",
-          height: "100%",
-          host: "https://www.youtube-nocookie.com",
-          playerVars: {
-            ...YOUTUBE_LESSON_PLAYER_VARS,
-            origin: window.location.origin,
-          },
-          events: {
-            onReady: (event) => {
-              if (cancelled) return;
-              playerRef.current = event.target;
-              setReady(true);
-              const duration = Math.floor(event.target.getDuration());
-              if (duration > 0) setTotalSeconds(duration);
-              const levels = event.target.getAvailableQualityLevels?.() ?? [];
-              if (levels.length > 0) setQualityLevels(levels);
-              const q = event.target.getPlaybackQuality?.();
-              if (q) setCurrentQuality(q);
-              if (isPlayingRef.current) event.target.playVideo();
-              else event.target.pauseVideo();
-            },
-            onStateChange: (event) => {
-              const levels = event.target.getAvailableQualityLevels?.() ?? [];
-              if (levels.length > 0) setQualityLevels(levels);
-              const q = event.target.getPlaybackQuality?.();
-              if (q) setCurrentQuality(q);
-              if (event.data === YT.PlayerState.ENDED && isPlayingRef.current) {
-                onTogglePlayRef.current();
-              }
-            },
-            onPlaybackQualityChange: (event) => {
-              if (event.data) setCurrentQuality(event.data);
-            },
-          },
-        });
-        playerRef.current = player;
-      })
-      .catch(() => undefined);
-
-    return () => {
-      cancelled = true;
-      try {
-        playerRef.current?.stopVideo();
-        playerRef.current?.destroy();
-      } catch {
-        /* player may already be gone */
-      }
-      playerRef.current = null;
-      setReady(false);
-      host.innerHTML = "";
+    trackerRef.current = {
+      notifyDuration: tracker.notifyDuration,
+      notifySeek: tracker.notifySeek,
+      handleEnded: tracker.handleEnded,
     };
-  }, [videoId]);
+  }, [tracker.notifyDuration, tracker.notifySeek, tracker.handleEnded]);
 
-  useEffect(() => {
-    const player = playerRef.current;
-    if (!ready || !player) return;
-    if (isPlaying) player.playVideo();
-    else player.pauseVideo();
-  }, [isPlaying, ready]);
-
-  useEffect(() => {
-    if (!ready) return;
-    const tick = () => {
-      const player = playerRef.current;
-      if (!player) return;
-      setSeconds(Math.floor(player.getCurrentTime() || 0));
-      const duration = Math.floor(player.getDuration() || 0);
-      if (duration > 0) setTotalSeconds(duration);
-    };
-    tick();
-    if (!isPlaying) return;
-    const id = window.setInterval(tick, 250);
-    return () => window.clearInterval(id);
-  }, [ready, isPlaying]);
-
-  useEffect(() => {
-    const onFsChange = () => {
-      setIsFullscreen(document.fullscreenElement === shellRef.current);
-    };
-    document.addEventListener("fullscreenchange", onFsChange);
-    return () => document.removeEventListener("fullscreenchange", onFsChange);
-  }, []);
-
-  const toggleFullscreen = () => {
-    const shell = shellRef.current;
-    if (!shell) return;
-    if (document.fullscreenElement === shell) {
-      void document.exitFullscreen().catch(() => undefined);
-      return;
-    }
-    void shell.requestFullscreen().catch(() => undefined);
+  const seekBy = (delta: number) => {
+    const player = yt.playerRef.current;
+    if (!player) return;
+    tracker.notifySeek();
+    const next = Math.min(
+      yt.totalSeconds || Number.MAX_SAFE_INTEGER,
+      Math.max(0, yt.seconds + delta),
+    );
+    player.seekTo(next, true);
+    yt.setSeconds(next);
   };
+
+  const toggleMute = () => {
+    const player = yt.playerRef.current;
+    if (!player) return;
+    if (isMuted) {
+      player.unMute?.();
+      setIsMuted(false);
+    } else {
+      player.mute?.();
+      setIsMuted(true);
+    }
+  };
+
+  const cycleSpeed = () => {
+    const idx = YOUTUBE_SPEEDS.indexOf(
+      speed as (typeof YOUTUBE_SPEEDS)[number],
+    );
+    const next = YOUTUBE_SPEEDS[(idx + 1) % YOUTUBE_SPEEDS.length] ?? 1;
+    yt.playerRef.current?.setPlaybackRate?.(next);
+    setSpeed(next);
+  };
+
+  usePlayerShortcuts({
+    onTogglePlay,
+    onSeekBy: seekBy,
+    onToggleMute: toggleMute,
+    onToggleFullscreen: toggleFullscreen,
+  });
 
   if (!videoId) return null;
 
-  const progressPercent =
-    totalSeconds > 0
-      ? Math.min(100, Math.round((seconds / totalSeconds) * 100))
-      : 0;
-
   const seekToRatio = (clientX: number, target: HTMLElement) => {
-    const player = playerRef.current;
-    if (!player || totalSeconds <= 0) return;
+    const player = yt.playerRef.current;
+    if (!player || yt.totalSeconds <= 0) return;
+    tracker.notifySeek();
     const rect = target.getBoundingClientRect();
     const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
-    const next = Math.floor(ratio * totalSeconds);
+    const next = Math.floor(ratio * yt.totalSeconds);
     player.seekTo(next, true);
-    setSeconds(next);
+    yt.setSeconds(next);
   };
 
-  const blockMenu = (e: MouseEvent) => {
-    e.preventDefault();
+  const restartVideo = () => {
+    tracker.notifySeek();
+    yt.playerRef.current?.seekTo(0, true);
+    yt.setSeconds(0);
+    yt.setResumedBanner(false);
+    setIncompleteEndPct(null);
+    if (!isPlaying) onTogglePlay();
   };
+
+  const blockMenu = (e: MouseEvent) => e.preventDefault();
 
   return (
     <div
       ref={shellRef}
       onContextMenu={blockMenu}
-      className={`relative w-full overflow-hidden bg-black ${
+      className={`relative w-full overflow-hidden bg-slate-950 ${
         isFullscreen ? "h-full" : "aspect-[16/9]"
       }`}
     >
-      {!ready && poster ? (
+      {!yt.ready && poster ? (
         <img
           src={poster}
-          alt=""
+          alt="Lesson video thumbnail"
           className="absolute inset-0 h-full w-full object-cover"
           draggable={false}
         />
       ) : null}
-      {/* Crop YouTube title/channel chrome — API no longer allows hiding it. */}
       <div className="absolute inset-0 overflow-hidden">
         <div
           ref={mountRef}
           className="absolute inset-x-0 -top-[14%] h-[128%] w-full [&_iframe]:h-full [&_iframe]:w-full"
         />
       </div>
-      {/* Covers iframe so YouTube's own context menu never opens. */}
       <button
         type="button"
         aria-label={isPlaying ? "Pause lesson video" : "Play lesson video"}
@@ -204,84 +197,49 @@ export function YoutubeLessonEmbed({
         onContextMenu={blockMenu}
         className="absolute inset-0 z-[12] cursor-default bg-transparent"
       />
-
+      {incompleteEndPct !== null && !isDone ? (
+        <VideoIncompleteOverlay
+          watchedPercent={incompleteEndPct}
+          onRestart={restartVideo}
+        />
+      ) : yt.resumedBanner ? (
+        <YoutubeResumeChip
+          resumedAtSec={resumedAtSec}
+          onRestart={() => {
+            tracker.notifySeek();
+            yt.playerRef.current?.seekTo(0, true);
+            yt.setSeconds(0);
+            yt.setResumedBanner(false);
+          }}
+        />
+      ) : null}
       {!isPlaying ? (
-        <span className="pointer-events-none absolute inset-0 z-[13] m-auto flex h-16 w-16 items-center justify-center rounded-full bg-[var(--sn-primary)]/90 text-[var(--sn-cream)] shadow-2xl ring-4 ring-[var(--sn-primary)]/30">
+        <span className="pointer-events-none absolute inset-0 z-[13] m-auto flex h-16 w-16 items-center justify-center rounded-full bg-[var(--nl-primary)]/90 text-[var(--nl-cream)] shadow-2xl ring-4 ring-[var(--nl-primary)]/30">
           <Play className="ml-1 h-7 w-7 fill-current" aria-hidden="true" />
         </span>
       ) : null}
-
-      <div className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/80 to-transparent px-3 pb-3 pt-8">
-        <div
-          role="slider"
-          aria-label="Lesson progress"
-          aria-valuenow={progressPercent}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          tabIndex={0}
-          onKeyDown={(e) => {
-            const player = playerRef.current;
-            if (!player) return;
-            if (e.key === "ArrowLeft") {
-              const next = Math.max(0, seconds - 10);
-              player.seekTo(next, true);
-              setSeconds(next);
-            }
-            if (e.key === "ArrowRight") {
-              const next = Math.min(totalSeconds, seconds + 10);
-              player.seekTo(next, true);
-              setSeconds(next);
-            }
-          }}
-          onClick={(e) => seekToRatio(e.clientX, e.currentTarget)}
-          className="mb-2 flex h-6 w-full cursor-pointer items-center"
-        >
-          <progress
-            value={progressPercent}
-            max={100}
-            className="h-2 w-full overflow-hidden rounded-full accent-[var(--sn-primary)]"
-          />
-        </div>
-        <div className="flex items-center gap-3 text-white">
-          <button
-            type="button"
-            onClick={onTogglePlay}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl hover:bg-white/10"
-            aria-label={isPlaying ? "Pause" : "Play"}
-          >
-            {isPlaying ? (
-              <Pause className="h-5 w-5 fill-current" aria-hidden="true" />
-            ) : (
-              <Play className="h-5 w-5 fill-current" aria-hidden="true" />
-            )}
-          </button>
-          <span className="text-sm font-semibold tabular-nums">
-            {formatVideoTime(seconds)} / {formatVideoTime(totalSeconds)}
-          </span>
-          <div className="ml-auto flex items-center gap-1">
-            <YoutubeQualityMenu
-              levels={qualityLevels}
-              currentQuality={currentQuality}
-              onSelectQuality={(level) => {
-                playerRef.current?.setPlaybackQuality?.(level);
-                setCurrentQuality(level);
-              }}
-            />
-            <button
-              type="button"
-              onClick={toggleFullscreen}
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl hover:bg-white/10"
-              aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
-            >
-              {isFullscreen ? (
-                <Minimize2 className="h-5 w-5" aria-hidden="true" />
-              ) : (
-                <Maximize2 className="h-5 w-5" aria-hidden="true" />
-              )}
-            </button>
-          </div>
-        </div>
-      </div>
+      <YoutubeControlsOverlay
+        isPlaying={isPlaying}
+        isMuted={isMuted}
+        isFullscreen={isFullscreen}
+        seconds={yt.seconds}
+        totalSeconds={yt.totalSeconds}
+        watchedPercent={tracker.watchedPercent}
+        isDone={isDone}
+        speed={speed}
+        qualityLevels={yt.qualityLevels}
+        currentQuality={yt.currentQuality}
+        onTogglePlay={onTogglePlay}
+        onSeekBy={seekBy}
+        onSeekToRatio={seekToRatio}
+        onToggleMute={toggleMute}
+        onCycleSpeed={cycleSpeed}
+        onSelectQuality={(level) => {
+          yt.playerRef.current?.setPlaybackQuality?.(level);
+          yt.setCurrentQuality(level);
+        }}
+        onToggleFullscreen={toggleFullscreen}
+      />
     </div>
   );
 }

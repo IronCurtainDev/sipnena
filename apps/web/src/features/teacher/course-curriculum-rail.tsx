@@ -63,7 +63,7 @@ export function CourseCurriculumRail(props: CourseCurriculumRailProps) {
 
   return (
     <aside
-      className="flex flex-col space-y-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-4 lg:sticky lg:top-4"
+      className="flex flex-col space-y-3 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-4 lg:sticky lg:top-4"
       data-testid="teacher-curriculum-rail"
     >
       <div aria-live="polite" className="sr-only">
@@ -71,13 +71,13 @@ export function CourseCurriculumRail(props: CourseCurriculumRailProps) {
       </div>
 
       <div className="flex items-center justify-between gap-2">
-        <h3 className="text-lg font-bold text-[var(--sn-text-main)]">
+        <h3 className="text-lg font-bold text-[var(--nl-text-main)]">
           {copy.tabCurriculum}
         </h3>
         <button
           type="button"
           onClick={onAddUnit}
-          className="inline-flex min-h-12 items-center gap-1 rounded-xl bg-[var(--sn-primary)] px-3 text-sm font-bold text-white"
+          className="inline-flex min-h-12 items-center gap-1 rounded-xl bg-[var(--nl-primary)] px-3 text-sm font-bold text-white"
         >
           <Plus className="h-4 w-4" />
           <span>{copy.addSectionBtn}</span>
@@ -85,7 +85,7 @@ export function CourseCurriculumRail(props: CourseCurriculumRailProps) {
       </div>
 
       {units.length === 0 ? (
-        <p className="text-base text-[var(--sn-text-muted)]">
+        <p className="text-base text-[var(--nl-text-muted)]">
           {copy.noSections}
         </p>
       ) : (
@@ -126,12 +126,12 @@ export function CourseCurriculumRail(props: CourseCurriculumRailProps) {
                 }
                 setDragPayload(null);
               }}
-              className="space-y-2 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)]/40 p-2.5"
+              className="space-y-2 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface-muted)]/40 p-2.5"
             >
               <div className="flex items-center gap-1">
                 <span
                   aria-label={extra.dragHandleLabel}
-                  className="flex h-11 w-8 shrink-0 cursor-grab items-center justify-center text-[var(--sn-text-muted)]"
+                  className="flex h-11 w-8 shrink-0 cursor-grab items-center justify-center text-[var(--nl-text-muted)]"
                 >
                   <GripVertical className="h-4 w-4" />
                 </span>
@@ -141,7 +141,7 @@ export function CourseCurriculumRail(props: CourseCurriculumRailProps) {
                   onChange={(e) => onRenameUnit(unit.id, e.target.value)}
                   aria-label={copy.sectionTitlePlaceholder}
                   placeholder={copy.sectionTitlePlaceholder}
-                  className="min-w-0 flex-1 rounded-lg bg-[var(--sn-olive)]/70 px-2.5 py-2 text-sm font-bold text-[var(--sn-primary)] outline-none focus:ring-2 focus:ring-[var(--sn-primary)]"
+                  className="min-w-0 flex-1 rounded-lg bg-[var(--nl-olive)]/70 px-2.5 py-2 text-sm font-bold text-[var(--nl-primary)] outline-none focus:ring-2 focus:ring-[var(--nl-primary)]"
                 />
                 <StatusPill status={unit.status} />
                 <CurriculumRowMenu
@@ -226,7 +226,7 @@ export function CourseCurriculumRail(props: CourseCurriculumRailProps) {
                     type="button"
                     data-testid={testId}
                     onClick={handler}
-                    className="inline-flex min-h-11 items-center justify-center gap-1 rounded-xl border border-dashed border-[var(--sn-border)] bg-[var(--sn-surface)] px-2 text-xs font-bold text-[var(--sn-primary)]"
+                    className="inline-flex min-h-11 items-center justify-center gap-1 rounded-xl border border-dashed border-[var(--nl-border)] bg-[var(--nl-surface)] px-2 text-xs font-bold text-[var(--nl-primary)]"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>{label}</span>

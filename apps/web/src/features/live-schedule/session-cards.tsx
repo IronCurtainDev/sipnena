@@ -19,7 +19,7 @@ export function TimetableSessionCards({
 }) {
   if (timetable.length === 0) {
     return (
-      <p className="rounded-2xl border border-dashed border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 text-sm text-[var(--sn-text-secondary)]">
+      <p className="rounded-2xl border border-dashed border-[var(--nl-border)] bg-[var(--nl-surface)] p-5 text-sm text-[var(--nl-text-secondary)]">
         {copy.emptySessionsHint}
       </p>
     );
@@ -35,24 +35,24 @@ export function TimetableSessionCards({
             key={slot.id}
             className={`flex flex-col justify-between rounded-3xl border p-4 shadow-xs ${
               slot.isLiveNow
-                ? "border-2 border-[var(--sn-primary)] bg-[var(--sn-olive)]/60"
-                : "border-[var(--sn-border)] bg-white"
+                ? "border-2 border-[var(--nl-primary)] bg-[var(--nl-olive)]/60"
+                : "border-[var(--nl-border)] bg-white"
             }`}
           >
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-lg bg-[var(--sn-primary)] px-2.5 py-1 text-xs font-extrabold text-white">
+                <span className="rounded-lg bg-[var(--nl-primary)] px-2.5 py-1 text-xs font-extrabold text-white">
                   {dayLabel} • {slot.time}
                 </span>
-                <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-[var(--sn-primary)]">
+                <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-[var(--nl-primary)]">
                   {formatGrade("en", slot.grade)} •{" "}
                   {formatSubject("en", slot.subject)}
                 </span>
               </div>
-              <h3 className="mt-2.5 text-sm font-extrabold text-[var(--sn-text-main)]">
+              <h3 className="mt-2.5 text-sm font-extrabold text-[var(--nl-text-main)]">
                 {slot.topic}
               </h3>
-              <p className="mt-0.5 text-xs text-[var(--sn-text-muted)]">
+              <p className="mt-0.5 text-xs text-[var(--nl-text-muted)]">
                 {slot.teacher} • {slot.mediumLabel} • {slot.channel}
               </p>
             </div>
@@ -74,7 +74,7 @@ export function TimetableSessionCards({
               <button
                 type="button"
                 onClick={() => onOpenSession(slot)}
-                className="rounded-xl bg-[var(--sn-primary)] px-4 py-1.5 text-xs font-bold text-white"
+                className="rounded-xl bg-[var(--nl-primary)] px-4 py-1.5 text-xs font-bold text-white"
               >
                 {slot.isLiveNow ? copy.joinLiveBtn : copy.openStreamBtn}
               </button>
@@ -95,7 +95,7 @@ export function RecordingCards({
 }) {
   if (recordings.length === 0) {
     return (
-      <p className="rounded-2xl border border-dashed border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 text-sm text-[var(--sn-text-secondary)]">
+      <p className="rounded-2xl border border-dashed border-[var(--nl-border)] bg-[var(--nl-surface)] p-5 text-sm text-[var(--nl-text-secondary)]">
         {copy.emptyRecordingsHint}
       </p>
     );
@@ -106,24 +106,24 @@ export function RecordingCards({
       {recordings.map((rec) => (
         <article
           key={rec.id}
-          className="flex flex-col justify-between rounded-3xl border border-[var(--sn-border)] bg-white p-5 shadow-xs"
+          className="flex flex-col justify-between rounded-3xl border border-[var(--nl-border)] bg-white p-5 shadow-xs"
         >
           <div>
-            <span className="rounded-full bg-[var(--sn-olive)] px-2.5 py-0.5 text-xs font-bold text-[var(--sn-primary)]">
+            <span className="rounded-full bg-[var(--nl-olive)] px-2.5 py-0.5 text-xs font-bold text-[var(--nl-primary)]">
               {formatGrade("en", rec.grade)} •{" "}
               {formatSubject("en", rec.subject)}
             </span>
-            <h3 className="mt-2.5 text-base font-extrabold text-[var(--sn-text-main)]">
+            <h3 className="mt-2.5 text-base font-extrabold text-[var(--nl-text-main)]">
               {rec.title}
             </h3>
-            <p className="mt-1 text-xs text-[var(--sn-text-muted)]">
+            <p className="mt-1 text-xs text-[var(--nl-text-muted)]">
               {rec.teacher} • {rec.recordedOn} • {rec.duration}
             </p>
           </div>
           <div className="mt-4 border-t border-slate-100 pt-3">
             <Link
               to="/student/live"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--sn-primary)] px-4 py-2 text-xs font-bold text-white"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--nl-primary)] px-4 py-2 text-xs font-bold text-white"
             >
               <Play className="h-3.5 w-3.5 fill-current" />
               <span>{copy.watchRecordedBtn}</span>

@@ -27,6 +27,7 @@ export {
   upvoteDoubt,
 } from "./courses.doubts";
 export { listAnnouncementsForStudent } from "./courses.announcements-student";
+export { listLiveSessionsForStudent } from "./courses.live-sessions-student";
 
 function mapAnnouncement(row: typeof courseAnnouncement.$inferSelect) {
   return {

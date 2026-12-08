@@ -33,7 +33,7 @@ import { AppError } from "./lib/errors";
 import type { AppEnv } from "./types/context";
 
 // Bump the minor version for additive /api/v1 changes and record them in API_CHANGELOG.md.
-const OPENAPI_VERSION = "1.10.0";
+const OPENAPI_VERSION = "1.11.0";
 
 // Telescope is a local debugging tool only. Routes are gated by developmentOnly
 // so staging/production never serve the dashboard even if enabled here.

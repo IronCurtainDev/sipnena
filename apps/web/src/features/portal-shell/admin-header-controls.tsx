@@ -26,10 +26,10 @@ export function AdminHeaderControls() {
   return (
     <div className="flex items-center gap-2">
       <div className="hidden text-right sm:block">
-        <p className="max-w-44 truncate text-xs font-extrabold text-[var(--sn-text-main)]">
+        <p className="max-w-44 truncate text-xs font-extrabold text-[var(--nl-text-main)]">
           {user.name}
         </p>
-        <p className="max-w-44 truncate text-xs text-[var(--sn-text-muted)]">
+        <p className="max-w-44 truncate text-xs text-[var(--nl-text-muted)]">
           {user.email}
         </p>
       </div>
@@ -38,7 +38,7 @@ export function AdminHeaderControls() {
         onClick={() => void handleSignOut()}
         disabled={signingOut}
         data-testid="admin-sign-out"
-        className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] px-3 text-xs font-bold text-[var(--sn-text-main)] hover:bg-slate-200/70 disabled:opacity-50"
+        className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] px-3 text-xs font-bold text-[var(--nl-text-main)] hover:bg-slate-200/70 disabled:opacity-50"
       >
         <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
         <span>{signingOut ? "Signing out…" : "Sign out"}</span>

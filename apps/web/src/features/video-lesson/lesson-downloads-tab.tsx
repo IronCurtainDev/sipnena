@@ -37,12 +37,12 @@ export function LessonDownloadsTab({
   return (
     <div className="space-y-4">
       {items ? null : (
-        <p className="text-base text-[var(--sn-text-secondary)]">
+        <p className="text-base text-[var(--nl-text-secondary)]">
           Free handouts for homework and term tests. Download or open a preview.
         </p>
       )}
       {files.length === 0 ? (
-        <p className="text-base text-[var(--sn-text-secondary)]">
+        <p className="text-base text-[var(--nl-text-secondary)]">
           {emptyLabel}
         </p>
       ) : null}
@@ -52,13 +52,13 @@ export function LessonDownloadsTab({
           return (
             <li
               key={item.id}
-              className="flex flex-col gap-2 border-t border-[var(--sn-border)] py-4 first:border-t-0 sm:flex-row sm:items-center sm:justify-between"
+              className="flex flex-col gap-2 border-t border-[var(--nl-border)] py-4 first:border-t-0 sm:flex-row sm:items-center sm:justify-between"
             >
               <div>
-                <p className="text-base font-bold text-[var(--sn-text-main)]">
+                <p className="text-base font-bold text-[var(--nl-text-main)]">
                   {item.title}
                 </p>
-                <p className="text-sm text-[var(--sn-text-muted)]">
+                <p className="text-sm text-[var(--nl-text-muted)]">
                   {item.meta}
                 </p>
               </div>
@@ -69,7 +69,7 @@ export function LessonDownloadsTab({
                     if (hasDataUrl) setPreview(item);
                     else onToast(`Opening preview: ${item.title}`);
                   }}
-                  className="inline-flex min-h-[48px] items-center rounded-2xl border border-[var(--sn-border)] px-4 text-sm font-bold text-[var(--sn-text-main)]"
+                  className="inline-flex min-h-[48px] items-center rounded-2xl border border-[var(--nl-border)] px-4 text-sm font-bold text-[var(--nl-text-main)]"
                 >
                   Preview
                 </button>
@@ -78,7 +78,7 @@ export function LessonDownloadsTab({
                     href={item.url}
                     download={item.fileName ?? item.title}
                     onClick={() => onToast(`Downloading ${item.title}…`)}
-                    className="inline-flex min-h-[48px] items-center rounded-2xl bg-[var(--sn-primary)] px-4 text-sm font-bold text-[var(--sn-cream)]"
+                    className="inline-flex min-h-[48px] items-center rounded-2xl bg-[var(--nl-primary)] px-4 text-sm font-bold text-[var(--nl-cream)]"
                   >
                     Download
                   </a>
@@ -86,7 +86,7 @@ export function LessonDownloadsTab({
                   <button
                     type="button"
                     onClick={() => onToast(`Downloading ${item.title}…`)}
-                    className="inline-flex min-h-[48px] items-center rounded-2xl bg-[var(--sn-primary)] px-4 text-sm font-bold text-[var(--sn-cream)]"
+                    className="inline-flex min-h-[48px] items-center rounded-2xl bg-[var(--nl-primary)] px-4 text-sm font-bold text-[var(--nl-cream)]"
                   >
                     Download
                   </button>
@@ -104,16 +104,16 @@ export function LessonDownloadsTab({
           aria-label={`Preview ${preview.title}`}
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs"
         >
-          <div className="flex h-[82vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] shadow-2xl">
-            <div className="flex items-center justify-between gap-2 border-b border-[var(--sn-border)] px-4 py-3">
-              <p className="truncate text-sm font-bold text-[var(--sn-text-main)]">
+          <div className="flex h-[82vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] shadow-2xl">
+            <div className="flex items-center justify-between gap-2 border-b border-[var(--nl-border)] px-4 py-3">
+              <p className="truncate text-sm font-bold text-[var(--nl-text-main)]">
                 {preview.title}
               </p>
               <div className="flex items-center gap-2">
                 <a
                   href={preview.url}
                   download={preview.fileName ?? preview.title}
-                  className="inline-flex min-h-10 items-center rounded-xl bg-[var(--sn-primary)] px-3 text-xs font-bold text-white"
+                  className="inline-flex min-h-10 items-center rounded-xl bg-[var(--nl-primary)] px-3 text-xs font-bold text-white"
                 >
                   Download
                 </a>
@@ -121,7 +121,7 @@ export function LessonDownloadsTab({
                   type="button"
                   onClick={() => setPreview(null)}
                   aria-label="Close preview"
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--sn-border)]"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--nl-border)]"
                 >
                   <X className="h-4 w-4" />
                 </button>

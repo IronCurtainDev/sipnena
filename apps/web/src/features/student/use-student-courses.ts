@@ -7,6 +7,7 @@ import {
   listStudentCatalog,
   listStudentDoubts,
   listStudentEnrollments,
+  listStudentLiveSessions,
   listStudentProgress,
   listStudentSubmissions,
   selfEnrollStudent,
@@ -43,10 +44,23 @@ export function useStudentCourse(courseId: string | undefined) {
   });
 }
 
-export function useStudentProgress(courseId?: string | null) {
+export function useStudentLiveSessions(courseId?: string | null) {
+  return useQuery({
+    queryKey: studentKeys.liveSessions(courseId),
+    queryFn: () =>
+      listStudentLiveSessions(courseId ? { courseId } : { limit: 50 }),
+    staleTime: 30_000,
+  });
+}
+
+export function useStudentProgress(
+  courseId?: string | null,
+  options?: { enabled?: boolean },
+) {
   return useQuery({
     queryKey: studentKeys.progress(courseId),
     queryFn: () => listStudentProgress(courseId ? { courseId } : {}),
+    enabled: options?.enabled ?? true,
     staleTime: 15_000,
   });
 }
@@ -60,18 +74,26 @@ export function useStudentAnnouncements(courseId?: string | null) {
   });
 }
 
-export function useStudentDoubts(courseId?: string | null) {
+export function useStudentDoubts(
+  courseId?: string | null,
+  options?: { enabled?: boolean },
+) {
   return useQuery({
     queryKey: studentKeys.doubts(courseId),
     queryFn: () => listStudentDoubts(courseId ? { courseId } : {}),
+    enabled: options?.enabled ?? true,
     staleTime: 15_000,
   });
 }
 
-export function useStudentSubmissions(courseId?: string | null) {
+export function useStudentSubmissions(
+  courseId?: string | null,
+  options?: { enabled?: boolean },
+) {
   return useQuery({
     queryKey: studentKeys.submissions(courseId),
     queryFn: () => listStudentSubmissions(courseId ? { courseId } : {}),
+    enabled: options?.enabled ?? true,
     staleTime: 15_000,
   });
 }
@@ -96,7 +118,10 @@ export function useAccessRequestMutation() {
 }
 
 export function useUpsertProgressMutation() {
-  return useMutation({ mutationFn: upsertStudentProgress });
+  return useMutation({
+    mutationFn: (input: Parameters<typeof upsertStudentProgress>[0]) =>
+      upsertStudentProgress(input),
+  });
 }
 
 export function useCreateDoubtMutation() {

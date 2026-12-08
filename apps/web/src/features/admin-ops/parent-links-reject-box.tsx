@@ -40,7 +40,7 @@ export function AdminParentLinkRejectBox({
           onChange={(e) => onReasonChange(e.target.value)}
           placeholder={copy.rejectReasonPlaceholder}
           data-testid={`admin-reject-reason-${requestId}`}
-          className="h-11 min-w-[240px] flex-1 rounded-xl border border-rose-200 bg-white px-3 text-xs text-[var(--sn-text-main)]"
+          className="h-11 min-w-[240px] flex-1 rounded-xl border border-rose-200 bg-white px-3 text-xs text-[var(--nl-text-main)]"
         />
         <button
           type="button"
@@ -55,7 +55,7 @@ export function AdminParentLinkRejectBox({
           type="button"
           disabled={pending}
           onClick={onCancel}
-          className="inline-flex min-h-11 items-center rounded-xl border border-[var(--sn-border)] bg-white px-3.5 text-xs font-bold text-[var(--sn-text-main)]"
+          className="inline-flex min-h-11 items-center rounded-xl border border-[var(--nl-border)] bg-white px-3.5 text-xs font-bold text-[var(--nl-text-main)]"
         >
           {copy.cancelBtn}
         </button>

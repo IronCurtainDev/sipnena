@@ -12,7 +12,7 @@ export const PARENT_LINKED_CHILDREN: StudentAccount[] = [
   {
     id: "stu-nethmi",
     name: "Nethmi Perera",
-    email: "nethmi@sipnena.test",
+    email: "nethmi@nenaloka.test",
     password: "password123",
     grade: 11,
     medium: "si",
@@ -22,7 +22,7 @@ export const PARENT_LINKED_CHILDREN: StudentAccount[] = [
   {
     id: "stu-kasun",
     name: "Kasun Perera",
-    email: "kasun@sipnena.test",
+    email: "kasun@nenaloka.test",
     password: "password123",
     grade: 8,
     medium: "si",
@@ -32,7 +32,7 @@ export const PARENT_LINKED_CHILDREN: StudentAccount[] = [
   {
     id: "stu-kavindu",
     name: "Kavindu Perera",
-    email: "kavindu@sipnena.test",
+    email: "kavindu@nenaloka.test",
     password: "password123",
     grade: 6,
     medium: "si",

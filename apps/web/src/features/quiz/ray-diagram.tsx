@@ -106,7 +106,7 @@ export function QuizRayDiagram({
           <text
             x="115"
             y="65"
-            className="fill-[var(--sn-primary)] text-xs font-extrabold"
+            className="fill-[var(--nl-primary)] text-xs font-extrabold"
           >
             {t.incidentRayLabel}
           </text>
@@ -132,7 +132,7 @@ export function QuizRayDiagram({
             className={
               highlightCorrect
                 ? "fill-emerald-700 text-xs font-extrabold"
-                : "fill-[var(--sn-primary)] text-xs font-extrabold"
+                : "fill-[var(--nl-primary)] text-xs font-extrabold"
             }
           >
             {t.reflectedRayLabel}
@@ -149,7 +149,7 @@ export function QuizRayDiagram({
             x="195"
             y="132"
             textAnchor="end"
-            className="fill-[var(--sn-primary)] text-xs font-bold"
+            className="fill-[var(--nl-primary)] text-xs font-bold"
           >
             i = {incidentAngle}°
           </text>
@@ -168,7 +168,7 @@ export function QuizRayDiagram({
             className={
               highlightCorrect
                 ? "fill-emerald-700 text-xs font-bold"
-                : "fill-[var(--sn-primary)] text-xs font-bold"
+                : "fill-[var(--nl-primary)] text-xs font-bold"
             }
           >
             {highlightCorrect ? `r = ${incidentAngle}°` : t.angleUnknown}
@@ -206,12 +206,12 @@ export function QuizRayDiagram({
 
         {/* First Law of Reflection formula pill banner */}
         {showLawBadge && (
-          <div className="mt-2 flex w-full items-center justify-between rounded-xl border border-[var(--sn-border)] bg-[var(--sn-olive)]/80 px-4 py-2 text-xs font-semibold text-[var(--sn-text-main)]">
+          <div className="mt-2 flex w-full items-center justify-between rounded-xl border border-[var(--nl-border)] bg-[var(--nl-olive)]/80 px-4 py-2 text-xs font-semibold text-[var(--nl-text-main)]">
             <span className="flex items-center gap-1.5 font-bold">
-              <span className="h-2 w-2 rounded-full bg-[var(--sn-primary)]" />
+              <span className="h-2 w-2 rounded-full bg-[var(--nl-primary)]" />
               {t.firstLawReflection}
             </span>
-            <span className="rounded-lg bg-white px-2.5 py-0.5 font-mono text-xs font-bold text-[var(--sn-primary)] shadow-2xs">
+            <span className="rounded-lg bg-white px-2.5 py-0.5 font-mono text-xs font-bold text-[var(--nl-primary)] shadow-2xs">
               i = r
             </span>
           </div>

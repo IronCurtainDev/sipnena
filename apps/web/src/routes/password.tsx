@@ -1,5 +1,5 @@
 import { useNavigate } from "@tanstack/react-router";
-import { SipNenaOnboardingShell } from "@/components/layout/sipnena-auth-shell";
+import { NenaLokaOnboardingShell } from "@/components/layout/nenaloka-auth-shell";
 import { ForgotPasswordForm } from "@/features/password-recovery/forgot-form";
 import { ResetPasswordForm } from "@/features/password-recovery/reset-form";
 import { PasswordRecoveryHighlightCard } from "@/features/password-recovery/highlight-card";
@@ -18,7 +18,7 @@ export function ForgotPasswordPage() {
   };
 
   return (
-    <SipNenaOnboardingShell
+    <NenaLokaOnboardingShell
       brandSubtitle={t.brandSubtitle}
       topBadge={t.topBadge}
       footer={t.pageBottomFooter}
@@ -31,7 +31,7 @@ export function ForgotPasswordPage() {
           <ForgotPasswordForm t={t} />
         </div>
       </div>
-    </SipNenaOnboardingShell>
+    </NenaLokaOnboardingShell>
   );
 }
 
@@ -44,7 +44,7 @@ export function ResetPasswordPage() {
   };
 
   return (
-    <SipNenaOnboardingShell
+    <NenaLokaOnboardingShell
       brandSubtitle={t.brandSubtitle}
       topBadge={t.topBadge}
       footer={t.pageBottomFooter}
@@ -57,6 +57,6 @@ export function ResetPasswordPage() {
           <ResetPasswordForm t={t} />
         </div>
       </div>
-    </SipNenaOnboardingShell>
+    </NenaLokaOnboardingShell>
   );
 }

@@ -27,6 +27,12 @@ export interface ProfileStrings {
   settingGradeTitle: string;
   settingGradeSub: string;
   changeGradeBtn: string;
+  settingNameTitle: string;
+  settingNameSub: string;
+  settingNameLockedSub: string;
+  settingNameHint: string;
+  settingNameFieldLabel: string;
+  settingNameSaveBtn: string;
   settingPasswordTitle: string;
   settingPasswordSub: string;
   updatePasswordBtn: string;

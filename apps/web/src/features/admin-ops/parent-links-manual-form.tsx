@@ -63,13 +63,13 @@ export function AdminParentLinksManualForm({
   });
 
   return (
-    <section className="space-y-4 rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 shadow-xs sm:p-6">
+    <section className="space-y-4 rounded-3xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5 shadow-xs sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-lg font-extrabold text-[var(--sn-text-main)]">
+          <h2 className="text-lg font-extrabold text-[var(--nl-text-main)]">
             {copy.manualHeading}
           </h2>
-          <p className="mt-0.5 text-sm text-[var(--sn-text-secondary)]">
+          <p className="mt-0.5 text-sm text-[var(--nl-text-secondary)]">
             {copy.manualSub}
           </p>
         </div>
@@ -77,7 +77,7 @@ export function AdminParentLinksManualForm({
           type="button"
           data-testid="admin-toggle-add-parent"
           onClick={() => setAddingParent((prev) => !prev)}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] px-3.5 text-xs font-bold text-[var(--sn-text-main)] hover:bg-[var(--sn-cream)]"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] px-3.5 text-xs font-bold text-[var(--nl-text-main)] hover:bg-[var(--nl-cream)]"
         >
           <UserPlus className="h-4 w-4" aria-hidden />
           <span>{addingParent ? "Close" : "Register parent account"}</span>
@@ -93,7 +93,7 @@ export function AdminParentLinksManualForm({
             setError(null);
             parentMutation.mutate({ name: parentName, email: parentEmail });
           }}
-          className="grid grid-cols-1 gap-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] p-4 sm:grid-cols-3"
+          className="grid grid-cols-1 gap-3 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] p-4 sm:grid-cols-3"
         >
           <input
             required
@@ -116,7 +116,7 @@ export function AdminParentLinksManualForm({
             type="submit"
             disabled={parentMutation.isPending}
             data-testid="admin-new-parent-submit"
-            className="inline-flex h-11 items-center justify-center rounded-xl bg-[var(--sn-primary)] px-4 text-xs font-bold text-white hover:opacity-90 disabled:opacity-50"
+            className="inline-flex h-11 items-center justify-center rounded-xl bg-[var(--nl-primary)] px-4 text-xs font-bold text-white hover:opacity-90 disabled:opacity-50"
           >
             {parentMutation.isPending ? "Adding…" : "Save parent account"}
           </button>
@@ -125,13 +125,13 @@ export function AdminParentLinksManualForm({
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
         <label className="block space-y-1.5">
-          <span className="text-sm font-bold text-[var(--sn-text-main)]">
+          <span className="text-sm font-bold text-[var(--nl-text-main)]">
             {copy.parentLabel}
           </span>
           <select
             value={activeGuardianId}
             onChange={(e) => setGuardianId(e.target.value)}
-            className="h-12 w-full rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 text-sm"
+            className="h-12 w-full rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3 text-sm"
             data-testid="admin-link-guardian"
           >
             {guardians.length === 0 ? (
@@ -147,13 +147,13 @@ export function AdminParentLinksManualForm({
         </label>
 
         <label className="block space-y-1.5">
-          <span className="text-sm font-bold text-[var(--sn-text-main)]">
+          <span className="text-sm font-bold text-[var(--nl-text-main)]">
             {copy.studentLabel}
           </span>
           <select
             value={activeStudentId}
             onChange={(e) => setStudentId(e.target.value)}
-            className="h-12 w-full rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 text-sm"
+            className="h-12 w-full rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3 text-sm"
             data-testid="admin-link-student"
           >
             {students.length === 0 ? (
@@ -170,7 +170,7 @@ export function AdminParentLinksManualForm({
         </label>
 
         <label className="block space-y-1.5">
-          <span className="text-sm font-bold text-[var(--sn-text-main)]">
+          <span className="text-sm font-bold text-[var(--nl-text-main)]">
             {copy.relationshipLabel}
           </span>
           <select
@@ -179,7 +179,7 @@ export function AdminParentLinksManualForm({
               setRelationship(e.target.value as AdminGuardianRelationship)
             }
             data-testid="admin-link-relationship"
-            className="h-12 w-full rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 text-sm"
+            className="h-12 w-full rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3 text-sm"
           >
             <option value="mother">Mother</option>
             <option value="father">Father</option>
@@ -192,7 +192,7 @@ export function AdminParentLinksManualForm({
             type="button"
             disabled={linkMutation.isPending}
             data-testid="admin-link-submit"
-            className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[var(--sn-primary)] px-4 text-sm font-bold text-white hover:bg-[var(--sn-primary-hover)] disabled:opacity-50"
+            className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[var(--nl-primary)] px-4 text-sm font-bold text-white hover:bg-[var(--nl-primary-hover)] disabled:opacity-50"
             onClick={() => {
               if (!activeGuardianId || !activeStudentId) {
                 onMissing();

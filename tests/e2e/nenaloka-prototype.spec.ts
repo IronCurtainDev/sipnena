@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("SipNena UI is English-only with no language switcher", async ({
+test("NenaLoka UI is English-only with no language switcher", async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -43,7 +43,7 @@ test("SipNena UI is English-only with no language switcher", async ({
   expect(errors).toEqual([]);
 });
 
-test("SipNena Grade 6-11 onboarding, O/L baskets, and curriculum flows", async ({
+test("NenaLoka Grade 6-11 onboarding, O/L baskets, and curriculum flows", async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -123,7 +123,7 @@ test("SipNena Grade 6-11 onboarding, O/L baskets, and curriculum flows", async (
   expect(errors).toEqual([]);
 });
 
-test("SipNena checkout bank slip, parent/teacher portals & utilities", async ({
+test("NenaLoka checkout bank slip, parent/teacher portals & utilities", async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -159,7 +159,7 @@ test("SipNena checkout bank slip, parent/teacher portals & utilities", async ({
   await page.goto("/billing");
   await page
     .getByPlaceholder(/Enter scholarship or promo code/i)
-    .fill("SIPNENA25");
+    .fill("NENALOKA25");
   await page.getByRole("button", { name: /Apply Voucher/i }).click();
   await expect(page.getByText(/25% Term 2 Study Discount/i)).toBeVisible();
 
@@ -228,9 +228,10 @@ test("SipNena checkout bank slip, parent/teacher portals & utilities", async ({
   await expect(page.getByTestId("admin-hub-teachers")).toBeVisible();
 
   await page.goto("/");
-  await expect(page.getByTestId("landing-portal-parent")).toBeVisible();
-  await expect(page.getByTestId("landing-portal-teacher")).toBeVisible();
-  await expect(page.getByTestId("landing-portal-admin")).toBeVisible();
+  await expect(page.getByTestId("ict-class-landing")).toBeVisible();
+  await expect(page.getByTestId("ict-hero-whatsapp")).toBeVisible();
+  await expect(page.getByTestId("ict-lms-access")).toBeVisible();
+  await expect(page.getByTestId("ict-schedule")).toBeVisible();
 
   await page.goto("/search");
   await page.getByRole("button", { name: "Light & Mirrors" }).click();

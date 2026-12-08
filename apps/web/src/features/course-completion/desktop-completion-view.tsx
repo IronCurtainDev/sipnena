@@ -48,7 +48,7 @@ export function DesktopCompletionView({
             <button
               type="button"
               onClick={() => onNavTab("me")}
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--sn-primary)] text-white shadow-xs hover:bg-[var(--sn-primary-hover)] transition"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--nl-primary)] text-white shadow-xs hover:bg-[var(--nl-primary-hover)] transition"
               aria-label="Profile (Me)"
             >
               <User className="h-5 w-5" />
@@ -64,7 +64,7 @@ export function DesktopCompletionView({
               <button
                 type="button"
                 onClick={onBack}
-                className="inline-flex items-center gap-1.5 font-bold text-[var(--sn-primary)] hover:underline"
+                className="inline-flex items-center gap-1.5 font-bold text-[var(--nl-primary)] hover:underline"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>Back to Course</span>
@@ -73,7 +73,7 @@ export function DesktopCompletionView({
               <button
                 type="button"
                 onClick={() => onNavTab("courses")}
-                className="text-slate-600 hover:text-[var(--sn-primary)] hover:underline transition"
+                className="text-slate-600 hover:text-[var(--nl-primary)] hover:underline transition"
               >
                 {strings.pillSubjectGrade}
               </button>
@@ -81,7 +81,7 @@ export function DesktopCompletionView({
               <button
                 type="button"
                 onClick={onBack}
-                className="text-slate-600 hover:text-[var(--sn-primary)] hover:underline transition"
+                className="text-slate-600 hover:text-[var(--nl-primary)] hover:underline transition"
               >
                 {strings.courseTitle}
               </button>
@@ -94,7 +94,7 @@ export function DesktopCompletionView({
                 <CheckCircle2 className="h-3.5 w-3.5" />
                 <span>Course Completed • 100%</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--sn-olive)] px-3 py-1 text-xs font-bold text-[var(--sn-primary)]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--nl-olive)] px-3 py-1 text-xs font-bold text-[var(--nl-primary)]">
                 <FlaskConical className="h-3.5 w-3.5" />
                 <span>Science • Grade 8</span>
               </span>
@@ -118,8 +118,8 @@ export function DesktopCompletionView({
                   {strings.finishTitle}
                 </h1>
 
-                <div className="mt-3 inline-block rounded-2xl bg-[var(--sn-olive)]/80 px-6 py-2.5">
-                  <span className="text-base font-bold text-[var(--sn-text-main)]">
+                <div className="mt-3 inline-block rounded-2xl bg-[var(--nl-olive)]/80 px-6 py-2.5">
+                  <span className="text-base font-bold text-[var(--nl-text-main)]">
                     {strings.courseTitle}
                   </span>
                 </div>
@@ -143,7 +143,7 @@ export function DesktopCompletionView({
                   </div>
 
                   <div className="flex flex-col items-center border-x border-slate-200 px-2">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--sn-sage)] text-[var(--sn-primary)]">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--nl-sage)] text-[var(--nl-primary)]">
                       <BookOpen className="h-5 w-5" />
                     </div>
                     <span className="mt-1.5 text-sm font-bold text-slate-900">
@@ -172,7 +172,7 @@ export function DesktopCompletionView({
                   <button
                     type="button"
                     onClick={onOpenCertificate}
-                    className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-[var(--sn-primary)] px-4 py-3.5 text-sm font-semibold text-white shadow-xs hover:bg-[var(--sn-primary-hover)] active:scale-[0.99]"
+                    className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-[var(--nl-primary)] px-4 py-3.5 text-sm font-semibold text-white shadow-xs hover:bg-[var(--nl-primary-hover)] active:scale-[0.99]"
                   >
                     <Award className="h-4 w-4" />
                     <span>{strings.getCertificateBtn}</span>
@@ -181,7 +181,7 @@ export function DesktopCompletionView({
                   <button
                     type="button"
                     onClick={onOpenRating}
-                    className="flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-5 py-3.5 text-sm font-semibold text-[var(--sn-text-main)] shadow-xs hover:bg-slate-50 active:scale-[0.99]"
+                    className="flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-5 py-3.5 text-sm font-semibold text-[var(--nl-text-main)] shadow-xs hover:bg-slate-50 active:scale-[0.99]"
                   >
                     <Star className="h-4 w-4 text-amber-500 fill-amber-500" />
                     <span>{strings.rateCourseBtn}</span>
@@ -192,7 +192,7 @@ export function DesktopCompletionView({
                   <button
                     type="button"
                     onClick={onFindNextCourse}
-                    className="flex w-full items-center justify-center gap-1.5 rounded-2xl bg-[var(--sn-olive)]/80 py-3 text-xs font-semibold text-[var(--sn-text-main)] hover:bg-[var(--sn-sage)] active:scale-[0.99]"
+                    className="flex w-full items-center justify-center gap-1.5 rounded-2xl bg-[var(--nl-olive)]/80 py-3 text-xs font-semibold text-[var(--nl-text-main)] hover:bg-[var(--nl-sage)] active:scale-[0.99]"
                   >
                     <span>{strings.findNextCourseBtn}</span>
                     <ArrowRight className="h-4 w-4" />

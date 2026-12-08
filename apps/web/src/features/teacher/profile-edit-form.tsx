@@ -47,7 +47,7 @@ export function ProfileEditForm({
         });
       }}
     >
-      <h2 className="text-lg font-extrabold text-[var(--sn-text-main)]">
+      <h2 className="text-lg font-extrabold text-[var(--nl-text-main)]">
         Edit profile
       </h2>
       <label className="block space-y-1 text-sm font-bold">
@@ -55,7 +55,7 @@ export function ProfileEditForm({
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="min-h-11 w-full rounded-xl border border-[var(--sn-border)] px-3"
+          className="min-h-11 w-full rounded-xl border border-[var(--nl-border)] px-3"
           required
         />
       </label>
@@ -64,7 +64,7 @@ export function ProfileEditForm({
         <input
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
-          className="min-h-11 w-full rounded-xl border border-[var(--sn-border)] px-3"
+          className="min-h-11 w-full rounded-xl border border-[var(--nl-border)] px-3"
         />
       </label>
       <label className="block space-y-1 text-sm font-bold">
@@ -73,7 +73,7 @@ export function ProfileEditForm({
           value={subjectsText}
           onChange={(e) => setSubjectsText(e.target.value)}
           placeholder="Science, Mathematics"
-          className="min-h-11 w-full rounded-xl border border-[var(--sn-border)] px-3"
+          className="min-h-11 w-full rounded-xl border border-[var(--nl-border)] px-3"
         />
       </label>
       <label className="block space-y-1 text-sm font-bold">
@@ -82,7 +82,7 @@ export function ProfileEditForm({
           value={bio}
           onChange={(e) => setBio(e.target.value)}
           rows={4}
-          className="w-full rounded-xl border border-[var(--sn-border)] px-3 py-2"
+          className="w-full rounded-xl border border-[var(--nl-border)] px-3 py-2"
         />
       </label>
       {errorMsg ? (
@@ -93,7 +93,7 @@ export function ProfileEditForm({
       <button
         type="submit"
         disabled={saveMutation.isPending}
-        className="min-h-11 rounded-xl bg-[var(--sn-primary)] px-4 text-sm font-bold text-white disabled:opacity-50"
+        className="min-h-11 rounded-xl bg-[var(--nl-primary)] px-4 text-sm font-bold text-white disabled:opacity-50"
       >
         {saveMutation.isPending ? "Saving…" : "Save profile"}
       </button>

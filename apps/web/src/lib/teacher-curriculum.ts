@@ -82,7 +82,7 @@ export function createCurriculumItem(input: {
     term: input.course.term,
     videoUrl:
       input.kind === "video"
-        ? "https://media.sipnena.lk/g8-new-lesson.mp4"
+        ? "https://media.nenaloka.com/g8-new-lesson.mp4"
         : "",
     tuteName: input.kind === "video" ? "Lesson_Tute_Handout.pdf" : "",
     duration: input.duration,

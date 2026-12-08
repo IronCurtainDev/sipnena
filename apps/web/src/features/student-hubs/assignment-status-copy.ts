@@ -28,7 +28,7 @@ export function statusLabel(
 export function statusBadgeClass(status: StudentAssignmentStatus): string {
   if (status === "graded") return "bg-emerald-100 text-emerald-900";
   if (status === "submitted")
-    return "bg-[var(--sn-olive)] text-[var(--sn-primary)]";
+    return "bg-[var(--nl-olive)] text-[var(--nl-primary)]";
   if (status === "overdue") return "bg-amber-100 text-amber-950";
-  return "bg-[var(--sn-surface-muted)] text-[var(--sn-text-main)]";
+  return "bg-[var(--nl-surface-muted)] text-[var(--nl-text-main)]";
 }

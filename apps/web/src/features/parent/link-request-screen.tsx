@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, CheckCircle2, Clock, XCircle } from "lucide-react";
-import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
+import { NenaLokaPortalShell } from "@/features/portal-shell/portal-shell";
 import { formatDate } from "@/lib/format";
 import { ParentLinkRequestForm } from "./link-request-form";
 import { PARENT_LINK_REQUEST_COPY } from "./link-request-strings";
@@ -13,21 +13,21 @@ export function ParentLinkRequestScreen() {
   const pendingCount = myRequests.filter((r) => r.status === "pending").length;
 
   return (
-    <SipNenaPortalShell title={copy.pageTitle} roleOverride="parent">
+    <NenaLokaPortalShell title={copy.pageTitle} roleOverride="parent">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <Link
             to="/parent"
             aria-label={copy.backLabel}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] text-[var(--sn-text-main)] hover:bg-[var(--sn-surface-muted)]"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] text-[var(--nl-text-main)] hover:bg-[var(--nl-surface-muted)]"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden />
           </Link>
           <div>
-            <h2 className="text-xl font-extrabold text-[var(--sn-text-main)]">
+            <h2 className="text-xl font-extrabold text-[var(--nl-text-main)]">
               {copy.pageTitle}
             </h2>
-            <p className="text-sm text-[var(--sn-text-secondary)]">
+            <p className="text-sm text-[var(--nl-text-secondary)]">
               {copy.pageSub}
             </p>
           </div>
@@ -41,16 +41,16 @@ export function ParentLinkRequestScreen() {
         {copy.steps.map((step) => (
           <div
             key={step.num}
-            className="flex items-start gap-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-4 shadow-xs"
+            className="flex items-start gap-3 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-4 shadow-xs"
           >
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[var(--sn-olive)] text-sm font-black text-[var(--sn-primary)]">
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[var(--nl-olive)] text-sm font-black text-[var(--nl-primary)]">
               {step.num}
             </span>
             <div>
-              <p className="text-sm font-extrabold text-[var(--sn-text-main)]">
+              <p className="text-sm font-extrabold text-[var(--nl-text-main)]">
                 {step.title}
               </p>
-              <p className="mt-0.5 text-xs leading-relaxed text-[var(--sn-text-secondary)]">
+              <p className="mt-0.5 text-xs leading-relaxed text-[var(--nl-text-secondary)]">
                 {step.detail}
               </p>
             </div>
@@ -63,27 +63,27 @@ export function ParentLinkRequestScreen() {
           <ParentLinkRequestForm copy={copy} />
         </div>
 
-        <section className="space-y-4 rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-6 shadow-xs lg:col-span-5">
+        <section className="space-y-4 rounded-3xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-6 shadow-xs lg:col-span-5">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div>
-              <h3 className="text-lg font-extrabold text-[var(--sn-text-main)]">
+              <h3 className="text-lg font-extrabold text-[var(--nl-text-main)]">
                 {copy.requestsHeading}
               </h3>
-              <p className="mt-0.5 text-xs text-[var(--sn-text-secondary)]">
+              <p className="mt-0.5 text-xs text-[var(--nl-text-secondary)]">
                 {copy.requestsSub}
               </p>
             </div>
             {pendingCount > 0 ? (
-              <span className="rounded-full bg-[var(--sn-olive)] px-3 py-1 text-xs font-extrabold text-[var(--sn-primary)]">
+              <span className="rounded-full bg-[var(--nl-olive)] px-3 py-1 text-xs font-extrabold text-[var(--nl-primary)]">
                 {pendingCount} pending
               </span>
             ) : null}
           </div>
 
           {requestsQuery.isLoading ? (
-            <p className="text-sm text-[var(--sn-text-secondary)]">Loading…</p>
+            <p className="text-sm text-[var(--nl-text-secondary)]">Loading…</p>
           ) : myRequests.length === 0 ? (
-            <p className="rounded-2xl border border-dashed border-[var(--sn-border)] p-5 text-sm text-[var(--sn-text-secondary)]">
+            <p className="rounded-2xl border border-dashed border-[var(--nl-border)] p-5 text-sm text-[var(--nl-text-secondary)]">
               {copy.noRequests}
             </p>
           ) : (
@@ -91,15 +91,15 @@ export function ParentLinkRequestScreen() {
               {myRequests.map((r) => (
                 <li
                   key={r.id}
-                  className="space-y-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] p-4"
+                  className="space-y-3 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] p-4"
                   data-testid={`parent-link-request-${r.id}`}
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="space-y-1">
-                      <p className="text-base font-extrabold text-[var(--sn-text-main)]">
+                      <p className="text-base font-extrabold text-[var(--nl-text-main)]">
                         {r.childName}
                       </p>
-                      <p className="text-xs text-[var(--sn-text-secondary)]">
+                      <p className="text-xs text-[var(--nl-text-secondary)]">
                         {copy.relationship[r.relationship]}
                         {r.childGrade ? ` · Grade ${r.childGrade}` : ""}
                         {r.childMedium
@@ -107,11 +107,11 @@ export function ParentLinkRequestScreen() {
                           : ""}
                       </p>
                       {r.childEmail ? (
-                        <p className="text-xs font-semibold text-[var(--sn-text-main)]">
+                        <p className="text-xs font-semibold text-[var(--nl-text-main)]">
                           {r.childEmail}
                         </p>
                       ) : null}
-                      <p className="text-xs text-[var(--sn-text-muted)]">
+                      <p className="text-xs text-[var(--nl-text-muted)]">
                         Sent {formatDate(r.createdAt)}
                       </p>
                     </div>
@@ -119,7 +119,7 @@ export function ParentLinkRequestScreen() {
                     <span
                       className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-extrabold ${
                         r.status === "pending"
-                          ? "bg-[var(--sn-olive)] text-[var(--sn-primary)]"
+                          ? "bg-[var(--nl-olive)] text-[var(--nl-primary)]"
                           : r.status === "linked"
                             ? "bg-emerald-100 text-emerald-900"
                             : "bg-rose-100 text-rose-900"
@@ -143,22 +143,22 @@ export function ParentLinkRequestScreen() {
                   </div>
 
                   {r.note ? (
-                    <p className="rounded-xl bg-[var(--sn-surface)] px-3 py-2 text-xs text-[var(--sn-text-secondary)]">
+                    <p className="rounded-xl bg-[var(--nl-surface)] px-3 py-2 text-xs text-[var(--nl-text-secondary)]">
                       “{r.note}”
                     </p>
                   ) : null}
 
                   {r.status === "pending" ? (
-                    <p className="border-t border-[var(--sn-border)] pt-3 text-xs font-medium text-[var(--sn-text-secondary)]">
+                    <p className="border-t border-[var(--nl-border)] pt-3 text-xs font-medium text-[var(--nl-text-secondary)]">
                       {copy.pendingHint}
                     </p>
                   ) : r.status === "linked" && r.studentUserId ? (
-                    <div className="border-t border-[var(--sn-border)] pt-3">
+                    <div className="border-t border-[var(--nl-border)] pt-3">
                       <Link
                         to="/parent/child/$studentId"
                         params={{ studentId: r.studentUserId }}
                         data-testid={`parent-link-open-child-${r.id}`}
-                        className="inline-flex min-h-11 items-center rounded-xl bg-[var(--sn-primary)] px-4 text-xs font-bold text-white hover:bg-[var(--sn-primary-hover)]"
+                        className="inline-flex min-h-11 items-center rounded-xl bg-[var(--nl-primary)] px-4 text-xs font-bold text-white hover:bg-[var(--nl-primary-hover)]"
                       >
                         {copy.openChildBtn}
                       </Link>
@@ -179,6 +179,6 @@ export function ParentLinkRequestScreen() {
           )}
         </section>
       </div>
-    </SipNenaPortalShell>
+    </NenaLokaPortalShell>
   );
 }

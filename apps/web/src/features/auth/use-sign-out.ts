@@ -2,7 +2,7 @@ import { useAction } from "@/hooks/use-action";
 import { queryClient } from "@/lib/api/query-client";
 import { authClient, checkAuth } from "@/lib/auth/client";
 
-export function useSignOut() {
+export function useSignOut(redirectTo = "/login") {
   const action = useAction();
   return {
     pending: action.pending,
@@ -11,7 +11,7 @@ export function useSignOut() {
       void action.run(async () => {
         checkAuth(await authClient.signOut());
         queryClient.clear();
-        window.location.assign("/login");
+        window.location.assign(redirectTo);
       }),
   };
 }

@@ -35,10 +35,10 @@ export function QuizLibraryCard({
   onAnalytics: () => void;
 }) {
   return (
-    <article className="flex flex-col justify-between gap-4 rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 shadow-xs">
+    <article className="flex flex-col justify-between gap-4 rounded-3xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5 shadow-xs">
       <div className="space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--sn-olive)] px-3 py-1 text-xs font-bold text-[var(--sn-primary)]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--nl-olive)] px-3 py-1 text-xs font-bold text-[var(--nl-primary)]">
             <ClipboardList className="h-3.5 w-3.5" aria-hidden="true" />
             <span>
               {formatGrade("en", quiz.grade ?? 8)} ·{" "}
@@ -52,10 +52,10 @@ export function QuizLibraryCard({
             </span>
           </span>
         </div>
-        <h3 className="text-lg font-extrabold text-[var(--sn-text-main)]">
+        <h3 className="text-lg font-extrabold text-[var(--nl-text-main)]">
           {pickLocalized(quiz.title)}
         </h3>
-        <p className="text-sm text-[var(--sn-text-secondary)]">
+        <p className="text-sm text-[var(--nl-text-secondary)]">
           {quiz.questionIds.length} {questionsWord} · {attemptsCount} attempts ·{" "}
           {course
             ? `${pickLocalized(course.title)}${
@@ -68,7 +68,7 @@ export function QuizLibraryCard({
         <button
           type="button"
           onClick={onEdit}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[var(--sn-border)] px-3.5 text-sm font-bold text-[var(--sn-primary)] hover:bg-[var(--sn-olive)]"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[var(--nl-border)] px-3.5 text-sm font-bold text-[var(--nl-primary)] hover:bg-[var(--nl-olive)]"
         >
           <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{editLabel}</span>
@@ -76,7 +76,7 @@ export function QuizLibraryCard({
         <button
           type="button"
           onClick={onAnalytics}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[var(--sn-border)] px-3.5 text-sm font-bold text-[var(--sn-text-main)] hover:bg-[var(--sn-surface-muted)]"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[var(--nl-border)] px-3.5 text-sm font-bold text-[var(--nl-text-main)] hover:bg-[var(--nl-surface-muted)]"
         >
           <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{analyticsLabel}</span>

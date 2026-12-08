@@ -97,7 +97,7 @@ export function AdminHubActionBanners({
           <Link
             to="/admin/links/requests"
             data-testid="admin-review-pending-links"
-            className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--sn-primary)] px-5 text-sm font-bold text-white hover:opacity-90"
+            className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--nl-primary)] px-5 text-sm font-bold text-white hover:opacity-90"
           >
             Review &amp; approve →
           </Link>

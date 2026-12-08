@@ -1,5 +1,5 @@
 import { useNavigate } from "@tanstack/react-router";
-import { SipNenaOnboardingShell } from "@/components/layout/sipnena-auth-shell";
+import { NenaLokaOnboardingShell } from "@/components/layout/nenaloka-auth-shell";
 import { LoginHighlightCard } from "./highlight-card";
 import { LoginForm } from "./login-form";
 import { LOGIN_STRINGS, TEACHER_LOGIN_STRINGS } from "./strings";
@@ -8,7 +8,7 @@ interface Props {
   role?: "student" | "teacher";
 }
 
-export function SipNenaLoginScreen({ role = "student" }: Props) {
+export function NenaLokaLoginScreen({ role = "student" }: Props) {
   const navigate = useNavigate();
   const t = role === "teacher" ? TEACHER_LOGIN_STRINGS : LOGIN_STRINGS;
 
@@ -17,7 +17,7 @@ export function SipNenaLoginScreen({ role = "student" }: Props) {
   };
 
   return (
-    <SipNenaOnboardingShell
+    <NenaLokaOnboardingShell
       brandSubtitle={t.brandSubtitle}
       topBadge={t.topBadge}
       footer={t.pageBottomFooter}
@@ -36,6 +36,6 @@ export function SipNenaLoginScreen({ role = "student" }: Props) {
           }
         />
       </div>
-    </SipNenaOnboardingShell>
+    </NenaLokaOnboardingShell>
   );
 }

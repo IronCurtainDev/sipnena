@@ -20,7 +20,7 @@ import {
 function getInitialGradeFilter(): string {
   if (typeof window === "undefined") return "all";
   try {
-    const saved = window.localStorage.getItem("sipnena_student_grade");
+    const saved = window.localStorage.getItem("nenaloka_student_grade");
     return saved && ["6", "7", "8", "9", "10", "11"].includes(saved)
       ? saved
       : "all";

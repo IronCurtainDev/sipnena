@@ -9,7 +9,7 @@ interface LandingFooterProps {
 
 export function LandingFooter({ onWhatsAppHelp, t }: LandingFooterProps) {
   return (
-    <footer className="border-t border-[var(--sn-border)] bg-[var(--sn-surface)] py-10 sm:py-12">
+    <footer className="border-t border-[var(--nl-border)] bg-[var(--nl-surface)] py-10 sm:py-12">
       <div className="mx-auto max-w-6xl space-y-6 px-4 sm:px-6">
         <div className="flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
           <button
@@ -17,10 +17,10 @@ export function LandingFooter({ onWhatsAppHelp, t }: LandingFooterProps) {
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             className="text-left focus:outline-none"
           >
-            <span className="text-sm font-extrabold text-[var(--sn-text-main)] sm:text-base">
+            <span className="text-sm font-extrabold text-[var(--nl-text-main)] sm:text-base">
               {t.brandName}
             </span>
-            <p className="text-xs text-[var(--sn-text-muted)]">
+            <p className="text-xs text-[var(--nl-text-muted)]">
               {t.footerTagline}
             </p>
           </button>
@@ -36,45 +36,45 @@ export function LandingFooter({ onWhatsAppHelp, t }: LandingFooterProps) {
             <span>{t.whatsappContact}</span>
           </button>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-semibold text-[var(--sn-text-muted)]">
+          <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-semibold text-[var(--nl-text-muted)]">
             <Link
               to="/privacy"
-              className="hover:text-[var(--sn-primary)] hover:underline"
+              className="hover:text-[var(--nl-primary)] hover:underline"
             >
               {t.privacyPolicy}
             </Link>
             <span>•</span>
             <Link
               to="/terms"
-              className="hover:text-[var(--sn-primary)] hover:underline"
+              className="hover:text-[var(--nl-primary)] hover:underline"
             >
               {t.termsOfService}
             </Link>
             <span>•</span>
             <Link
               to="/help"
-              className="hover:text-[var(--sn-primary)] hover:underline"
+              className="hover:text-[var(--nl-primary)] hover:underline"
             >
               Help & FAQ
             </Link>
             <span>•</span>
             <Link
               to="/parent"
-              className="hover:text-[var(--sn-primary)] hover:underline"
+              className="hover:text-[var(--nl-primary)] hover:underline"
             >
               Parent Portal
             </Link>
             <span>•</span>
             <Link
               to="/teacher"
-              className="hover:text-[var(--sn-primary)] hover:underline"
+              className="hover:text-[var(--nl-primary)] hover:underline"
             >
               {t.forTeachers}
             </Link>
             <span>•</span>
             <Link
               to="/admin"
-              className="hover:text-[var(--sn-primary)] hover:underline"
+              className="hover:text-[var(--nl-primary)] hover:underline"
             >
               Admin Ops
             </Link>

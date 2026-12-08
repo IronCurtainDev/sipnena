@@ -14,7 +14,7 @@ import {
   studentCanAccessCourse,
   useCoursesStore,
 } from "@/data/courses";
-import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
+import { NenaLokaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { formatGrade, formatSubject } from "@/lib/i18n-common";
 import { useOptionalRouteParam } from "@/lib/route-params";
@@ -81,31 +81,31 @@ export function NotesAndMaterialsScreen({
 
   if (courseAccessDenied) {
     return (
-      <SipNenaPortalShell
+      <NenaLokaPortalShell
         title={copy.courseMaterialsTitle}
         roleOverride="student"
       >
-        <div className="rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-8 text-center">
-          <h2 className="text-lg font-extrabold text-[var(--sn-text-main)]">
+        <div className="rounded-3xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-8 text-center">
+          <h2 className="text-lg font-extrabold text-[var(--nl-text-main)]">
             Course Access Required
           </h2>
-          <p className="mt-2 text-sm text-[var(--sn-text-secondary)]">
+          <p className="mt-2 text-sm text-[var(--nl-text-secondary)]">
             Only students granted permission by their teacher can access course
             materials.
           </p>
           <Link
             to="/student/courses"
-            className="mt-4 inline-flex min-h-[44px] items-center rounded-xl bg-[var(--sn-primary)] px-5 text-sm font-bold text-white"
+            className="mt-4 inline-flex min-h-[44px] items-center rounded-xl bg-[var(--nl-primary)] px-5 text-sm font-bold text-white"
           >
             Back to My Courses
           </Link>
         </div>
-      </SipNenaPortalShell>
+      </NenaLokaPortalShell>
     );
   }
 
   return (
-    <SipNenaPortalShell
+    <NenaLokaPortalShell
       title={courseScoped ? copy.courseMaterialsTitle : copy.pageTitle}
       roleOverride="student"
       toastMessage={toast}
@@ -114,7 +114,7 @@ export function NotesAndMaterialsScreen({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Link
             to="/student/course"
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--sn-primary)] hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--nl-primary)] hover:underline"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>{copy.backToCourse}</span>
@@ -123,13 +123,13 @@ export function NotesAndMaterialsScreen({
             <Link
               to="/student/courses/$courseId/qa"
               params={{ courseId: courseId ?? "" }}
-              className="rounded-xl border border-[var(--sn-border)] bg-white px-3 py-1.5 text-xs font-bold text-[var(--sn-primary)]"
+              className="rounded-xl border border-[var(--nl-border)] bg-white px-3 py-1.5 text-xs font-bold text-[var(--nl-primary)]"
             >
               {copy.courseQa}
             </Link>
             <Link
               to="/student/lesson"
-              className="rounded-xl bg-[var(--sn-primary)] px-3 py-1.5 text-xs font-bold text-white"
+              className="rounded-xl bg-[var(--nl-primary)] px-3 py-1.5 text-xs font-bold text-white"
             >
               {copy.openVideoLesson}
             </Link>
@@ -137,14 +137,14 @@ export function NotesAndMaterialsScreen({
         </div>
       )}
 
-      <section className="rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 shadow-xs">
+      <section className="rounded-3xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--sn-olive)] px-3 py-1 text-xs font-bold text-[var(--sn-primary)]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--nl-olive)] px-3 py-1 text-xs font-bold text-[var(--nl-primary)]">
               <BookOpen className="h-3.5 w-3.5" />
               <span>{copy.libraryBadge}</span>
             </span>
-            <h2 className="mt-2 text-xl font-extrabold text-[var(--sn-text-main)]">
+            <h2 className="mt-2 text-xl font-extrabold text-[var(--nl-text-main)]">
               {copy.libraryHeading}
             </h2>
           </div>
@@ -153,7 +153,7 @@ export function NotesAndMaterialsScreen({
             aria-label={copy.filterSubjectAria}
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
-            className="rounded-xl border border-[var(--sn-border)] bg-white px-3 py-2 text-xs font-bold text-[var(--sn-text-main)]"
+            className="rounded-xl border border-[var(--nl-border)] bg-white px-3 py-2 text-xs font-bold text-[var(--nl-text-main)]"
           >
             {SUBJECT_FILTER_KEYS.map((sub) => (
               <option key={sub} value={sub}>
@@ -171,8 +171,8 @@ export function NotesAndMaterialsScreen({
               onClick={() => setCategory(cat)}
               className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
                 category === cat
-                  ? "bg-[var(--sn-primary)] text-white"
-                  : "border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] text-[var(--sn-text-secondary)] hover:bg-[var(--sn-sage)]"
+                  ? "bg-[var(--nl-primary)] text-white"
+                  : "border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] text-[var(--nl-text-secondary)] hover:bg-[var(--nl-sage)]"
               }`}
             >
               {CATEGORY_LABELS[cat]}
@@ -190,12 +190,12 @@ export function NotesAndMaterialsScreen({
           return (
             <article
               key={item.id}
-              className="flex flex-col justify-between rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 shadow-xs"
+              className="flex flex-col justify-between rounded-3xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5 shadow-xs"
             >
               <div>
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex flex-wrap gap-1.5">
-                    <span className="rounded-full bg-[var(--sn-olive)] px-2.5 py-0.5 text-xs font-bold text-[var(--sn-primary)]">
+                    <span className="rounded-full bg-[var(--nl-olive)] px-2.5 py-0.5 text-xs font-bold text-[var(--nl-primary)]">
                       {CATEGORY_LABELS[item.category]}
                     </span>
                     <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-700">
@@ -209,7 +209,7 @@ export function NotesAndMaterialsScreen({
                     aria-label={title}
                     className={`rounded-xl p-2 ${
                       bookmarked
-                        ? "bg-[var(--sn-surface-selected)] text-[var(--sn-primary)]"
+                        ? "bg-[var(--nl-surface-selected)] text-[var(--nl-primary)]"
                         : "bg-slate-100 text-slate-500"
                     }`}
                   >
@@ -224,16 +224,16 @@ export function NotesAndMaterialsScreen({
                     <FileText className="h-5 w-5" />
                   </span>
                   <div className="min-w-0">
-                    <h3 className="text-sm font-extrabold text-[var(--sn-text-main)] sm:text-base">
+                    <h3 className="text-sm font-extrabold text-[var(--nl-text-main)] sm:text-base">
                       {title}
                     </h3>
-                    <p className="mt-0.5 text-xs text-[var(--sn-text-muted)]">
+                    <p className="mt-0.5 text-xs text-[var(--nl-text-muted)]">
                       {item.mediumLabel} • {item.pages} {copy.pagesWord} •{" "}
                       {item.sizeLabel}
                     </p>
                   </div>
                 </div>
-                <p className="mt-2.5 text-xs leading-relaxed text-[var(--sn-text-secondary)]">
+                <p className="mt-2.5 text-xs leading-relaxed text-[var(--nl-text-secondary)]">
                   {item.summary}
                 </p>
               </div>
@@ -242,7 +242,7 @@ export function NotesAndMaterialsScreen({
                 <button
                   type="button"
                   onClick={() => setPreviewItem(item)}
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] py-2.5 text-xs font-bold text-[var(--sn-text-main)] hover:bg-[var(--sn-sage)]"
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] py-2.5 text-xs font-bold text-[var(--nl-text-main)] hover:bg-[var(--nl-sage)]"
                 >
                   <Eye className="h-4 w-4" />
                   <span>{copy.previewPdfBtn}</span>
@@ -253,7 +253,7 @@ export function NotesAndMaterialsScreen({
                   className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-bold transition ${
                     downloaded
                       ? "bg-emerald-100 text-emerald-900"
-                      : "bg-[var(--sn-primary)] text-white hover:bg-[var(--sn-primary-hover)]"
+                      : "bg-[var(--nl-primary)] text-white hover:bg-[var(--nl-primary-hover)]"
                   }`}
                 >
                   {downloaded ? (
@@ -286,6 +286,6 @@ export function NotesAndMaterialsScreen({
         onToggleDownload={handleToggleDownload}
         onToggleBookmark={handleToggleBookmark}
       />
-    </SipNenaPortalShell>
+    </NenaLokaPortalShell>
   );
 }

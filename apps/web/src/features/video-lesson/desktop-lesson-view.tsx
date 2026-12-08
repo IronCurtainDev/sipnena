@@ -1,36 +1,36 @@
-import { ArrowLeft, Bookmark, User } from "lucide-react";
-import { DesktopSidebar } from "@/features/home/nav-sidebar";
-import { AssignmentLessonPanel } from "./assignment-panel";
+import { useState } from "react";
+import {
+  ArrowLeft,
+  Bookmark,
+  PanelRightClose,
+  PanelRightOpen,
+} from "lucide-react";
 import type { CourseLessonCopy } from "./course-lesson-copy";
 import {
   flatLessons,
+  nextItemId,
   nextQuizItem,
+  prevItemId,
   type CourseLessonBundle,
 } from "./course-lesson-model";
-import {
-  CourseInlineQuiz,
-  FollowQuizBanner,
-  LabPanel,
-} from "./lesson-activity";
-import { LessonActionBar } from "./lesson-action-bar";
-import { LessonDeadlineBanner } from "./lesson-deadline-banner";
-import { LessonDiscussionTab } from "./lesson-discussion-tab";
-import { LessonDownloadsTab } from "./lesson-downloads-tab";
-import { LessonNotesTab } from "./lesson-notes-tab";
-import { LessonOverviewTab } from "./lesson-overview-tab";
+import { LessonDetailTabs } from "./lesson-detail-tabs";
 import { LessonPlaylistSidebar } from "./lesson-playlist-sidebar";
-import { lessonCounter, lessonTitle } from "./playlist-copy";
+import { LessonStageContent } from "./lesson-stage-content";
+import { lessonTitle } from "./playlist-copy";
 import type { VideoLessonStrings } from "./strings";
-import { VideoPlayer } from "./video-player";
+import type { WatchProgressPayload } from "./use-watch-tracker";
 
 interface DesktopLessonViewProps {
   t: VideoLessonStrings;
-  activeNav: string;
-  onNavTab: (tab: string) => void;
   isPlaying: boolean;
   onTogglePlay: () => void;
   isDone: boolean;
-  onToggleDone: () => void;
+  completing?: boolean;
+  savingNote?: boolean;
+  canWriteProgress?: boolean;
+  onToggleComplete?: () => void;
+  onSaveNote?: (note: string) => Promise<void> | void;
+  onProgressReport?: (payload: WatchProgressPayload) => void;
   isSaved: boolean;
   onToggleSave: () => void;
   activeLessonId: string;
@@ -40,12 +40,15 @@ interface DesktopLessonViewProps {
     tab: "overview" | "notes" | "discussion" | "downloads",
   ) => void;
   onBackToCourse: () => void;
+  onCourseTitleClick?: () => void;
+  backLabel?: string;
   onQuizCompleted?: (
     score: number,
     total: number,
     passed: boolean,
     answers: Record<number, string>,
   ) => void;
+  onLessonFinished?: (payload?: WatchProgressPayload) => void;
   onToast: (msg: string) => void;
   bundle?: CourseLessonBundle;
   lessonCopy?: CourseLessonCopy;
@@ -54,12 +57,15 @@ interface DesktopLessonViewProps {
 
 export function DesktopLessonView({
   t,
-  activeNav,
-  onNavTab,
   isPlaying,
   onTogglePlay,
   isDone,
-  onToggleDone,
+  completing = false,
+  savingNote = false,
+  canWriteProgress = false,
+  onToggleComplete,
+  onSaveNote,
+  onProgressReport,
   isSaved,
   onToggleSave,
   activeLessonId,
@@ -67,12 +73,16 @@ export function DesktopLessonView({
   activeTab,
   setActiveTab,
   onBackToCourse,
+  onCourseTitleClick,
+  backLabel,
   onQuizCompleted,
+  onLessonFinished,
   onToast,
   bundle,
   lessonCopy,
   teacherPreview = false,
 }: DesktopLessonViewProps) {
+  const [playlistOpen, setPlaylistOpen] = useState(true);
   const playlist = bundle?.playlist ?? [];
   const lessons = flatLessons(playlist);
   const currentLesson = lessons.find((lesson) => lesson.id === activeLessonId);
@@ -81,216 +91,188 @@ export function DesktopLessonView({
     ? authored?.kind === "quiz"
     : activeLessonId.startsWith("quiz");
   const followQuiz = bundle ? nextQuizItem(playlist, activeLessonId) : null;
-  const currentLessonTitle = currentLesson
+  const currentTitle = currentLesson
     ? lessonTitle("en", currentLesson.id, currentLesson.titleKey)
     : t.lessonTitle;
-  const currentLessonNumber = currentLesson?.number ?? 4;
-  const quizDetail = "10 questions · about 15 minutes";
+  const prevId = prevItemId(playlist, activeLessonId);
+  const nextId = nextItemId(playlist, activeLessonId);
+  const prevLesson = prevId ? lessons.find((i) => i.id === prevId) : undefined;
+  const nextLesson = nextId ? lessons.find((i) => i.id === nextId) : undefined;
+  const filesCount = authored?.files.length ?? 0;
+  const effectiveBackLabel = !playlistOpen
+    ? "Back to Lessons"
+    : (backLabel ?? t.breadcrumbBack);
+  const handleTopBack = () => {
+    if (!playlistOpen) {
+      setPlaylistOpen(true);
+      return;
+    }
+    onBackToCourse();
+  };
 
   return (
-    <div className="sipnena-onboarding hidden min-h-svh flex-row bg-[var(--sn-page-bg)] lg:flex">
-      {!teacherPreview ? (
-        <DesktopSidebar activeTab={activeNav} onTabChange={onNavTab} />
-      ) : null}
-
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-16 shrink-0 items-center justify-between border-b border-[var(--sn-border)] bg-[var(--sn-cream)]/95 px-6 xl:px-8">
+    <div
+      className={`hidden min-w-0 flex-1 flex-col gap-4 lg:flex ${
+        teacherPreview ? "px-6 py-5 xl:px-8" : ""
+      }`}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-4 py-2.5">
+        <div className="flex min-w-0 items-center gap-3">
           <button
             type="button"
-            onClick={onBackToCourse}
-            className="inline-flex min-h-[48px] items-center gap-2 text-sm font-bold text-[var(--sn-primary)] hover:underline"
+            data-testid="lesson-back-button"
+            onClick={handleTopBack}
+            className="inline-flex min-h-[42px] shrink-0 items-center gap-1.5 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-cream)]/60 px-3 text-sm font-bold text-[var(--nl-primary)] transition hover:bg-[var(--nl-olive)]"
           >
-            <ArrowLeft className="h-4 w-4" />
-            <span>{t.breadcrumbBack}</span>
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <span>{effectiveBackLabel}</span>
           </button>
-
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={onToggleSave}
-              className={`flex h-11 w-11 items-center justify-center rounded-xl border transition ${
-                isSaved
-                  ? "border-[var(--sn-border)] bg-[var(--sn-olive)] text-[var(--sn-primary)]"
-                  : "border-[var(--sn-border)] bg-[var(--sn-surface)] text-[var(--sn-text-secondary)]"
-              }`}
-              aria-label="Bookmark"
-            >
-              <Bookmark
-                className={`h-4 w-4 ${isSaved ? "fill-current" : ""}`}
-              />
-            </button>
-            {!teacherPreview ? (
-              <button
-                type="button"
-                onClick={() => onNavTab("me")}
-                className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--sn-primary)] text-[var(--sn-cream)] transition hover:bg-[var(--sn-primary-hover)]"
-                aria-label="Profile (Me)"
-              >
-                <User className="h-5 w-5" />
-              </button>
-            ) : null}
-          </div>
-        </header>
-
-        <main className="w-full flex-1 px-6 py-5 xl:px-8">
-          <div className="grid h-full grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(380px,0.95fr)] xl:grid-cols-[minmax(0,1.4fr)_minmax(420px,1fr)] 2xl:gap-6">
-            <div className="min-w-0 space-y-4">
-              {bundle && !authored ? (
-                <p className="text-base text-[var(--sn-text-secondary)]">
-                  {lessonCopy?.emptyPlaylist}
-                </p>
-              ) : isQuiz ? (
-                <>
-                  <LessonDeadlineBanner
-                    dueAt={authored?.dueAt}
-                    isDone={isDone}
-                  />
-                  <CourseInlineQuiz
-                    activeLessonId={activeLessonId}
-                    authored={authored}
-                    bundle={bundle}
-                    playlist={playlist}
-                    lessonCopy={lessonCopy}
-                    onSelectLesson={onSelectLesson}
-                    onQuizCompleted={onQuizCompleted}
-                    onToast={onToast}
-                  />
-                </>
+          {bundle?.courseTitle ? (
+            <div className="min-w-0">
+              {onCourseTitleClick ? (
+                <button
+                  type="button"
+                  onClick={onCourseTitleClick}
+                  className="block max-w-full truncate text-left text-sm font-extrabold text-[var(--nl-text-main)] hover:text-[var(--nl-primary)] hover:underline"
+                >
+                  {bundle.courseTitle}
+                </button>
               ) : (
-                <>
-                  {authored?.kind !== "assignment" ? (
-                    <LessonDeadlineBanner
-                      dueAt={authored?.dueAt}
-                      isDone={isDone}
-                    />
-                  ) : null}
-                  {authored?.kind === "assignment" && authored.assignment ? (
-                    <AssignmentLessonPanel
-                      lessonId={activeLessonId}
-                      courseId={bundle?.resolvedCourseId ?? ""}
-                      title={authored.title}
-                      instructions={authored.assignment.instructions}
-                      dueAt={authored.assignment.dueAt}
-                      maxScore={authored.assignment.maxScore}
-                      submissionMode={authored.assignment.submissionMode}
-                      attachmentName={authored.assignment.attachmentName}
-                      attachmentUrl={authored.assignment.attachmentUrl}
-                      onToast={onToast}
-                    />
-                  ) : authored?.kind === "lab" ? (
-                    <LabPanel
-                      kicker={lessonCopy?.labKicker}
-                      title={authored.title}
-                      prompt={authored.labPrompt}
-                      className="space-y-2 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-6"
-                    />
-                  ) : (
-                    <VideoPlayer
-                      key={`${activeLessonId}:${authored?.videoItem?.url ?? ""}`}
-                      t={t}
-                      isPlaying={isPlaying}
-                      onTogglePlay={onTogglePlay}
-                      onToast={onToast}
-                      src={authored?.videoItem?.url}
-                    />
-                  )}
-                  <LessonActionBar
-                    t={t}
-                    lessonTitle={currentLessonTitle}
-                    lessonCounter={lessonCounter(
-                      "en",
-                      currentLessonNumber,
-                      lessons.length || 12,
-                    )}
-                    isDone={isDone}
-                    onToggleDone={onToggleDone}
-                    onDownloadNotes={() => onToast(t.downloadSuccess)}
-                    onHelp={() => onToast("Help")}
-                    courseMode={Boolean(bundle)}
-                  />
-                  <FollowQuizBanner
-                    t={t}
-                    bundle={bundle}
-                    followQuiz={followQuiz}
-                    sampleDetail={quizDetail}
-                    onSelectLesson={onSelectLesson}
-                  />
-                  <div className="flex gap-1 border-b border-[var(--sn-border)] text-sm font-bold text-[var(--sn-text-secondary)]">
-                    {(
-                      ["overview", "notes", "discussion", "downloads"] as const
-                    ).map((tab) => {
-                      const label =
-                        tab === "overview"
-                          ? t.tabOverview
-                          : tab === "notes"
-                            ? t.tabNotes
-                            : tab === "discussion"
-                              ? t.tabDiscussion
-                              : t.tabDownloads;
-                      return (
-                        <button
-                          key={tab}
-                          type="button"
-                          onClick={() => setActiveTab(tab)}
-                          className={`min-h-[48px] px-4 border-b-2 transition ${
-                            activeTab === tab
-                              ? "border-[var(--sn-primary)] text-[var(--sn-primary)]"
-                              : "border-transparent hover:text-[var(--sn-text-main)]"
-                          }`}
-                        >
-                          {label}
-                        </button>
-                      );
-                    })}
-                  </div>
-                  {activeTab === "overview" && (
-                    <LessonOverviewTab
-                      t={t}
-                      authored={authored}
-                      emptyLabel={lessonCopy?.emptyOverview}
-                    />
-                  )}
-                  {activeTab === "notes" && (
-                    <LessonNotesTab
-                      onToast={onToast}
-                      revisionNotes={authored?.revisionNotes}
-                      emptyLabel={lessonCopy?.emptyNotes}
-                    />
-                  )}
-                  {activeTab === "discussion" && (
-                    <LessonDiscussionTab onToast={onToast} />
-                  )}
-                  {activeTab === "downloads" && (
-                    <LessonDownloadsTab
-                      onToast={onToast}
-                      items={authored?.files}
-                      emptyLabel={lessonCopy?.emptyFiles}
-                    />
-                  )}
-                </>
+                <p className="truncate text-sm font-extrabold text-[var(--nl-text-main)]">
+                  {bundle.courseTitle}
+                </p>
               )}
+              {authored?.unitTitle ? (
+                <p className="truncate text-xs font-medium text-[var(--nl-text-muted)]">
+                  {authored.unitTitle}
+                </p>
+              ) : null}
             </div>
+          ) : null}
+        </div>
 
-            <LessonPlaylistSidebar
-              t={t}
-              activeLessonId={activeLessonId}
-              onSelectLesson={onSelectLesson}
-              onToast={onToast}
-              playlist={bundle ? playlist : undefined}
-              files={bundle ? bundle.sidebarFiles : undefined}
-              quizzes={
-                bundle
-                  ? bundle.sidebarQuizzes.map((quiz) => ({
-                      id: quiz.id,
-                      title: quiz.title,
-                      meta: `${quiz.questionCount}`,
-                    }))
-                  : undefined
-              }
-              lessonCopy={lessonCopy}
+        <div className="flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            onClick={onToggleSave}
+            className={`flex h-10 w-10 items-center justify-center rounded-xl border transition ${
+              isSaved
+                ? "border-[var(--nl-primary)]/30 bg-[var(--nl-olive)] text-[var(--nl-primary)]"
+                : "border-[var(--nl-border)] bg-[var(--nl-surface)] text-[var(--nl-text-secondary)] hover:bg-[var(--nl-cream)]"
+            }`}
+            aria-label={isSaved ? "Remove bookmark" : "Bookmark lesson"}
+          >
+            <Bookmark
+              className={`h-4 w-4 ${isSaved ? "fill-current" : ""}`}
+              aria-hidden="true"
             />
-          </div>
-        </main>
+          </button>
+          <button
+            type="button"
+            data-testid="lesson-focus-toggle"
+            onClick={() => setPlaylistOpen((v) => !v)}
+            className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3 text-xs font-bold text-[var(--nl-primary)] transition hover:bg-[var(--nl-olive)]"
+          >
+            {playlistOpen ? (
+              <>
+                <PanelRightClose className="h-4 w-4" aria-hidden="true" />
+                <span>Focus mode</span>
+              </>
+            ) : (
+              <>
+                <PanelRightOpen className="h-4 w-4" aria-hidden="true" />
+                <span>Show lessons</span>
+              </>
+            )}
+          </button>
+        </div>
+      </div>
+
+      <div
+        className={`grid items-start gap-5 2xl:gap-6 ${
+          playlistOpen
+            ? "lg:grid-cols-[minmax(0,1.65fr)_minmax(310px,370px)] xl:grid-cols-[minmax(0,1.8fr)_minmax(340px,400px)] 2xl:grid-cols-[minmax(0,2fr)_420px]"
+            : "grid-cols-1"
+        }`}
+      >
+        <div className="min-w-0 space-y-4">
+          <LessonStageContent
+            t={t}
+            bundle={bundle}
+            playlist={playlist}
+            authored={authored}
+            activeLessonId={activeLessonId}
+            currentTitle={currentTitle}
+            currentNumber={currentLesson?.number ?? 1}
+            totalLessons={lessons.length}
+            isQuiz={isQuiz}
+            isDone={isDone}
+            isPlaying={isPlaying}
+            completing={completing}
+            canWriteProgress={canWriteProgress}
+            teacherPreview={teacherPreview}
+            followQuiz={followQuiz}
+            prevLesson={prevLesson}
+            nextLesson={nextLesson}
+            filesCount={filesCount}
+            lessonCopy={lessonCopy}
+            onTogglePlay={onTogglePlay}
+            onToggleComplete={onToggleComplete}
+            onOpenFiles={() => setActiveTab("downloads")}
+            onSelectLesson={onSelectLesson}
+            onQuizCompleted={onQuizCompleted}
+            onLessonFinished={onLessonFinished}
+            onProgressReport={onProgressReport}
+            onToast={onToast}
+          />
+
+          {!isQuiz && (!bundle || authored) ? (
+            <LessonDetailTabs
+              t={t}
+              activeTab={activeTab}
+              onTabChange={setActiveTab}
+              activeLessonId={activeLessonId}
+              courseId={bundle?.resolvedCourseId}
+              lessonTitle={currentTitle}
+              authored={authored}
+              filesCount={filesCount}
+              savingNote={savingNote}
+              teacherPreview={teacherPreview}
+              emptyOverview={lessonCopy?.emptyOverview}
+              emptyNotes={lessonCopy?.emptyNotes}
+              emptyFiles={lessonCopy?.emptyFiles}
+              onSaveNote={onSaveNote}
+              onToast={onToast}
+            />
+          ) : null}
+        </div>
+
+        {playlistOpen ? (
+          <LessonPlaylistSidebar
+            t={t}
+            activeLessonId={activeLessonId}
+            onSelectLesson={onSelectLesson}
+            onToast={onToast}
+            playlist={bundle ? playlist : undefined}
+            files={bundle ? bundle.sidebarFiles : undefined}
+            quizzes={
+              bundle
+                ? bundle.sidebarQuizzes.map((quiz) => ({
+                    id: quiz.id,
+                    title: quiz.title,
+                    meta:
+                      quiz.metaLabel ??
+                      (quiz.questionCount > 0
+                        ? `${quiz.questionCount} questions`
+                        : "Checkpoint quiz"),
+                  }))
+                : undefined
+            }
+            totalWatchedSec={bundle?.totalWatchedSec}
+            teacherPreview={teacherPreview}
+            lessonCopy={lessonCopy}
+          />
+        ) : null}
       </div>
     </div>
   );

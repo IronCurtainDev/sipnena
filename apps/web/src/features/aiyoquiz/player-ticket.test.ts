@@ -6,7 +6,7 @@ import {
   type AiyoPlayerTicket,
 } from "./player-ticket";
 
-const STORAGE_KEY = "sipnena.aiyoquiz.ticket";
+const STORAGE_KEY = "nenaloka.aiyoquiz.ticket";
 
 function memoryStorage(): Storage {
   const map = new Map<string, string>();

@@ -67,7 +67,7 @@ function HeroMetric({
 }) {
   return (
     <div className="flex items-center gap-2.5 rounded-2xl border border-white/10 bg-white/[0.06] px-3.5 py-2.5 backdrop-blur-sm">
-      <span className="flex size-8 items-center justify-center rounded-xl bg-white/10 text-[var(--sn-primary-soft)]">
+      <span className="flex size-8 items-center justify-center rounded-xl bg-white/10 text-[var(--nl-primary-soft)]">
         <Icon className="size-4" aria-hidden />
       </span>
       <span className="flex items-baseline gap-1.5">
@@ -102,7 +102,7 @@ export function TeacherHomeHero({
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute top-10 right-24 size-4 rounded-full bg-[var(--sn-primary-soft)]/60 blur-[1px]"
+        className="pointer-events-none absolute top-10 right-24 size-4 rounded-full bg-[var(--nl-primary-soft)]/60 blur-[1px]"
       />
       <div
         aria-hidden
@@ -112,14 +112,14 @@ export function TeacherHomeHero({
       <div className="relative flex flex-col gap-7 xl:flex-row xl:items-end xl:justify-between">
         <div className="min-w-0">
           <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-bold tracking-wide uppercase backdrop-blur-sm">
-            <span className="size-1.5 rounded-full bg-[var(--sn-primary-soft)]" />
+            <span className="size-1.5 rounded-full bg-[var(--nl-primary-soft)]" />
             {tutorBannerBadge}
           </span>
 
           <h2 className="mt-4 text-3xl leading-tight font-black tracking-tight sm:text-4xl">
             {activeTeacher ? (
               <>
-                <span className="block text-sm font-semibold tracking-wide text-[var(--sn-primary-soft)] uppercase">
+                <span className="block text-sm font-semibold tracking-wide text-[var(--nl-primary-soft)] uppercase">
                   Welcome back
                 </span>
                 {activeTeacher.name}
@@ -150,7 +150,7 @@ export function TeacherHomeHero({
         <div className="grid w-full grid-cols-1 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
           <Link
             to="/teacher/courses"
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[var(--sn-primary-soft)] px-5 text-sm font-black text-[#052e25] shadow-[0_16px_30px_-16px_rgba(204,213,174,0.9)] transition-transform hover:brightness-105 active:scale-[0.98]"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[var(--nl-primary-soft)] px-5 text-sm font-black text-[#052e25] shadow-[0_16px_30px_-16px_rgba(204,213,174,0.9)] transition-transform hover:brightness-105 active:scale-[0.98]"
           >
             <Plus className="size-4" aria-hidden />
             {quickUploadBtn.replace(/^\+\s*/, "")}

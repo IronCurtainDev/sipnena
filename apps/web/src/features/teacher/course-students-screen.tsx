@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
+import { NenaLokaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { useOptionalRouteParam } from "@/lib/route-params";
 import {
@@ -66,11 +66,11 @@ export function CourseStudentsScreen() {
 
   if (!scopedCourse) {
     return (
-      <SipNenaPortalShell title="Students" roleOverride="teacher">
-        <p className="text-sm font-bold text-[var(--sn-text-secondary)]">
+      <NenaLokaPortalShell title="Students" roleOverride="teacher">
+        <p className="text-sm font-bold text-[var(--nl-text-secondary)]">
           Loading…
         </p>
-      </SipNenaPortalShell>
+      </NenaLokaPortalShell>
     );
   }
 
@@ -78,7 +78,7 @@ export function CourseStudentsScreen() {
   const lessonCount = detailQuery.data?.lessons.length ?? 0;
 
   return (
-    <SipNenaPortalShell
+    <NenaLokaPortalShell
       title={scopedCourse.title}
       roleOverride="teacher"
       toastMessage={toast}
@@ -91,7 +91,7 @@ export function CourseStudentsScreen() {
       />
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        <label className="text-xs font-bold text-[var(--sn-text-secondary)]">
+        <label className="text-xs font-bold text-[var(--nl-text-secondary)]">
           Switch course
         </label>
         <select
@@ -102,7 +102,7 @@ export function CourseStudentsScreen() {
               params: { courseId: e.target.value },
             });
           }}
-          className="min-h-11 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 text-sm font-bold text-[var(--sn-primary)]"
+          className="min-h-11 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3 text-sm font-bold text-[var(--nl-primary)]"
         >
           {ownedCourses.map((course) => (
             <option key={course.id} value={course.id}>
@@ -112,7 +112,7 @@ export function CourseStudentsScreen() {
         </select>
         <Link
           to="/teacher/students"
-          className="inline-flex min-h-11 items-center rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3.5 text-xs font-bold text-[var(--sn-primary)] hover:bg-[var(--sn-olive)]"
+          className="inline-flex min-h-11 items-center rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3.5 text-xs font-bold text-[var(--nl-primary)] hover:bg-[var(--nl-olive)]"
         >
           All courses
         </Link>
@@ -129,11 +129,12 @@ export function CourseStudentsScreen() {
           course={scopedCourse}
           enrollments={enrollments}
           pendingStudentIds={pendingStudentIds}
+          lessonCount={lessonCount}
           query={query}
           onQueryChange={setQuery}
           onToast={showToast}
         />
       </div>
-    </SipNenaPortalShell>
+    </NenaLokaPortalShell>
   );
 }

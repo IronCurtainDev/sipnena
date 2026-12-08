@@ -59,10 +59,10 @@ export function ParentChildDeadlinesPanel({
                 className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-rose-200 bg-white px-4 py-3"
               >
                 <div>
-                  <p className="text-sm font-bold text-[var(--sn-text-main)]">
+                  <p className="text-sm font-bold text-[var(--nl-text-main)]">
                     {alert.title}
                   </p>
-                  <p className="text-xs text-[var(--sn-text-secondary)]">
+                  <p className="text-xs text-[var(--nl-text-secondary)]">
                     {alert.message}
                   </p>
                 </div>
@@ -78,16 +78,16 @@ export function ParentChildDeadlinesPanel({
       ) : null}
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <section className="space-y-4 rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 shadow-xs">
-          <h3 className="flex items-center gap-2 text-lg font-extrabold text-[var(--sn-text-main)]">
+        <section className="space-y-4 rounded-3xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5 shadow-xs">
+          <h3 className="flex items-center gap-2 text-lg font-extrabold text-[var(--nl-text-main)]">
             <BookOpen
-              className="h-5 w-5 text-[var(--sn-primary)]"
+              className="h-5 w-5 text-[var(--nl-primary)]"
               aria-hidden
             />
             <span>Course Progress</span>
           </h3>
           {courseProgress.length === 0 ? (
-            <p className="text-sm text-[var(--sn-text-secondary)]">
+            <p className="text-sm text-[var(--nl-text-secondary)]">
               Not enrolled in any published courses yet.
             </p>
           ) : (
@@ -95,10 +95,10 @@ export function ParentChildDeadlinesPanel({
               {courseProgress.map((row) => (
                 <div key={row.courseId} className="space-y-1.5">
                   <div className="flex items-center justify-between gap-2 text-sm font-bold">
-                    <span className="truncate text-[var(--sn-text-main)]">
+                    <span className="truncate text-[var(--nl-text-main)]">
                       {row.title}
                     </span>
-                    <span className="shrink-0 text-xs text-[var(--sn-primary)]">
+                    <span className="shrink-0 text-xs text-[var(--nl-primary)]">
                       {row.completed}/{row.total} lessons ({row.percent}%)
                     </span>
                   </div>
@@ -111,17 +111,17 @@ export function ParentChildDeadlinesPanel({
 
         <section
           data-testid="parent-child-deadlines"
-          className="space-y-4 rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 shadow-xs"
+          className="space-y-4 rounded-3xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5 shadow-xs"
         >
-          <h3 className="flex items-center gap-2 text-lg font-extrabold text-[var(--sn-text-main)]">
+          <h3 className="flex items-center gap-2 text-lg font-extrabold text-[var(--nl-text-main)]">
             <CalendarClock
-              className="h-5 w-5 text-[var(--sn-primary)]"
+              className="h-5 w-5 text-[var(--nl-primary)]"
               aria-hidden
             />
             <span>Deadlines &amp; Completion</span>
           </h3>
           {deadlines.length === 0 ? (
-            <p className="text-sm text-[var(--sn-text-secondary)]">
+            <p className="text-sm text-[var(--nl-text-secondary)]">
               No deadlines assigned yet.
             </p>
           ) : (
@@ -131,20 +131,20 @@ export function ParentChildDeadlinesPanel({
                 return (
                   <li
                     key={item.lessonId}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] px-3.5 py-2.5"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] px-3.5 py-2.5"
                   >
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-bold text-[var(--sn-text-main)]">
+                      <p className="truncate text-sm font-bold text-[var(--nl-text-main)]">
                         {item.lessonTitle}
                       </p>
-                      <p className="text-xs text-[var(--sn-text-secondary)]">
+                      <p className="text-xs text-[var(--nl-text-secondary)]">
                         {item.courseTitle} · {lessonKindLabel(item.lessonKind)}{" "}
                         · Due {item.dueAt?.slice(0, 10)}
                       </p>
                     </div>
                     <div className="flex items-center gap-1.5">
                       {item.scoreLabel ? (
-                        <span className="text-xs font-bold text-[var(--sn-primary)]">
+                        <span className="text-xs font-bold text-[var(--nl-primary)]">
                           {item.scoreLabel}
                         </span>
                       ) : null}

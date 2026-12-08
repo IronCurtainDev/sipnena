@@ -11,6 +11,8 @@ import type {
   GradeCourseSubmissionRequest,
   ReplyCourseDoubtRequest,
   SaveCourseQuizRequest,
+  TeacherCourseStudentDetail,
+  TeacherCourseStudentsOverview,
   UpdateCourseLiveSessionRequest,
 } from "@repo/contracts";
 import { queryClient } from "@/lib/api/query-client";
@@ -96,9 +98,17 @@ export async function gradeCourseSubmission(
     `${base}/${encodeURIComponent(courseId)}/submissions/${encodeURIComponent(submissionId)}`,
     { method: "PATCH", body: JSON.stringify(input) },
   );
-  await queryClient.invalidateQueries({
-    queryKey: teacherKeys.submissions(courseId),
-  });
+  await Promise.all([
+    queryClient.invalidateQueries({
+      queryKey: teacherKeys.submissions(courseId),
+    }),
+    queryClient.invalidateQueries({
+      queryKey: teacherKeys.studentsOverview(courseId),
+    }),
+    queryClient.invalidateQueries({
+      queryKey: teacherKeys.course(courseId),
+    }),
+  ]);
   return res.data;
 }
 
@@ -107,6 +117,25 @@ export async function listCourseProgress(courseId: string, page: Page = {}) {
     data: CourseProgress[];
     meta: { nextCursor: string | null };
   }>(`${base}/${encodeURIComponent(courseId)}/progress?${qs(page)}`);
+}
+
+export async function getCourseStudentsOverview(courseId: string) {
+  return (
+    await request<{ data: TeacherCourseStudentsOverview }>(
+      `${base}/${encodeURIComponent(courseId)}/students/overview`,
+    )
+  ).data;
+}
+
+export async function getCourseStudentDetail(
+  courseId: string,
+  studentUserId: string,
+) {
+  return (
+    await request<{ data: TeacherCourseStudentDetail }>(
+      `${base}/${encodeURIComponent(courseId)}/students/${encodeURIComponent(studentUserId)}/detail`,
+    )
+  ).data;
 }
 
 export async function listCourseAnnouncements(

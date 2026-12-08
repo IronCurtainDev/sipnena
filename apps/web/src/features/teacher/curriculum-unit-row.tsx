@@ -100,12 +100,12 @@ export function CurriculumLessonRow({
         onDropOnRow();
       }}
       className={`flex items-center gap-1 rounded-xl ${
-        selected ? "bg-[var(--sn-surface-selected)]" : "bg-[var(--sn-surface)]"
+        selected ? "bg-[var(--nl-surface-selected)]" : "bg-[var(--nl-surface)]"
       }`}
     >
       <span
         aria-hidden="true"
-        className="flex h-11 w-7 shrink-0 cursor-grab items-center justify-center text-[var(--sn-text-muted)]"
+        className="flex h-11 w-7 shrink-0 cursor-grab items-center justify-center text-[var(--nl-text-muted)]"
       >
         <GripVertical className="h-3.5 w-3.5" />
       </span>
@@ -114,8 +114,8 @@ export function CurriculumLessonRow({
         onClick={onSelect}
         className={`flex min-h-12 min-w-0 flex-1 items-center gap-2 py-2 text-left text-sm ${
           selected
-            ? "font-bold text-[var(--sn-primary)]"
-            : "font-semibold text-[var(--sn-text-main)]"
+            ? "font-bold text-[var(--nl-primary)]"
+            : "font-semibold text-[var(--nl-text-main)]"
         }`}
       >
         <Icon className="h-4 w-4 shrink-0" />

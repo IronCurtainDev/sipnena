@@ -53,7 +53,7 @@ export function DesktopQuizResultView({
             <button
               type="button"
               onClick={() => onNavTab("me")}
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--sn-primary)] text-white shadow-xs transition hover:bg-[var(--sn-primary-hover)]"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--nl-primary)] text-white shadow-xs transition hover:bg-[var(--nl-primary-hover)]"
               aria-label={t.profileAria}
             >
               <User className="h-5 w-5" />
@@ -67,7 +67,7 @@ export function DesktopQuizResultView({
               <button
                 type="button"
                 onClick={onBackToCourse}
-                className="inline-flex items-center gap-1.5 font-bold text-[var(--sn-primary)] hover:underline"
+                className="inline-flex items-center gap-1.5 font-bold text-[var(--nl-primary)] hover:underline"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>{t.breadcrumbBack}</span>
@@ -76,7 +76,7 @@ export function DesktopQuizResultView({
               <button
                 type="button"
                 onClick={() => onNavTab("courses")}
-                className="text-slate-600 transition hover:text-[var(--sn-primary)] hover:underline"
+                className="text-slate-600 transition hover:text-[var(--nl-primary)] hover:underline"
               >
                 {t.breadcrumbSubject}
               </button>
@@ -84,7 +84,7 @@ export function DesktopQuizResultView({
               <button
                 type="button"
                 onClick={onBackToCourse}
-                className="text-slate-600 transition hover:text-[var(--sn-primary)] hover:underline"
+                className="text-slate-600 transition hover:text-[var(--nl-primary)] hover:underline"
               >
                 {t.breadcrumbTopic}
               </button>
@@ -92,7 +92,7 @@ export function DesktopQuizResultView({
               <button
                 type="button"
                 onClick={() => onReviewLesson(t.breadcrumbUnit)}
-                className="text-slate-600 transition hover:text-[var(--sn-primary)] hover:underline"
+                className="text-slate-600 transition hover:text-[var(--nl-primary)] hover:underline"
               >
                 {t.breadcrumbUnit}
               </button>
@@ -104,7 +104,7 @@ export function DesktopQuizResultView({
 
             <div className="flex items-center gap-2">
               <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-bold text-slate-700">
-                <span className="h-2 w-2 rounded-full bg-[var(--sn-primary)]" />
+                <span className="h-2 w-2 rounded-full bg-[var(--nl-primary)]" />
                 <span>{t.badgeGrade}</span>
               </span>
               <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600">
@@ -143,7 +143,7 @@ export function DesktopQuizResultView({
                       {result.isPassed ? t.wellDoneTitle : t.almostThereTitle}
                     </h1>
 
-                    <p className="text-xs font-semibold text-[var(--sn-primary)] sm:text-sm">
+                    <p className="text-xs font-semibold text-[var(--nl-primary)] sm:text-sm">
                       {result.isPassed
                         ? t.wellDoneBilingual
                         : t.almostThereBilingual}
@@ -187,19 +187,19 @@ export function DesktopQuizResultView({
                     <div className="text-xs font-semibold text-slate-500">
                       {t.statAttempts}
                     </div>
-                    <div className="text-base font-black text-[var(--sn-primary)]">
+                    <div className="text-base font-black text-[var(--nl-primary)]">
                       {result.attemptsUsed} {t.ofUnlimited}
                     </div>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-olive)]/70 p-4">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--sn-primary)] text-white shadow-2xs">
+                <div className="flex items-start gap-3 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-olive)]/70 p-4">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--nl-primary)] text-white shadow-2xs">
                     <Lightbulb className="h-4 w-4" />
                   </div>
-                  <div className="space-y-0.5 text-xs text-[var(--sn-text-main)]">
+                  <div className="space-y-0.5 text-xs text-[var(--nl-text-main)]">
                     <div className="font-bold">{t.scienceTipTitle}</div>
-                    <p className="font-medium leading-relaxed text-[var(--sn-text-main)]">
+                    <p className="font-medium leading-relaxed text-[var(--nl-text-main)]">
                       {result.scienceTip}
                     </p>
                   </div>
@@ -228,7 +228,7 @@ export function DesktopQuizResultView({
                   <button
                     type="button"
                     onClick={onNextLesson}
-                    className="flex min-h-[46px] items-center gap-2 rounded-xl bg-[var(--sn-primary)] px-6 text-sm font-bold text-white shadow-md transition hover:bg-[var(--sn-primary-hover)] active:scale-[0.99]"
+                    className="flex min-h-[46px] items-center gap-2 rounded-xl bg-[var(--nl-primary)] px-6 text-sm font-bold text-white shadow-md transition hover:bg-[var(--nl-primary-hover)] active:scale-[0.99]"
                   >
                     <span>{t.nextLessonBtn}</span>
                     <ArrowRight className="h-4 w-4" />
@@ -237,7 +237,7 @@ export function DesktopQuizResultView({
                   <button
                     type="button"
                     onClick={() => onReviewLesson(t.breadcrumbUnit)}
-                    className="flex min-h-[46px] items-center gap-2 rounded-xl bg-[var(--sn-primary)] px-6 text-sm font-bold text-white shadow-md transition hover:bg-[var(--sn-primary-hover)] active:scale-[0.99]"
+                    className="flex min-h-[46px] items-center gap-2 rounded-xl bg-[var(--nl-primary)] px-6 text-sm font-bold text-white shadow-md transition hover:bg-[var(--nl-primary-hover)] active:scale-[0.99]"
                   >
                     <BookOpen className="h-4 w-4" />
                     <span>{t.reviewNotesBtn}</span>

@@ -136,7 +136,7 @@ test("admin registers teacher with Google email only and Google callback verifie
   await expect(page).toHaveURL(/\/teacher$/);
 
   // 4. Parent Google callback opens /parent with linked child
-  mockEmail = "priyani@sipnena.test";
+  mockEmail = "priyani@nenaloka.test";
   await page.goto("/login/google-complete?role=parent&mode=login");
   await expect(page).toHaveURL(/\/parent$/);
   await expect(

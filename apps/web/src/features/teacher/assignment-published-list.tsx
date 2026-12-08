@@ -43,7 +43,7 @@ export function AssignmentPublishedList({
 }: AssignmentPublishedListProps) {
   if (rows.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-[var(--sn-border)] bg-[var(--sn-surface)] p-8 text-center text-base text-[var(--sn-text-muted)]">
+      <div className="rounded-2xl border border-dashed border-[var(--nl-border)] bg-[var(--nl-surface)] p-8 text-center text-base text-[var(--nl-text-muted)]">
         {emptyLabel}
       </div>
     );
@@ -61,7 +61,7 @@ export function AssignmentPublishedList({
         return (
           <article
             key={lesson.id}
-            className="space-y-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5"
+            className="space-y-3 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5"
           >
             <div className="flex flex-wrap items-start justify-between gap-3">
               <button
@@ -69,14 +69,14 @@ export function AssignmentPublishedList({
                 onClick={() => onSelect(selected ? "" : lesson.id)}
                 className="min-w-0 flex-1 text-left"
               >
-                <h2 className="text-lg font-bold text-[var(--sn-primary)]">
+                <h2 className="text-lg font-bold text-[var(--nl-primary)]">
                   {pickLocalized(lesson.title)}
                 </h2>
-                <p className="mt-1 text-sm text-[var(--sn-text-muted)]">
+                <p className="mt-1 text-sm text-[var(--nl-text-muted)]">
                   {formatGrade("en", course.grade)} ·{" "}
                   {pickLocalized(course.title)}
                 </p>
-                <p className="mt-2 flex flex-wrap gap-3 text-xs font-semibold text-[var(--sn-text-secondary)]">
+                <p className="mt-2 flex flex-wrap gap-3 text-xs font-semibold text-[var(--nl-text-secondary)]">
                   <span>
                     {t.marksLabel}: {item.maxScore ?? 10}
                   </span>
@@ -98,17 +98,17 @@ export function AssignmentPublishedList({
               <button
                 type="button"
                 onClick={() => onOpenMarking(lesson.id)}
-                className="inline-flex min-h-10 items-center rounded-xl border border-[var(--sn-border)] px-3 text-xs font-bold text-[var(--sn-primary)] hover:bg-[var(--sn-olive)]"
+                className="inline-flex min-h-10 items-center rounded-xl border border-[var(--nl-border)] px-3 text-xs font-bold text-[var(--nl-primary)] hover:bg-[var(--nl-olive)]"
               >
                 {t.viewSubmissions}
               </button>
             </div>
 
             {selected ? (
-              <div className="space-y-3 border-t border-[var(--sn-border)] pt-3">
+              <div className="space-y-3 border-t border-[var(--nl-border)] pt-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="text-xs font-bold uppercase tracking-wide text-[var(--sn-text-muted)]">
+                    <p className="text-xs font-bold uppercase tracking-wide text-[var(--nl-text-muted)]">
                       {t.missingHeading}
                     </p>
                     {overdue && missing.length > 0 ? (
@@ -136,7 +136,7 @@ export function AssignmentPublishedList({
                           );
                         }
                       }}
-                      className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[var(--sn-primary)] px-3 text-xs font-bold text-white hover:bg-[var(--sn-primary-hover)]"
+                      className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[var(--nl-primary)] px-3 text-xs font-bold text-white hover:bg-[var(--nl-primary-hover)]"
                     >
                       <BellRing className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Notify missing ({missing.length})</span>
@@ -144,7 +144,7 @@ export function AssignmentPublishedList({
                   ) : null}
                 </div>
                 {missing.length === 0 ? (
-                  <p className="text-sm text-[var(--sn-text-secondary)]">
+                  <p className="text-sm text-[var(--nl-text-secondary)]">
                     {t.noMissing}
                   </p>
                 ) : (

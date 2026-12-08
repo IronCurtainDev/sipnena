@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { SipNenaOnboardingShell } from "@/components/layout/sipnena-auth-shell";
+import { NenaLokaOnboardingShell } from "@/components/layout/nenaloka-auth-shell";
 import { usePrototypeState } from "@/lib/prototype-state";
 import { DEFAULT_SELECTED_SUBJECTS } from "./config";
 import { PickSubjectsHighlightCard } from "./highlight-card";
@@ -61,7 +61,10 @@ export function PickSubjectsScreen() {
     update((prev) => ({ ...prev, selectedSubjects: chosen }));
     if (typeof window !== "undefined") {
       try {
-        localStorage.setItem("sipnena_chosen_subjects", JSON.stringify(chosen));
+        localStorage.setItem(
+          "nenaloka_chosen_subjects",
+          JSON.stringify(chosen),
+        );
       } catch {
         // localStorage restricted
       }
@@ -70,7 +73,7 @@ export function PickSubjectsScreen() {
   };
 
   return (
-    <SipNenaOnboardingShell
+    <NenaLokaOnboardingShell
       brandSubtitle={t.brandSubtitle}
       topBadge={t.topBadge}
       footer={t.footerText}
@@ -90,6 +93,6 @@ export function PickSubjectsScreen() {
           onProceed={handleProceed}
         />
       </div>
-    </SipNenaOnboardingShell>
+    </NenaLokaOnboardingShell>
   );
 }

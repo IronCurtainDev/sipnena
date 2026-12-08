@@ -64,7 +64,7 @@ export function CourseInfoPanel({
     <form
       key={course.id}
       onSubmit={handleSubmit}
-      className="space-y-4 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5"
+      className="space-y-4 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5"
       data-testid="teacher-course-info"
     >
       <label className="block space-y-1 text-sm font-bold">
@@ -74,7 +74,7 @@ export function CourseInfoPanel({
           required
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          className="min-h-12 w-full rounded-xl border border-[var(--sn-border)] px-3 text-base"
+          className="min-h-12 w-full rounded-xl border border-[var(--nl-border)] px-3 text-base"
         />
       </label>
 
@@ -84,7 +84,7 @@ export function CourseInfoPanel({
           <select
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
-            className="min-h-12 w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-2 text-base"
+            className="min-h-12 w-full rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-2 text-base"
           >
             {SUBJECTS.map((sub) => (
               <option key={sub} value={sub}>
@@ -98,7 +98,7 @@ export function CourseInfoPanel({
           <select
             value={grade}
             onChange={(e) => setGrade(Number(e.target.value) as Grade)}
-            className="min-h-12 w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-2 text-base"
+            className="min-h-12 w-full rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-2 text-base"
           >
             {[6, 7, 8, 9, 10, 11].map((g) => (
               <option key={g} value={g}>
@@ -112,7 +112,7 @@ export function CourseInfoPanel({
           <select
             value={medium}
             onChange={(e) => setMedium(e.target.value as Medium)}
-            className="min-h-12 w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-2 text-base"
+            className="min-h-12 w-full rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-2 text-base"
           >
             {MEDIUMS.map((m) => (
               <option key={m} value={m}>
@@ -126,7 +126,7 @@ export function CourseInfoPanel({
           <select
             value={term}
             onChange={(e) => setTerm(Number(e.target.value) as 1 | 2 | 3)}
-            className="min-h-12 w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-2 text-base"
+            className="min-h-12 w-full rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-2 text-base"
           >
             <option value={1}>{TERM_NAME_MAP["Term 1"]}</option>
             <option value={2}>{TERM_NAME_MAP["Term 2"]}</option>
@@ -140,7 +140,7 @@ export function CourseInfoPanel({
         <select
           value={visibility}
           onChange={(e) => setVisibility(e.target.value as CourseVisibility)}
-          className="min-h-12 w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-2 text-base"
+          className="min-h-12 w-full rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-2 text-base"
         >
           <option value="public">
             Public — anyone can find it and start after creating an account
@@ -149,7 +149,7 @@ export function CourseInfoPanel({
             Assigned only — visible only to students you add
           </option>
         </select>
-        <span className="block text-xs font-medium text-[var(--sn-text-muted)]">
+        <span className="block text-xs font-medium text-[var(--nl-text-muted)]">
           {visibility === "public"
             ? "This course appears in every student's catalogue."
             : "This course stays hidden until you add a student to it."}
@@ -162,7 +162,7 @@ export function CourseInfoPanel({
           rows={3}
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          className="w-full rounded-xl border border-[var(--sn-border)] p-3 text-base"
+          className="w-full rounded-xl border border-[var(--nl-border)] p-3 text-base"
         />
       </label>
 
@@ -176,7 +176,7 @@ export function CourseInfoPanel({
 
       <button
         type="submit"
-        className="min-h-12 rounded-xl bg-[var(--sn-primary)] px-5 text-sm font-bold text-white"
+        className="min-h-12 rounded-xl bg-[var(--nl-primary)] px-5 text-sm font-bold text-white"
       >
         {copy.saveCourseInfoBtn}
       </button>

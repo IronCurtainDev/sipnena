@@ -1,42 +1,59 @@
 import { useEffect, useRef, useState } from "react";
-import { Captions, Headphones, Pause, Play } from "lucide-react";
+import { Headphones, Pause, Play } from "lucide-react";
+import {
+  VIDEO_COMPLETION_THRESHOLD_PERCENT,
+  type WatchRange,
+} from "@repo/contracts";
 import { isYoutubeUrl } from "@/lib/youtube";
-import { RayDiagramGraphic } from "./ray-diagram-graphic";
 import type { VideoLessonStrings } from "./strings";
 import {
+  getInitialVideoQuality,
+  MOCK_TOTAL_SECONDS,
   QUALITY_META,
   VideoControlsBar,
+  VideoHeaderBar,
+  VideoScrubberBar,
   type QualityId,
 } from "./video-player-controls";
+import { useHtmlVideoPlayer } from "./use-html-video-player";
+import { useLessonFinishedGuard } from "./use-lesson-finished";
+import {
+  useWatchTracker,
+  type WatchCoverageSnapshot,
+  type WatchProgressPayload,
+} from "./use-watch-tracker";
+import { VideoIncompleteOverlay } from "./youtube-controls-overlay";
 import { YoutubeLessonEmbed } from "./youtube-lesson-embed";
 
 interface VideoPlayerProps {
   t: VideoLessonStrings;
   isPlaying: boolean;
+  isDone?: boolean;
+  initialPositionSec?: number;
+  initialWatchedRanges?: WatchRange[];
+  initialDurationSec?: number;
   onTogglePlay: () => void;
   onToast: (msg: string) => void;
+  onLessonFinished?: (payload?: WatchProgressPayload) => void;
+  onProgressReport?: (payload: WatchProgressPayload) => void;
+  onCoverageChange?: (snapshot: WatchCoverageSnapshot) => void;
   compact?: boolean;
   src?: string;
   poster?: string;
 }
 
-const MOCK_TOTAL_SECONDS = 1110;
-
-function getInitialQuality(): QualityId {
-  if (typeof navigator !== "undefined") {
-    const conn = (navigator as { connection?: { saveData?: boolean } })
-      .connection;
-    if (conn?.saveData) return "240p";
-  }
-  if (typeof window !== "undefined" && window.innerWidth < 768) return "360p";
-  return "720p";
-}
-
 export function VideoPlayer({
   t,
   isPlaying,
+  isDone = false,
+  initialPositionSec = 0,
+  initialWatchedRanges,
+  initialDurationSec = 0,
   onTogglePlay,
   onToast,
+  onLessonFinished,
+  onProgressReport,
+  onCoverageChange,
   compact = false,
   src,
   poster,
@@ -44,96 +61,102 @@ export function VideoPlayer({
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const youtube = isYoutubeUrl(src);
   const hasHtmlVideo = Boolean(src?.trim()) && !youtube;
-  const [seconds, setSeconds] = useState(hasHtmlVideo ? 0 : 522);
-  const [totalSeconds, setTotalSeconds] = useState(
-    hasHtmlVideo ? 0 : MOCK_TOTAL_SECONDS,
-  );
+  const notifyFinished = useLessonFinishedGuard(src, onLessonFinished);
   const [isMuted, setIsMuted] = useState(false);
   const [playbackSpeed, setPlaybackSpeed] = useState(1.0);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [subtitles, setSubtitles] = useState<"en" | "si" | "ta" | "off">("si");
-  const [quality, setQuality] = useState<QualityId>(getInitialQuality);
+  const [quality, setQuality] = useState<QualityId>(getInitialVideoQuality);
   const [audioOnly, setAudioOnly] = useState(false);
+  const [incompleteEndPct, setIncompleteEndPct] = useState<number | null>(null);
+  const trackerRef = useRef<{
+    notifyDuration: (d: number) => void;
+    notifySeek: () => void;
+    handleEnded: (d?: number) => void;
+  }>({
+    notifyDuration: () => undefined,
+    notifySeek: () => undefined,
+    handleEnded: () => undefined,
+  });
+
+  const media = useHtmlVideoPlayer({
+    videoRef,
+    src,
+    youtube,
+    hasHtmlVideo,
+    isPlaying,
+    isMuted,
+    playbackSpeed,
+    initialPositionSec,
+    initialDurationSec,
+    onTogglePlay,
+    onDuration: (dur) => trackerRef.current.notifyDuration(dur),
+    onSeekReset: () => trackerRef.current.notifySeek(),
+    onPlayingStarted: () => setIncompleteEndPct(null),
+    onEnded: (dur) => trackerRef.current.handleEnded(dur),
+  });
+
+  const tracker = useWatchTracker({
+    lessonKey: src ?? "mock",
+    isPlaying: !youtube && isPlaying,
+    currentSec: media.seconds,
+    durationSec: media.totalSeconds,
+    playbackRate: playbackSpeed,
+    getExactPosition: () =>
+      hasHtmlVideo ? (videoRef.current?.currentTime ?? null) : null,
+    initialWatchedRanges,
+    initialDurationSec: hasHtmlVideo ? initialDurationSec : MOCK_TOTAL_SECONDS,
+    initiallyCompleted: isDone,
+    onProgressReport,
+    onThresholdReached: notifyFinished,
+    onIncompleteEnd: (pct) => {
+      setIncompleteEndPct(pct);
+      onToast(
+        `Watch at least ${VIDEO_COMPLETION_THRESHOLD_PERCENT}% of the video to complete this lesson (${pct}% watched so far).`,
+      );
+    },
+    onCoverageChange,
+  });
 
   useEffect(() => {
-    const video = videoRef.current;
-    if (!hasHtmlVideo || !video) return;
-    const onTime = () => setSeconds(Math.floor(video.currentTime));
-    const onMeta = () => {
-      if (Number.isFinite(video.duration)) {
-        setTotalSeconds(Math.floor(video.duration));
-      }
+    trackerRef.current = {
+      notifyDuration: tracker.notifyDuration,
+      notifySeek: tracker.notifySeek,
+      handleEnded: tracker.handleEnded,
     };
-    const onEnded = () => {
-      onToast("Lesson finished. You can take the section quiz.");
-      if (isPlaying) onTogglePlay();
-    };
-    video.addEventListener("timeupdate", onTime);
-    video.addEventListener("loadedmetadata", onMeta);
-    video.addEventListener("ended", onEnded);
-    return () => {
-      video.removeEventListener("timeupdate", onTime);
-      video.removeEventListener("loadedmetadata", onMeta);
-      video.removeEventListener("ended", onEnded);
-    };
-  }, [hasHtmlVideo, src, isPlaying, onTogglePlay, onToast]);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!hasHtmlVideo || !video) return;
-    video.muted = isMuted;
-    video.playbackRate = playbackSpeed;
-    if (isPlaying) void video.play().catch(() => undefined);
-    else video.pause();
-    return () => video.pause();
-  }, [hasHtmlVideo, isPlaying, isMuted, playbackSpeed, src]);
-
-  useEffect(() => {
-    if (hasHtmlVideo || youtube || !isPlaying) return;
-    const interval = setInterval(() => {
-      setSeconds((prev) => {
-        if (prev >= totalSeconds) {
-          onToast("Lesson finished. You can take the section quiz.");
-          return totalSeconds;
-        }
-        return prev + 1;
-      });
-    }, 1000 / playbackSpeed);
-    return () => clearInterval(interval);
-  }, [hasHtmlVideo, youtube, isPlaying, playbackSpeed, totalSeconds, onToast]);
+  }, [tracker.notifyDuration, tracker.notifySeek, tracker.handleEnded]);
 
   if (youtube && src) {
     return (
       <div
-        className={`overflow-hidden border border-slate-800 bg-slate-950 shadow-2xl ${
+        className={`overflow-hidden border border-slate-800 bg-slate-950 shadow-xl ${
           compact ? "rounded-none" : "rounded-2xl"
         }`}
       >
         <YoutubeLessonEmbed
           src={src}
           isPlaying={isPlaying}
+          isDone={isDone}
+          initialPositionSec={initialPositionSec}
+          initialWatchedRanges={initialWatchedRanges}
+          initialDurationSec={initialDurationSec}
           onTogglePlay={onTogglePlay}
+          onLessonFinished={notifyFinished}
+          onIncompleteEnd={(pct) =>
+            onToast(
+              `Watch at least ${VIDEO_COMPLETION_THRESHOLD_PERCENT}% of the video to complete this lesson (${pct}% watched so far).`,
+            )
+          }
+          onProgressReport={onProgressReport}
+          onCoverageChange={onCoverageChange}
         />
       </div>
     );
   }
 
-  const handleSkip = (delta: number) => {
-    if (hasHtmlVideo && videoRef.current) {
-      const next = Math.min(
-        totalSeconds,
-        Math.max(0, videoRef.current.currentTime + delta),
-      );
-      videoRef.current.currentTime = next;
-      setSeconds(Math.floor(next));
-      return;
-    }
-    setSeconds((prev) => Math.min(totalSeconds, Math.max(0, prev + delta)));
-  };
-
   const progressPercent =
-    totalSeconds > 0
-      ? Math.min(100, Math.round((seconds / totalSeconds) * 100))
+    media.totalSeconds > 0
+      ? Math.min(100, Math.round((media.seconds / media.totalSeconds) * 100))
       : 0;
 
   return (
@@ -143,62 +166,37 @@ export function VideoPlayer({
         compact ? "rounded-none" : "rounded-2xl"
       } ${isFullscreen ? "fixed inset-0 z-50 rounded-none border-0" : ""}`}
     >
-      <div className="z-10 flex flex-wrap items-center justify-between gap-2 bg-gradient-to-b from-slate-950/90 to-transparent px-4 py-2.5 text-xs font-semibold text-white/95 sm:text-sm">
-        <div className="flex items-center gap-2">
-          <span>{t.termBadge}</span>
-          {!compact && (
-            <>
-              <span className="text-slate-400">·</span>
-              <span className="font-normal text-slate-200">
-                {t.videoAudioMeta} (~{QUALITY_META[quality].mb} MB)
-              </span>
-            </>
-          )}
-        </div>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              setAudioOnly((v) => !v);
-              onToast(audioOnly ? "Video stream enabled" : "Audio + slides");
-            }}
-            aria-pressed={audioOnly}
-            className={`flex min-h-11 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-bold ${
-              audioOnly
-                ? "border-emerald-300 bg-emerald-800 text-white"
-                : "border-white/15 bg-black/60 text-slate-200"
-            }`}
-          >
-            <Headphones className="h-4 w-4" />
-            <span>{audioOnly ? "Audio + Slides" : "Slides"}</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              const modes: Array<"si" | "ta" | "en" | "off"> = [
-                "si",
-                "ta",
-                "en",
-                "off",
-              ];
-              const next =
-                modes[(modes.indexOf(subtitles) + 1) % modes.length] ?? "si";
-              setSubtitles(next);
-              onToast(next === "off" ? "Subtitles Off" : `Captions: ${next}`);
-            }}
-            className={`flex min-h-11 items-center gap-1 rounded-lg border px-2.5 text-xs font-bold ${
-              subtitles !== "off"
-                ? "border-[var(--sn-border-selected)]/60 bg-[var(--sn-primary)]/70 text-white"
-                : "border-white/15 bg-black/60 text-slate-300"
-            }`}
-          >
-            <Captions className="h-4 w-4" />
-            <span>{subtitles.toUpperCase()}</span>
-          </button>
-        </div>
-      </div>
+      <VideoHeaderBar
+        t={t}
+        compact={compact}
+        quality={quality}
+        audioOnly={audioOnly}
+        subtitles={subtitles}
+        onToggleAudio={() => {
+          setAudioOnly((v) => !v);
+          onToast(audioOnly ? "Video stream enabled" : "Audio + slides");
+        }}
+        onCycleSubtitles={() => {
+          const modes: Array<"si" | "ta" | "en" | "off"> = [
+            "si",
+            "ta",
+            "en",
+            "off",
+          ];
+          const next =
+            modes[(modes.indexOf(subtitles) + 1) % modes.length] ?? "si";
+          setSubtitles(next);
+          onToast(next === "off" ? "Subtitles Off" : `Captions: ${next}`);
+        }}
+      />
 
       <div className="relative aspect-[16/9] w-full overflow-hidden">
+        {incompleteEndPct !== null && !isDone ? (
+          <VideoIncompleteOverlay
+            watchedPercent={incompleteEndPct}
+            onRestart={media.restart}
+          />
+        ) : null}
         {audioOnly ? (
           <div className="flex h-full items-center justify-center bg-slate-900 text-white">
             <Headphones className="h-10 w-10 text-emerald-300" />
@@ -217,12 +215,23 @@ export function VideoPlayer({
             onContextMenu={(e) => e.preventDefault()}
           />
         ) : (
-          <RayDiagramGraphic isPlaying={isPlaying} compact={compact} />
+          <div className="relative flex h-full w-full items-center justify-center bg-slate-950">
+            {poster ? (
+              <img
+                src={poster}
+                alt=""
+                className="absolute inset-0 h-full w-full object-cover opacity-70"
+              />
+            ) : null}
+            <p className="relative z-10 rounded-lg bg-black/55 px-3 py-1.5 text-sm font-semibold text-white">
+              Video unavailable
+            </p>
+          </div>
         )}
         <button
           type="button"
           onClick={onTogglePlay}
-          className="absolute inset-0 z-20 m-auto flex h-16 w-16 items-center justify-center rounded-full bg-[var(--sn-primary)]/90 text-[var(--sn-cream)] shadow-2xl ring-4 ring-[var(--sn-primary)]/30"
+          className="absolute inset-0 z-20 m-auto flex h-16 w-16 items-center justify-center rounded-full bg-[var(--nl-primary)]/90 text-[var(--nl-cream)] shadow-2xl ring-4 ring-[var(--nl-primary)]/30"
           aria-label={isPlaying ? "Pause lesson video" : "Play lesson video"}
         >
           {isPlaying ? (
@@ -233,48 +242,24 @@ export function VideoPlayer({
         </button>
       </div>
 
-      <div className="relative z-10 w-full px-4 pt-2">
-        <div
-          role="slider"
-          aria-label="Lesson progress scrubber"
-          aria-valuenow={progressPercent}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          tabIndex={0}
-          onKeyDown={(e) => {
-            if (e.key === "ArrowLeft") handleSkip(-10);
-            if (e.key === "ArrowRight") handleSkip(10);
-          }}
-          onClick={(e) => {
-            const rect = e.currentTarget.getBoundingClientRect();
-            const next = Math.round(
-              ((e.clientX - rect.left) / rect.width) * (totalSeconds || 0),
-            );
-            if (hasHtmlVideo && videoRef.current) {
-              videoRef.current.currentTime = next;
-            }
-            setSeconds(next);
-          }}
-          className="flex h-6 w-full cursor-pointer items-center"
-        >
-          <progress
-            value={progressPercent}
-            max={100}
-            className="h-2 w-full overflow-hidden rounded-full accent-[var(--sn-primary)]"
-          />
-        </div>
-      </div>
+      <VideoScrubberBar
+        progressPercent={progressPercent}
+        onSkip={media.skipBy}
+        onSeekToClientX={media.seekToClientX}
+      />
 
       <VideoControlsBar
         isPlaying={isPlaying}
         isMuted={isMuted}
         isFullscreen={isFullscreen}
-        seconds={seconds}
-        totalSeconds={totalSeconds || MOCK_TOTAL_SECONDS}
+        seconds={media.seconds}
+        totalSeconds={media.totalSeconds || MOCK_TOTAL_SECONDS}
+        watchedPercent={tracker.watchedPercent}
+        isDone={isDone}
         playbackSpeed={playbackSpeed}
         quality={quality}
         onTogglePlay={onTogglePlay}
-        onSkip={handleSkip}
+        onSkip={media.skipBy}
         onToggleMute={() => {
           setIsMuted(!isMuted);
           onToast(isMuted ? "Audio Unmuted" : "Audio Muted");

@@ -20,24 +20,24 @@ export function TimetableWidget({ onJoinSession }: TimetableProgressProps) {
   );
 
   return (
-    <div className="space-y-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-4 sm:p-5">
+    <div className="space-y-3 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-4 sm:p-5">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--sn-surface-selected)] text-[var(--sn-primary)]">
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--nl-surface-selected)] text-[var(--nl-primary)]">
             <Calendar className="h-4 w-4" aria-hidden="true" />
           </div>
-          <h3 className="text-sm font-bold text-[var(--sn-text-main)] sm:text-base">
+          <h3 className="text-sm font-bold text-[var(--nl-text-main)] sm:text-base">
             {t.todaysTimetableTitle}
           </h3>
         </div>
-        <span className="rounded-full bg-[var(--sn-surface-muted)] px-2.5 py-0.5 text-xs font-semibold text-[var(--sn-text-secondary)]">
+        <span className="rounded-full bg-[var(--nl-surface-muted)] px-2.5 py-0.5 text-xs font-semibold text-[var(--nl-text-secondary)]">
           {t.timetableDayLabel}
         </span>
       </div>
 
       <div className="space-y-2">
         {slots.length === 0 ? (
-          <p className="rounded-xl border border-dashed border-[var(--sn-border)] bg-[var(--sn-surface-muted)] p-4 text-sm text-[var(--sn-text-secondary)]">
+          <p className="rounded-xl border border-dashed border-[var(--nl-border)] bg-[var(--nl-surface-muted)] p-4 text-sm text-[var(--nl-text-secondary)]">
             No live sessions scheduled yet.
           </p>
         ) : null}
@@ -51,33 +51,33 @@ export function TimetableWidget({ onJoinSession }: TimetableProgressProps) {
               key={slot.id}
               type="button"
               onClick={() => onJoinSession?.(slot.id)}
-              className={`group flex w-full items-start gap-3 rounded-xl p-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] ${
+              className={`group flex w-full items-start gap-3 rounded-xl p-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)] ${
                 isNext
-                  ? "border border-[var(--sn-border-selected)] bg-[var(--sn-surface-selected)]"
-                  : "border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] hover:bg-[var(--sn-surface)]"
+                  ? "border border-[var(--nl-border-selected)] bg-[var(--nl-surface-selected)]"
+                  : "border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] hover:bg-[var(--nl-surface)]"
               }`}
             >
               <span
                 className={`shrink-0 rounded-md px-2 py-1 text-xs font-bold ${
                   isNext
-                    ? "bg-[var(--sn-primary)] text-white"
-                    : "bg-[var(--sn-border)] text-[var(--sn-text-secondary)]"
+                    ? "bg-[var(--nl-primary)] text-white"
+                    : "bg-[var(--nl-border)] text-[var(--nl-text-secondary)]"
                 }`}
               >
                 {slot.time}
               </span>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
-                  <span className="truncate text-xs font-bold text-[var(--sn-text-main)]">
+                  <span className="truncate text-xs font-bold text-[var(--nl-text-main)]">
                     {title}
                   </span>
                   {isNext && (
-                    <span className="rounded-md bg-[var(--sn-surface)] px-1.5 py-0.5 text-xs font-bold text-[var(--sn-primary)]">
+                    <span className="rounded-md bg-[var(--nl-surface)] px-1.5 py-0.5 text-xs font-bold text-[var(--nl-primary)]">
                       {t.nextSlotLabel}
                     </span>
                   )}
                 </div>
-                <div className="mt-0.5 text-xs font-medium leading-snug text-[var(--sn-text-muted)]">
+                <div className="mt-0.5 text-xs font-medium leading-snug text-[var(--nl-text-muted)]">
                   {subtitle}
                 </div>
               </div>
@@ -128,21 +128,21 @@ export function MobileSupportStrip({ onJoinSession }: TimetableProgressProps) {
       <button
         type="button"
         onClick={() => onJoinSession?.(next.id)}
-        className="flex items-center gap-3 rounded-2xl border border-[var(--sn-border-selected)] bg-[var(--sn-surface-selected)] p-3.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)]"
+        className="flex items-center gap-3 rounded-2xl border border-[var(--nl-border-selected)] bg-[var(--nl-surface-selected)] p-3.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)]"
       >
-        <span className="shrink-0 rounded-md bg-[var(--sn-primary)] px-2 py-1 text-xs font-bold text-white">
+        <span className="shrink-0 rounded-md bg-[var(--nl-primary)] px-2 py-1 text-xs font-bold text-white">
           {next.time}
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <span className="truncate text-xs font-bold text-[var(--sn-text-main)]">
+            <span className="truncate text-xs font-bold text-[var(--nl-text-main)]">
               {next.topic}
             </span>
-            <span className="shrink-0 text-xs font-bold text-[var(--sn-primary)]">
+            <span className="shrink-0 text-xs font-bold text-[var(--nl-primary)]">
               {t.nextSlotLabel}
             </span>
           </div>
-          <p className="truncate text-xs text-[var(--sn-text-muted)]">
+          <p className="truncate text-xs text-[var(--nl-text-muted)]">
             {formatSubject("en", next.subject)} • {next.teacher}
           </p>
         </div>

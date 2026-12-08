@@ -52,7 +52,7 @@ export function AssignmentMarkingPanel({
 
       {lessonFilter ? (
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full bg-[var(--sn-olive)] px-3 py-1 text-xs font-bold text-[var(--sn-primary)]">
+          <span className="rounded-full bg-[var(--nl-olive)] px-3 py-1 text-xs font-bold text-[var(--nl-primary)]">
             {pickLocalized(
               store.lessons.find((l) => l.id === lessonFilter)?.title,
             ) ?? lessonFilter}
@@ -60,7 +60,7 @@ export function AssignmentMarkingPanel({
           <button
             type="button"
             onClick={onClearLessonFilter}
-            className="min-h-9 rounded-xl border border-[var(--sn-border)] px-3 text-xs font-bold"
+            className="min-h-9 rounded-xl border border-[var(--nl-border)] px-3 text-xs font-bold"
           >
             {"Clear assignment filter"}
           </button>
@@ -68,7 +68,7 @@ export function AssignmentMarkingPanel({
       ) : null}
 
       {visibleSubmissions.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[var(--sn-border)] bg-[var(--sn-surface)] p-8 text-center text-base text-[var(--sn-text-muted)]">
+        <div className="rounded-2xl border border-dashed border-[var(--nl-border)] bg-[var(--nl-surface)] p-8 text-center text-base text-[var(--nl-text-muted)]">
           {t.empty}
         </div>
       ) : (

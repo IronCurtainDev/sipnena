@@ -80,7 +80,7 @@ export function buildCatalogCourses(state: CourseStoreState): CourseItem[] {
         reviews: course.reviewsCount ?? 0,
         teacher,
         teacherInitials: initialsFromName(teacher || "SN"),
-        avatarClass: "bg-[var(--sn-sage)] text-[var(--sn-text-main)]",
+        avatarClass: "bg-[var(--nl-sage)] text-[var(--nl-text-main)]",
         unitKey: "unit_wavesOptics",
         mediumBadgeKey,
         popularRank: hasAccess

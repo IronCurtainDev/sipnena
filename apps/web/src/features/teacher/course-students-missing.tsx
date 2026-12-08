@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
+import { NenaLokaPortalShell } from "@/features/portal-shell/portal-shell";
 
 export function CourseStudentsMissing({ toast }: { toast?: string | null }) {
   return (
-    <SipNenaPortalShell
+    <NenaLokaPortalShell
       title="Students"
       roleOverride="teacher"
       toastMessage={toast}
@@ -17,6 +17,6 @@ export function CourseStudentsMissing({ toast }: { toast?: string | null }) {
           Back to Students
         </Link>
       </div>
-    </SipNenaPortalShell>
+    </NenaLokaPortalShell>
   );
 }

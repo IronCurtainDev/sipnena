@@ -93,17 +93,17 @@ describe("student LMS loop API", () => {
     );
     expect(published.status, await published.clone().text()).toBe(200);
 
-    const catalog = await call(
+    const catalogBefore = await call(
       "/api/v1/student/courses/catalog",
       student.token,
     );
-    expect(catalog.status, await catalog.clone().text()).toBe(200);
-    const catalogBody = (await catalog.json()) as {
-      data: Array<{ id: string; enrolled: boolean; accessRequestStatus: null }>;
+    expect(catalogBefore.status, await catalogBefore.clone().text()).toBe(200);
+    const catalogBeforeBody = (await catalogBefore.json()) as {
+      data: Array<{ id: string }>;
     };
     expect(
-      catalogBody.data.find((row) => row.id === freeCourse.id),
-    ).toMatchObject({ enrolled: false, accessRequestStatus: null });
+      catalogBeforeBody.data.find((row) => row.id === freeCourse.id),
+    ).toBeUndefined();
 
     const enrolled = await call(
       "/api/v1/student/courses/enroll",
@@ -112,6 +112,18 @@ describe("student LMS loop API", () => {
       { courseId: freeCourse.id },
     );
     expect(enrolled.status, await enrolled.clone().text()).toBe(201);
+
+    const catalogAfter = await call(
+      "/api/v1/student/courses/catalog",
+      student.token,
+    );
+    expect(catalogAfter.status, await catalogAfter.clone().text()).toBe(200);
+    const catalogAfterBody = (await catalogAfter.json()) as {
+      data: Array<{ id: string; enrolled: boolean; accessRequestStatus: null }>;
+    };
+    expect(
+      catalogAfterBody.data.find((row) => row.id === freeCourse.id),
+    ).toMatchObject({ enrolled: true, accessRequestStatus: null });
 
     const myEnrollments = await call(
       "/api/v1/student/courses/enrollments",
@@ -125,6 +137,19 @@ describe("student LMS loop API", () => {
       enrollmentList.data.some((row) => row.courseId === freeCourse.id),
     ).toBe(true);
 
+    // Video lessons cannot be completed before 90% real watched coverage.
+    const blocked = await call(
+      "/api/v1/student/courses/progress",
+      student.token,
+      "POST",
+      {
+        courseId: freeCourse.id,
+        lessonId: lesson.id,
+        status: "completed",
+      },
+    );
+    expect(blocked.status).toBe(400);
+
     const progress = await call(
       "/api/v1/student/courses/progress",
       student.token,
@@ -133,6 +158,8 @@ describe("student LMS loop API", () => {
         courseId: freeCourse.id,
         lessonId: lesson.id,
         status: "completed",
+        durationSec: 100,
+        watchedRanges: [[0, 92]],
       },
     );
     expect(progress.status, await progress.clone().text()).toBe(200);
@@ -177,12 +204,47 @@ describe("student LMS loop API", () => {
       "PATCH",
       { status: "published", visibility: "assigned" },
     );
+
+    const otherStudent = await signUp(
+      mockEmail(),
+      "loop.other.student@example.com",
+    );
+    await bindings.DB.prepare("UPDATE user SET role = ? WHERE id = ?")
+      .bind("student,user", otherStudent.id)
+      .run();
+
+    const catalogHidden = await call(
+      "/api/v1/student/courses/catalog",
+      otherStudent.token,
+    );
+    expect(catalogHidden.status, await catalogHidden.clone().text()).toBe(200);
+    const hiddenBody = (await catalogHidden.json()) as {
+      data: Array<{ id: string }>;
+    };
+    expect(
+      hiddenBody.data.find((row) => row.id === assigned.id),
+    ).toBeUndefined();
+
     await call(
       `/api/v1/teacher/courses/${assigned.id}/enrollments`,
       teacherUser.token,
       "POST",
       { studentUserId: student.id },
     );
+
+    const assignedCatalog = await call(
+      "/api/v1/student/courses/catalog",
+      student.token,
+    );
+    expect(assignedCatalog.status, await assignedCatalog.clone().text()).toBe(
+      200,
+    );
+    const assignedCatalogBody = (await assignedCatalog.json()) as {
+      data: Array<{ id: string; enrolled: boolean }>;
+    };
+    expect(
+      assignedCatalogBody.data.find((row) => row.id === assigned.id),
+    ).toMatchObject({ enrolled: true });
 
     const assignedDetail = await call(
       `/api/v1/student/courses/${assigned.id}`,

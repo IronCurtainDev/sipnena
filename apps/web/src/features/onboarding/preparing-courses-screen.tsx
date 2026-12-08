@@ -12,7 +12,7 @@ interface Props {
 
 function getInitialChosenSubjects(): string[] {
   try {
-    const stored = localStorage.getItem("sipnena_chosen_subjects");
+    const stored = localStorage.getItem("nenaloka_chosen_subjects");
     if (stored) {
       const parsed = JSON.parse(stored) as string[];
       if (Array.isArray(parsed) && parsed.length > 0) {
@@ -73,14 +73,14 @@ export function PreparingCoursesLoadingScreen({
     progress >= 100 ? 100 : progress >= 75 ? 75 : progress >= 50 ? 50 : 25;
 
   return (
-    <div className="sipnena-onboarding min-h-screen flex flex-col justify-between bg-[var(--sn-auth-bg)]">
+    <div className="nenaloka-onboarding min-h-screen flex flex-col justify-between bg-[var(--nl-auth-bg)]">
       {/* Header */}
-      <header className="w-full bg-white/95 backdrop-blur border-b border-[var(--sn-border)] px-4 sm:px-8 h-14 sm:h-16 flex items-center justify-between">
+      <header className="w-full bg-white/95 backdrop-blur border-b border-[var(--nl-border)] px-4 sm:px-8 h-14 sm:h-16 flex items-center justify-between">
         <div>
-          <span className="text-sm sm:text-base font-black text-[var(--sn-text-main)] tracking-tight block">
+          <span className="text-sm sm:text-base font-black text-[var(--nl-text-main)] tracking-tight block">
             {brand.name}
           </span>
-          <span className="text-xs text-[var(--sn-text-muted)] font-medium hidden min-[480px]:block">
+          <span className="text-xs text-[var(--nl-text-muted)] font-medium hidden min-[480px]:block">
             School Learning App
           </span>
         </div>
@@ -94,7 +94,7 @@ export function PreparingCoursesLoadingScreen({
           <div className="md:col-span-7 flex flex-col justify-between space-y-6">
             <div className="space-y-4">
               <div className="space-y-2">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--sn-sage)] text-[var(--sn-primary)] text-xs font-semibold">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--nl-sage)] text-[var(--nl-primary)] text-xs font-semibold">
                   <Check className="w-3.5 h-3.5 text-amber-500" />
                   <span>
                     {isReady ? "Setup Complete!" : "Preparing your study space"}
@@ -124,13 +124,13 @@ export function PreparingCoursesLoadingScreen({
                   aria-label="Preparation progress"
                 >
                   <div
-                    className="sn-progress bg-[var(--sn-primary)] h-full rounded-full transition-all duration-700 ease-out"
+                    className="sn-progress bg-[var(--nl-primary)] h-full rounded-full transition-all duration-700 ease-out"
                     data-progress={progressBucket}
                   />
                 </div>
                 <div className="flex justify-between items-center text-xs text-slate-500 font-semibold">
                   <span>{brand.name} Learning Engine</span>
-                  <span className="text-[var(--sn-primary)]">{progress}%</span>
+                  <span className="text-[var(--nl-primary)]">{progress}%</span>
                 </div>
               </div>
 
@@ -146,7 +146,7 @@ export function PreparingCoursesLoadingScreen({
                         isDone
                           ? "bg-emerald-50/70 text-emerald-900 border border-emerald-100"
                           : isCurrent
-                            ? "bg-[var(--sn-olive)]/70 text-[var(--sn-text-main)] border border-[var(--sn-border)]"
+                            ? "bg-[var(--nl-olive)]/70 text-[var(--nl-text-main)] border border-[var(--nl-border)]"
                             : "text-slate-400 opacity-60"
                       }`}
                     >
@@ -155,7 +155,7 @@ export function PreparingCoursesLoadingScreen({
                           <Check className="w-3.5 h-3.5 stroke-[2.5]" />
                         </span>
                       ) : isCurrent ? (
-                        <span className="w-5 h-5 rounded-full bg-[var(--sn-primary)] text-[var(--sn-cream)] flex items-center justify-center shrink-0 mt-0.5">
+                        <span className="w-5 h-5 rounded-full bg-[var(--nl-primary)] text-[var(--nl-cream)] flex items-center justify-center shrink-0 mt-0.5">
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />
                         </span>
                       ) : (
@@ -189,14 +189,14 @@ export function PreparingCoursesLoadingScreen({
               ) : (
                 <div className="space-y-2">
                   <div className="flex items-center justify-center gap-2 py-1.5 text-xs font-medium text-slate-500">
-                    <Loader2 className="w-4 h-4 animate-spin text-[var(--sn-primary)]" />
+                    <Loader2 className="w-4 h-4 animate-spin text-[var(--nl-primary)]" />
                     <span>Finalizing short notes & exercises...</span>
                   </div>
                   <div className="text-center">
                     <button
                       type="button"
                       onClick={handleFinish}
-                      className="text-xs font-semibold text-[var(--sn-primary)] hover:underline"
+                      className="text-xs font-semibold text-[var(--nl-primary)] hover:underline"
                     >
                       Skip setup & go to Home
                     </button>

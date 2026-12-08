@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { BookOpen, GraduationCap, Users } from "lucide-react";
-import { SipNenaOnboardingShell } from "@/components/layout/sipnena-auth-shell";
+import { NenaLokaOnboardingShell } from "@/components/layout/nenaloka-auth-shell";
 import { safeRedirect, searchParam } from "@/lib/auth/redirect";
 import { RoleChoiceCard } from "./role-choice-card";
 import {
@@ -22,7 +22,7 @@ export function CreateAccountRoleChooseScreen({ mode = "register" }: Props) {
   const redirectSearch = redirect ? { redirect } : undefined;
 
   return (
-    <SipNenaOnboardingShell
+    <NenaLokaOnboardingShell
       brandSubtitle={t.brandSubtitle}
       topBadge={isLogin ? t.loginTopBadge : t.topBadge}
       footer={t.footer}
@@ -33,15 +33,15 @@ export function CreateAccountRoleChooseScreen({ mode = "register" }: Props) {
       backAria={t.backBtn}
     >
       <div
-        className={`mx-auto w-full space-y-6 rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-6 shadow-sm sm:p-8 ${
+        className={`mx-auto w-full space-y-6 rounded-3xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-6 shadow-sm sm:p-8 ${
           isLogin ? "max-w-4xl" : "max-w-2xl"
         }`}
       >
         <div className="space-y-2 text-center sm:text-left">
-          <h1 className="text-2xl font-extrabold text-[var(--sn-text-main)]">
+          <h1 className="text-2xl font-extrabold text-[var(--nl-text-main)]">
             {isLogin ? t.loginTitle : t.title}
           </h1>
-          <p className="text-base text-[var(--sn-text-secondary)]">
+          <p className="text-base text-[var(--nl-text-secondary)]">
             {isLogin ? t.loginSubtitle : t.subtitle}
           </p>
         </div>
@@ -54,7 +54,7 @@ export function CreateAccountRoleChooseScreen({ mode = "register" }: Props) {
           <RoleChoiceCard
             icon={
               <GraduationCap
-                className="h-7 w-7 text-[var(--sn-primary)]"
+                className="h-7 w-7 text-[var(--nl-primary)]"
                 aria-hidden
               />
             }
@@ -71,7 +71,7 @@ export function CreateAccountRoleChooseScreen({ mode = "register" }: Props) {
           />
           <RoleChoiceCard
             icon={
-              <Users className="h-7 w-7 text-[var(--sn-primary)]" aria-hidden />
+              <Users className="h-7 w-7 text-[var(--nl-primary)]" aria-hidden />
             }
             title={t.parentTitle}
             subtitle={t.parentSub}
@@ -86,7 +86,7 @@ export function CreateAccountRoleChooseScreen({ mode = "register" }: Props) {
             <RoleChoiceCard
               icon={
                 <BookOpen
-                  className="h-7 w-7 text-[var(--sn-primary)]"
+                  className="h-7 w-7 text-[var(--nl-primary)]"
                   aria-hidden
                 />
               }
@@ -101,7 +101,7 @@ export function CreateAccountRoleChooseScreen({ mode = "register" }: Props) {
           ) : null}
         </div>
 
-        <div className="space-y-2 border-t border-[var(--sn-border)] pt-4 text-center text-sm text-[var(--sn-text-secondary)]">
+        <div className="space-y-2 border-t border-[var(--nl-border)] pt-4 text-center text-sm text-[var(--nl-text-secondary)]">
           {isLogin ? (
             <>
               <p>
@@ -109,17 +109,17 @@ export function CreateAccountRoleChooseScreen({ mode = "register" }: Props) {
                 <Link
                   to="/create-account"
                   data-testid="login-to-create-account"
-                  className="font-bold text-[var(--sn-primary)] hover:underline"
+                  className="font-bold text-[var(--nl-primary)] hover:underline"
                 >
                   {t.createStudentOrParentLink}
                 </Link>
               </p>
-              <p className="text-xs text-[var(--sn-text-muted)]">
+              <p className="text-xs text-[var(--nl-text-muted)]">
                 {t.adminSignInPrompt}{" "}
                 <Link
                   to="/login/admin"
                   data-testid="login-role-admin"
-                  className="font-semibold text-[var(--sn-primary)] hover:underline"
+                  className="font-semibold text-[var(--nl-primary)] hover:underline"
                 >
                   {t.adminSignInLink}
                 </Link>
@@ -131,17 +131,17 @@ export function CreateAccountRoleChooseScreen({ mode = "register" }: Props) {
               <Link
                 to="/login/teacher"
                 data-testid="create-account-teacher-login"
-                className="font-bold text-[var(--sn-primary)] hover:underline"
+                className="font-bold text-[var(--nl-primary)] hover:underline"
               >
                 {t.teacherSignInLink}
               </Link>{" "}
-              <span className="text-[var(--sn-text-muted)]">
+              <span className="text-[var(--nl-text-muted)]">
                 ({t.teacherRegisterNote})
               </span>
             </p>
           )}
         </div>
       </div>
-    </SipNenaOnboardingShell>
+    </NenaLokaOnboardingShell>
   );
 }

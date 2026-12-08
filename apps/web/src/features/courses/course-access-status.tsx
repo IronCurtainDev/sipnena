@@ -15,7 +15,7 @@ export function getAccessPresentation(
       cta: course.hasAccess ? extra.openCourseBtn : extra.publicStartBtn,
       badgeCls: "border-emerald-200 bg-emerald-50 text-emerald-800",
       ctaCls:
-        "bg-[var(--sn-primary)] text-[var(--sn-cream)] hover:bg-[var(--sn-primary-hover)]",
+        "bg-[var(--nl-primary)] text-[var(--nl-cream)] hover:bg-[var(--nl-primary-hover)]",
       kind: (course.hasAccess ? "unlocked" : "locked") as CourseAccessKind,
     };
   }
@@ -26,7 +26,7 @@ export function getAccessPresentation(
       cta: extra.openCourseBtn,
       badgeCls: "border-emerald-200 bg-emerald-50 text-emerald-800",
       ctaCls:
-        "bg-[var(--sn-primary)] text-[var(--sn-cream)] hover:bg-[var(--sn-primary-hover)]",
+        "bg-[var(--nl-primary)] text-[var(--nl-cream)] hover:bg-[var(--nl-primary-hover)]",
       kind: "unlocked" as const,
     };
   }
@@ -48,7 +48,7 @@ export function getAccessPresentation(
       cta: extra.viewCourseBtn,
       badgeCls: "border-red-200 bg-red-50 text-red-700",
       ctaCls:
-        "border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] text-[var(--sn-text-main)]",
+        "border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] text-[var(--nl-text-main)]",
       kind: "rejected" as const,
     };
   }
@@ -57,9 +57,9 @@ export function getAccessPresentation(
     summary: extra.lockedSummary,
     cta: course.studentSignedIn ? extra.askAccessBtn : extra.signInToAskBtn,
     badgeCls:
-      "border-[var(--sn-border)] bg-[var(--sn-olive)] text-[var(--sn-primary)]",
+      "border-[var(--nl-border)] bg-[var(--nl-olive)] text-[var(--nl-primary)]",
     ctaCls:
-      "bg-[var(--sn-primary)] text-[var(--sn-cream)] hover:bg-[var(--sn-primary-hover)]",
+      "bg-[var(--nl-primary)] text-[var(--nl-cream)] hover:bg-[var(--nl-primary-hover)]",
     kind: "locked" as const,
   };
 }

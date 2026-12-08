@@ -13,7 +13,7 @@ export function CourseOutcomesSection({
   return (
     <section
       aria-labelledby="outcomes-heading"
-      className="space-y-4 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 sm:p-6"
+      className="space-y-4 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5 sm:p-6"
     >
       <div className="flex items-center gap-2.5">
         <span
@@ -24,7 +24,7 @@ export function CourseOutcomesSection({
         </span>
         <h2
           id="outcomes-heading"
-          className="text-lg font-bold leading-snug text-[var(--sn-text-main)] sm:text-xl"
+          className="text-lg font-bold leading-snug text-[var(--nl-text-main)] sm:text-xl"
         >
           {t.whatYouLearnTitle}
         </h2>
@@ -38,7 +38,7 @@ export function CourseOutcomesSection({
               <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-800">
                 <Check className="h-4 w-4 stroke-[2.5]" aria-hidden="true" />
               </span>
-              <span className="text-base leading-relaxed text-[var(--sn-text-secondary)]">
+              <span className="text-base leading-relaxed text-[var(--nl-text-secondary)]">
                 {outcomeText}
               </span>
             </li>

@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { FileText, HardDrive, Trash2, Video, Wifi } from "lucide-react";
-import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
+import { NenaLokaPortalShell } from "@/features/portal-shell/portal-shell";
 import { ProgressBar } from "@/features/portal-shell/progress-bar";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { usePrototypeState } from "@/lib/prototype-state";
@@ -19,18 +19,18 @@ export function DownloadsScreen() {
   const pct = Math.min(100, Math.round((usedMb / storageLimitMb) * 100));
 
   return (
-    <SipNenaPortalShell
+    <NenaLokaPortalShell
       title={copy.pageTitle}
       roleOverride="student"
       toastMessage={toast}
     >
-      <section className="space-y-4 rounded-3xl border border-[var(--sn-border)] bg-white p-5 shadow-xs">
+      <section className="space-y-4 rounded-3xl border border-[var(--nl-border)] bg-white p-5 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-lg font-extrabold text-[var(--sn-text-main)]">
+            <h2 className="text-lg font-extrabold text-[var(--nl-text-main)]">
               {copy.heading}
             </h2>
-            <p className="text-xs text-[var(--sn-text-muted)]">{copy.sub}</p>
+            <p className="text-xs text-[var(--nl-text-muted)]">{copy.sub}</p>
           </div>
           <button
             type="button"
@@ -41,7 +41,7 @@ export function DownloadsScreen() {
             }}
             className={`inline-flex items-center gap-2 rounded-2xl px-4 py-2 text-xs font-bold ${
               state.wifiOnlyDownloads
-                ? "bg-[var(--sn-primary)] text-white"
+                ? "bg-[var(--nl-primary)] text-white"
                 : "border border-slate-200 bg-slate-100 text-slate-700"
             }`}
           >
@@ -67,19 +67,19 @@ export function DownloadsScreen() {
                 }}
                 className={`rounded-2xl border p-4 text-left transition ${
                   active
-                    ? "border-2 border-[var(--sn-primary)] bg-[var(--sn-olive)]/70"
+                    ? "border-2 border-[var(--nl-primary)] bg-[var(--nl-olive)]/70"
                     : "border-slate-200 bg-white hover:bg-slate-50"
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-extrabold text-[var(--sn-text-main)]">
+                  <span className="text-sm font-extrabold text-[var(--nl-text-main)]">
                     {label}
                   </span>
-                  <span className="rounded-full bg-white px-2 py-0.5 text-xs font-bold text-[var(--sn-primary)]">
+                  <span className="rounded-full bg-white px-2 py-0.5 text-xs font-bold text-[var(--nl-primary)]">
                     {opt.res}
                   </span>
                 </div>
-                <p className="mt-1 text-xs text-[var(--sn-text-muted)]">
+                <p className="mt-1 text-xs text-[var(--nl-text-muted)]">
                   {copy.estUsagePrefix} {opt.dataNote}
                 </p>
               </button>
@@ -88,16 +88,16 @@ export function DownloadsScreen() {
         </div>
       </section>
 
-      <section className="space-y-4 rounded-3xl border border-[var(--sn-border)] bg-white p-5 shadow-xs">
+      <section className="space-y-4 rounded-3xl border border-[var(--nl-border)] bg-white p-5 shadow-xs">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <HardDrive className="h-5 w-5 text-[var(--sn-primary)]" />
-            <h3 className="text-base font-extrabold text-[var(--sn-text-main)]">
+            <HardDrive className="h-5 w-5 text-[var(--nl-primary)]" />
+            <h3 className="text-base font-extrabold text-[var(--nl-text-main)]">
               {copy.storageHeading} ({usedMb} MB / {storageLimitMb} MB{" "}
               {copy.usedWord})
             </h3>
           </div>
-          <span className="text-xs font-extrabold text-[var(--sn-primary)]">
+          <span className="text-xs font-extrabold text-[var(--nl-primary)]">
             {pct}%
           </span>
         </div>
@@ -105,7 +105,7 @@ export function DownloadsScreen() {
 
         <div className="space-y-2.5 pt-2">
           {downloaded.length === 0 ? (
-            <p className="text-xs text-[var(--sn-text-muted)]">
+            <p className="text-xs text-[var(--nl-text-muted)]">
               {copy.emptyText}
             </p>
           ) : (
@@ -114,10 +114,10 @@ export function DownloadsScreen() {
               return (
                 <div
                   key={item.id}
-                  className="flex items-center justify-between gap-3 rounded-2xl border border-slate-100 bg-[var(--sn-page-bg)]/50 p-3.5"
+                  className="flex items-center justify-between gap-3 rounded-2xl border border-slate-100 bg-[var(--nl-page-bg)]/50 p-3.5"
                 >
                   <div className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--sn-olive)] text-[var(--sn-primary)]">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--nl-olive)] text-[var(--nl-primary)]">
                       {item.kindKey === "Video" ? (
                         <Video className="h-4 w-4" />
                       ) : (
@@ -125,10 +125,10 @@ export function DownloadsScreen() {
                       )}
                     </span>
                     <div className="min-w-0">
-                      <p className="truncate text-xs font-extrabold text-[var(--sn-text-main)] sm:text-sm">
+                      <p className="truncate text-xs font-extrabold text-[var(--nl-text-main)] sm:text-sm">
                         {title}
                       </p>
-                      <p className="text-xs text-[var(--sn-text-muted)]">
+                      <p className="text-xs text-[var(--nl-text-muted)]">
                         {item.kind} • {item.sizeMb} MB • {copy.readyOffline}
                       </p>
                     </div>
@@ -136,7 +136,7 @@ export function DownloadsScreen() {
                   <div className="flex items-center gap-2">
                     <Link
                       to={item.to}
-                      className="rounded-xl bg-[var(--sn-primary)] px-3 py-1.5 text-xs font-bold text-white"
+                      className="rounded-xl bg-[var(--nl-primary)] px-3 py-1.5 text-xs font-bold text-white"
                     >
                       {copy.openBtn}
                     </Link>
@@ -158,6 +158,6 @@ export function DownloadsScreen() {
           )}
         </div>
       </section>
-    </SipNenaPortalShell>
+    </NenaLokaPortalShell>
   );
 }

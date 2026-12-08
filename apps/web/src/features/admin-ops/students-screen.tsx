@@ -14,7 +14,7 @@ import { useDeferredValue, useEffect, useState } from "react";
 import { Feedback } from "@/components/app/feedback";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Access } from "@/features/access/use-access";
-import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
+import { NenaLokaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { AdminAccessGuard } from "./admin-access-guard";
 import { AdminListPager } from "./admin-list-pager";
@@ -106,10 +106,10 @@ function AdminStudentsContent({
     <>
       <section className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="text-xl font-extrabold text-[var(--sn-text-main)]">
+          <h2 className="text-xl font-extrabold text-[var(--nl-text-main)]">
             {copy.heading}
           </h2>
-          <p className="mt-1 max-w-2xl text-sm text-[var(--sn-text-secondary)]">
+          <p className="mt-1 max-w-2xl text-sm text-[var(--nl-text-secondary)]">
             {copy.sub}
           </p>
         </div>
@@ -117,7 +117,7 @@ function AdminStudentsContent({
           <Link
             to="/admin/students/new"
             data-testid="admin-add-student"
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-[var(--sn-primary)] px-5 text-sm font-extrabold text-white"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-[var(--nl-primary)] px-5 text-sm font-extrabold text-white"
           >
             <Plus className="h-4 w-4" />
             {copy.createBtn}
@@ -130,7 +130,7 @@ function AdminStudentsContent({
           icon={Users}
           label={copy.statTotal}
           value={summary.total}
-          tone="bg-[var(--sn-surface-muted)] text-[var(--sn-primary)]"
+          tone="bg-[var(--nl-surface-muted)] text-[var(--nl-primary)]"
         />
         <AdminStatCard
           icon={CheckCircle2}
@@ -142,7 +142,7 @@ function AdminStudentsContent({
           icon={Ban}
           label={copy.statDisabled}
           value={summary.disabled}
-          tone="bg-[var(--sn-olive)] text-[var(--sn-text-secondary)]"
+          tone="bg-[var(--nl-olive)] text-[var(--nl-text-secondary)]"
         />
         <AdminStatCard
           icon={Link2}
@@ -172,29 +172,29 @@ function AdminStudentsContent({
       ) : query.isError ? (
         <Feedback error={query.error} />
       ) : summary.total === 0 ? (
-        <section className="rounded-3xl border border-dashed border-[var(--sn-border)] bg-[var(--sn-surface)] p-8 text-center">
-          <UserPlus className="mx-auto h-10 w-10 text-[var(--sn-text-muted)]" />
-          <h3 className="mt-3 text-lg font-extrabold text-[var(--sn-text-main)]">
+        <section className="rounded-3xl border border-dashed border-[var(--nl-border)] bg-[var(--nl-surface)] p-8 text-center">
+          <UserPlus className="mx-auto h-10 w-10 text-[var(--nl-text-muted)]" />
+          <h3 className="mt-3 text-lg font-extrabold text-[var(--nl-text-main)]">
             {copy.emptyTitle}
           </h3>
-          <p className="mt-1 text-sm text-[var(--sn-text-secondary)]">
+          <p className="mt-1 text-sm text-[var(--nl-text-secondary)]">
             {copy.emptyDesc}
           </p>
         </section>
       ) : rows.length === 0 ? (
-        <section className="rounded-3xl border border-dashed border-[var(--sn-border)] bg-[var(--sn-surface)] p-8 text-center">
-          <SearchX className="mx-auto h-10 w-10 text-[var(--sn-text-muted)]" />
-          <h3 className="mt-3 text-lg font-extrabold text-[var(--sn-text-main)]">
+        <section className="rounded-3xl border border-dashed border-[var(--nl-border)] bg-[var(--nl-surface)] p-8 text-center">
+          <SearchX className="mx-auto h-10 w-10 text-[var(--nl-text-muted)]" />
+          <h3 className="mt-3 text-lg font-extrabold text-[var(--nl-text-main)]">
             {copy.noMatchesTitle}
           </h3>
-          <p className="mt-1 text-sm text-[var(--sn-text-secondary)]">
+          <p className="mt-1 text-sm text-[var(--nl-text-secondary)]">
             {copy.noMatchesDesc}
           </p>
           {filtering ? (
             <button
               type="button"
               onClick={reset}
-              className="mt-4 inline-flex min-h-11 items-center rounded-xl border border-[var(--sn-border)] px-4 text-sm font-bold"
+              className="mt-4 inline-flex min-h-11 items-center rounded-xl border border-[var(--nl-border)] px-4 text-sm font-bold"
             >
               {copy.clearFiltersBtn}
             </button>
@@ -238,7 +238,7 @@ function AdminStudentsContent({
 export function AdminStudentsScreen() {
   const { toast, showToast } = useToastMessage();
   return (
-    <SipNenaPortalShell
+    <NenaLokaPortalShell
       title={ADMIN_STUDENTS_COPY.pageTitle}
       roleOverride="admin"
       toastMessage={toast}
@@ -248,6 +248,6 @@ export function AdminStudentsScreen() {
           <AdminStudentsContent access={access} showToast={showToast} />
         )}
       </AdminAccessGuard>
-    </SipNenaPortalShell>
+    </NenaLokaPortalShell>
   );
 }

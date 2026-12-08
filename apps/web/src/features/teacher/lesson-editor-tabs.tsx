@@ -68,7 +68,7 @@ export function LessonEditorTabs({
                 title: e.target.value,
               })
             }
-            className="min-h-12 w-full rounded-xl border border-[var(--sn-border)] px-3 text-base"
+            className="min-h-12 w-full rounded-xl border border-[var(--nl-border)] px-3 text-base"
           />
         </label>
 
@@ -78,7 +78,7 @@ export function LessonEditorTabs({
             <select
               value={draft.kind}
               onChange={(e) => onPatch({ kind: e.target.value as ItemKind })}
-              className="min-h-12 w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 text-base"
+              className="min-h-12 w-full rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3 text-base"
             >
               <option value="video">Video</option>
               <option value="reading">Reading</option>
@@ -99,7 +99,7 @@ export function LessonEditorTabs({
                   durationMin: Math.max(1, Number(e.target.value) || 12),
                 })
               }
-              className="min-h-12 w-full rounded-xl border border-[var(--sn-border)] px-3 text-base"
+              className="min-h-12 w-full rounded-xl border border-[var(--nl-border)] px-3 text-base"
             />
           </label>
           <label className="space-y-1 text-sm font-bold">
@@ -109,7 +109,7 @@ export function LessonEditorTabs({
               onChange={(e) =>
                 onPatch({ status: e.target.value as PublishStatus })
               }
-              className="min-h-12 w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 text-base"
+              className="min-h-12 w-full rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3 text-base"
             >
               <option value="draft">{extra.statusDraft}</option>
               <option value="scheduled">{extra.statusScheduled}</option>
@@ -143,7 +143,7 @@ export function LessonEditorTabs({
                   onPatch({ dueAt: nextDue });
                 }
               }}
-              className="min-h-12 w-full rounded-xl border border-[var(--sn-border)] px-3 text-base"
+              className="min-h-12 w-full rounded-xl border border-[var(--nl-border)] px-3 text-base"
             />
           </label>
         </div>
@@ -157,13 +157,13 @@ export function LessonEditorTabs({
               type="datetime-local"
               value={(draft.releaseAt ?? "").slice(0, 16)}
               onChange={(e) => onPatch({ releaseAt: e.target.value })}
-              className="min-h-12 w-full rounded-xl border border-[var(--sn-border)] px-3 text-base"
+              className="min-h-12 w-full rounded-xl border border-[var(--nl-border)] px-3 text-base"
             />
           </label>
         ) : null}
 
         {draft.kind === "assignment" ? (
-          <div className="space-y-3 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] p-4">
+          <div className="space-y-3 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] p-4">
             <label className="block space-y-1 text-sm font-bold">
               <span>Assignment instructions</span>
               <textarea
@@ -188,7 +188,7 @@ export function LessonEditorTabs({
                         : 10,
                   })
                 }
-                className="w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-3 text-base"
+                className="w-full rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-3 text-base"
               />
             </label>
             <label className="block space-y-1 text-sm font-bold">
@@ -214,7 +214,7 @@ export function LessonEditorTabs({
                     maxScore: Math.max(1, Number(e.target.value) || 10),
                   })
                 }
-                className="min-h-11 w-32 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 text-base"
+                className="min-h-11 w-32 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3 text-base"
               />
             </label>
           </div>
@@ -242,12 +242,12 @@ export function LessonEditorTabs({
           placeholder="https://youtube.com/watch?v=… or youtu.be/…"
           className={`min-h-12 w-full rounded-xl border px-3 text-base ${
             youtubeOk
-              ? "border-[var(--sn-border)]"
+              ? "border-[var(--nl-border)]"
               : "border-amber-400 bg-amber-50"
           }`}
         />
       </label>
-      <p className="text-sm text-[var(--sn-text-secondary)]">
+      <p className="text-sm text-[var(--nl-text-secondary)]">
         Paste an Unlisted or Public YouTube link. Students see it after you
         publish the lesson.
       </p>
@@ -257,7 +257,7 @@ export function LessonEditorTabs({
         </p>
       ) : null}
       {youtubeOk && durationStatus === "loading" ? (
-        <p className="text-sm text-[var(--sn-text-muted)]">
+        <p className="text-sm text-[var(--nl-text-muted)]">
           {extra.youtubeDurationLoading}
         </p>
       ) : null}

@@ -41,15 +41,17 @@ export type {
   TeacherQuizDraft,
 };
 
-const STORAGE_KEY = "sipnena_prototype_state_v1";
-const SYNC_EVENT = "sipnena_prototype_state_change";
+const STORAGE_KEY = "nenaloka_prototype_state_v1";
+const SYNC_EVENT = "nenaloka_prototype_state_change";
 
 export function readPrototypeState(): PrototypeState {
   if (typeof window === "undefined") return INITIAL_PROTOTYPE_STATE;
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) {
-      const legacyGrade = Number(localStorage.getItem("sipnena_student_grade"));
+      const legacyGrade = Number(
+        localStorage.getItem("nenaloka_student_grade"),
+      );
       return Number.isFinite(legacyGrade) &&
         legacyGrade >= 6 &&
         legacyGrade <= 11
@@ -72,8 +74,8 @@ export function writePrototypeState(next: PrototypeState): void {
   if (typeof window === "undefined") return;
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-    localStorage.setItem("sipnena_student_grade", String(next.grade));
-    localStorage.setItem("sipnena_study_medium", next.medium);
+    localStorage.setItem("nenaloka_student_grade", String(next.grade));
+    localStorage.setItem("nenaloka_study_medium", next.medium);
     window.dispatchEvent(new CustomEvent(SYNC_EVENT, { detail: next }));
   } catch {
     // Ignore storage quota / privacy mode errors

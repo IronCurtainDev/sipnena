@@ -26,7 +26,7 @@
       },
       "drafts": {
         "be4fb51e-33aa-4398-b676-0586377a93cb": {
-          "title": "SipNena Student Portal \u2014 Today",
+          "title": "NenaLoka Student Portal \u2014 Today",
           "visualDirection": "PortalShell unified Today home",
           "currentVersion": 2
         }
@@ -57,7 +57,7 @@
       },
       "drafts": {
         "d69550a1-b812-4a83-a26c-3bf774b9ef5a": {
-          "title": "SipNena Courses \u2014 Portal Shell Unification",
+          "title": "NenaLoka Courses \u2014 Portal Shell Unification",
           "visualDirection": "PortalShell unified courses catalog",
           "currentVersion": 2
         }
@@ -82,7 +82,7 @@
       },
       "drafts": {
         "c4672205-68af-46ad-8c0e-8d5df0b6eacc": {
-          "title": "SipNena Student Portal - Teachers Directory",
+          "title": "NenaLoka Student Portal - Teachers Directory",
           "visualDirection": "Search + grid + right drawer for subjects/courses/sessions",
           "currentVersion": 1
         }
@@ -281,7 +281,7 @@
       ],
       "drafts": {
         "b08c3159-f001-4d22-b384-0f8e47b99b93": {
-          "title": "SipNena AiyoQuiz Presentation Builder",
+          "title": "NenaLoka AiyoQuiz Presentation Builder",
           "visualDirection": "AhaSlides-like slide-rail presentation builder",
           "currentVersion": 1
         },
@@ -292,7 +292,7 @@
           "currentVersion": 1
         },
         "1d524caf-2c3c-474b-9e4e-2cbfcbfb2c52": {
-          "title": "SipNena AiyoQuiz Editor",
+          "title": "NenaLoka AiyoQuiz Editor",
           "visualDirection": "AhaSlides-like 3-pane editor for MCQ and word cloud",
           "currentVersion": 1
         }
@@ -345,7 +345,7 @@
           "currentVersion": 1
         },
         "6455f8d0-aebc-4173-b532-7b3bbd613b4a": {
-          "title": "SipNena AiyoQuiz Player",
+          "title": "NenaLoka AiyoQuiz Player",
           "visualDirection": "Premium phone answer tiles and You are #N hero",
           "currentVersion": 1
         }
@@ -366,12 +366,12 @@
       ],
       "drafts": {
         "7d8658a2-1630-46d1-b66c-924e3e701e7f": {
-          "title": "SipNena AiyoQuiz Live Experience",
+          "title": "NenaLoka AiyoQuiz Live Experience",
           "visualDirection": "Premium AhaSlides-feel projector question, tall bars, Olympic podium",
           "currentVersion": 1
         },
         "6455f8d0-aebc-4173-b532-7b3bbd613b4a": {
-          "title": "SipNena AiyoQuiz Player",
+          "title": "NenaLoka AiyoQuiz Player",
           "visualDirection": "Premium phone answer tiles and You are #N hero",
           "currentVersion": 1
         }
@@ -461,7 +461,7 @@
       },
       "drafts": {
         "726518f7-7619-4734-8311-117f58b3cd39": {
-          "title": "SipNena Student Exam Prep Hub",
+          "title": "NenaLoka Student Exam Prep Hub",
           "visualDirection": "PortalShell unified exam prep",
           "currentVersion": 1
         }
@@ -505,7 +505,7 @@
           "currentVersion": 3
         },
         "f31afe17-b664-4daf-b0af-96ef116e3232": {
-          "title": "SipNena Family Overview Dashboard",
+          "title": "NenaLoka Family Overview Dashboard",
           "visualDirection": "Editorial olive-band child cards, hairline Forest borders",
           "parentDraftId": "94c1da55-d39d-47aa-b62d-0fe4af9e1723",
           "currentVersion": 1
@@ -639,7 +639,7 @@
       },
       "drafts": {
         "b6e97027-56e6-4057-bf21-f6b7d6327ebb": {
-          "title": "SipNena Role Selection",
+          "title": "NenaLoka Role Selection",
           "visualDirection": "Student vs Parent role choose",
           "currentVersion": 1
         }
@@ -664,7 +664,7 @@
       },
       "drafts": {
         "b4607a69-6365-4588-b82f-0a2076d2b2ac": {
-          "title": "SipNena Parent Registration",
+          "title": "NenaLoka Parent Registration",
           "visualDirection": "Parent register form",
           "currentVersion": 1
         }

@@ -25,15 +25,15 @@ export function HomeDeadlinesStrip() {
     <section
       data-testid="student-home-deadlines"
       aria-label="Upcoming and overdue deadlines"
-      className="space-y-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-4 sm:p-5"
+      className="space-y-3 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-4 sm:p-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <CalendarClock
-            className={`h-5 w-5 ${overdueCount > 0 ? "text-rose-700" : "text-[var(--sn-primary)]"}`}
+            className={`h-5 w-5 ${overdueCount > 0 ? "text-rose-700" : "text-[var(--nl-primary)]"}`}
             aria-hidden="true"
           />
-          <h2 className="text-base font-extrabold text-[var(--sn-text-main)]">
+          <h2 className="text-base font-extrabold text-[var(--nl-text-main)]">
             Deadlines &amp; Tasks ({pending.length})
           </h2>
           {overdueCount > 0 ? (
@@ -44,7 +44,7 @@ export function HomeDeadlinesStrip() {
         </div>
         <Link
           to="/student/notifications"
-          className="text-xs font-bold text-[var(--sn-primary)] hover:underline"
+          className="text-xs font-bold text-[var(--nl-primary)] hover:underline"
         >
           View all alerts →
         </Link>
@@ -65,12 +65,12 @@ export function HomeDeadlinesStrip() {
                     ? "border-rose-200 bg-rose-50/70 hover:border-rose-400"
                     : isDueSoon
                       ? "border-amber-200 bg-amber-50/70 hover:border-amber-400"
-                      : "border-[var(--sn-border)] bg-[var(--sn-surface-muted)] hover:border-[var(--sn-primary)]"
+                      : "border-[var(--nl-border)] bg-[var(--nl-surface-muted)] hover:border-[var(--nl-primary)]"
                 }`}
               >
                 <div className="space-y-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold capitalize text-[var(--sn-text-secondary)]">
+                    <span className="text-xs font-bold capitalize text-[var(--nl-text-secondary)]">
                       {lessonKindLabel(item.lessonKind)}
                     </span>
                     <span
@@ -87,14 +87,14 @@ export function HomeDeadlinesStrip() {
                         : `Due ${item.dueAt?.slice(0, 10)}`}
                     </span>
                   </div>
-                  <p className="text-sm font-extrabold text-[var(--sn-text-main)]">
+                  <p className="text-sm font-extrabold text-[var(--nl-text-main)]">
                     {item.lessonTitle}
                   </p>
-                  <p className="text-xs text-[var(--sn-text-muted)]">
+                  <p className="text-xs text-[var(--nl-text-muted)]">
                     {item.courseTitle}
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-1 text-xs font-bold text-[var(--sn-primary)]">
+                <span className="inline-flex items-center gap-1 text-xs font-bold text-[var(--nl-primary)]">
                   <span>Open now</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>

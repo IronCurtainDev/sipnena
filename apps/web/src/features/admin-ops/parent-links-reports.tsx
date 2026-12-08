@@ -98,17 +98,17 @@ export function AdminParentLinkReports({
   return (
     <section
       data-testid="admin-guardian-reports"
-      className="space-y-4 rounded-3xl border border-rose-200 bg-[var(--sn-surface)] p-5 shadow-xs sm:p-6"
+      className="space-y-4 rounded-3xl border border-rose-200 bg-[var(--nl-surface)] p-5 shadow-xs sm:p-6"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
             <Flag className="h-5 w-5 text-rose-700" aria-hidden />
-            <h2 className="text-lg font-extrabold text-[var(--sn-text-main)]">
+            <h2 className="text-lg font-extrabold text-[var(--nl-text-main)]">
               Guardian Access &amp; Safety Reports
             </h2>
           </div>
-          <p className="mt-0.5 text-sm text-[var(--sn-text-secondary)]">
+          <p className="mt-0.5 text-sm text-[var(--nl-text-secondary)]">
             Issues reported by parents about co-guardians or child access.
             Unlinking immediately removes that adult&apos;s access.
           </p>
@@ -127,7 +127,7 @@ export function AdminParentLinkReports({
             className={`min-h-11 rounded-full px-4 text-xs font-extrabold ${
               tab === "open"
                 ? "bg-rose-700 text-white"
-                : "border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] text-[var(--sn-text-secondary)]"
+                : "border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] text-[var(--nl-text-secondary)]"
             }`}
           >
             Open ({counts.open})
@@ -139,8 +139,8 @@ export function AdminParentLinkReports({
             onClick={() => setTab("closed")}
             className={`min-h-11 rounded-full px-4 text-xs font-extrabold ${
               tab === "closed"
-                ? "bg-[var(--sn-primary)] text-white"
-                : "border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] text-[var(--sn-text-secondary)]"
+                ? "bg-[var(--nl-primary)] text-white"
+                : "border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] text-[var(--nl-text-secondary)]"
             }`}
           >
             Resolved ({counts.closed})
@@ -155,7 +155,7 @@ export function AdminParentLinkReports({
       ) : query.isError ? (
         <Feedback error={query.error} />
       ) : visible.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-[var(--sn-border)] p-5 text-center text-sm text-[var(--sn-text-secondary)]">
+        <p className="rounded-2xl border border-dashed border-[var(--nl-border)] p-5 text-center text-sm text-[var(--nl-text-secondary)]">
           {tab === "open"
             ? "No open guardian access reports."
             : "No resolved reports yet."}

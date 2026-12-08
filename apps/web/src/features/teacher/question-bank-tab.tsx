@@ -52,18 +52,18 @@ export function QuestionBankTab({
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-2 gap-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-4 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-4 sm:grid-cols-4">
         <input
           type="search"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search questions..."
-          className="col-span-2 min-h-11 rounded-xl border border-[var(--sn-border)] px-3 text-sm"
+          className="col-span-2 min-h-11 rounded-xl border border-[var(--nl-border)] px-3 text-sm"
         />
         <select
           value={subjectFilter}
           onChange={(e) => setSubjectFilter(e.target.value)}
-          className="min-h-11 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-2 text-sm"
+          className="min-h-11 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-2 text-sm"
         >
           <option value="all">All Subjects</option>
           <option value="Science">Science</option>
@@ -73,7 +73,7 @@ export function QuestionBankTab({
         <select
           value={gradeFilter}
           onChange={(e) => setGradeFilter(e.target.value)}
-          className="min-h-11 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-2 text-sm"
+          className="min-h-11 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-2 text-sm"
         >
           <option value="all">All Grades</option>
           {[6, 7, 8, 9, 10, 11].map((g) => (
@@ -84,32 +84,32 @@ export function QuestionBankTab({
         </select>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-cream)] p-4 sm:grid-cols-12">
+      <div className="grid grid-cols-1 gap-3 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-cream)] p-4 sm:grid-cols-12">
         <input
           type="text"
           value={newPrompt}
           onChange={(e) => setNewPrompt(e.target.value)}
           placeholder="Quick-add question prompt..."
-          className="min-h-11 rounded-xl border border-[var(--sn-border)] bg-white px-3 text-sm sm:col-span-6"
+          className="min-h-11 rounded-xl border border-[var(--nl-border)] bg-white px-3 text-sm sm:col-span-6"
         />
         <input
           type="text"
           value={newOptA}
           onChange={(e) => setNewOptA(e.target.value)}
           placeholder="Correct option A"
-          className="min-h-11 rounded-xl border border-[var(--sn-border)] bg-white px-3 text-sm sm:col-span-2"
+          className="min-h-11 rounded-xl border border-[var(--nl-border)] bg-white px-3 text-sm sm:col-span-2"
         />
         <input
           type="text"
           value={newOptB}
           onChange={(e) => setNewOptB(e.target.value)}
           placeholder="Distractor B"
-          className="min-h-11 rounded-xl border border-[var(--sn-border)] bg-white px-3 text-sm sm:col-span-2"
+          className="min-h-11 rounded-xl border border-[var(--nl-border)] bg-white px-3 text-sm sm:col-span-2"
         />
         <button
           type="button"
           onClick={handleQuickAdd}
-          className="min-h-11 rounded-xl bg-[var(--sn-primary)] px-3 text-xs font-bold text-white sm:col-span-2"
+          className="min-h-11 rounded-xl bg-[var(--nl-primary)] px-3 text-xs font-bold text-white sm:col-span-2"
         >
           Add
         </button>
@@ -119,12 +119,12 @@ export function QuestionBankTab({
         {filtered.map((q) => (
           <li
             key={q.id}
-            className="rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-4"
+            className="rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-4"
           >
-            <p className="text-xs font-bold text-[var(--sn-primary)]">
+            <p className="text-xs font-bold text-[var(--nl-primary)]">
               {formatGrade("en", q.grade)} · {formatSubject("en", q.subject)}
             </p>
-            <p className="mt-1.5 text-base font-bold text-[var(--sn-text-main)]">
+            <p className="mt-1.5 text-base font-bold text-[var(--nl-text-main)]">
               {pickLocalized(q.prompt)}
             </p>
           </li>

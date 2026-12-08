@@ -29,7 +29,7 @@ export function UserToolbar({
 }) {
   const changed = search.trim().length > 0 || filter !== "all";
   return (
-    <div className="grid gap-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)]/40 p-3">
+    <div className="grid gap-3 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface-muted)]/40 p-3">
       <div className="flex flex-col gap-2 sm:flex-row">
         <div className="relative flex-1">
           <Search

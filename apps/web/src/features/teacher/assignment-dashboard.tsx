@@ -24,11 +24,11 @@ export function AssignmentDashboard({
   return (
     <>
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <div className="rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-4">
-          <p className="text-xs font-bold text-[var(--sn-text-muted)]">
+        <div className="rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-4">
+          <p className="text-xs font-bold text-[var(--nl-text-muted)]">
             {t.tabPublished}
           </p>
-          <p className="mt-1 text-2xl font-black text-[var(--sn-primary)]">
+          <p className="mt-1 text-2xl font-black text-[var(--nl-primary)]">
             {publishedCount}
           </p>
         </div>
@@ -44,11 +44,11 @@ export function AssignmentDashboard({
             {gradedCount}
           </p>
         </div>
-        <div className="rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-4">
-          <p className="text-xs font-bold text-[var(--sn-text-muted)]">
+        <div className="rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-4">
+          <p className="text-xs font-bold text-[var(--nl-text-muted)]">
             Average score
           </p>
-          <p className="mt-1 text-2xl font-black text-[var(--sn-text-main)]">
+          <p className="mt-1 text-2xl font-black text-[var(--nl-text-main)]">
             {gradedCount > 0 ? avgScore : "—"}
           </p>
         </div>
@@ -68,8 +68,8 @@ export function AssignmentDashboard({
             onClick={() => onFilterChange(id)}
             className={`min-h-10 rounded-full px-4 text-xs font-bold ${
               statusFilter === id
-                ? "bg-[var(--sn-primary)] text-white"
-                : "border border-[var(--sn-border)] bg-[var(--sn-surface)] text-[var(--sn-text-main)]"
+                ? "bg-[var(--nl-primary)] text-white"
+                : "border border-[var(--nl-border)] bg-[var(--nl-surface)] text-[var(--nl-text-main)]"
             }`}
           >
             {id === "all" ? `All (${label})` : label}

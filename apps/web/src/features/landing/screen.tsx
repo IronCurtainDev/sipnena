@@ -11,7 +11,7 @@ import { LandingSubjectsSection } from "./landing-subjects-section";
 import { LandingTracksSection } from "./landing-tracks-section";
 import { LANDING_STRINGS } from "./strings";
 
-export function SipNenaLandingScreen() {
+export function NenaLokaLandingScreen() {
   const navigate = useNavigate();
   const t = LANDING_STRINGS;
 
@@ -23,7 +23,7 @@ export function SipNenaLandingScreen() {
   };
 
   return (
-    <div className="sipnena-onboarding relative min-h-svh bg-[var(--sn-page-bg)] text-[var(--sn-text-main)] antialiased">
+    <div className="nenaloka-onboarding relative min-h-svh bg-[var(--nl-page-bg)] text-[var(--nl-text-main)] antialiased">
       <LandingNavBar
         onStartFree={() => void navigate({ to: "/create-account" })}
         onLogin={() => void navigate({ to: "/login" })}
@@ -52,7 +52,7 @@ export function SipNenaLandingScreen() {
         <LandingGradesSection
           onSelectGrade={(gradeNum) => {
             try {
-              localStorage.setItem("sipnena_selected_grade", String(gradeNum));
+              localStorage.setItem("nenaloka_selected_grade", String(gradeNum));
             } catch {
               // Ignore storage restrictions
             }
@@ -64,7 +64,7 @@ export function SipNenaLandingScreen() {
         <LandingSubjectsSection
           onSelectSubject={(subjectId) => {
             try {
-              localStorage.setItem("sipnena_selected_subject", subjectId);
+              localStorage.setItem("nenaloka_selected_subject", subjectId);
             } catch {
               // Ignore storage restrictions
             }

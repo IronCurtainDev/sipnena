@@ -40,17 +40,17 @@ export function CourseCard({
     course.unitLabel ?? t[course.unitKey as keyof CourseStrings] ?? "";
 
   return (
-    <article className="flex flex-col justify-between overflow-hidden rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] shadow-xs transition duration-200 hover:border-[var(--sn-border-selected)] active:scale-[0.99] motion-reduce:transition-none motion-reduce:active:scale-100">
+    <article className="flex flex-col justify-between overflow-hidden rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] shadow-xs transition duration-200 hover:border-[var(--nl-border-selected)] active:scale-[0.99] motion-reduce:transition-none motion-reduce:active:scale-100">
       {/* MOBILE HORIZONTAL COURSE CARD (< 640px) */}
       <div className="flex sm:hidden">
-        <div className="w-1.5 shrink-0 bg-[var(--sn-primary)]" />
+        <div className="w-1.5 shrink-0 bg-[var(--nl-primary)]" />
 
         <div className="min-w-0 flex-1 space-y-3 p-4">
           <div className="flex items-start gap-3">
             <button
               type="button"
               onClick={() => onOpenModal(course)}
-              className="relative h-24 w-24 shrink-0 cursor-pointer overflow-hidden rounded-xl border border-[var(--sn-border)] text-left focus:outline-none"
+              className="relative h-24 w-24 shrink-0 cursor-pointer overflow-hidden rounded-xl border border-[var(--nl-border)] text-left focus:outline-none"
             >
               <CourseCoverIllustration
                 courseId={course.id}
@@ -66,7 +66,7 @@ export function CourseCard({
                 <button
                   type="button"
                   onClick={() => onOpenModal(course)}
-                  className="line-clamp-2 cursor-pointer text-left text-base font-bold leading-snug text-[var(--sn-text-main)] hover:text-[var(--sn-primary)] focus:outline-none"
+                  className="line-clamp-2 cursor-pointer text-left text-base font-bold leading-snug text-[var(--nl-text-main)] hover:text-[var(--nl-primary)] focus:outline-none"
                 >
                   {mobileTitle}
                 </button>
@@ -75,8 +75,8 @@ export function CourseCard({
                   onClick={() => onToggleSave(course.id, mobileTitle)}
                   aria-label={isSaved ? t.savedCourseAria : t.saveCourseAria}
                   aria-pressed={isSaved}
-                  className={`-mr-2 -mt-2 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] ${
-                    isSaved ? "text-[var(--sn-primary)]" : "text-slate-400"
+                  className={`-mr-2 -mt-2 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)] ${
+                    isSaved ? "text-[var(--nl-primary)]" : "text-slate-400"
                   }`}
                 >
                   <Bookmark
@@ -85,7 +85,7 @@ export function CourseCard({
                 </button>
               </div>
 
-              <p className="truncate text-sm text-[var(--sn-text-muted)]">
+              <p className="truncate text-sm text-[var(--nl-text-muted)]">
                 {course.teacher ? `${t.byPrefix} ${course.teacher} · ` : ""}
                 {course.lessonsCount} {t.lessonsWord}
               </p>
@@ -100,14 +100,14 @@ export function CourseCard({
           </div>
 
           <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
-            <span className="rounded-lg bg-[var(--sn-surface-muted)] px-3 py-1 text-xs font-bold text-[var(--sn-text-secondary)]">
+            <span className="rounded-lg bg-[var(--nl-surface-muted)] px-3 py-1 text-xs font-bold text-[var(--nl-text-secondary)]">
               {t.gradePrefix} {course.grade} · {mediumText}
             </span>
 
             <button
               type="button"
               onClick={() => onPrimaryAction(course)}
-              className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-4 text-sm font-bold transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] ${access.ctaCls}`}
+              className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-4 text-sm font-bold transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)] ${access.ctaCls}`}
             >
               {access.kind === "locked" && course.studentSignedIn ? (
                 <Send className="h-3.5 w-3.5" />
@@ -121,17 +121,17 @@ export function CourseCard({
       {/* DESKTOP & TABLET VERTICAL COURSE CARD (>= 640px) */}
       <div className="hidden flex-1 flex-col justify-between sm:flex">
         <div>
-          <div className="relative h-36 w-full overflow-hidden border-b border-[var(--sn-border)]">
+          <div className="relative h-36 w-full overflow-hidden border-b border-[var(--nl-border)]">
             <CourseCoverIllustration
               courseId={course.id}
               coverImageUrl={course.coverImageUrl}
             />
 
             <div className="absolute left-3 top-3 flex flex-wrap items-center gap-1.5 pr-12">
-              <span className="rounded-md border border-[var(--sn-border)] bg-[var(--sn-surface)] px-2.5 py-1 text-xs font-bold text-[var(--sn-primary)]">
+              <span className="rounded-md border border-[var(--nl-border)] bg-[var(--nl-surface)] px-2.5 py-1 text-xs font-bold text-[var(--nl-primary)]">
                 {t.gradePrefix} {course.grade}
               </span>
-              <span className="rounded-md border border-[var(--sn-border)] bg-[var(--sn-surface)] px-2.5 py-1 text-xs font-semibold text-[var(--sn-text-main)]">
+              <span className="rounded-md border border-[var(--nl-border)] bg-[var(--nl-surface)] px-2.5 py-1 text-xs font-semibold text-[var(--nl-text-main)]">
                 {mediumDesktopText}
               </span>
               <span
@@ -147,10 +147,10 @@ export function CourseCard({
               onClick={() => onToggleSave(course.id, desktopTitle)}
               aria-label={isSaved ? t.savedCourseAria : t.saveCourseAria}
               aria-pressed={isSaved}
-              className={`absolute right-2.5 top-2.5 flex h-11 w-11 items-center justify-center rounded-full border border-[var(--sn-border)] bg-[var(--sn-surface)] transition hover:bg-[var(--sn-olive)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] ${
+              className={`absolute right-2.5 top-2.5 flex h-11 w-11 items-center justify-center rounded-full border border-[var(--nl-border)] bg-[var(--nl-surface)] transition hover:bg-[var(--nl-olive)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)] ${
                 isSaved
-                  ? "text-[var(--sn-primary)]"
-                  : "text-[var(--sn-text-muted)]"
+                  ? "text-[var(--nl-primary)]"
+                  : "text-[var(--nl-text-muted)]"
               }`}
             >
               <Bookmark
@@ -158,7 +158,7 @@ export function CourseCard({
               />
             </button>
 
-            <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-[var(--sn-text-main)]/90 px-3.5 py-1.5 text-sm font-medium text-[var(--sn-cream)]">
+            <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-[var(--nl-text-main)]/90 px-3.5 py-1.5 text-sm font-medium text-[var(--nl-cream)]">
               <span className="inline-flex items-center gap-1.5">
                 <Clock className="h-4 w-4" aria-hidden="true" />
                 {course.hours} {t.hrsWord}
@@ -172,12 +172,12 @@ export function CourseCard({
           </div>
 
           <div className="space-y-2 p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[var(--sn-primary)]">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[var(--nl-primary)]">
               <span>{unitText}</span>
               {course.hasAccess &&
               course.progressPercent &&
               course.progressPercent > 0 ? (
-                <span className="rounded-full bg-[var(--sn-olive)] px-2.5 py-0.5 text-xs font-bold text-[var(--sn-primary)]">
+                <span className="rounded-full bg-[var(--nl-olive)] px-2.5 py-0.5 text-xs font-bold text-[var(--nl-primary)]">
                   {course.progressPercent}% {extra.completedWord}
                 </span>
               ) : null}
@@ -186,12 +186,12 @@ export function CourseCard({
             <button
               type="button"
               onClick={() => onOpenModal(course)}
-              className="line-clamp-2 cursor-pointer text-left text-lg font-bold leading-snug text-[var(--sn-text-main)] hover:text-[var(--sn-primary)] focus:outline-none"
+              className="line-clamp-2 cursor-pointer text-left text-lg font-bold leading-snug text-[var(--nl-text-main)] hover:text-[var(--nl-primary)] focus:outline-none"
             >
               {desktopTitle}
             </button>
 
-            <p className="line-clamp-2 text-sm leading-normal text-[var(--sn-text-secondary)]">
+            <p className="line-clamp-2 text-sm leading-normal text-[var(--nl-text-secondary)]">
               {courseDesc}
             </p>
 
@@ -204,7 +204,7 @@ export function CourseCard({
                   >
                     {course.teacherInitials}
                   </span>
-                  <span className="truncate text-sm font-medium text-[var(--sn-text-secondary)]">
+                  <span className="truncate text-sm font-medium text-[var(--nl-text-secondary)]">
                     {course.teacher}
                   </span>
                 </div>
@@ -215,7 +215,7 @@ export function CourseCard({
                       className="h-4 w-4 fill-amber-400 text-amber-600"
                       aria-hidden="true"
                     />
-                    <span className="font-bold text-[var(--sn-text-main)]">
+                    <span className="font-bold text-[var(--nl-text-main)]">
                       {course.rating}
                     </span>
                   </div>
@@ -225,12 +225,12 @@ export function CourseCard({
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-3 border-t border-[var(--sn-border)] px-4 py-3">
+        <div className="flex items-center justify-between gap-3 border-t border-[var(--nl-border)] px-4 py-3">
           <div className="min-w-0">
-            <div className="text-xs font-medium text-[var(--sn-text-muted)]">
+            <div className="text-xs font-medium text-[var(--nl-text-muted)]">
               {extra.permissionStatusLabel}
             </div>
-            <div className="truncate text-sm font-bold text-[var(--sn-primary)]">
+            <div className="truncate text-sm font-bold text-[var(--nl-primary)]">
               {access.summary}
             </div>
           </div>
@@ -238,7 +238,7 @@ export function CourseCard({
           <button
             type="button"
             onClick={() => onPrimaryAction(course)}
-            className={`inline-flex min-h-[46px] shrink-0 items-center gap-1.5 rounded-xl px-4 text-sm font-bold transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] ${access.ctaCls}`}
+            className={`inline-flex min-h-[46px] shrink-0 items-center gap-1.5 rounded-xl px-4 text-sm font-bold transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)] ${access.ctaCls}`}
           >
             {access.kind === "locked" && course.studentSignedIn ? (
               <Send className="h-4 w-4" />

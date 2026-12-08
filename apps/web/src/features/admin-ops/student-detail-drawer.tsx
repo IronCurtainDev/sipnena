@@ -32,17 +32,17 @@ export function AdminStudentDetailDrawer({
       data-testid="admin-student-drawer"
       className="fixed inset-0 z-50 flex justify-end bg-slate-900/40 backdrop-blur-xs"
     >
-      <div className="h-full w-full max-w-md space-y-5 overflow-y-auto bg-[var(--sn-surface)] p-6 shadow-2xl">
+      <div className="h-full w-full max-w-md space-y-5 overflow-y-auto bg-[var(--nl-surface)] p-6 shadow-2xl">
         <div className="flex items-start justify-between gap-2">
           <div>
             <h2
               id="admin-student-detail-title"
-              className="text-xl font-extrabold text-[var(--sn-primary)]"
+              className="text-xl font-extrabold text-[var(--nl-primary)]"
             >
               {student?.name ?? "Student details"}
             </h2>
             {student ? (
-              <p className="text-sm text-[var(--sn-text-muted)]">
+              <p className="text-sm text-[var(--nl-text-muted)]">
                 {formatGrade("en", student.grade)} ·{" "}
                 {formatMedium("en", student.medium)}
               </p>
@@ -52,7 +52,7 @@ export function AdminStudentDetailDrawer({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--sn-border)]"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--nl-border)]"
           >
             <X className="h-5 w-5" />
           </button>
@@ -67,25 +67,25 @@ export function AdminStudentDetailDrawer({
           <Feedback error={detail.error} />
         ) : student ? (
           <>
-            <section className="space-y-2 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] p-4 text-sm">
-              <p className="flex items-center gap-2 font-semibold text-[var(--sn-text-main)]">
-                <Mail className="h-4 w-4 text-[var(--sn-text-muted)]" />
+            <section className="space-y-2 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] p-4 text-sm">
+              <p className="flex items-center gap-2 font-semibold text-[var(--nl-text-main)]">
+                <Mail className="h-4 w-4 text-[var(--nl-text-muted)]" />
                 <span>{student.email}</span>
               </p>
               {student.phone ? (
-                <p className="flex items-center gap-2 text-[var(--sn-text-secondary)]">
-                  <Phone className="h-4 w-4 text-[var(--sn-text-muted)]" />
+                <p className="flex items-center gap-2 text-[var(--nl-text-secondary)]">
+                  <Phone className="h-4 w-4 text-[var(--nl-text-muted)]" />
                   <span>{student.phone}</span>
                 </p>
               ) : null}
-              <p className="text-xs text-[var(--sn-text-muted)]">
+              <p className="text-xs text-[var(--nl-text-muted)]">
                 Joined {formatDate(student.createdAt)} · Status:{" "}
-                <strong className="capitalize text-[var(--sn-text-main)]">
+                <strong className="capitalize text-[var(--nl-text-main)]">
                   {student.status}
                 </strong>
               </p>
               {student.notes ? (
-                <p className="rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-2.5 text-xs text-[var(--sn-text-secondary)]">
+                <p className="rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-2.5 text-xs text-[var(--nl-text-secondary)]">
                   {student.notes}
                 </p>
               ) : null}
@@ -93,21 +93,21 @@ export function AdminStudentDetailDrawer({
 
             <section className="space-y-2.5">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="flex items-center gap-1.5 text-sm font-bold uppercase text-[var(--sn-text-muted)]">
+                <h3 className="flex items-center gap-1.5 text-sm font-bold uppercase text-[var(--nl-text-muted)]">
                   <Users className="h-4 w-4" />
                   <span>Linked parents ({student.guardians.length})</span>
                 </h3>
                 <Link
                   to="/admin/links"
                   onClick={onClose}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[var(--sn-primary)] hover:underline"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[var(--nl-primary)] hover:underline"
                 >
                   <Link2 className="h-3.5 w-3.5" />
                   <span>Manage links</span>
                 </Link>
               </div>
               {student.guardians.length === 0 ? (
-                <p className="rounded-xl border border-dashed border-[var(--sn-border)] p-3 text-sm text-[var(--sn-text-muted)]">
+                <p className="rounded-xl border border-dashed border-[var(--nl-border)] p-3 text-sm text-[var(--nl-text-muted)]">
                   No parent or guardian linked yet.
                 </p>
               ) : (
@@ -115,17 +115,17 @@ export function AdminStudentDetailDrawer({
                   {student.guardians.map((g) => (
                     <li
                       key={g.linkId}
-                      className="flex items-center justify-between gap-2 rounded-xl border border-[var(--sn-border)] p-3 text-sm"
+                      className="flex items-center justify-between gap-2 rounded-xl border border-[var(--nl-border)] p-3 text-sm"
                     >
                       <div className="min-w-0">
-                        <p className="truncate font-bold text-[var(--sn-text-main)]">
+                        <p className="truncate font-bold text-[var(--nl-text-main)]">
                           {g.name}
                         </p>
-                        <p className="truncate text-xs text-[var(--sn-text-muted)]">
+                        <p className="truncate text-xs text-[var(--nl-text-muted)]">
                           {g.email}
                         </p>
                       </div>
-                      <span className="rounded-full bg-[var(--sn-olive)] px-2.5 py-0.5 text-xs font-bold capitalize text-[var(--sn-primary)]">
+                      <span className="rounded-full bg-[var(--nl-olive)] px-2.5 py-0.5 text-xs font-bold capitalize text-[var(--nl-primary)]">
                         {g.relationship}
                       </span>
                     </li>
@@ -135,30 +135,30 @@ export function AdminStudentDetailDrawer({
             </section>
 
             <section className="space-y-2">
-              <h3 className="flex items-center gap-1.5 text-sm font-bold uppercase text-[var(--sn-text-muted)]">
+              <h3 className="flex items-center gap-1.5 text-sm font-bold uppercase text-[var(--nl-text-muted)]">
                 <Trophy className="h-4 w-4" />
                 <span>AiyoQuiz activity</span>
               </h3>
               <div className="grid grid-cols-3 gap-2 text-center">
-                <div className="rounded-xl border border-[var(--sn-border)] p-3">
-                  <p className="text-lg font-black text-[var(--sn-text-main)]">
+                <div className="rounded-xl border border-[var(--nl-border)] p-3">
+                  <p className="text-lg font-black text-[var(--nl-text-main)]">
                     {student.quizActivity.sessionsPlayed}
                   </p>
-                  <p className="text-xs text-[var(--sn-text-muted)]">
+                  <p className="text-xs text-[var(--nl-text-muted)]">
                     Sessions
                   </p>
                 </div>
-                <div className="rounded-xl border border-[var(--sn-border)] p-3">
-                  <p className="text-lg font-black text-[var(--sn-text-main)]">
+                <div className="rounded-xl border border-[var(--nl-border)] p-3">
+                  <p className="text-lg font-black text-[var(--nl-text-main)]">
                     {student.quizActivity.totalCorrect}
                   </p>
-                  <p className="text-xs text-[var(--sn-text-muted)]">Correct</p>
+                  <p className="text-xs text-[var(--nl-text-muted)]">Correct</p>
                 </div>
-                <div className="rounded-xl border border-[var(--sn-border)] p-3">
-                  <p className="text-lg font-black text-[var(--sn-text-main)]">
+                <div className="rounded-xl border border-[var(--nl-border)] p-3">
+                  <p className="text-lg font-black text-[var(--nl-text-main)]">
                     {student.quizActivity.bestScore ?? "—"}
                   </p>
-                  <p className="text-xs text-[var(--sn-text-muted)]">
+                  <p className="text-xs text-[var(--nl-text-muted)]">
                     Best score
                   </p>
                 </div>

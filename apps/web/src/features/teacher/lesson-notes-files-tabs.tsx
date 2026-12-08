@@ -48,7 +48,7 @@ export function LessonNotesAndFilesTabs({
                 body: e.target.value,
               })
             }
-            className="w-full rounded-xl border border-[var(--sn-border)] p-3 text-base"
+            className="w-full rounded-xl border border-[var(--nl-border)] p-3 text-base"
           />
         </label>
 
@@ -67,7 +67,7 @@ export function LessonNotesAndFilesTabs({
               })
             }
             placeholder="e.g. i = r"
-            className="min-h-12 w-full rounded-xl border border-[var(--sn-border)] px-3 text-base"
+            className="min-h-12 w-full rounded-xl border border-[var(--nl-border)] px-3 text-base"
           />
         </label>
 
@@ -87,7 +87,7 @@ export function LessonNotesAndFilesTabs({
                 body: e.target.value,
               })
             }
-            className="w-full rounded-xl border border-[var(--sn-border)] p-3 text-base"
+            className="w-full rounded-xl border border-[var(--nl-border)] p-3 text-base"
           />
         </label>
       </div>
@@ -100,13 +100,13 @@ export function LessonNotesAndFilesTabs({
         file.type === "file" ? (
           <div
             key={file.id}
-            className="flex items-center justify-between gap-2 rounded-xl border border-[var(--sn-border)] px-3 py-2 text-sm"
+            className="flex items-center justify-between gap-2 rounded-xl border border-[var(--nl-border)] px-3 py-2 text-sm"
           >
             <div>
-              <p className="font-bold text-[var(--sn-text-main)]">
+              <p className="font-bold text-[var(--nl-text-main)]">
                 {pickLocalized(file.title) || file.fileName}
               </p>
-              <p className="text-xs text-[var(--sn-text-muted)]">
+              <p className="text-xs text-[var(--nl-text-muted)]">
                 {file.fileName}
               </p>
             </div>
@@ -115,7 +115,7 @@ export function LessonNotesAndFilesTabs({
                 <a
                   href={file.url}
                   download={file.fileName}
-                  className="inline-flex h-11 items-center gap-1 rounded-xl px-2.5 text-xs font-bold text-[var(--sn-primary)] hover:bg-[var(--sn-olive)]"
+                  className="inline-flex h-11 items-center gap-1 rounded-xl px-2.5 text-xs font-bold text-[var(--nl-primary)] hover:bg-[var(--nl-olive)]"
                 >
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Open</span>
@@ -142,7 +142,7 @@ export function LessonNotesAndFilesTabs({
           {fileNotice}
         </p>
       ) : null}
-      <label className="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-xl border border-dashed border-[var(--sn-border)] px-4 text-sm font-bold text-[var(--sn-primary)] hover:bg-[var(--sn-cream)]">
+      <label className="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-xl border border-dashed border-[var(--nl-border)] px-4 text-sm font-bold text-[var(--nl-primary)] hover:bg-[var(--nl-cream)]">
         <Upload className="h-4 w-4" />
         <span>Add PDF / Tute</span>
         <input

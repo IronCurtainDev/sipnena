@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Bookmark, BookOpen, FileCheck2, FileText, Trash2 } from "lucide-react";
-import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
+import { NenaLokaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { formatSubject } from "@/lib/i18n-common";
 import { usePrototypeState } from "@/lib/prototype-state";
@@ -29,27 +29,27 @@ export function SavedBookmarksScreen() {
   }, {});
 
   return (
-    <SipNenaPortalShell
+    <NenaLokaPortalShell
       title={copy.pageTitle}
       roleOverride="student"
       toastMessage={toast}
     >
-      <section className="rounded-3xl border border-[var(--sn-border)] bg-white p-5 shadow-xs">
+      <section className="rounded-3xl border border-[var(--nl-border)] bg-white p-5 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="flex items-center gap-2 text-lg font-extrabold text-[var(--sn-text-main)]">
-              <Bookmark className="h-5 w-5 text-[var(--sn-primary)]" />
+            <h2 className="flex items-center gap-2 text-lg font-extrabold text-[var(--nl-text-main)]">
+              <Bookmark className="h-5 w-5 text-[var(--nl-primary)]" />
               <span>
                 {copy.heading} ({savedItems.length})
               </span>
             </h2>
-            <p className="mt-0.5 text-xs text-[var(--sn-text-muted)]">
+            <p className="mt-0.5 text-xs text-[var(--nl-text-muted)]">
               {copy.subtitle}
             </p>
           </div>
           <Link
             to="/student/notes"
-            className="rounded-xl bg-[var(--sn-olive)] px-3.5 py-2 text-xs font-bold text-[var(--sn-primary)]"
+            className="rounded-xl bg-[var(--nl-olive)] px-3.5 py-2 text-xs font-bold text-[var(--nl-primary)]"
           >
             {copy.browseNotesBtn}
           </Link>
@@ -57,13 +57,13 @@ export function SavedBookmarksScreen() {
       </section>
 
       {savedItems.length === 0 ? (
-        <div className="rounded-3xl border border-[var(--sn-border)] bg-white p-8 text-center">
-          <p className="text-sm font-bold text-[var(--sn-text-main)]">
+        <div className="rounded-3xl border border-[var(--nl-border)] bg-white p-8 text-center">
+          <p className="text-sm font-bold text-[var(--nl-text-main)]">
             {copy.emptyText}
           </p>
           <Link
             to="/student/past-papers"
-            className="mt-3 inline-block rounded-xl bg-[var(--sn-primary)] px-4 py-2 text-xs font-bold text-white"
+            className="mt-3 inline-block rounded-xl bg-[var(--nl-primary)] px-4 py-2 text-xs font-bold text-white"
           >
             {copy.bookmarkPapersBtn}
           </Link>
@@ -73,9 +73,9 @@ export function SavedBookmarksScreen() {
           {Object.entries(groupedBySubject).map(([subject, items]) => (
             <section
               key={subject}
-              className="rounded-3xl border border-[var(--sn-border)] bg-white p-5 shadow-xs"
+              className="rounded-3xl border border-[var(--nl-border)] bg-white p-5 shadow-xs"
             >
-              <h3 className="text-sm font-extrabold uppercase tracking-wider text-[var(--sn-primary)]">
+              <h3 className="text-sm font-extrabold uppercase tracking-wider text-[var(--nl-primary)]">
                 {formatSubject("en", subject)} ({items.length})
               </h3>
               <div className="mt-3 space-y-2.5">
@@ -90,17 +90,17 @@ export function SavedBookmarksScreen() {
                   return (
                     <div
                       key={item.id}
-                      className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-100 bg-[var(--sn-page-bg)]/50 p-3.5"
+                      className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-100 bg-[var(--nl-page-bg)]/50 p-3.5"
                     >
                       <div className="flex min-w-0 items-center gap-3">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--sn-olive)] text-[var(--sn-primary)]">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--nl-olive)] text-[var(--nl-primary)]">
                           <Icon className="h-4 w-4" />
                         </span>
                         <div className="min-w-0">
-                          <span className="text-xs font-bold uppercase text-[var(--sn-text-muted)]">
+                          <span className="text-xs font-bold uppercase text-[var(--nl-text-muted)]">
                             {item.type}
                           </span>
-                          <p className="truncate text-xs font-extrabold text-[var(--sn-text-main)] sm:text-sm">
+                          <p className="truncate text-xs font-extrabold text-[var(--nl-text-main)] sm:text-sm">
                             {title}
                           </p>
                         </div>
@@ -108,7 +108,7 @@ export function SavedBookmarksScreen() {
                       <div className="flex items-center gap-2">
                         <Link
                           to={item.to}
-                          className="rounded-xl bg-[var(--sn-primary)] px-3 py-1.5 text-xs font-bold text-white"
+                          className="rounded-xl bg-[var(--nl-primary)] px-3 py-1.5 text-xs font-bold text-white"
                         >
                           {copy.openBtn}
                         </Link>
@@ -132,6 +132,6 @@ export function SavedBookmarksScreen() {
           ))}
         </div>
       )}
-    </SipNenaPortalShell>
+    </NenaLokaPortalShell>
   );
 }

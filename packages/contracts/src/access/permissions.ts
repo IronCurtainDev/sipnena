@@ -239,6 +239,26 @@ export const PERMISSIONS = {
     group: "Course Quizzes",
     label: "Delete quizzes for own courses",
   },
+  "quiz:get-enrolled": {
+    group: "Course Quizzes",
+    label: "View a published quiz for an enrolled course",
+  },
+  "student-profile:get-own": {
+    group: "Students",
+    label: "View own student profile",
+  },
+  "student-profile:update-own": {
+    group: "Students",
+    label: "Edit own student profile",
+  },
+  "teacher:list-directory": {
+    group: "Teachers",
+    label: "Browse the public teacher directory",
+  },
+  "teacher:get-directory": {
+    group: "Teachers",
+    label: "View a public teacher directory profile",
+  },
   "teacher-profile:get-own": {
     group: "Teachers",
     label: "View own teacher profile",

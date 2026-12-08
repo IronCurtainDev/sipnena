@@ -15,7 +15,7 @@ export function CourseDetailTopBar({
   return (
     <>
       {/* MOBILE TOP BAR (< 640px) */}
-      <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-[var(--sn-border)] bg-[var(--sn-surface)] px-4 sm:hidden">
+      <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-[var(--nl-border)] bg-[var(--nl-surface)] px-4 sm:hidden">
         <div className="flex items-center gap-2 min-w-0">
           {onBack && (
             <button
@@ -27,7 +27,7 @@ export function CourseDetailTopBar({
               <ArrowLeft className="h-5 w-5" />
             </button>
           )}
-          <h1 className="text-lg font-bold text-[var(--sn-text-main)] truncate">
+          <h1 className="text-lg font-bold text-[var(--nl-text-main)] truncate">
             {t.mobilePageTitle}
           </h1>
         </div>
@@ -38,7 +38,7 @@ export function CourseDetailTopBar({
               type="button"
               onClick={onProfileClick}
               aria-label={t.profileAria}
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--sn-primary)] text-white shadow-xs transition hover:bg-[var(--sn-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] focus-visible:ring-offset-2"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--nl-primary)] text-white shadow-xs transition hover:bg-[var(--nl-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)] focus-visible:ring-offset-2"
             >
               <User className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -47,9 +47,9 @@ export function CourseDetailTopBar({
       </header>
 
       {/* DESKTOP & TABLET TOP BAR (>= 640px) */}
-      <header className="hidden h-16 shrink-0 items-center justify-between gap-2 border-b border-[var(--sn-border)] bg-[var(--sn-surface)] px-6 sm:flex lg:px-8">
+      <header className="hidden h-16 shrink-0 items-center justify-between gap-2 border-b border-[var(--nl-border)] bg-[var(--nl-surface)] px-6 sm:flex lg:px-8">
         <div className="flex items-center gap-2.5">
-          <div className="hidden xl:inline-flex items-center rounded-full bg-[var(--sn-surface-muted)] px-3.5 py-1.5 text-sm font-semibold text-[var(--sn-text-secondary)]">
+          <div className="hidden xl:inline-flex items-center rounded-full bg-[var(--nl-surface-muted)] px-3.5 py-1.5 text-sm font-semibold text-[var(--nl-text-secondary)]">
             {t.topContextPill}
           </div>
         </div>
@@ -60,7 +60,7 @@ export function CourseDetailTopBar({
               type="button"
               onClick={onProfileClick}
               aria-label={t.profileAria}
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--sn-primary)] text-white shadow-xs transition hover:bg-[var(--sn-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] focus-visible:ring-offset-2"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--nl-primary)] text-white shadow-xs transition hover:bg-[var(--nl-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)] focus-visible:ring-offset-2"
             >
               <User className="h-5 w-5" aria-hidden="true" />
             </button>

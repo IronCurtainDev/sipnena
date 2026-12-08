@@ -40,16 +40,16 @@ export function StudentDetailDrawer({
       aria-labelledby="student-detail-title"
       className="fixed inset-0 z-50 flex justify-end bg-slate-900/40 backdrop-blur-xs"
     >
-      <div className="h-full w-full max-w-md space-y-5 overflow-y-auto bg-[var(--sn-surface)] p-6 shadow-2xl">
+      <div className="h-full w-full max-w-md space-y-5 overflow-y-auto bg-[var(--nl-surface)] p-6 shadow-2xl">
         <div className="flex items-start justify-between gap-2">
           <div>
             <h2
               id="student-detail-title"
-              className="text-xl font-extrabold text-[var(--sn-primary)]"
+              className="text-xl font-extrabold text-[var(--nl-primary)]"
             >
               {student.name}
             </h2>
-            <p className="text-sm text-[var(--sn-text-muted)]">
+            <p className="text-sm text-[var(--nl-text-muted)]">
               Grade {student.grade} · {student.medium.toUpperCase()} ·{" "}
               {student.xp ?? 0} XP
             </p>
@@ -58,7 +58,7 @@ export function StudentDetailDrawer({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--sn-border)]"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--nl-border)]"
           >
             <X className="h-5 w-5" />
           </button>
@@ -66,7 +66,7 @@ export function StudentDetailDrawer({
 
         {deadlineItems.length > 0 ? (
           <section className="space-y-2">
-            <h3 className="text-sm font-bold uppercase text-[var(--sn-text-muted)]">
+            <h3 className="text-sm font-bold uppercase text-[var(--nl-text-muted)]">
               Deadlines ({deadlineItems.length})
             </h3>
             <ul className="space-y-2 text-sm">
@@ -96,14 +96,14 @@ export function StudentDetailDrawer({
                 return (
                   <li
                     key={item.lessonId}
-                    className="space-y-1.5 rounded-xl border border-[var(--sn-border)] p-3"
+                    className="space-y-1.5 rounded-xl border border-[var(--nl-border)] p-3"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <p className="font-bold text-[var(--sn-text-main)]">
+                        <p className="font-bold text-[var(--nl-text-main)]">
                           {item.lessonTitle}
                         </p>
-                        <p className="text-xs text-[var(--sn-text-muted)]">
+                        <p className="text-xs text-[var(--nl-text-muted)]">
                           {item.courseTitle} · Due {item.dueAt?.slice(0, 10)}
                         </p>
                       </div>
@@ -128,7 +128,7 @@ export function StudentDetailDrawer({
                           });
                           setRemindedId(item.lessonId);
                         }}
-                        className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-[var(--sn-olive)] px-3 text-xs font-bold text-[var(--sn-primary)]"
+                        className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-[var(--nl-olive)] px-3 text-xs font-bold text-[var(--nl-primary)]"
                       >
                         <BellRing className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>
@@ -146,11 +146,11 @@ export function StudentDetailDrawer({
         ) : null}
 
         <section className="space-y-2">
-          <h3 className="text-sm font-bold uppercase text-[var(--sn-text-muted)]">
+          <h3 className="text-sm font-bold uppercase text-[var(--nl-text-muted)]">
             Completed lessons ({completedLessons.length})
           </h3>
           {completedLessons.length === 0 ? (
-            <p className="text-sm text-[var(--sn-text-muted)]">
+            <p className="text-sm text-[var(--nl-text-muted)]">
               No completed lessons yet.
             </p>
           ) : (
@@ -158,7 +158,7 @@ export function StudentDetailDrawer({
               {completedLessons.map((l) => (
                 <li
                   key={l.id}
-                  className="rounded-xl border border-[var(--sn-border)] px-3 py-2 font-semibold"
+                  className="rounded-xl border border-[var(--nl-border)] px-3 py-2 font-semibold"
                 >
                   {pickLocalized(l.title)}
                 </li>
@@ -168,11 +168,11 @@ export function StudentDetailDrawer({
         </section>
 
         <section className="space-y-2">
-          <h3 className="text-sm font-bold uppercase text-[var(--sn-text-muted)]">
+          <h3 className="text-sm font-bold uppercase text-[var(--nl-text-muted)]">
             Quiz attempts ({attempts.length})
           </h3>
           {attempts.length === 0 ? (
-            <p className="text-sm text-[var(--sn-text-muted)]">
+            <p className="text-sm text-[var(--nl-text-muted)]">
               No quiz attempts yet.
             </p>
           ) : (
@@ -183,7 +183,7 @@ export function StudentDetailDrawer({
                 return (
                   <li
                     key={`${att.quizId}-${idx}`}
-                    className="rounded-xl border border-[var(--sn-border)] p-3"
+                    className="rounded-xl border border-[var(--nl-border)] p-3"
                   >
                     <div className="flex items-center justify-between font-bold">
                       <span>
@@ -205,20 +205,20 @@ export function StudentDetailDrawer({
         </section>
 
         <section className="space-y-2">
-          <h3 className="text-sm font-bold uppercase text-[var(--sn-text-muted)]">
+          <h3 className="text-sm font-bold uppercase text-[var(--nl-text-muted)]">
             Assignment submissions ({submissions.length})
           </h3>
           {submissions.length === 0 ? (
-            <p className="text-sm text-[var(--sn-text-muted)]">None yet.</p>
+            <p className="text-sm text-[var(--nl-text-muted)]">None yet.</p>
           ) : (
             <ul className="space-y-2 text-sm">
               {submissions.map((sub) => (
                 <li
                   key={sub.id}
-                  className="rounded-xl border border-[var(--sn-border)] p-3"
+                  className="rounded-xl border border-[var(--nl-border)] p-3"
                 >
                   <p className="font-semibold">{sub.text || "Photo upload"}</p>
-                  <p className="mt-1 text-xs text-[var(--sn-text-muted)]">
+                  <p className="mt-1 text-xs text-[var(--nl-text-muted)]">
                     {sub.gradedAt
                       ? `Score: ${sub.score ?? 0}`
                       : "Pending review"}

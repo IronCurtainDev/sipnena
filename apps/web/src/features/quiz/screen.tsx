@@ -3,15 +3,19 @@ import { DesktopQuizView } from "./desktop-quiz-view";
 import { MobileQuizView } from "./mobile-quiz-view";
 import { useQuizPlay } from "./use-quiz-play";
 
-export function SipNenaQuizScreen() {
+export function NenaLokaQuizScreen() {
   const play = useQuizPlay();
 
-  if (!play.question) {
+  if (play.isLoading) {
+    return <EmptyQuizView title="Loading quiz…" />;
+  }
+
+  if (play.isError || !play.question) {
     return <EmptyQuizView title={play.t.quizHeaderTitle} />;
   }
 
   return (
-    <div className="sipnena-onboarding flex min-h-svh flex-col bg-slate-50 font-sans text-slate-900 antialiased">
+    <div className="nenaloka-onboarding flex min-h-svh flex-col bg-slate-50 font-sans text-slate-900 antialiased">
       <div className="block lg:hidden">
         <MobileQuizView
           t={play.t}

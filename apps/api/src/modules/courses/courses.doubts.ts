@@ -17,6 +17,7 @@ import {
   requireActiveTeacher,
   requireOwnedCourse,
 } from "./courses.guards";
+import { recordLearningEvent } from "./courses.tracing";
 
 export function mapDoubt(row: typeof courseDoubt.$inferSelect) {
   return {
@@ -69,6 +70,13 @@ export async function createDoubt(
     replyAuthorUserId: null,
     replyAt: null,
     createdAt: now,
+  });
+  await recordLearningEvent(db, {
+    studentUserId: authorUserId,
+    courseId,
+    eventType: "doubt_asked",
+    summary: `Asked a question: "${input.body.trim().slice(0, 120)}"`,
+    metadata: { doubtId: id },
   });
   const [row] = await db
     .select()
@@ -182,6 +190,13 @@ export async function replyDoubt(
       replyAt: now,
     })
     .where(eq(courseDoubt.id, doubtId));
+  await recordLearningEvent(db, {
+    studentUserId: doubt.authorUserId,
+    courseId,
+    eventType: "doubt_replied",
+    summary: `Teacher replied to question: "${input.body.trim().slice(0, 120)}"`,
+    metadata: { doubtId },
+  });
   const [row] = await db
     .select()
     .from(courseDoubt)

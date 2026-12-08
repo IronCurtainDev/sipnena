@@ -124,11 +124,11 @@ describe("student course access requests", () => {
   });
 
   it("provides default sample teacher and student test accounts", () => {
-    const teacher = loginTeacher("teacher@sipnena.test", "password123");
+    const teacher = loginTeacher("teacher@nenaloka.test", "password123");
     expect(teacher.id).toBe("tt-test-default");
 
-    const student = loginStudent("student@sipnena.test", "password123");
+    const student = loginStudent("student@nenaloka.test", "password123");
     expect(student.id).toBe("stu-test-default");
-    expect(getActiveStudent()?.email).toBe("student@sipnena.test");
+    expect(getActiveStudent()?.email).toBe("student@nenaloka.test");
   });
 });

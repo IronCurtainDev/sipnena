@@ -47,7 +47,7 @@ export function CompletionSidebarWidgets({
       {/* Teacher Mentor Praise */}
       <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--sn-sage)] text-[var(--sn-primary)] font-bold text-sm">
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--nl-sage)] text-[var(--nl-primary)] font-bold text-sm">
             MJ
           </div>
           <div>
@@ -59,7 +59,7 @@ export function CompletionSidebarWidgets({
             </p>
           </div>
         </div>
-        <blockquote className="mt-3 rounded-2xl bg-[var(--sn-olive)]/50 p-3.5 text-xs italic leading-relaxed text-slate-700">
+        <blockquote className="mt-3 rounded-2xl bg-[var(--nl-olive)]/50 p-3.5 text-xs italic leading-relaxed text-slate-700">
           &ldquo;සුබ පැතුම් කසුන්! Excellent perseverance. You have fully
           mastered the angle laws and ray constructions. Make sure to download
           your certificate and share your achievement with parents!&rdquo;
@@ -69,7 +69,7 @@ export function CompletionSidebarWidgets({
       {/* Next Course Unit Card */}
       <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-bold uppercase tracking-wider text-[var(--sn-primary)]">
+          <span className="text-xs font-bold uppercase tracking-wider text-[var(--nl-primary)]">
             Next in Syllabus
           </span>
           <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-bold text-emerald-700">
@@ -85,7 +85,7 @@ export function CompletionSidebarWidgets({
         <button
           type="button"
           onClick={onFindNextCourse}
-          className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--sn-olive)] py-2.5 text-xs font-semibold text-[var(--sn-text-main)] hover:bg-[var(--sn-sage)]"
+          className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--nl-olive)] py-2.5 text-xs font-semibold text-[var(--nl-text-main)] hover:bg-[var(--nl-sage)]"
         >
           <GraduationCap className="h-4 w-4" />
           <span>Start Unit 2</span>

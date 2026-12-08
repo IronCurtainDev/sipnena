@@ -53,7 +53,7 @@ export function QuestionBreakdown({
             onClick={() => onFilterChange("all")}
             className={`min-h-[38px] rounded-lg px-2.5 py-1 transition ${
               filter === "all"
-                ? "bg-[var(--sn-primary)] text-white"
+                ? "bg-[var(--nl-primary)] text-white"
                 : "hover:bg-slate-100"
             }`}
           >
@@ -166,8 +166,8 @@ export function QuestionBreakdown({
                     </div>
                   )}
 
-                  <div className="flex items-start gap-2.5 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-olive)]/60 p-3 text-xs text-[var(--sn-text-main)]">
-                    <Lightbulb className="h-4 w-4 shrink-0 text-[var(--sn-primary)]" />
+                  <div className="flex items-start gap-2.5 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-olive)]/60 p-3 text-xs text-[var(--nl-text-main)]">
+                    <Lightbulb className="h-4 w-4 shrink-0 text-[var(--nl-primary)]" />
                     <div>
                       <span className="font-bold">{t.teacherNoteLabel}: </span>
                       <span className="leading-relaxed">{q.teacherTip}</span>
@@ -178,7 +178,7 @@ export function QuestionBreakdown({
                     <button
                       type="button"
                       onClick={() => onReviewLesson(q.lessonRef)}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-bold text-[var(--sn-primary)] hover:underline"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-bold text-[var(--nl-primary)] hover:underline"
                     >
                       <BookOpen className="h-3.5 w-3.5" />
                       <span>

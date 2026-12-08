@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Bookmark, Clock, FileCheck2, PlayCircle } from "lucide-react";
-import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
+import { NenaLokaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { formatGrade, formatMedium, formatSubject } from "@/lib/i18n-common";
 import { usePrototypeState } from "@/lib/prototype-state";
@@ -50,25 +50,25 @@ export function PastPapersCatalogScreen() {
   };
 
   return (
-    <SipNenaPortalShell
+    <NenaLokaPortalShell
       title={copy.pageTitle}
       roleOverride="student"
       toastMessage={toast}
     >
-      <section className="rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 shadow-xs">
+      <section className="rounded-3xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--sn-olive)] px-3 py-1 text-xs font-bold text-[var(--sn-primary)]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--nl-olive)] px-3 py-1 text-xs font-bold text-[var(--nl-primary)]">
               <FileCheck2 className="h-3.5 w-3.5" />
               <span>{copy.archiveBadge}</span>
             </span>
-            <h2 className="mt-2 text-xl font-extrabold text-[var(--sn-text-main)]">
+            <h2 className="mt-2 text-xl font-extrabold text-[var(--nl-text-main)]">
               {copy.catalogTitle}
             </h2>
           </div>
           <Link
             to="/student/term-tests"
-            className="min-h-11 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] px-3.5 py-2 text-xs font-bold text-[var(--sn-primary)] hover:bg-[var(--sn-sage)]"
+            className="min-h-11 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] px-3.5 py-2 text-xs font-bold text-[var(--nl-primary)] hover:bg-[var(--nl-sage)]"
           >
             {copy.termTestsLink}
           </Link>
@@ -94,14 +94,14 @@ export function PastPapersCatalogScreen() {
       </section>
 
       {filtered.length === 0 ? (
-        <div className="rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-8 text-center">
-          <p className="text-sm font-bold text-[var(--sn-text-main)]">
+        <div className="rounded-3xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-8 text-center">
+          <p className="text-sm font-bold text-[var(--nl-text-main)]">
             {copy.emptyText}
           </p>
           <button
             type="button"
             onClick={resetFilters}
-            className="mt-3 min-h-11 rounded-xl bg-[var(--sn-primary)] px-4 py-2 text-xs font-bold text-white"
+            className="mt-3 min-h-11 rounded-xl bg-[var(--nl-primary)] px-4 py-2 text-xs font-bold text-white"
           >
             {copy.resetBtn}
           </button>
@@ -118,15 +118,15 @@ export function PastPapersCatalogScreen() {
             return (
               <article
                 key={paper.id}
-                className="flex flex-col justify-between rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 shadow-xs"
+                className="flex flex-col justify-between rounded-3xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5 shadow-xs"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex flex-wrap gap-1.5">
-                      <span className="rounded-full bg-[var(--sn-primary)] px-2.5 py-0.5 text-xs font-bold text-white">
+                      <span className="rounded-full bg-[var(--nl-primary)] px-2.5 py-0.5 text-xs font-bold text-white">
                         {formatGrade("en", paper.grade)}
                       </span>
-                      <span className="rounded-full bg-[var(--sn-olive)] px-2.5 py-0.5 text-xs font-bold text-[var(--sn-primary)]">
+                      <span className="rounded-full bg-[var(--nl-olive)] px-2.5 py-0.5 text-xs font-bold text-[var(--nl-primary)]">
                         {formatSubject("en", paper.subject)}
                       </span>
                       <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-700">
@@ -144,7 +144,7 @@ export function PastPapersCatalogScreen() {
                       aria-label={`Bookmark ${paperTitle}`}
                       className={`min-h-11 min-w-11 rounded-xl p-2 ${
                         bookmarked
-                          ? "bg-[var(--sn-surface-selected)] text-[var(--sn-primary)]"
+                          ? "bg-[var(--nl-surface-selected)] text-[var(--nl-primary)]"
                           : "bg-slate-100 text-slate-500"
                       }`}
                     >
@@ -153,10 +153,10 @@ export function PastPapersCatalogScreen() {
                       />
                     </button>
                   </div>
-                  <h3 className="mt-3 text-base font-extrabold text-[var(--sn-text-main)]">
+                  <h3 className="mt-3 text-base font-extrabold text-[var(--nl-text-main)]">
                     {paperTitle}
                   </h3>
-                  <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--sn-text-muted)]">
+                  <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--nl-text-muted)]">
                     <span className="inline-flex items-center gap-1">
                       <Clock className="h-3.5 w-3.5" />
                       {paper.durationMinutes} {copy.minsWord}
@@ -168,13 +168,13 @@ export function PastPapersCatalogScreen() {
                   </p>
                 </div>
                 <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
-                  <span className="text-xs font-semibold text-[var(--sn-text-secondary)]">
+                  <span className="text-xs font-semibold text-[var(--nl-text-secondary)]">
                     {formatMedium("en", paper.medium)}
                   </span>
                   <Link
                     to="/student/past-papers/$paperId"
                     params={{ paperId: paper.id }}
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[var(--sn-primary)] px-4 py-2 text-xs font-bold text-white hover:bg-[var(--sn-primary-hover)]"
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[var(--nl-primary)] px-4 py-2 text-xs font-bold text-white hover:bg-[var(--nl-primary-hover)]"
                   >
                     <PlayCircle className="h-4 w-4" />
                     <span>{copy.openViewerBtn}</span>
@@ -185,6 +185,6 @@ export function PastPapersCatalogScreen() {
           })}
         </div>
       )}
-    </SipNenaPortalShell>
+    </NenaLokaPortalShell>
   );
 }

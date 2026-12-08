@@ -1,6 +1,6 @@
 import { lazyRouteComponent } from "@tanstack/react-router";
 
-export * from "./sipnena-route-components";
+export * from "./nenaloka-route-components";
 
 export const AuthLayout = lazyRouteComponent(
   () => import("./components/layout/auth-layout"),
@@ -132,9 +132,9 @@ export const PickSubjectsPage = lazyRouteComponent(
   "PickSubjectsPage",
 );
 
-export const SipNenaHomePage = lazyRouteComponent(
+export const NenaLokaHomePage = lazyRouteComponent(
   () => import("./routes/home"),
-  "SipNenaHomePage",
+  "NenaLokaHomePage",
 );
 
 export const CoursesPage = lazyRouteComponent(
@@ -167,9 +167,9 @@ export const CourseCompletedPage = lazyRouteComponent(
   "CourseCompletedPage",
 );
 
-export const SipNenaProfilePage = lazyRouteComponent(
+export const NenaLokaProfilePage = lazyRouteComponent(
   () => import("./routes/me"),
-  "SipNenaProfilePage",
+  "NenaLokaProfilePage",
 );
 
 export const LandingPage = lazyRouteComponent(

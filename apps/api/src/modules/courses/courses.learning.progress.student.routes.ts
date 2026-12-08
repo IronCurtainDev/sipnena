@@ -128,15 +128,15 @@ export const studentProgressRoutes = createRouter()
         ...errorResponses,
       },
     }),
-    async (c) =>
-      c.json(
-        {
-          data: await submitAssignment(
-            c.env,
-            courseSessionUserId(c),
-            c.req.valid("json"),
-          ),
-        },
-        201,
-      ),
+    async (c) => {
+      const body = c.req.valid("json");
+      const studentUserId = courseSessionUserId(c);
+      const data = await submitAssignment(c.env, studentUserId, body);
+      await upsertProgress(c.env, studentUserId, {
+        courseId: body.courseId,
+        lessonId: body.lessonId,
+        status: "completed",
+      });
+      return c.json({ data }, 201);
+    },
   );

@@ -37,8 +37,8 @@ export function CourseCoverField({
 
   return (
     <div className="space-y-2">
-      <p className="text-sm font-bold text-[var(--sn-text-main)]">{label}</p>
-      <div className="overflow-hidden rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)]">
+      <p className="text-sm font-bold text-[var(--nl-text-main)]">{label}</p>
+      <div className="overflow-hidden rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface-muted)]">
         {value ? (
           <div className="relative aspect-[16/9] w-full">
             <img src={value} alt="" className="h-full w-full object-cover" />
@@ -46,7 +46,7 @@ export function CourseCoverField({
               type="button"
               onClick={() => onChange(undefined)}
               aria-label={clearLabel}
-              className="absolute right-2 top-2 flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] text-[var(--sn-text-main)]"
+              className="absolute right-2 top-2 flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] text-[var(--nl-text-main)]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -56,9 +56,9 @@ export function CourseCoverField({
             type="button"
             disabled={busy}
             onClick={() => inputRef.current?.click()}
-            className="flex min-h-28 w-full flex-col items-center justify-center gap-2 px-4 py-6 text-center text-sm font-semibold text-[var(--sn-text-secondary)]"
+            className="flex min-h-28 w-full flex-col items-center justify-center gap-2 px-4 py-6 text-center text-sm font-semibold text-[var(--nl-text-secondary)]"
           >
-            <ImagePlus className="h-6 w-6 text-[var(--sn-primary)]" />
+            <ImagePlus className="h-6 w-6 text-[var(--nl-primary)]" />
             <span>{busy ? "…" : hint}</span>
           </button>
         )}
@@ -67,7 +67,7 @@ export function CourseCoverField({
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="text-sm font-bold text-[var(--sn-primary)]"
+          className="text-sm font-bold text-[var(--nl-primary)]"
         >
           {hint}
         </button>

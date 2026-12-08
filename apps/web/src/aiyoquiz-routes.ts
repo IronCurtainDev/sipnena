@@ -6,16 +6,19 @@ import {
 } from "@tanstack/react-router";
 import * as Pages from "./route-components";
 
+type Guard = (ctx: { location: ParsedLocation }) => Promise<void>;
+
 export function createAiyoquizRoutes(
   rootRoute: AnyRootRoute,
-  requireSession: (ctx: { location: ParsedLocation }) => Promise<void>,
+  requireTeacherSession: Guard,
+  rejectAdminPortalAccess: () => Promise<void>,
 ) {
   return [
     createRoute({
       getParentRoute: () => rootRoute,
       path: "/aiyoquiz",
       beforeLoad: async (ctx) => {
-        await requireSession(ctx);
+        await requireTeacherSession(ctx);
         throw redirect({ to: "/aiyoquiz/studio" });
       },
       component: () => null,
@@ -24,7 +27,7 @@ export function createAiyoquizRoutes(
       getParentRoute: () => rootRoute,
       path: "/teacher/aiyoquiz",
       beforeLoad: async (ctx) => {
-        await requireSession(ctx);
+        await requireTeacherSession(ctx);
         throw redirect({ to: "/aiyoquiz/studio" });
       },
       component: () => null,
@@ -32,31 +35,31 @@ export function createAiyoquizRoutes(
     createRoute({
       getParentRoute: () => rootRoute,
       path: "/aiyoquiz/studio",
-      beforeLoad: requireSession,
+      beforeLoad: requireTeacherSession,
       component: Pages.AiyoQuizStudioPage,
     }),
     createRoute({
       getParentRoute: () => rootRoute,
       path: "/aiyoquiz/studio/new",
-      beforeLoad: requireSession,
+      beforeLoad: requireTeacherSession,
       component: Pages.AiyoQuizStudioNewPage,
     }),
     createRoute({
       getParentRoute: () => rootRoute,
       path: "/aiyoquiz/studio/import",
-      beforeLoad: requireSession,
+      beforeLoad: requireTeacherSession,
       component: Pages.AiyoQuizStudioImportPage,
     }),
     createRoute({
       getParentRoute: () => rootRoute,
       path: "/aiyoquiz/studio/$quizId/edit",
-      beforeLoad: requireSession,
+      beforeLoad: requireTeacherSession,
       component: Pages.AiyoQuizStudioEditPage,
     }),
     createRoute({
       getParentRoute: () => rootRoute,
       path: "/aiyoquiz/studio/$quizId/reports",
-      beforeLoad: requireSession,
+      beforeLoad: requireTeacherSession,
       validateSearch: (
         search: Record<string, unknown>,
       ): { session?: string } => ({
@@ -68,12 +71,13 @@ export function createAiyoquizRoutes(
     createRoute({
       getParentRoute: () => rootRoute,
       path: "/aiyoquiz/host/$sessionId",
-      beforeLoad: requireSession,
+      beforeLoad: requireTeacherSession,
       component: Pages.AiyoQuizHostPage,
     }),
     createRoute({
       getParentRoute: () => rootRoute,
       path: "/student/aiyoquiz/join",
+      beforeLoad: rejectAdminPortalAccess,
       validateSearch: (search: Record<string, unknown>): { code?: string } => ({
         code:
           typeof search.code === "string"
@@ -85,6 +89,7 @@ export function createAiyoquizRoutes(
     createRoute({
       getParentRoute: () => rootRoute,
       path: "/student/aiyoquiz/play/$joinCode",
+      beforeLoad: rejectAdminPortalAccess,
       component: Pages.AiyoQuizPlayPage,
     }),
     createRoute({

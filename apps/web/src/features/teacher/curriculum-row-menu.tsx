@@ -52,7 +52,7 @@ export function CurriculumRowMenu({
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-label={`${itemTitle} actions`}
-        className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-[var(--sn-text-secondary)] hover:bg-[var(--sn-surface-muted)]"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-[var(--nl-text-secondary)] hover:bg-[var(--nl-surface-muted)]"
       >
         <MoreHorizontal className="h-5 w-5" />
       </button>
@@ -60,13 +60,13 @@ export function CurriculumRowMenu({
       {open ? (
         <div
           role="menu"
-          className="absolute right-0 z-30 mt-1 w-56 space-y-1 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-2 shadow-xl"
+          className="absolute right-0 z-30 mt-1 w-56 space-y-1 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-2 shadow-xl"
         >
           <button
             type="button"
             disabled={!canMoveUp}
             onClick={() => act(onMoveUp)}
-            className="flex min-h-11 w-full items-center gap-2 rounded-xl px-3 text-left text-sm font-semibold hover:bg-[var(--sn-olive)] disabled:opacity-40"
+            className="flex min-h-11 w-full items-center gap-2 rounded-xl px-3 text-left text-sm font-semibold hover:bg-[var(--nl-olive)] disabled:opacity-40"
           >
             <ArrowUp className="h-4 w-4" />
             <span>{extra.moveUp}</span>
@@ -75,7 +75,7 @@ export function CurriculumRowMenu({
             type="button"
             disabled={!canMoveDown}
             onClick={() => act(onMoveDown)}
-            className="flex min-h-11 w-full items-center gap-2 rounded-xl px-3 text-left text-sm font-semibold hover:bg-[var(--sn-olive)] disabled:opacity-40"
+            className="flex min-h-11 w-full items-center gap-2 rounded-xl px-3 text-left text-sm font-semibold hover:bg-[var(--nl-olive)] disabled:opacity-40"
           >
             <ArrowDown className="h-4 w-4" />
             <span>{extra.moveDown}</span>
@@ -83,7 +83,7 @@ export function CurriculumRowMenu({
           <button
             type="button"
             onClick={() => act(onDuplicate)}
-            className="flex min-h-11 w-full items-center gap-2 rounded-xl px-3 text-left text-sm font-semibold hover:bg-[var(--sn-olive)]"
+            className="flex min-h-11 w-full items-center gap-2 rounded-xl px-3 text-left text-sm font-semibold hover:bg-[var(--nl-olive)]"
           >
             <Copy className="h-4 w-4" />
             <span>
@@ -92,7 +92,7 @@ export function CurriculumRowMenu({
           </button>
 
           {kind === "lesson" && units && units.length > 1 && onMoveToUnit ? (
-            <label className="block px-3 py-1 text-xs font-bold text-[var(--sn-text-muted)]">
+            <label className="block px-3 py-1 text-xs font-bold text-[var(--nl-text-muted)]">
               <span>{extra.moveToUnit}</span>
               <select
                 value={currentUnitId}
@@ -101,7 +101,7 @@ export function CurriculumRowMenu({
                   setOpen(false);
                   if (target && target !== currentUnitId) onMoveToUnit(target);
                 }}
-                className="mt-1 min-h-10 w-full rounded-lg border border-[var(--sn-border)] bg-[var(--sn-surface)] px-2 text-sm text-[var(--sn-text-main)]"
+                className="mt-1 min-h-10 w-full rounded-lg border border-[var(--nl-border)] bg-[var(--nl-surface)] px-2 text-sm text-[var(--nl-text-main)]"
               >
                 {units.map((u) => (
                   <option key={u.id} value={u.id}>
@@ -112,7 +112,7 @@ export function CurriculumRowMenu({
             </label>
           ) : null}
 
-          <div className="border-t border-[var(--sn-border)] pt-1">
+          <div className="border-t border-[var(--nl-border)] pt-1">
             {(["draft", "scheduled", "published"] as const).map((s) => (
               <button
                 key={s}
@@ -120,8 +120,8 @@ export function CurriculumRowMenu({
                 onClick={() => act(() => onStatusChange(s))}
                 className={`flex min-h-10 w-full items-center justify-between rounded-xl px-3 text-left text-sm font-semibold ${
                   status === s
-                    ? "bg-[var(--sn-surface-selected)] text-[var(--sn-primary)]"
-                    : "hover:bg-[var(--sn-surface-muted)]"
+                    ? "bg-[var(--nl-surface-selected)] text-[var(--nl-primary)]"
+                    : "hover:bg-[var(--nl-surface-muted)]"
                 }`}
               >
                 <span>
@@ -136,7 +136,7 @@ export function CurriculumRowMenu({
             ))}
           </div>
 
-          <div className="border-t border-[var(--sn-border)] pt-1">
+          <div className="border-t border-[var(--nl-border)] pt-1">
             <button
               type="button"
               onClick={() => {
@@ -162,18 +162,18 @@ export function CurriculumRowMenu({
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
         >
-          <div className="w-full max-w-sm space-y-4 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 shadow-xl">
-            <h3 className="text-lg font-bold text-[var(--sn-text-main)]">
+          <div className="w-full max-w-sm space-y-4 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5 shadow-xl">
+            <h3 className="text-lg font-bold text-[var(--nl-text-main)]">
               {extra.deleteConfirmTitle}
             </h3>
-            <p className="text-sm text-[var(--sn-text-secondary)]">
+            <p className="text-sm text-[var(--nl-text-secondary)]">
               {extra.deleteUnitWarning(lessonCountInUnit)}
             </p>
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setConfirmDelete(false)}
-                className="min-h-11 rounded-xl border border-[var(--sn-border)] px-4 text-sm font-bold"
+                className="min-h-11 rounded-xl border border-[var(--nl-border)] px-4 text-sm font-bold"
               >
                 {extra.stepBack}
               </button>

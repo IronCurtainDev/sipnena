@@ -15,8 +15,8 @@ export function LegalDocumentScreen({ kind }: { kind: LegalDocKind }) {
   const tabClass = (active: boolean) =>
     `rounded-xl px-3.5 py-2 text-xs font-bold ${
       active
-        ? "bg-[var(--sn-primary)] text-white"
-        : "border border-[var(--sn-border)] bg-white text-[var(--sn-text-secondary)]"
+        ? "bg-[var(--nl-primary)] text-white"
+        : "border border-[var(--nl-border)] bg-white text-[var(--nl-text-secondary)]"
     }`;
 
   return (
@@ -33,18 +33,18 @@ export function LegalDocumentScreen({ kind }: { kind: LegalDocKind }) {
         </Link>
       </div>
 
-      <article className="space-y-5 rounded-3xl border border-[var(--sn-border)] bg-white p-6 shadow-xs">
+      <article className="space-y-5 rounded-3xl border border-[var(--nl-border)] bg-white p-6 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--sn-olive)] px-3 py-1 text-xs font-bold text-[var(--sn-primary)]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--nl-olive)] px-3 py-1 text-xs font-bold text-[var(--nl-primary)]">
               <ShieldCheck className="h-3.5 w-3.5" />
               <span>{copy.platformBadge}</span>
             </span>
-            <h1 className="mt-2 text-2xl font-extrabold text-[var(--sn-text-main)]">
+            <h1 className="mt-2 text-2xl font-extrabold text-[var(--nl-text-main)]">
               {doc.title}
             </h1>
           </div>
-          <span className="text-xs font-semibold text-[var(--sn-text-muted)]">
+          <span className="text-xs font-semibold text-[var(--nl-text-muted)]">
             {copy.lastUpdatedPrefix} {doc.updated}
           </span>
         </div>
@@ -52,10 +52,10 @@ export function LegalDocumentScreen({ kind }: { kind: LegalDocKind }) {
         <div className="space-y-4">
           {doc.sections.map((sec) => (
             <section key={sec.heading} className="space-y-1.5">
-              <h2 className="text-sm font-extrabold text-[var(--sn-text-main)]">
+              <h2 className="text-sm font-extrabold text-[var(--nl-text-main)]">
                 {sec.heading}
               </h2>
-              <p className="text-xs leading-relaxed text-[var(--sn-text-secondary)] sm:text-sm">
+              <p className="text-xs leading-relaxed text-[var(--nl-text-secondary)] sm:text-sm">
                 {sec.body}
               </p>
             </section>

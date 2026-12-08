@@ -8,6 +8,7 @@ import {
 } from "../../db/schema/courses-ops";
 import { decodeCursor, encodePageCursor } from "../../lib/cursor";
 import { AppError } from "../../lib/errors";
+import { loadDerivedCoverByCourseId } from "./courses.cover-preview";
 import { findEnrollment } from "./courses.enrollment-db";
 import { mapCourse, mapCourseDetail } from "./courses.mappers";
 
@@ -39,7 +40,7 @@ export async function listOwnCourses(
   const page = rows.slice(0, input.limit);
   const last = page.at(-1);
   return {
-    data: page.map(mapCourse),
+    data: page.map((row) => mapCourse(row)),
     meta: {
       nextCursor:
         rows.length > input.limit && last
@@ -63,9 +64,10 @@ export async function listCatalogCourses(
   const pageFilter = cursor
     ? sql`(${course.updatedAt}, ${course.id}) < (${cursor[0]}, ${cursor[1]})`
     : undefined;
+  // Enrollment-only: never list courses the student was not assigned.
   const filters = [
     eq(course.status, "published"),
-    eq(course.visibility, "public"),
+    eq(courseEnrollment.studentUserId, viewerUserId),
     pageFilter,
   ];
   if (input.grade !== undefined) filters.push(eq(course.grade, input.grade));
@@ -79,27 +81,21 @@ export async function listCatalogCourses(
   }
   const db = createDb(d1);
   const rows = await db
-    .select()
+    .select({ course })
     .from(course)
+    .innerJoin(courseEnrollment, eq(courseEnrollment.courseId, course.id))
     .where(and(...filters.filter(Boolean)))
     .orderBy(desc(course.updatedAt), desc(course.id))
     .limit(input.limit + 1);
-  const page = rows.slice(0, input.limit);
+  const page = rows.slice(0, input.limit).map((row) => row.course);
   const last = page.at(-1);
   const courseIds = page.map((row) => row.id);
-  const enrolledIds = new Set<string>();
   const requestStatus = new Map<string, "pending" | "approved" | "rejected">();
+  const needsCover = page
+    .filter((row) => !row.coverImageUrl?.trim())
+    .map((row) => row.id);
+  const derivedCovers = await loadDerivedCoverByCourseId(db, needsCover);
   if (courseIds.length > 0) {
-    const enrollments = await db
-      .select({ courseId: courseEnrollment.courseId })
-      .from(courseEnrollment)
-      .where(
-        and(
-          eq(courseEnrollment.studentUserId, viewerUserId),
-          inArray(courseEnrollment.courseId, courseIds),
-        ),
-      );
-    for (const row of enrollments) enrolledIds.add(row.courseId);
     const requests = await db
       .select({
         courseId: courseAccessRequest.courseId,
@@ -121,8 +117,10 @@ export async function listCatalogCourses(
   }
   return {
     data: page.map((row) => ({
-      ...mapCourse(row),
-      enrolled: enrolledIds.has(row.id),
+      ...mapCourse(row, {
+        derivedCoverImageUrl: derivedCovers.get(row.id) ?? null,
+      }),
+      enrolled: true,
       accessRequestStatus: requestStatus.get(row.id) ?? null,
     })),
     meta: {

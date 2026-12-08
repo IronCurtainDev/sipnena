@@ -1,10 +1,10 @@
 import { useMemo, useState } from "react";
-import { useNavigate } from "@tanstack/react-router";
+import { useNavigate, useSearch } from "@tanstack/react-router";
+import { useStudentMe } from "@/features/student/use-student-me";
 import {
-  pickLocalized,
-  resolveActiveStudentId,
-  useCoursesStore,
-} from "@/data/courses";
+  useStudentCourse,
+  useStudentProgress,
+} from "@/features/student/use-student-courses";
 import { formatGrade, formatSubject } from "@/lib/i18n-common";
 import { CertificateModal } from "./certificate-modal";
 import { DesktopCompletionView } from "./desktop-completion-view";
@@ -12,9 +12,26 @@ import { MobileCompletionView } from "./mobile-completion-view";
 import { RatingModal } from "./rating-modal";
 import { COMPLETION_STRINGS } from "./strings";
 
+function courseIdFromSearch(search: unknown): string | undefined {
+  if (!search || typeof search !== "object") return undefined;
+  if (!("courseId" in search)) return undefined;
+  const value = search.courseId;
+  return typeof value === "string" && value ? value : undefined;
+}
+
 export function CourseCompletionScreen() {
   const navigate = useNavigate();
-  const { store } = useCoursesStore();
+  const searchCourseId = courseIdFromSearch(useSearch({ strict: false }));
+  const me = useStudentMe();
+  const progress = useStudentProgress();
+  const inferredCourseId = useMemo(() => {
+    if (searchCourseId) return searchCourseId;
+    const completed = (progress.data?.data ?? []).filter(
+      (row) => row.status === "completed",
+    );
+    return completed[0]?.courseId;
+  }, [progress.data?.data, searchCourseId]);
+  const courseQuery = useStudentCourse(inferredCourseId);
   const [activeNav, setActiveNav] = useState("courses");
   const [isCertificateOpen, setIsCertificateOpen] = useState(false);
   const [isRatingOpen, setIsRatingOpen] = useState(false);
@@ -22,21 +39,10 @@ export function CourseCompletionScreen() {
 
   const t = useMemo(() => {
     const base = COMPLETION_STRINGS;
-    const studentName =
-      typeof window !== "undefined"
-        ? window.localStorage.getItem("sipnena_student_name") || "Student"
-        : "Student";
-    const grade =
-      typeof window !== "undefined"
-        ? Number(window.localStorage.getItem("sipnena_student_grade") || "8")
-        : 8;
-    const studentId = resolveActiveStudentId(store.activeStudentId);
-    const activeProgress = store.progress.find(
-      (p) => p.studentId === studentId,
-    );
-    const course =
-      store.courses.find((c) => c.id === activeProgress?.courseId) ??
-      store.courses.find((c) => c.status === "published");
+    const profile = me.data;
+    const studentName = profile?.name ?? "Student";
+    const grade = profile?.grade ?? 8;
+    const course = courseQuery.data;
     if (!course) {
       return {
         ...base,
@@ -45,17 +51,16 @@ export function CourseCompletionScreen() {
         courseTitle: base.finishTitle,
       };
     }
-    const courseTitle = pickLocalized(course.title);
     const subjectGrade = `${formatSubject("en", course.subject)} • ${formatGrade("en", course.grade)}`;
     return {
       ...base,
       pillSubjectGrade: subjectGrade,
       greetingBilingual: `Great job, ${studentName}!`,
-      courseTitle,
+      courseTitle: course.title,
       studentName: `${studentName} (${formatGrade("en", course.grade)})`,
-      certificateSubtitle: courseTitle,
+      certificateSubtitle: course.title,
     };
-  }, [store.activeStudentId, store.courses, store.progress]);
+  }, [courseQuery.data, me.data]);
 
   const showToast = (msg: string) => {
     setToastMsg(msg);
@@ -73,7 +78,14 @@ export function CourseCompletionScreen() {
   };
 
   const handleBack = () => {
-    void navigate({ to: "/student/course" });
+    if (inferredCourseId) {
+      void navigate({
+        to: "/student/courses/$courseId",
+        params: { courseId: inferredCourseId },
+      });
+      return;
+    }
+    void navigate({ to: "/student/courses" });
   };
 
   const handleFindNextCourse = () => {
@@ -81,19 +93,17 @@ export function CourseCompletionScreen() {
   };
 
   return (
-    <div className="sipnena-onboarding relative min-h-svh bg-slate-50 text-slate-900 antialiased">
-      {/* Toast */}
-      {toastMsg && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-2xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white shadow-xl animate-in fade-in slide-in-from-bottom-2 duration-200">
+    <div className="nenaloka-onboarding relative min-h-svh bg-slate-50 text-slate-900 antialiased">
+      {toastMsg ? (
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-2xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white shadow-xl">
           <span
             aria-hidden="true"
             className="h-2 w-2 shrink-0 rounded-full bg-amber-400"
           />
           <span>{toastMsg}</span>
         </div>
-      )}
+      ) : null}
 
-      {/* Mobile View */}
       <div className="block lg:hidden">
         <MobileCompletionView
           strings={t}
@@ -105,7 +115,6 @@ export function CourseCompletionScreen() {
         />
       </div>
 
-      {/* Desktop View */}
       <div className="hidden lg:block">
         <DesktopCompletionView
           strings={t}
@@ -118,7 +127,6 @@ export function CourseCompletionScreen() {
         />
       </div>
 
-      {/* Modals */}
       <CertificateModal
         isOpen={isCertificateOpen}
         onClose={() => setIsCertificateOpen(false)}

@@ -79,7 +79,7 @@ test("P0 & P3 nav gating, English-only UI, Admin Hub, Signup hygiene, and layout
   });
 
   await page.goto("/signup");
-  await expect(page.getByTestId("sipnena-signup-form")).toBeVisible();
+  await expect(page.getByTestId("nenaloka-signup-form")).toBeVisible();
   expect(await page.locator("html").getAttribute("lang")).toBe("en");
   await expect(page.getByRole("button", { name: "සිංහල (සි)" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "தமிழ் (த)" })).toHaveCount(0);

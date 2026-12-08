@@ -9,7 +9,6 @@ export interface VideoLessonStrings {
   lessonPill: string;
   lessonTitle: string;
   lessonSubtitle: string;
-  markAsDone: string;
   markedDone: string;
   notePdf: string;
   helpAria: string;
@@ -35,8 +34,6 @@ export interface VideoLessonStrings {
   educatorHeading: string;
   educatorQuote: string;
   playlistTitle: string;
-  playlistProgress: string;
-  playlistRemaining: string;
   playlistTabLessons: string;
   playlistTabNotes: string;
   playlistTabQuizzes: string;
@@ -73,7 +70,6 @@ export const VIDEO_LESSON_STRINGS: VideoLessonStrings = {
   lessonTitle: "Spherical Mirrors & Ray Construction",
   lessonSubtitle:
     "ගෝලීය දර්පණ හා කිරණ සටහන් නිර්මාණය • கோள ஆடிகள் மற்றும் கதிர் படங்கள்",
-  markAsDone: "Mark as done",
   markedDone: "Completed",
   notePdf: "PDF notes",
   helpAria: "Help & guidelines",
@@ -106,9 +102,7 @@ export const VIDEO_LESSON_STRINGS: VideoLessonStrings = {
   educatorQuote:
     '"Be ready with your 30cm ruler, sharp HB pencil, and compass before attempting Lesson 4\'s interactive quiz. Accurate ray sketches prevent negative sign convention errors in G.C.E. O/L exams!"',
   playlistTitle: "Course Playlist",
-  playlistProgress: "25% Complete",
-  playlistRemaining: "3 of 12 lessons completed • 9 remaining",
-  playlistTabLessons: "Lessons (12)",
+  playlistTabLessons: "Lessons",
   playlistTabNotes: "Notes (8)",
   playlistTabQuizzes: "Quizzes (3)",
   partAHeading: "PART A • LIGHT BASICS & PLANE MIRRORS",

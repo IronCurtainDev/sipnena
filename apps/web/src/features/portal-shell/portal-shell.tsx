@@ -2,12 +2,11 @@ import { useState, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Bell, Menu, MessageCircleQuestion, Search, User } from "lucide-react";
 import {
-  announcementsForStudent,
-  getAllStudentNotifications,
   getParentDeadlineNotifications,
-  resolveActiveStudentId,
   useCoursesStore,
 } from "@/data/courses";
+import { useStudentAnnouncements } from "@/features/student/use-student-courses";
+import { useStudentMe } from "@/features/student/use-student-me";
 import {
   DEFAULT_ACTIVE_GUARDIAN_ID,
   getLinksForGuardian,
@@ -32,7 +31,7 @@ interface PortalShellProps {
   children: ReactNode;
 }
 
-export function SipNenaPortalShell({
+export function NenaLokaPortalShell({
   title,
   roleOverride,
   toastMessage,
@@ -42,9 +41,13 @@ export function SipNenaPortalShell({
   const { state, setRole } = usePrototypeState();
   const { store } = useCoursesStore();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const studentAnnouncements = useStudentAnnouncements();
+  const studentMe = useStudentMe({ enabled: roleOverride === "student" });
 
   const activeRole = roleOverride;
   const theme = ROLE_VISUAL_CONFIG[activeRole];
+  const navGrade = studentMe.data?.grade ?? state.grade;
+  const navMedium = studentMe.data?.medium ?? state.medium;
   const access = useAccess(activeRole === "admin");
   const canViewAdminNav = (item: PortalNavLink) => {
     if (activeRole !== "admin" || access.pending || access.error) return true;
@@ -68,13 +71,9 @@ export function SipNenaPortalShell({
   const mobileTabs = MOBILE_TABS_BY_ROLE[activeRole]
     .filter(canViewAdminNav)
     .slice(0, 4);
-  const studentId = resolveActiveStudentId(store.activeStudentId);
   const liveNotificationIds =
-    activeRole === "student" && studentId
-      ? [
-          ...getAllStudentNotifications(store, studentId).map((n) => n.id),
-          ...announcementsForStudent(store, studentId).map((a) => a.id),
-        ]
+    activeRole === "student"
+      ? (studentAnnouncements.data?.data ?? []).map((a) => a.id)
       : [];
   const readSet = new Set(state.readNotificationIds);
   const unreadCount = liveNotificationIds.filter(
@@ -102,32 +101,32 @@ export function SipNenaPortalShell({
 
   return (
     <div
-      className={`sipnena-onboarding flex min-h-svh flex-col text-[var(--sn-text-main)] antialiased sm:flex-row ${theme.pageBgCls}`}
+      className={`nenaloka-onboarding flex min-h-svh flex-col text-[var(--nl-text-main)] antialiased sm:flex-row ${theme.pageBgCls}`}
     >
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-[var(--sn-primary)] focus:px-4 focus:py-3 focus:text-sm focus:font-bold focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-[var(--nl-primary)] focus:px-4 focus:py-3 focus:text-sm focus:font-bold focus:text-white"
       >
         Skip to content
       </a>
       <PortalDesktopNav
         activeRole={activeRole}
-        grade={state.grade}
-        medium={state.medium}
+        grade={navGrade}
+        medium={navMedium}
         pathname={pathname}
         navGroups={navGroups}
         onNavClick={lockRole}
       />
 
       <div className="flex min-w-0 flex-1 flex-col pb-28 sm:pb-6">
-        <header className="sticky top-0 z-30 border-b border-[var(--sn-border)] bg-[var(--sn-surface)]/95 backdrop-blur-md">
+        <header className="sticky top-0 z-30 border-b border-[var(--nl-border)] bg-[var(--nl-surface)]/95 backdrop-blur-md">
           <div className="flex h-14 items-center justify-between gap-2 px-4 sm:px-6">
             <div className="flex min-w-0 items-center gap-2.5">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
                 aria-label="Open navigation menu"
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] text-[var(--sn-text-main)] lg:hidden"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] text-[var(--nl-text-main)] lg:hidden"
               >
                 <Menu className="h-4 w-4" />
               </button>
@@ -136,7 +135,7 @@ export function SipNenaPortalShell({
               >
                 {theme.portalBadge}
               </span>
-              <h1 className="truncate text-base font-extrabold text-[var(--sn-text-main)] sm:text-lg">
+              <h1 className="truncate text-base font-extrabold text-[var(--nl-text-main)] sm:text-lg">
                 {title}
               </h1>
             </div>
@@ -148,7 +147,7 @@ export function SipNenaPortalShell({
                     to="/student/search"
                     onClick={lockRole}
                     aria-label="Search lessons and past papers"
-                    className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] text-[var(--sn-text-main)] hover:bg-[var(--sn-sage)]"
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] text-[var(--nl-text-main)] hover:bg-[var(--nl-sage)]"
                   >
                     <Search className="h-4 w-4" />
                   </Link>
@@ -156,7 +155,7 @@ export function SipNenaPortalShell({
                     to="/student/notifications"
                     onClick={lockRole}
                     aria-label="Notifications"
-                    className="relative flex h-11 w-11 items-center justify-center rounded-full border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] text-[var(--sn-text-main)] hover:bg-[var(--sn-sage)]"
+                    className="relative flex h-11 w-11 items-center justify-center rounded-full border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] text-[var(--nl-text-main)] hover:bg-[var(--nl-sage)]"
                   >
                     <Bell className="h-4 w-4" />
                     {unreadCount > 0 && (
@@ -174,7 +173,7 @@ export function SipNenaPortalShell({
                   onClick={lockRole}
                   aria-label="Student issues and alerts"
                   data-testid="parent-header-alerts"
-                  className="relative flex h-11 w-11 items-center justify-center rounded-full border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] text-[var(--sn-text-main)] hover:bg-[var(--sn-sage)]"
+                  className="relative flex h-11 w-11 items-center justify-center rounded-full border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] text-[var(--nl-text-main)] hover:bg-[var(--nl-sage)]"
                 >
                   <Bell className="h-4 w-4" />
                   {parentAlertCount > 0 && (
@@ -240,8 +239,8 @@ export function SipNenaPortalShell({
       <PortalMobileDrawer
         activeRole={activeRole}
         isOpen={mobileMenuOpen}
-        grade={state.grade}
-        medium={state.medium}
+        grade={navGrade}
+        medium={navMedium}
         pathname={pathname}
         navGroups={navGroups}
         onNavClick={lockRole}
@@ -252,7 +251,7 @@ export function SipNenaPortalShell({
         <aside
           role="status"
           aria-live="polite"
-          className="fixed bottom-20 right-4 z-50 flex max-w-sm items-center gap-2 rounded-xl bg-[var(--sn-text-main)] px-4 py-3 text-xs font-semibold text-white shadow-xl sm:bottom-6 sm:right-6"
+          className="fixed bottom-20 right-4 z-50 flex max-w-sm items-center gap-2 rounded-xl bg-[var(--nl-text-main)] px-4 py-3 text-xs font-semibold text-white shadow-xl sm:bottom-6 sm:right-6"
         >
           <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
           <span>{toastMessage}</span>

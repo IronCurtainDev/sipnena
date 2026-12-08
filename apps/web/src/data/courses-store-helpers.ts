@@ -137,6 +137,21 @@ export function normalizeTeacher(
   };
 }
 
+/** Backfill seed avatarUrl for the default test teacher when localStorage lacks it. */
+export function ensureSeedTeacherAvatars(
+  teachers: TeacherAccount[],
+  seed: TeacherAccount,
+): TeacherAccount[] {
+  if (!seed.avatarUrl) return teachers;
+  return teachers.map((teacher) => {
+    const isSeed =
+      teacher.id === seed.id ||
+      teacher.email.toLowerCase() === seed.email.toLowerCase();
+    if (!isSeed || teacher.avatarUrl) return teacher;
+    return { ...teacher, avatarUrl: seed.avatarUrl };
+  });
+}
+
 export function normalizeProgressRows(rawProgress: unknown): Progress[] {
   if (!Array.isArray(rawProgress)) return [];
   const rows: Progress[] = [];

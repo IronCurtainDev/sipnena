@@ -1,5 +1,4 @@
 import type { CourseAccessRequestStatus } from "@/data/courses";
-import { MobileBottomNav } from "@/features/home/nav-bars";
 import { CourseEnrollModal } from "./course-enroll-modal";
 import { CourseMobileEnrollBar } from "./course-mobile-enroll-bar";
 import { CoursePreviewModal } from "./course-preview-modal";
@@ -66,10 +65,10 @@ export function CourseDetailOverlays({
         <aside
           role="status"
           aria-live="polite"
-          className="fixed bottom-28 right-4 z-50 flex max-w-sm items-center gap-2 rounded-xl bg-[var(--sn-text-main)] px-4 py-3 text-xs font-semibold text-white shadow-lg sm:bottom-6 sm:right-6"
+          className="fixed bottom-28 right-4 z-50 flex max-w-sm items-center gap-2 rounded-xl bg-[var(--nl-text-main)] px-4 py-3 text-xs font-semibold text-white shadow-lg sm:bottom-6 sm:right-6"
         >
           <span
-            className="h-2 w-2 shrink-0 rounded-full bg-[var(--sn-primary)]"
+            className="h-2 w-2 shrink-0 rounded-full bg-[var(--nl-primary)]"
             aria-hidden="true"
           />
           <span>{statusToast}</span>
@@ -80,8 +79,6 @@ export function CourseDetailOverlays({
 }
 
 interface StudentChromeProps extends CourseDetailOverlaysProps {
-  activeTab: string;
-  onTabChange: (tab: string) => void;
   hasAccess: boolean;
   studentSignedIn: boolean;
   requestStatus: CourseAccessRequestStatus | null;
@@ -105,10 +102,6 @@ export function CourseDetailStudentChrome(props: StudentChromeProps) {
           onStartLearning={props.onStartLearning}
         />
       ) : null}
-      <MobileBottomNav
-        activeTab={props.activeTab}
-        onTabChange={props.onTabChange}
-      />
       <CourseDetailOverlays {...props} />
     </>
   );

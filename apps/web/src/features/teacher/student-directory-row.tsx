@@ -50,20 +50,20 @@ export function StudentDirectoryRow({
   const isPending = pendingCourseIds?.has(scopedCourse.id) ?? false;
 
   return (
-    <tr className="hover:bg-[var(--sn-olive)]/30">
+    <tr className="hover:bg-[var(--nl-olive)]/30">
       <td className="py-3 pr-4">
         <button
           type="button"
           onClick={() => onSelectStudent(student.id)}
-          className="min-h-11 text-left font-bold text-[var(--sn-primary)] hover:underline"
+          className="min-h-11 text-left font-bold text-[var(--nl-primary)] hover:underline"
         >
           <span className="block">{student.name}</span>
           {student.email ? (
-            <span className="block text-xs font-normal text-[var(--sn-text-muted)]">
+            <span className="block text-xs font-normal text-[var(--nl-text-muted)]">
               {student.email}
             </span>
           ) : null}
-          <span className="block text-xs font-normal text-[var(--sn-text-muted)]">
+          <span className="block text-xs font-normal text-[var(--nl-text-muted)]">
             {formatGrade("en", student.grade)} ·{" "}
             {formatMedium("en", student.medium)}
           </span>
@@ -72,7 +72,7 @@ export function StudentDirectoryRow({
       <td className="py-3 pr-4">
         <span className="flex items-center gap-2">
           <span className="font-bold">{progress.percent}%</span>
-          <span className="hidden h-1.5 w-16 overflow-hidden rounded-full bg-[var(--sn-border)] sm:block">
+          <span className="hidden h-1.5 w-16 overflow-hidden rounded-full bg-[var(--nl-border)] sm:block">
             <span
               className="block h-full rounded-full bg-emerald-600"
               style={{ width: `${progress.percent}%` }}
@@ -102,7 +102,7 @@ export function StudentDirectoryRow({
             </span>
           )}
           {avgQuiz !== null ? (
-            <span className="block text-[11px] font-semibold text-[var(--sn-text-muted)]">
+            <span className="block text-[11px] font-semibold text-[var(--nl-text-muted)]">
               Quiz {avgQuiz}%
             </span>
           ) : null}

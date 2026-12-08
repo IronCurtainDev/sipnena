@@ -23,17 +23,17 @@ export function EmptyCatalogView({
   return (
     <section
       aria-labelledby="empty-catalog-heading"
-      className="w-full space-y-5 rounded-2xl border border-dashed border-[var(--sn-border)] bg-[var(--sn-surface)] p-6 text-center sm:p-10"
+      className="w-full space-y-5 rounded-2xl border border-dashed border-[var(--nl-border)] bg-[var(--nl-surface)] p-6 text-center sm:p-10"
     >
       <EmptyCoursesIllustration />
       <div className="space-y-2">
         <h2
           id="empty-catalog-heading"
-          className="text-xl font-bold tracking-tight text-[var(--sn-text-main)] sm:text-2xl"
+          className="text-xl font-bold tracking-tight text-[var(--nl-text-main)] sm:text-2xl"
         >
           {isFiltered ? t.emptyFilterTitleDesktop : extra.emptyNoPublishedTitle}
         </h2>
-        <p className="text-base text-[var(--sn-text-secondary)]">
+        <p className="text-base text-[var(--nl-text-secondary)]">
           {isFiltered ? t.emptyFilterDescDesktop : extra.emptyNoPublishedDesc}
         </p>
       </div>
@@ -41,7 +41,7 @@ export function EmptyCatalogView({
         <button
           type="button"
           onClick={onResetFilters}
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[var(--sn-primary)] px-6 text-base font-semibold text-white"
+          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[var(--nl-primary)] px-6 text-base font-semibold text-white"
         >
           <BookOpen className="h-5 w-5" aria-hidden="true" />
           {t.resetFiltersDesktopBtn}
@@ -49,7 +49,7 @@ export function EmptyCatalogView({
       ) : !studentId ? (
         <Link
           to="/login"
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[var(--sn-primary)] px-6 text-base font-semibold text-white"
+          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[var(--nl-primary)] px-6 text-base font-semibold text-white"
         >
           {extra.signInToAskBtn}
         </Link>

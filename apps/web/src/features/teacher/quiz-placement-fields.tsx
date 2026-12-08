@@ -47,7 +47,7 @@ export function QuizPlacementFields({
             value={courseId}
             data-testid="teacher-quiz-course"
             onChange={(event) => onCourseChange(event.target.value)}
-            className="w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 py-3 text-base"
+            className="w-full rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3 py-3 text-base"
           >
             <option value="">{content.chooseCourse}</option>
             {courses.map((course) => (
@@ -70,7 +70,7 @@ export function QuizPlacementFields({
                 : undefined
             }
             onChange={(event) => onSectionChange(event.target.value)}
-            className="w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 py-3 text-base"
+            className="w-full rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3 py-3 text-base"
           >
             <option value="">{content.chooseSection}</option>
             {courseSections.map((section) => (
@@ -84,7 +84,7 @@ export function QuizPlacementFields({
       {courseId && courseSections.length === 0 ? (
         <p
           id="quiz-section-hint"
-          className="text-base text-[var(--sn-text-secondary)]"
+          className="text-base text-[var(--nl-text-secondary)]"
         >
           {content.noSections}
         </p>

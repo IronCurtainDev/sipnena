@@ -3,7 +3,7 @@ import { Users } from "lucide-react";
 import { Link, Navigate } from "@tanstack/react-router";
 import { useOptionalRouteParam } from "@/lib/route-params";
 import { pickLocalized } from "@/data/courses";
-import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
+import { NenaLokaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { AssignCourseDialog } from "./assign-course-dialog";
 import { CourseBuilderCurriculumLayout } from "./course-builder-curriculum-layout";
@@ -30,11 +30,11 @@ export function TeacherCourseBuilderScreen() {
 
   if (builder.isLoading) {
     return (
-      <SipNenaPortalShell title={copy.tabCurriculum} roleOverride="teacher">
-        <p className="text-sm font-bold text-[var(--sn-text-secondary)]">
+      <NenaLokaPortalShell title={copy.tabCurriculum} roleOverride="teacher">
+        <p className="text-sm font-bold text-[var(--nl-text-secondary)]">
           Loading course…
         </p>
-      </SipNenaPortalShell>
+      </NenaLokaPortalShell>
     );
   }
   if (!builder.course) return <Navigate to="/teacher/courses" />;
@@ -45,7 +45,7 @@ export function TeacherCourseBuilderScreen() {
     : null;
 
   return (
-    <SipNenaPortalShell
+    <NenaLokaPortalShell
       title={courseTitle}
       roleOverride="teacher"
       toastMessage={toast}
@@ -65,7 +65,7 @@ export function TeacherCourseBuilderScreen() {
         onOpenAssign={() => setAssignOpen(true)}
       />
 
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--sn-border)]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--nl-border)]">
         <div className="flex gap-2">
           {(
             [
@@ -82,8 +82,8 @@ export function TeacherCourseBuilderScreen() {
               }}
               className={`min-h-12 border-b-2 px-3 text-base font-bold ${
                 tab === id
-                  ? "border-[var(--sn-primary)] text-[var(--sn-primary)]"
-                  : "border-transparent text-[var(--sn-text-secondary)]"
+                  ? "border-[var(--nl-primary)] text-[var(--nl-primary)]"
+                  : "border-transparent text-[var(--nl-text-secondary)]"
               }`}
             >
               {label}
@@ -94,7 +94,7 @@ export function TeacherCourseBuilderScreen() {
         <Link
           to="/teacher/courses/$courseId/students"
           params={{ courseId: course.id }}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3 text-sm font-bold text-[var(--sn-primary)] hover:bg-[var(--sn-olive)]"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3 text-sm font-bold text-[var(--nl-primary)] hover:bg-[var(--nl-olive)]"
         >
           <Users className="h-4 w-4" />
           <span>{"Students"}</span>
@@ -130,6 +130,6 @@ export function TeacherCourseBuilderScreen() {
           onAssigned={showToast}
         />
       ) : null}
-    </SipNenaPortalShell>
+    </NenaLokaPortalShell>
   );
 }

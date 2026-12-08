@@ -108,12 +108,12 @@ export function OlBasketsPicker({
 
   return (
     <div className="space-y-4">
-      <div className="rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-olive)]/50 p-3.5">
+      <div className="rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-olive)]/50 p-3.5">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="text-xs font-extrabold uppercase tracking-wider text-[var(--sn-primary)]">
+          <h2 className="text-xs font-extrabold uppercase tracking-wider text-[var(--nl-primary)]">
             {coreTitle}
           </h2>
-          <span className="rounded-full bg-[var(--sn-primary)] px-2.5 py-0.5 text-xs font-bold text-white">
+          <span className="rounded-full bg-[var(--nl-primary)] px-2.5 py-0.5 text-xs font-bold text-white">
             {includedLabel}
           </span>
         </div>
@@ -121,10 +121,10 @@ export function OlBasketsPicker({
           {OL_CORE_SUBJECTS.map((sub) => (
             <div
               key={sub.id}
-              className="flex items-center gap-2 rounded-xl border border-[var(--sn-border)] bg-white px-2.5 py-2"
+              className="flex items-center gap-2 rounded-xl border border-[var(--nl-border)] bg-white px-2.5 py-2"
             >
-              <Check className="h-3.5 w-3.5 shrink-0 text-[var(--sn-primary)] stroke-[2.5]" />
-              <p className="truncate text-xs font-bold text-[var(--sn-text-main)]">
+              <Check className="h-3.5 w-3.5 shrink-0 text-[var(--nl-primary)] stroke-[2.5]" />
+              <p className="truncate text-xs font-bold text-[var(--nl-text-main)]">
                 {sub.label}
               </p>
             </div>
@@ -139,10 +139,10 @@ export function OlBasketsPicker({
             key={group.id}
             className="rounded-2xl border border-slate-200 bg-white p-3.5"
           >
-            <h3 className="text-sm font-extrabold text-[var(--sn-text-main)]">
+            <h3 className="text-sm font-extrabold text-[var(--nl-text-main)]">
               {group.title}
             </h3>
-            <p className="text-xs text-[var(--sn-text-muted)]">
+            <p className="text-xs text-[var(--nl-text-muted)]">
               {group.subtitle}
             </p>
             <div className="mt-2.5 grid grid-cols-2 gap-2">
@@ -156,15 +156,15 @@ export function OlBasketsPicker({
                     onClick={() => onSelectBasket(group.id, opt.id)}
                     className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left transition ${
                       isSelected
-                        ? "border-2 border-[var(--sn-primary)] bg-[var(--sn-surface-selected)]"
+                        ? "border-2 border-[var(--nl-primary)] bg-[var(--nl-surface-selected)]"
                         : "border-slate-200 hover:bg-slate-50"
                     }`}
                   >
-                    <p className="truncate text-xs font-bold text-[var(--sn-text-main)]">
+                    <p className="truncate text-xs font-bold text-[var(--nl-text-main)]">
                       {opt.label}
                     </p>
                     {isSelected && (
-                      <Check className="h-3.5 w-3.5 shrink-0 text-[var(--sn-primary)] stroke-[3]" />
+                      <Check className="h-3.5 w-3.5 shrink-0 text-[var(--nl-primary)] stroke-[3]" />
                     )}
                   </button>
                 );

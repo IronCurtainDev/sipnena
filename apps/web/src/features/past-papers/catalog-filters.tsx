@@ -23,7 +23,7 @@ interface PastPapersFiltersProps {
 }
 
 const selectClass =
-  "w-full min-h-11 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 py-2 text-sm font-semibold text-[var(--sn-text-main)]";
+  "w-full min-h-11 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3 py-2 text-sm font-semibold text-[var(--nl-text-main)]";
 
 export function PastPapersFilters({
   copy,
@@ -45,7 +45,7 @@ export function PastPapersFilters({
   return (
     <div className="mt-4 space-y-4">
       <div>
-        <p className="mb-2 text-xs font-bold text-[var(--sn-text-secondary)]">
+        <p className="mb-2 text-xs font-bold text-[var(--nl-text-secondary)]">
           {copy.gradeLabel}
         </p>
         <div className="flex flex-wrap gap-2">
@@ -59,8 +59,8 @@ export function PastPapersFilters({
                 data-testid={`past-paper-grade-${value}`}
                 className={`min-h-12 min-w-12 rounded-2xl px-3 text-sm font-extrabold ${
                   active
-                    ? "bg-[var(--sn-primary)] text-white"
-                    : "border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] text-[var(--sn-text-main)]"
+                    ? "bg-[var(--nl-primary)] text-white"
+                    : "border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] text-[var(--nl-text-main)]"
                 }`}
               >
                 {formatGrade("en", value)}
@@ -70,7 +70,7 @@ export function PastPapersFilters({
         </div>
       </div>
 
-      <label className="block text-xs font-bold text-[var(--sn-text-secondary)]">
+      <label className="block text-xs font-bold text-[var(--nl-text-secondary)]">
         <span className="mb-1 flex items-center gap-1">
           <Filter className="h-3 w-3" /> {copy.subjectLabel}
         </span>
@@ -90,7 +90,7 @@ export function PastPapersFilters({
       <button
         type="button"
         onClick={onToggleMore}
-        className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-[var(--sn-primary)]"
+        className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-[var(--nl-primary)]"
         aria-expanded={moreOpen}
       >
         <ChevronDown
@@ -101,7 +101,7 @@ export function PastPapersFilters({
 
       {moreOpen ? (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <label className="block text-xs font-bold text-[var(--sn-text-secondary)]">
+          <label className="block text-xs font-bold text-[var(--nl-text-secondary)]">
             <span className="mb-1 block">{copy.yearLabel}</span>
             <select
               value={year}
@@ -115,7 +115,7 @@ export function PastPapersFilters({
               ))}
             </select>
           </label>
-          <label className="block text-xs font-bold text-[var(--sn-text-secondary)]">
+          <label className="block text-xs font-bold text-[var(--nl-text-secondary)]">
             <span className="mb-1 block">{copy.mediumLabel}</span>
             <select
               value={medium}
@@ -128,7 +128,7 @@ export function PastPapersFilters({
               <option value="en">{formatMedium("en", "en")}</option>
             </select>
           </label>
-          <label className="block text-xs font-bold text-[var(--sn-text-secondary)]">
+          <label className="block text-xs font-bold text-[var(--nl-text-secondary)]">
             <span className="mb-1 block">{copy.paperTypeLabel}</span>
             <select
               value={paperType}

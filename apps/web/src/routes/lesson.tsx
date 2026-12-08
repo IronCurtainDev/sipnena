@@ -1,5 +1,5 @@
-import { SipNenaVideoLessonScreen } from "@/features/video-lesson/screen";
+import { NenaLokaVideoLessonScreen } from "@/features/video-lesson/screen";
 
 export function VideoLessonPage() {
-  return <SipNenaVideoLessonScreen />;
+  return <NenaLokaVideoLessonScreen />;
 }

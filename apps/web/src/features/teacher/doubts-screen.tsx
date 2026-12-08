@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useMutation, useQueries, useQuery } from "@tanstack/react-query";
 import { Send } from "lucide-react";
 import type { Course, CourseDoubt } from "@repo/contracts";
-import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
+import { NenaLokaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { formatGrade, formatSubject } from "@/lib/i18n-common";
 import { listOwnCourses } from "./api-courses";
@@ -85,12 +85,12 @@ export function TeacherDoubtsScreen() {
   };
 
   return (
-    <SipNenaPortalShell
+    <NenaLokaPortalShell
       title={copy.doubtsPageTitle}
       roleOverride="teacher"
       toastMessage={toast}
     >
-      <div className="flex gap-1 border-b border-[var(--sn-border)] text-base font-bold text-[var(--sn-text-secondary)]">
+      <div className="flex gap-1 border-b border-[var(--nl-border)] text-base font-bold text-[var(--nl-text-secondary)]">
         {(
           [
             { id: "pending", label: copy.filterPending },
@@ -104,7 +104,7 @@ export function TeacherDoubtsScreen() {
             onClick={() => setFilter(tab.id)}
             className={`min-h-12 border-b-2 px-3 ${
               filter === tab.id
-                ? "border-[var(--sn-primary)] text-[var(--sn-primary)]"
+                ? "border-[var(--nl-primary)] text-[var(--nl-primary)]"
                 : "border-transparent"
             }`}
           >
@@ -113,38 +113,38 @@ export function TeacherDoubtsScreen() {
         ))}
       </div>
 
-      <div className="rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-5">
+      <div className="rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-5">
         {visible.length === 0 ? (
-          <p className="py-8 text-center text-sm text-[var(--sn-text-muted)]">
+          <p className="py-8 text-center text-sm text-[var(--nl-text-muted)]">
             No doubts in this view.
           </p>
         ) : null}
         {visible.map((d) => (
           <article
             key={d.id}
-            className="space-y-3 border-t border-[var(--sn-border)] py-5 first:border-t-0"
+            className="space-y-3 border-t border-[var(--nl-border)] py-5 first:border-t-0"
           >
             <div>
-              <h3 className="text-base font-bold text-[var(--sn-text-main)]">
+              <h3 className="text-base font-bold text-[var(--nl-text-main)]">
                 {d.authorName}
               </h3>
-              <p className="text-base text-[var(--sn-text-muted)]">
+              <p className="text-base text-[var(--nl-text-muted)]">
                 {formatGrade("en", d.course?.grade ?? 8)} ·{" "}
                 {formatSubject("en", d.course?.subject ?? "Science")} ·{" "}
                 {d.course?.title ?? d.courseId} ·{" "}
                 {new Date(d.createdAt).toLocaleString("en-LK")}
               </p>
             </div>
-            <p className="text-base leading-relaxed text-[var(--sn-text-main)]">
+            <p className="text-base leading-relaxed text-[var(--nl-text-main)]">
               {d.body}
             </p>
             {d.replyBody ? (
-              <div className="space-y-1.5 rounded-2xl bg-[var(--sn-olive)]/70 p-4">
-                <p className="text-base font-bold text-[var(--sn-primary)]">
+              <div className="space-y-1.5 rounded-2xl bg-[var(--nl-olive)]/70 p-4">
+                <p className="text-base font-bold text-[var(--nl-primary)]">
                   Teacher ·{" "}
                   {d.replyAt ? new Date(d.replyAt).toLocaleString("en-LK") : ""}
                 </p>
-                <p className="text-base leading-relaxed text-[var(--sn-text-main)]">
+                <p className="text-base leading-relaxed text-[var(--nl-text-main)]">
                   {d.replyBody}
                 </p>
               </div>
@@ -160,13 +160,13 @@ export function TeacherDoubtsScreen() {
                     }))
                   }
                   placeholder={copy.replyPlaceholder}
-                  className="min-h-12 flex-1 rounded-xl border border-[var(--sn-border)] px-3 py-3 text-base"
+                  className="min-h-12 flex-1 rounded-xl border border-[var(--nl-border)] px-3 py-3 text-base"
                 />
                 <button
                   type="button"
                   disabled={replyMutation.isPending}
                   onClick={() => void handleSendReply(d)}
-                  className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl bg-[var(--sn-primary)] px-4 text-base font-bold text-white disabled:opacity-50"
+                  className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl bg-[var(--nl-primary)] px-4 text-base font-bold text-white disabled:opacity-50"
                 >
                   <Send className="h-4 w-4" />
                   {copy.sendReplyBtn}
@@ -176,6 +176,6 @@ export function TeacherDoubtsScreen() {
           </article>
         ))}
       </div>
-    </SipNenaPortalShell>
+    </NenaLokaPortalShell>
   );
 }

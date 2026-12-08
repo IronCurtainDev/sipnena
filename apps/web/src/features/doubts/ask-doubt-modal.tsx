@@ -38,7 +38,7 @@ export function AskDoubtModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="ask-doubt-title"
-        className="relative w-full max-w-lg rounded-3xl border border-[var(--sn-border)] bg-white p-6 shadow-2xl"
+        className="relative w-full max-w-lg rounded-3xl border border-[var(--nl-border)] bg-white p-6 shadow-2xl"
       >
         <button
           type="button"
@@ -51,15 +51,15 @@ export function AskDoubtModal({
 
         <h3
           id="ask-doubt-title"
-          className="text-lg font-extrabold text-[var(--sn-text-main)]"
+          className="text-lg font-extrabold text-[var(--nl-text-main)]"
         >
           {copy.modalTitle}
         </h3>
-        <p className="text-xs text-[var(--sn-text-muted)]">{copy.modalSub}</p>
+        <p className="text-xs text-[var(--nl-text-muted)]">{copy.modalSub}</p>
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-3.5">
           {courseOptions.length > 0 ? (
-            <label className="block text-xs font-bold text-[var(--sn-text-main)]">
+            <label className="block text-xs font-bold text-[var(--nl-text-main)]">
               <span className="mb-1 block">Course</span>
               <select
                 value={courseId || defaultCourseId || courseOptions[0]?.id}
@@ -76,7 +76,7 @@ export function AskDoubtModal({
             </label>
           ) : null}
 
-          <label className="block text-xs font-bold text-[var(--sn-text-main)]">
+          <label className="block text-xs font-bold text-[var(--nl-text-main)]">
             <span className="mb-1 block">{copy.questionField}</span>
             <textarea
               rows={4}
@@ -98,7 +98,7 @@ export function AskDoubtModal({
             </button>
             <button
               type="submit"
-              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--sn-primary)] py-2.5 text-xs font-bold text-white"
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--nl-primary)] py-2.5 text-xs font-bold text-white"
             >
               <Send className="h-3.5 w-3.5" />
               <span>{copy.submitBtn}</span>

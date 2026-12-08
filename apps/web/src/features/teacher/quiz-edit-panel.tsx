@@ -165,11 +165,11 @@ export function QuizEditPanel({
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-4 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5"
+      className="space-y-4 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5"
       data-testid="teacher-quiz-edit"
     >
-      <div className="border-b border-[var(--sn-border)] pb-3">
-        <h3 className="text-lg font-bold text-[var(--sn-text-main)]">
+      <div className="border-b border-[var(--nl-border)] pb-3">
+        <h3 className="text-lg font-bold text-[var(--nl-text-main)]">
           {content.editQuestions} ({questions.length})
         </h3>
       </div>
@@ -184,7 +184,7 @@ export function QuizEditPanel({
         <button
           type="button"
           onClick={() => setBankOpen((v) => !v)}
-          className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-[var(--sn-primary)]"
+          className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-[var(--nl-primary)]"
           aria-expanded={bankOpen}
         >
           <Library className="h-4 w-4" />
@@ -244,14 +244,14 @@ export function QuizEditPanel({
             <button
               type="button"
               onClick={() => commitSave(false)}
-              className="min-h-11 rounded-xl bg-[var(--sn-primary)] px-4 text-xs font-bold text-white"
+              className="min-h-11 rounded-xl bg-[var(--nl-primary)] px-4 text-xs font-bold text-white"
             >
               Update everywhere
             </button>
             <button
               type="button"
               onClick={() => commitSave(true)}
-              className="min-h-11 rounded-xl border border-[var(--sn-border)] bg-white px-4 text-xs font-bold text-[var(--sn-text-main)]"
+              className="min-h-11 rounded-xl border border-[var(--nl-border)] bg-white px-4 text-xs font-bold text-[var(--nl-text-main)]"
             >
               Only update in this quiz
             </button>
@@ -263,14 +263,14 @@ export function QuizEditPanel({
         <button
           type="submit"
           data-testid="teacher-quiz-save-btn"
-          className="min-h-12 flex-1 rounded-xl bg-[var(--sn-primary)] text-sm font-bold text-white"
+          className="min-h-12 flex-1 rounded-xl bg-[var(--nl-primary)] text-sm font-bold text-white"
         >
           {content.saveQuestions}
         </button>
         <button
           type="button"
           onClick={onCancel}
-          className="min-h-12 rounded-xl border border-[var(--sn-border)] px-4 text-sm font-bold"
+          className="min-h-12 rounded-xl border border-[var(--nl-border)] px-4 text-sm font-bold"
         >
           {content.cancelEdit}
         </button>

@@ -37,17 +37,17 @@ export function AdminGuardianReportCard({
             <span className="rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-extrabold text-rose-950">
               {GUARDIAN_ISSUE_REASON_LABELS[r.reason]}
             </span>
-            <span className="text-xs font-bold text-[var(--sn-text-secondary)]">
+            <span className="text-xs font-bold text-[var(--nl-text-secondary)]">
               Child: {r.studentName}
             </span>
-            <span className="inline-flex items-center gap-1 text-xs text-[var(--sn-text-muted)]">
+            <span className="inline-flex items-center gap-1 text-xs text-[var(--nl-text-muted)]">
               <Clock className="h-3.5 w-3.5" aria-hidden />
               {formatDate(r.createdAt)}
             </span>
           </div>
-          <p className="text-sm font-extrabold text-[var(--sn-text-main)]">
+          <p className="text-sm font-extrabold text-[var(--nl-text-main)]">
             Reported by: {r.reporterName}
-            <span className="ml-1.5 font-medium text-[var(--sn-text-secondary)]">
+            <span className="ml-1.5 font-medium text-[var(--nl-text-secondary)]">
               ({r.reporterEmail})
             </span>
           </p>
@@ -57,7 +57,7 @@ export function AdminGuardianReportCard({
               {r.targetGuardianEmail ? ` (${r.targetGuardianEmail})` : ""}
             </p>
           ) : null}
-          <p className="rounded-xl border border-[var(--sn-border)] bg-white px-3 py-2 text-xs text-[var(--sn-text-main)]">
+          <p className="rounded-xl border border-[var(--nl-border)] bg-white px-3 py-2 text-xs text-[var(--nl-text-main)]">
             “{r.details}”
           </p>
         </div>
@@ -67,7 +67,7 @@ export function AdminGuardianReportCard({
             className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-extrabold ${
               r.status === "resolved"
                 ? "bg-emerald-100 text-emerald-900"
-                : "bg-[var(--sn-olive)] text-[var(--sn-text-main)]"
+                : "bg-[var(--nl-olive)] text-[var(--nl-text-main)]"
             }`}
           >
             <CheckCircle2 className="h-3.5 w-3.5" aria-hidden />
@@ -84,7 +84,7 @@ export function AdminGuardianReportCard({
             onChange={(e) => onNoteChange(e.target.value)}
             placeholder="Optional response shown to the reporting parent (e.g., Access removed after verification)"
             data-testid={`admin-report-note-${r.id}`}
-            className="h-11 w-full rounded-xl border border-[var(--sn-border)] bg-white px-3 text-xs text-[var(--sn-text-main)]"
+            className="h-11 w-full rounded-xl border border-[var(--nl-border)] bg-white px-3 text-xs text-[var(--nl-text-main)]"
           />
           <div className="flex flex-wrap gap-2">
             {r.targetStillLinked && canResolve && canUnlink ? (
@@ -105,7 +105,7 @@ export function AdminGuardianReportCard({
                 disabled={busy}
                 data-testid={`admin-report-resolve-${r.id}`}
                 onClick={() => onResolve(false)}
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[var(--sn-primary)] px-4 text-xs font-bold text-white hover:bg-[var(--sn-primary-hover)] disabled:opacity-50"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[var(--nl-primary)] px-4 text-xs font-bold text-white hover:bg-[var(--nl-primary-hover)] disabled:opacity-50"
               >
                 <CheckCircle2 className="h-4 w-4" aria-hidden />
                 <span>Mark resolved</span>
@@ -117,7 +117,7 @@ export function AdminGuardianReportCard({
                 disabled={busy}
                 data-testid={`admin-report-dismiss-${r.id}`}
                 onClick={onDismiss}
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[var(--sn-border)] bg-white px-4 text-xs font-bold text-[var(--sn-text-main)] disabled:opacity-50"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[var(--nl-border)] bg-white px-4 text-xs font-bold text-[var(--nl-text-main)] disabled:opacity-50"
               >
                 <XCircle className="h-4 w-4" aria-hidden />
                 <span>Dismiss</span>

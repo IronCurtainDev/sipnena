@@ -12,7 +12,7 @@ interface ShellProps {
   children: ReactNode;
 }
 
-export function SipNenaOnboardingShell({
+export function NenaLokaOnboardingShell({
   brandSubtitle,
   topBadge,
   footer,
@@ -21,25 +21,25 @@ export function SipNenaOnboardingShell({
   children,
 }: ShellProps) {
   return (
-    <div className="sipnena-onboarding min-h-screen flex flex-col justify-between overflow-x-hidden bg-[var(--sn-auth-bg)]">
-      <header className="w-full bg-white/95 backdrop-blur border-b border-[var(--sn-border)] sticky top-0 z-20 px-3 sm:px-6 lg:px-12 h-14 sm:h-16 flex items-center justify-between gap-2">
+    <div className="nenaloka-onboarding min-h-screen flex flex-col justify-between overflow-x-hidden bg-[var(--nl-auth-bg)]">
+      <header className="w-full bg-white/95 backdrop-blur border-b border-[var(--nl-border)] sticky top-0 z-20 px-3 sm:px-6 lg:px-12 h-14 sm:h-16 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           {onBack ? (
             <button
               type="button"
               onClick={onBack}
               aria-label={backAria ?? "Back"}
-              className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center text-slate-700 hover:bg-slate-100 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)]"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center text-slate-700 hover:bg-slate-100 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)]"
             >
               <ArrowLeft className="w-5 h-5" aria-hidden="true" />
             </button>
           ) : null}
 
           <Link to="/" className="flex flex-col min-w-0 focus:outline-none">
-            <span className="text-sm sm:text-base font-black text-[var(--sn-text-main)] tracking-tight leading-none block truncate">
+            <span className="text-sm sm:text-base font-black text-[var(--nl-text-main)] tracking-tight leading-none block truncate">
               {brand.name}
             </span>
-            <span className="text-xs text-[var(--sn-text-muted)] font-medium truncate hidden min-[480px]:block">
+            <span className="text-xs text-[var(--nl-text-muted)] font-medium truncate hidden min-[480px]:block">
               {brandSubtitle}
             </span>
           </Link>

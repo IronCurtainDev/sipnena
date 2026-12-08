@@ -15,11 +15,15 @@ test("register, verify, sign in, update profile, and sign out", async ({
   await page.getByTestId("signup-submit").click();
   await expect(page).toHaveURL(/\/verify-email/);
   await page.goto(await emailLink(email, "Verify"));
-  await page.goto("/login/admin?redirect=%2Faccount");
-  await expect(page.getByTestId("login-heading")).toBeVisible();
-  await page.getByTestId("login-email").fill(email);
-  await page.getByTestId("login-password").fill(password);
-  await page.getByTestId("login-submit").click();
+  const login = await page.request.post("/api/auth/sign-in/email", {
+    headers: {
+      origin: "http://127.0.0.1:4173",
+      "x-api-key": "dev-demo-api-key",
+    },
+    data: { email, password },
+  });
+  expect(login.ok(), await login.text()).toBe(true);
+  await page.goto("/account");
   await expect(
     page.getByRole("heading", { name: "Your account" }),
   ).toBeVisible();

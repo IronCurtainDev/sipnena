@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Calendar, MessageCircleQuestion, Radio } from "lucide-react";
-import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
+import { NenaLokaPortalShell } from "@/features/portal-shell/portal-shell";
 
 export function LiveAndAskHubScreen() {
   const title = "Live & Ask";
@@ -27,7 +27,7 @@ export function LiveAndAskHubScreen() {
   ];
 
   return (
-    <SipNenaPortalShell title={title} roleOverride="student">
+    <NenaLokaPortalShell title={title} roleOverride="student">
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {cards.map((card) => {
           const Icon = card.icon;
@@ -35,16 +35,16 @@ export function LiveAndAskHubScreen() {
             <Link
               key={card.to}
               to={card.to}
-              className="flex min-h-28 items-start gap-4 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 shadow-xs transition hover:border-[var(--sn-primary)]"
+              className="flex min-h-28 items-start gap-4 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5 shadow-xs transition hover:border-[var(--nl-primary)]"
             >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--sn-olive)] text-[var(--sn-primary)]">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--nl-olive)] text-[var(--nl-primary)]">
                 <Icon className="h-6 w-6" aria-hidden="true" />
               </span>
               <div className="space-y-1">
-                <h2 className="text-lg font-extrabold text-[var(--sn-text-main)]">
+                <h2 className="text-lg font-extrabold text-[var(--nl-text-main)]">
                   {card.title}
                 </h2>
-                <p className="text-sm text-[var(--sn-text-secondary)]">
+                <p className="text-sm text-[var(--nl-text-secondary)]">
                   {card.desc}
                 </p>
               </div>
@@ -52,6 +52,6 @@ export function LiveAndAskHubScreen() {
           );
         })}
       </div>
-    </SipNenaPortalShell>
+    </NenaLokaPortalShell>
   );
 }

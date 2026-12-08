@@ -13,6 +13,10 @@ export const teacherKeys = {
     [...teacherKeys.course(courseId), "submissions"] as const,
   progress: (courseId: string) =>
     [...teacherKeys.course(courseId), "progress"] as const,
+  studentsOverview: (courseId: string) =>
+    [...teacherKeys.course(courseId), "students-overview"] as const,
+  studentDetail: (courseId: string, studentUserId: string) =>
+    [...teacherKeys.course(courseId), "student-detail", studentUserId] as const,
   doubts: (courseId: string) =>
     [...teacherKeys.course(courseId), "doubts"] as const,
   announcements: (courseId?: string | null) =>

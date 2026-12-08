@@ -47,7 +47,7 @@ export function CourseDetailBody(props: {
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(380px,0.95fr)] xl:grid-cols-[minmax(0,1.4fr)_minmax(420px,1fr)]">
         <div className="min-w-0 space-y-4">
           {course.coverImageUrl ? (
-            <div className="overflow-hidden rounded-2xl border border-[var(--sn-border)] sm:hidden">
+            <div className="overflow-hidden rounded-2xl border border-[var(--nl-border)] sm:hidden">
               <img
                 src={course.coverImageUrl}
                 alt=""

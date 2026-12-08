@@ -1,5 +1,5 @@
-import { SipNenaQuizScreen } from "@/features/quiz/screen";
+import { NenaLokaQuizScreen } from "@/features/quiz/screen";
 
 export function QuizPage() {
-  return <SipNenaQuizScreen />;
+  return <NenaLokaQuizScreen />;
 }

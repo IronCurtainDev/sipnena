@@ -47,7 +47,7 @@ export function CourseModal({
       aria-labelledby="course-modal-title"
       className="fixed inset-0 z-40 flex items-end justify-center bg-slate-900/50 p-4 backdrop-blur-xs sm:items-center"
     >
-      <div className="w-full max-w-lg space-y-5 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-6 shadow-xl">
+      <div className="w-full max-w-lg space-y-5 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-6 shadow-xl">
         <div className="flex items-start justify-between gap-3">
           <div>
             <span className="mb-2 inline-block rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">
@@ -55,7 +55,7 @@ export function CourseModal({
             </span>
             <h2
               id="course-modal-title"
-              className="text-lg font-bold leading-snug text-[var(--sn-text-main)]"
+              className="text-lg font-bold leading-snug text-[var(--nl-text-main)]"
             >
               {title}
             </h2>
@@ -64,38 +64,38 @@ export function CourseModal({
             type="button"
             onClick={onClose}
             aria-label={t.modalCloseBtn}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-slate-500 transition hover:bg-[var(--sn-surface-muted)] hover:text-[var(--sn-text-main)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)]"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-slate-500 transition hover:bg-[var(--nl-surface-muted)] hover:text-[var(--nl-text-main)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)]"
           >
             <X className="h-6 w-6" aria-hidden="true" />
           </button>
         </div>
 
-        <p className="text-base leading-relaxed text-[var(--sn-text-secondary)]">
+        <p className="text-base leading-relaxed text-[var(--nl-text-secondary)]">
           {desc}
         </p>
 
-        <dl className="grid grid-cols-3 gap-3 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] p-3.5 text-sm">
+        <dl className="grid grid-cols-3 gap-3 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] p-3.5 text-sm">
           <div>
-            <dt className="text-[var(--sn-text-muted)]">
+            <dt className="text-[var(--nl-text-muted)]">
               {t.modalTeacherLabel}
             </dt>
-            <dd className="mt-0.5 line-clamp-2 font-bold text-[var(--sn-text-main)]">
+            <dd className="mt-0.5 line-clamp-2 font-bold text-[var(--nl-text-main)]">
               {course.teacher || "Teacher"}
             </dd>
           </div>
           <div>
-            <dt className="text-[var(--sn-text-muted)]">
+            <dt className="text-[var(--nl-text-muted)]">
               {t.modalDurationLabel}
             </dt>
-            <dd className="mt-0.5 font-bold text-[var(--sn-text-main)]">
+            <dd className="mt-0.5 font-bold text-[var(--nl-text-main)]">
               {course.lessonsCount} {t.lessonsWord} ({course.hours} {t.hrsWord})
             </dd>
           </div>
           <div>
-            <dt className="text-[var(--sn-text-muted)]">
+            <dt className="text-[var(--nl-text-muted)]">
               {t.modalMediumLabel}
             </dt>
-            <dd className="mt-0.5 font-bold text-[var(--sn-text-main)]">
+            <dd className="mt-0.5 font-bold text-[var(--nl-text-main)]">
               {mediumDesktop}
             </dd>
           </div>
@@ -112,7 +112,7 @@ export function CourseModal({
           <button
             type="button"
             onClick={() => onBeginLesson(course)}
-            className="min-h-[48px] w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-5 text-sm font-bold text-[var(--sn-primary)] transition hover:bg-[var(--sn-olive)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] sm:w-auto"
+            className="min-h-[48px] w-full rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-5 text-sm font-bold text-[var(--nl-primary)] transition hover:bg-[var(--nl-olive)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)] sm:w-auto"
           >
             {extra.viewCourseBtn}
           </button>
@@ -121,7 +121,7 @@ export function CourseModal({
             <button
               type="button"
               onClick={() => onBeginLesson(course)}
-              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--sn-primary)] px-6 text-base font-semibold text-white transition hover:bg-[var(--sn-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] sm:w-auto"
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--nl-primary)] px-6 text-base font-semibold text-white transition hover:bg-[var(--nl-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)] sm:w-auto"
             >
               <Play className="h-5 w-5 fill-current" aria-hidden="true" />
               <span>{extra.openCourseBtn}</span>
@@ -130,7 +130,7 @@ export function CourseModal({
             <button
               type="button"
               onClick={() => onRequestAccess(course)}
-              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--sn-primary)] px-6 text-base font-semibold text-white transition hover:bg-[var(--sn-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] sm:w-auto"
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--nl-primary)] px-6 text-base font-semibold text-white transition hover:bg-[var(--nl-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)] sm:w-auto"
             >
               <Send className="h-4 w-4" aria-hidden="true" />
               <span>

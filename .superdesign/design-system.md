@@ -1,4 +1,4 @@
-# SipNena design system — Lanka Grove (student app)
+# NenaLoka design system — Lanka Grove (student app)
 
 Student/parent LMS for Sri Lanka, **grades 6–11** (ages ~11–17). Lanka Grove palette retargeted as a **school learning app**, not adult marketing SaaS or “AI startup” UI.
 
@@ -12,7 +12,7 @@ Style source: Superdesign `nature-inspired-style`, adapted. Sinhala / Tamil / En
 
 ## Brand
 
-- **Name**: SipNena (text wordmark only)
+- **Name**: NenaLoka (text wordmark only)
 - **Forbidden**: Sparkles, Wand, Bot, Brain, BookOpen-as-logo, GraduationCap-as-logo, emoji marks, initials-in-circle logos, purple/indigo “AI” gradients, soft blue SaaS washes (`blue-50`, `indigo-50`, blur orbs)
 - **Primary (Forest)**: `#01472E`
 - **Primary hover**: `#013825`
@@ -62,7 +62,7 @@ Style source: Superdesign `nature-inspired-style`, adapted. Sinhala / Tamil / En
 
 - Lucide only for functional actions (play, back, menu, check, close, search, download)
 - Prefer text labels; never AI metaphors
-- Brand = **SipNena** wordmark
+- Brand = **NenaLoka** wordmark
 
 ## Design-system fidelity
 

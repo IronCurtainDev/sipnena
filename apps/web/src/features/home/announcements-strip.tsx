@@ -12,21 +12,21 @@ export function HomeAnnouncementsStrip() {
   return (
     <section
       aria-label={title}
-      className="space-y-2 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-4"
+      className="space-y-2 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-4"
     >
-      <h2 className="flex items-center gap-2 text-sm font-extrabold text-[var(--sn-text-main)]">
-        <Megaphone className="h-4 w-4 text-[var(--sn-primary)]" />
+      <h2 className="flex items-center gap-2 text-sm font-extrabold text-[var(--nl-text-main)]">
+        <Megaphone className="h-4 w-4 text-[var(--nl-primary)]" />
         {title}
       </h2>
       <ul className="space-y-2">
         {items.map((item) => {
           const body = (
-            <p className="text-sm font-bold text-[var(--sn-text-main)]">
+            <p className="text-sm font-bold text-[var(--nl-text-main)]">
               {item.message}
             </p>
           );
           const className =
-            "block rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] px-3 py-2.5 hover:bg-[var(--sn-surface-selected)]";
+            "block rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] px-3 py-2.5 hover:bg-[var(--nl-surface-selected)]";
           return (
             <li key={item.id}>
               {item.courseId ? (

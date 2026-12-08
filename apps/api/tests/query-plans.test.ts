@@ -115,3 +115,23 @@ it("uses indexes for admin teachers, students, link requests, and guardian repor
     expect(details).toContain(check.expectedIndex);
   }
 });
+
+it("uses indexes for student and teacher learning activity traces", async () => {
+  const studentPlan = await bindings.DB.prepare(
+    "EXPLAIN QUERY PLAN SELECT * FROM course_learning_event WHERE student_user_id = ? ORDER BY created_at DESC, id DESC LIMIT 50",
+  )
+    .bind("student-1")
+    .all<{ detail: string }>();
+  expect(studentPlan.results.map((r) => r.detail).join(" ")).toContain(
+    "course_learning_event_student_created_idx",
+  );
+
+  const teacherPlan = await bindings.DB.prepare(
+    "EXPLAIN QUERY PLAN SELECT * FROM course_learning_event WHERE course_id = ? AND student_user_id = ? ORDER BY created_at DESC, id DESC LIMIT 60",
+  )
+    .bind("course-1", "student-1")
+    .all<{ detail: string }>();
+  expect(teacherPlan.results.map((r) => r.detail).join(" ")).toContain(
+    "course_learning_event_course_student_created_idx",
+  );
+});

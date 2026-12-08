@@ -114,12 +114,12 @@ export function QuizCreateForm({
     <form
       onSubmit={handleSubmit}
       aria-labelledby="teacher-quiz-form-heading"
-      className="space-y-4 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5"
+      className="space-y-4 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5"
       data-testid="teacher-quiz-create"
     >
       <h2
         id="teacher-quiz-form-heading"
-        className="text-lg font-bold text-[var(--sn-text-main)]"
+        className="text-lg font-bold text-[var(--nl-text-main)]"
       >
         {locked ? content.createNewQuiz : copy.buildQuizHeading}
       </h2>
@@ -138,7 +138,7 @@ export function QuizCreateForm({
             value={quizTitle}
             onChange={(event) => setQuizTitle(event.target.value)}
             placeholder={copy.defaultQuizTitleInput}
-            className="w-full rounded-xl border border-[var(--sn-border)] px-3 py-3 text-base"
+            className="w-full rounded-xl border border-[var(--nl-border)] px-3 py-3 text-base"
           />
         </label>
         <label className="block text-base font-bold" htmlFor="quiz-due-at">
@@ -148,7 +148,7 @@ export function QuizCreateForm({
             type="date"
             value={dueAt}
             onChange={(event) => setDueAt(event.target.value)}
-            className="w-full rounded-xl border border-[var(--sn-border)] px-3 py-3 text-base"
+            className="w-full rounded-xl border border-[var(--nl-border)] px-3 py-3 text-base"
           />
         </label>
       </div>
@@ -165,8 +165,8 @@ export function QuizCreateForm({
                 disabled={derivedFromCourse}
                 className={`min-h-12 rounded-xl px-3 text-base font-bold ${
                   grade === item
-                    ? "bg-[var(--sn-primary)] text-white"
-                    : "bg-[var(--sn-olive)] text-[var(--sn-primary)]"
+                    ? "bg-[var(--nl-primary)] text-white"
+                    : "bg-[var(--nl-olive)] text-[var(--nl-primary)]"
                 } disabled:opacity-70`}
               >
                 {formatGrade("en", item)}
@@ -174,7 +174,7 @@ export function QuizCreateForm({
             ))}
           </div>
           {derivedFromCourse && selectedCourse ? (
-            <p className="text-xs font-semibold text-[var(--sn-text-secondary)]">
+            <p className="text-xs font-semibold text-[var(--nl-text-secondary)]">
               {formatSubject("en", selectedCourse.subject)} ·{" "}
               {formatGrade("en", selectedCourse.grade)}
             </p>
@@ -216,7 +216,7 @@ export function QuizCreateForm({
           value={prompt}
           onChange={(event) => setPrompt(event.target.value)}
           placeholder={copy.promptPlaceholder}
-          className="w-full rounded-xl border border-[var(--sn-border)] p-3 text-base"
+          className="w-full rounded-xl border border-[var(--nl-border)] p-3 text-base"
         />
       </label>
 
@@ -244,21 +244,21 @@ export function QuizCreateForm({
           value={explanation}
           onChange={(event) => setExplanation(event.target.value)}
           placeholder={copy.explanationPlaceholder}
-          className="w-full rounded-xl border border-[var(--sn-border)] px-3 py-3 text-base"
+          className="w-full rounded-xl border border-[var(--nl-border)] px-3 py-3 text-base"
         />
       </label>
 
       <div className="flex flex-col gap-2 sm:flex-row">
         <button
           type="submit"
-          className="inline-flex min-h-12 flex-1 items-center justify-center rounded-xl bg-[var(--sn-primary)] text-base font-bold text-white"
+          className="inline-flex min-h-12 flex-1 items-center justify-center rounded-xl bg-[var(--nl-primary)] text-base font-bold text-white"
         >
           {copy.saveDraftBtn}
         </button>
         <button
           type="button"
           onClick={() => submitWithStatus("published")}
-          className="inline-flex min-h-12 flex-1 items-center justify-center rounded-xl border border-[var(--sn-border)] bg-[var(--sn-olive)] px-4 text-base font-bold text-[var(--sn-primary)]"
+          className="inline-flex min-h-12 flex-1 items-center justify-center rounded-xl border border-[var(--nl-border)] bg-[var(--nl-olive)] px-4 text-base font-bold text-[var(--nl-primary)]"
         >
           {copy.publishQuizBtn}
         </button>
@@ -266,7 +266,7 @@ export function QuizCreateForm({
           <button
             type="button"
             onClick={onCancel}
-            className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[var(--sn-border)] px-4 text-base font-bold text-[var(--sn-text-main)]"
+            className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[var(--nl-border)] px-4 text-base font-bold text-[var(--nl-text-main)]"
           >
             {content.cancelEdit}
           </button>

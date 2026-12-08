@@ -57,7 +57,7 @@ export function TrailerVideoThumbnail({
             type="button"
             onClick={onWatchPreview}
             aria-label={t.watchPreviewBtn}
-            className="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--sn-primary)] text-white shadow-md transition hover:bg-[var(--sn-primary-hover)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] focus-visible:ring-offset-2"
+            className="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--nl-primary)] text-white shadow-md transition hover:bg-[var(--nl-primary-hover)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)] focus-visible:ring-offset-2"
           >
             <Play className="ml-0.5 h-6 w-6 fill-current" aria-hidden="true" />
           </button>
@@ -65,9 +65,9 @@ export function TrailerVideoThumbnail({
           <button
             type="button"
             onClick={onWatchPreview}
-            className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-base font-bold text-slate-900 shadow-md transition hover:bg-slate-50 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] focus-visible:ring-offset-2"
+            className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-base font-bold text-slate-900 shadow-md transition hover:bg-slate-50 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)] focus-visible:ring-offset-2"
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--sn-olive)] text-[var(--sn-primary)]">
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--nl-olive)] text-[var(--nl-primary)]">
               <Play
                 className="ml-0.5 h-4 w-4 fill-current"
                 aria-hidden="true"

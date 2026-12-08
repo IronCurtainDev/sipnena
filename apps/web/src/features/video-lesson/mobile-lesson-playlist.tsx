@@ -1,5 +1,11 @@
 import { useState } from "react";
-import { PLAYLIST_STATUS } from "./playlist-copy";
+import { ProgressBar } from "@/features/portal-shell/progress-bar";
+import {
+  PLAYLIST_STATUS,
+  playlistPercentLabel,
+  playlistProgress,
+  playlistRemainingLabel,
+} from "./playlist-copy";
 import { PlaylistSectionAccordion } from "./playlist-section-accordion";
 import type { VideoLessonStrings } from "./strings";
 import type { PlaylistSection } from "./types";
@@ -31,6 +37,7 @@ export function MobileLessonPlaylist({
   });
 
   const status = PLAYLIST_STATUS;
+  const progress = playlistProgress(playlist);
 
   const toggleSection = (id: string) => {
     setOpenSectionIds((prev) =>
@@ -51,21 +58,35 @@ export function MobileLessonPlaylist({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between gap-2 px-1 text-sm">
-        <span className="font-bold leading-normal text-[var(--sn-text-main)]">
+        <span className="font-bold leading-normal text-[var(--nl-text-main)]">
           {t.playlistTitle}
         </span>
         <button
           type="button"
           onClick={toggleAll}
-          className="shrink-0 font-semibold text-[var(--sn-primary)]"
+          className="shrink-0 font-semibold text-[var(--nl-primary)]"
         >
           {isAllOpen ? status.hide : status.show}
         </button>
       </div>
 
+      <div className="space-y-2 px-1">
+        <p className="text-sm leading-normal text-[var(--nl-text-secondary)]">
+          {playlistRemainingLabel(progress.completed, progress.total)}
+        </p>
+        <ProgressBar
+          value={progress.percent}
+          label="Course progress"
+          trackClassName="bg-[var(--nl-olive)]"
+        />
+        <p className="text-sm font-semibold text-[var(--nl-primary)]">
+          {playlistPercentLabel(progress.percent)}
+        </p>
+      </div>
+
       <div className="space-y-1">
         {playlist.length === 0 ? (
-          <p className="px-2 py-4 text-base text-[var(--sn-text-secondary)]">
+          <p className="px-2 py-4 text-base text-[var(--nl-text-secondary)]">
             {emptyLabel}
           </p>
         ) : null}

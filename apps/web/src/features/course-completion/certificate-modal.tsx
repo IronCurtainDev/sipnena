@@ -54,7 +54,7 @@ export function CertificateModal({
 
           {/* Student Name */}
           <div className="my-4 border-b-2 border-amber-400/80 pb-2">
-            <h3 className="font-serif text-2xl font-bold text-[var(--sn-text-main)] sm:text-3xl">
+            <h3 className="font-serif text-2xl font-bold text-[var(--nl-text-main)] sm:text-3xl">
               {strings.studentName}
             </h3>
           </div>
@@ -111,7 +111,7 @@ export function CertificateModal({
           <button
             type="button"
             onClick={handlePrint}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--sn-primary)] px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[var(--sn-primary-hover)]"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--nl-primary)] px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[var(--nl-primary-hover)]"
           >
             <Download className="h-4 w-4" />
             <span>{strings.certDownloadPdf}</span>

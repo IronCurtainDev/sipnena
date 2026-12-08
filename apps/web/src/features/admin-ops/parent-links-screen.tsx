@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Clock, GraduationCap, Link2, Users } from "lucide-react";
 import type { Access } from "@/features/access/use-access";
-import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
+import { NenaLokaPortalShell } from "@/features/portal-shell/portal-shell";
 import { AdminAccessGuard } from "./admin-access-guard";
 import { AdminStatCard } from "./admin-stat-card";
 import {
@@ -50,17 +50,17 @@ function AdminParentLinksChooser({ access }: { access: Access }) {
     <>
       <section className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="text-xl font-extrabold text-[var(--sn-text-main)]">
+          <h2 className="text-xl font-extrabold text-[var(--nl-text-main)]">
             {copy.heading}
           </h2>
-          <p className="mt-1 text-sm text-[var(--sn-text-secondary)]">
+          <p className="mt-1 text-sm text-[var(--nl-text-secondary)]">
             {copy.pageSub}
           </p>
         </div>
         {canStudents ? (
           <Link
             to="/admin/students"
-            className="inline-flex min-h-11 items-center self-start rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-4 text-sm font-bold text-[var(--sn-primary)] hover:bg-[var(--sn-cream)] sm:self-auto"
+            className="inline-flex min-h-11 items-center self-start rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-4 text-sm font-bold text-[var(--nl-primary)] hover:bg-[var(--nl-cream)] sm:self-auto"
           >
             {copy.backStudents}
           </Link>
@@ -76,7 +76,7 @@ function AdminParentLinksChooser({ access }: { access: Access }) {
             tone={
               pendingCount > 0
                 ? "bg-amber-100 text-amber-950"
-                : "bg-[var(--sn-olive)] text-[var(--sn-text-secondary)]"
+                : "bg-[var(--nl-olive)] text-[var(--nl-text-secondary)]"
             }
           />
           <AdminStatCard
@@ -89,7 +89,7 @@ function AdminParentLinksChooser({ access }: { access: Access }) {
             icon={Users}
             label={copy.statParents}
             value={stats.linkedParents}
-            tone="bg-[var(--sn-surface-muted)] text-[var(--sn-primary)]"
+            tone="bg-[var(--nl-surface-muted)] text-[var(--nl-primary)]"
           />
           <AdminStatCard
             icon={GraduationCap}
@@ -114,13 +114,13 @@ function AdminParentLinksChooser({ access }: { access: Access }) {
 
 export function AdminParentLinksScreen() {
   return (
-    <SipNenaPortalShell
+    <NenaLokaPortalShell
       title={ADMIN_PARENT_LINKS_COPY.pageTitle}
       roleOverride="admin"
     >
       <AdminAccessGuard anyOf={["parent-link:list", "guardian-report:list"]}>
         {(access) => <AdminParentLinksChooser access={access} />}
       </AdminAccessGuard>
-    </SipNenaPortalShell>
+    </NenaLokaPortalShell>
   );
 }

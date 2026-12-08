@@ -54,7 +54,7 @@ export function TeacherFormFields({
             data-testid="admin-teacher-email"
             className="min-h-11 rounded-xl border border-slate-300 px-3"
           />
-          <span className="text-xs font-normal text-[var(--sn-text-secondary)]">
+          <span className="text-xs font-normal text-[var(--nl-text-secondary)]">
             {copy.emailHint}
           </span>
         </label>

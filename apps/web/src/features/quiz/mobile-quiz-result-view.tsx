@@ -55,7 +55,7 @@ export function MobileQuizResultView({
           <button
             type="button"
             onClick={() => onNavTab?.("me")}
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--sn-primary)] text-white transition hover:bg-[var(--sn-primary-hover)]"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--nl-primary)] text-white transition hover:bg-[var(--nl-primary-hover)]"
             aria-label={t.profileAria}
           >
             <User className="h-4 w-4" />
@@ -64,7 +64,7 @@ export function MobileQuizResultView({
       </header>
 
       <div className="border-b border-slate-200 bg-white px-4 py-2.5">
-        <div className="flex items-center gap-2 text-xs font-bold text-[var(--sn-primary)]">
+        <div className="flex items-center gap-2 text-xs font-bold text-[var(--nl-primary)]">
           <span className="truncate">{t.pillUnit}</span>
         </div>
       </div>
@@ -120,10 +120,10 @@ export function MobileQuizResultView({
           </div>
         </div>
 
-        <div className="flex items-start gap-2.5 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-olive)]/70 p-4">
-          <div className="space-y-0.5 text-xs text-[var(--sn-text-main)]">
+        <div className="flex items-start gap-2.5 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-olive)]/70 p-4">
+          <div className="space-y-0.5 text-xs text-[var(--nl-text-main)]">
             <div className="font-bold">{t.scienceTipTitle}</div>
-            <p className="font-medium leading-relaxed text-[var(--sn-text-main)]">
+            <p className="font-medium leading-relaxed text-[var(--nl-text-main)]">
               {result.scienceTip}
             </p>
           </div>
@@ -225,7 +225,7 @@ export function MobileQuizResultView({
           <button
             type="button"
             onClick={onNextLesson}
-            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--sn-primary)] px-6 font-bold text-white shadow-md hover:bg-[var(--sn-primary-hover)] active:scale-[0.99]"
+            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--nl-primary)] px-6 font-bold text-white shadow-md hover:bg-[var(--nl-primary-hover)] active:scale-[0.99]"
           >
             <span>{t.nextLessonMobileBtn}</span>
             <span>→</span>
@@ -234,7 +234,7 @@ export function MobileQuizResultView({
           <button
             type="button"
             onClick={onTryAgain}
-            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--sn-primary)] px-6 font-bold text-white shadow-md hover:bg-[var(--sn-primary-hover)] active:scale-[0.99]"
+            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--nl-primary)] px-6 font-bold text-white shadow-md hover:bg-[var(--nl-primary-hover)] active:scale-[0.99]"
           >
             <RotateCcw className="h-4 w-4" />
             <span>{t.tryAgainBtn}</span>
@@ -244,7 +244,7 @@ export function MobileQuizResultView({
         <button
           type="button"
           onClick={() => onReviewLesson(t.breadcrumbUnit)}
-          className="min-h-[44px] w-full py-1 text-center text-xs font-bold text-[var(--sn-primary)] hover:underline"
+          className="min-h-[44px] w-full py-1 text-center text-xs font-bold text-[var(--nl-primary)] hover:underline"
         >
           {result.isPassed ? t.backToCourseMobileBtn : t.reviewNotesMobileBtn}
         </button>

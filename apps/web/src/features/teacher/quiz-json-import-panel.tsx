@@ -83,18 +83,18 @@ export function QuizJsonImportPanel({
   return (
     <section
       data-testid="teacher-quiz-json-import"
-      className="space-y-4 rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5"
+      className="space-y-4 rounded-3xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="flex items-center gap-2 text-lg font-extrabold text-[var(--sn-text-main)]">
+          <h2 className="flex items-center gap-2 text-lg font-extrabold text-[var(--nl-text-main)]">
             <FileJson
-              className="h-5 w-5 text-[var(--sn-primary)]"
+              className="h-5 w-5 text-[var(--nl-primary)]"
               aria-hidden="true"
             />
             Import Quiz from JSON
           </h2>
-          <p className="mt-1 text-sm text-[var(--sn-text-secondary)]">
+          <p className="mt-1 text-sm text-[var(--nl-text-secondary)]">
             Paste JSON or upload a <code>.json</code> file to auto-generate a
             full quiz with all questions in local storage.
           </p>
@@ -110,7 +110,7 @@ export function QuizJsonImportPanel({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[var(--sn-border)] px-3 text-xs font-bold text-[var(--sn-primary)] hover:bg-[var(--sn-olive)]"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[var(--nl-border)] px-3 text-xs font-bold text-[var(--nl-primary)] hover:bg-[var(--nl-olive)]"
           >
             <Upload className="h-3.5 w-3.5" aria-hidden="true" />
             Upload .json
@@ -118,14 +118,14 @@ export function QuizJsonImportPanel({
           <button
             type="button"
             onClick={() => setRawJson(SAMPLE_QUIZ_JSON)}
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[var(--sn-border)] px-3 text-xs font-bold text-[var(--sn-text-main)] hover:bg-[var(--sn-olive)]"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[var(--nl-border)] px-3 text-xs font-bold text-[var(--nl-text-main)] hover:bg-[var(--nl-olive)]"
           >
             Load sample
           </button>
           <button
             type="button"
             onClick={handleCopySample}
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[var(--sn-border)] px-3 text-xs font-bold text-[var(--sn-text-main)] hover:bg-[var(--sn-olive)]"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[var(--nl-border)] px-3 text-xs font-bold text-[var(--nl-text-main)] hover:bg-[var(--nl-olive)]"
           >
             <Copy className="h-3.5 w-3.5" aria-hidden="true" />
             {copied ? "Copied!" : "Copy sample"}
@@ -134,7 +134,7 @@ export function QuizJsonImportPanel({
       </div>
 
       <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-        <label className="block text-xs font-bold text-[var(--sn-text-secondary)]">
+        <label className="block text-xs font-bold text-[var(--nl-text-secondary)]">
           <span className="mb-1 block">Course (optional)</span>
           <select
             value={courseId}
@@ -142,7 +142,7 @@ export function QuizJsonImportPanel({
               setCourseId(e.target.value);
               setSectionId("");
             }}
-            className="min-h-11 w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 text-sm font-semibold text-[var(--sn-text-main)]"
+            className="min-h-11 w-full rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3 text-sm font-semibold text-[var(--nl-text-main)]"
           >
             <option value="">Unassigned</option>
             {courses.map((c) => (
@@ -153,12 +153,12 @@ export function QuizJsonImportPanel({
           </select>
         </label>
 
-        <label className="block text-xs font-bold text-[var(--sn-text-secondary)]">
+        <label className="block text-xs font-bold text-[var(--nl-text-secondary)]">
           <span className="mb-1 block">Unit / Section (optional)</span>
           <select
             value={sectionId}
             onChange={(e) => setSectionId(e.target.value)}
-            className="min-h-11 w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 text-sm font-semibold text-[var(--sn-text-main)]"
+            className="min-h-11 w-full rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3 text-sm font-semibold text-[var(--nl-text-main)]"
           >
             <option value="">Unassigned</option>
             {courseSections.map((s) => (
@@ -169,14 +169,14 @@ export function QuizJsonImportPanel({
           </select>
         </label>
 
-        <label className="block text-xs font-bold text-[var(--sn-text-secondary)]">
+        <label className="block text-xs font-bold text-[var(--nl-text-secondary)]">
           <span className="mb-1 block">Publish status</span>
           <select
             value={statusOverride}
             onChange={(e) =>
               setStatusOverride(e.target.value as "json" | PublishStatus)
             }
-            className="min-h-11 w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 text-sm font-semibold text-[var(--sn-text-main)]"
+            className="min-h-11 w-full rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3 text-sm font-semibold text-[var(--nl-text-main)]"
           >
             <option value="json">Use status from JSON</option>
             <option value="published">Published</option>
@@ -192,7 +192,7 @@ export function QuizJsonImportPanel({
         spellCheck={false}
         data-testid="teacher-quiz-json-textarea"
         placeholder='{"title": "...", "questions": [...]}'
-        className="w-full rounded-2xl border border-[var(--sn-border)] bg-slate-950 p-4 font-mono text-xs text-slate-100 focus:border-[var(--sn-primary)] focus:outline-none"
+        className="w-full rounded-2xl border border-[var(--nl-border)] bg-slate-950 p-4 font-mono text-xs text-slate-100 focus:border-[var(--nl-primary)] focus:outline-none"
       />
 
       {parsed.ok ? (
@@ -204,7 +204,7 @@ export function QuizJsonImportPanel({
             {parsed.quizzes.reduce((sum, q) => sum + q.questions.length, 0)}{" "}
             questions total)
           </p>
-          <ul className="mt-2 space-y-1 text-xs text-[var(--sn-text-secondary)]">
+          <ul className="mt-2 space-y-1 text-xs text-[var(--nl-text-secondary)]">
             {parsed.quizzes.map((q, idx) => (
               <li key={idx}>
                 • <strong>{pickLocalized(q.title)}</strong> — {q.subject}, Grade{" "}
@@ -225,7 +225,7 @@ export function QuizJsonImportPanel({
         <button
           type="button"
           onClick={onCancel}
-          className="min-h-11 rounded-xl border border-[var(--sn-border)] px-4 text-sm font-bold text-[var(--sn-text-main)]"
+          className="min-h-11 rounded-xl border border-[var(--nl-border)] px-4 text-sm font-bold text-[var(--nl-text-main)]"
         >
           Cancel
         </button>

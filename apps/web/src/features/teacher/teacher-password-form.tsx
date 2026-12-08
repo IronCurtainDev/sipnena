@@ -61,11 +61,11 @@ export function TeacherPasswordForm({
 
   return (
     <section className="rounded-3xl border border-slate-300 bg-white p-5 shadow-xs sm:p-6">
-      <h2 className="flex items-center gap-2 text-xl font-extrabold text-[var(--sn-text-main)]">
-        <KeyRound className="h-5 w-5 text-[var(--sn-primary)]" />
+      <h2 className="flex items-center gap-2 text-xl font-extrabold text-[var(--nl-text-main)]">
+        <KeyRound className="h-5 w-5 text-[var(--nl-primary)]" />
         <span>{copy.passwordHeading}</span>
       </h2>
-      <p className="mt-1 text-sm text-[var(--sn-text-secondary)]">
+      <p className="mt-1 text-sm text-[var(--nl-text-secondary)]">
         {copy.passwordSub}
       </p>
 
@@ -116,7 +116,7 @@ export function TeacherPasswordForm({
         <button
           type="submit"
           data-testid="teacher-profile-password-save"
-          className="mt-1 min-h-12 w-fit rounded-2xl bg-[var(--sn-primary)] px-5 text-base font-extrabold text-white hover:bg-[var(--sn-primary-hover)]"
+          className="mt-1 min-h-12 w-fit rounded-2xl bg-[var(--nl-primary)] px-5 text-base font-extrabold text-white hover:bg-[var(--nl-primary-hover)]"
         >
           {copy.updatePasswordBtn}
         </button>

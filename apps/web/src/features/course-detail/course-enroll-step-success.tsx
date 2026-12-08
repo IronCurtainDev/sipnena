@@ -31,8 +31,8 @@ export function CourseEnrollStepSuccess({
   return (
     <>
       <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-100 p-4 sm:p-5">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--sn-border)] bg-[var(--sn-olive)] px-3 py-1 text-xs font-semibold text-[var(--sn-primary)]">
-          <BookOpen className="h-3.5 w-3.5 text-[var(--sn-primary)]" />
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--nl-border)] bg-[var(--nl-olive)] px-3 py-1 text-xs font-semibold text-[var(--nl-primary)]">
+          <BookOpen className="h-3.5 w-3.5 text-[var(--nl-primary)]" />
           <span>{course.subjectGradePill}</span>
         </span>
         <button
@@ -90,7 +90,7 @@ export function CourseEnrollStepSuccess({
               </span>
             </div>
             <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200 sm:h-2">
-              <div className="h-full w-0 rounded-full bg-[var(--sn-primary)]" />
+              <div className="h-full w-0 rounded-full bg-[var(--nl-primary)]" />
             </div>
           </div>
 
@@ -101,18 +101,18 @@ export function CourseEnrollStepSuccess({
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") onStartFirstLesson();
             }}
-            className="group flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-slate-200/90 bg-white p-3 shadow-2xs transition hover:border-[var(--sn-border-selected)] hover:shadow-xs sm:p-3.5"
+            className="group flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-slate-200/90 bg-white p-3 shadow-2xs transition hover:border-[var(--nl-border-selected)] hover:shadow-xs sm:p-3.5"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--sn-olive)] text-[var(--sn-primary)] transition group-hover:bg-[var(--sn-primary)] group-hover:text-[var(--sn-cream)] sm:h-10 sm:w-10">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--nl-olive)] text-[var(--nl-primary)] transition group-hover:bg-[var(--nl-primary)] group-hover:text-[var(--nl-cream)] sm:h-10 sm:w-10">
                 <Play className="ml-0.5 h-4 w-4 fill-current" />
               </div>
               <div className="min-w-0">
-                <div className="text-xs font-bold tracking-wide text-[var(--sn-primary)] uppercase sm:text-xs">
+                <div className="text-xs font-bold tracking-wide text-[var(--nl-primary)] uppercase sm:text-xs">
                   <span className="hidden sm:inline">{t.nextUpEyebrow}</span>
                   <span className="sm:hidden">{t.nextUpEyebrowMobile}</span>
                 </div>
-                <div className="truncate text-xs font-bold text-slate-900 transition group-hover:text-[var(--sn-primary)] sm:text-sm">
+                <div className="truncate text-xs font-bold text-slate-900 transition group-hover:text-[var(--nl-primary)] sm:text-sm">
                   {firstLesson?.title || t.startFirstLessonBtn}
                 </div>
                 <div className="text-xs text-slate-500 sm:text-xs">
@@ -120,7 +120,7 @@ export function CourseEnrollStepSuccess({
                 </div>
               </div>
             </div>
-            <ChevronRight className="h-5 w-5 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-[var(--sn-primary)]" />
+            <ChevronRight className="h-5 w-5 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-[var(--nl-primary)]" />
           </div>
 
           <div className="flex items-start gap-2.5 rounded-xl border border-amber-200/70 bg-amber-50/80 p-2.5 text-xs text-amber-900 sm:p-3">
@@ -136,7 +136,7 @@ export function CourseEnrollStepSuccess({
           <button
             type="button"
             onClick={onStartFirstLesson}
-            className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[var(--sn-primary)] px-6 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-[var(--sn-primary-hover)] active:scale-[0.99] sm:text-base"
+            className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[var(--nl-primary)] px-6 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-[var(--nl-primary-hover)] active:scale-[0.99] sm:text-base"
           >
             <span>{t.startFirstLessonBtn}</span>
             <ArrowRight className="h-5 w-5" />

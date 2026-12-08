@@ -1,13 +1,18 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { AlertCircle, Loader2 } from "lucide-react";
-import { SipNenaOnboardingShell } from "@/components/layout/sipnena-auth-shell";
+import { NenaLokaOnboardingShell } from "@/components/layout/nenaloka-auth-shell";
 import {
   logoutStudent,
   logoutTeacher,
   syncGoogleStudentAccount,
   type Grade,
 } from "@/data/courses";
+import {
+  getStudentMe,
+  updateStudentMe,
+} from "@/features/student/api-student-me";
+import { syncLocalStudentProfile } from "@/features/student/sync-local-student-profile";
 import { getTeacherMe } from "@/features/teacher/api-teacher-me";
 import { syncGoogleParentGuardianAccount } from "@/data/parent-guardian-google";
 import { queryClient } from "@/lib/api/query-client";
@@ -62,7 +67,7 @@ export function GoogleCompleteScreen() {
       queryClient.clear();
 
       if (role === "teacher") {
-        if (!hasRole(user.role, "teacher", "admin")) {
+        if (!hasRole(user.role, "teacher")) {
           await authClient.signOut().catch(() => undefined);
           if (!active) return;
           window.location.replace(
@@ -105,17 +110,21 @@ export function GoogleCompleteScreen() {
         return;
       }
 
-      const student = syncGoogleStudentAccount({
+      syncGoogleStudentAccount({
         name: user.name,
         email: user.email,
         grade,
       });
       logoutTeacher();
-      updatePrototypeState((prev) => ({
-        ...prev,
+      let profile = await getStudentMe();
+      if (grade !== undefined && profile.grade !== grade) {
+        profile = await updateStudentMe({ grade });
+      }
+      syncLocalStudentProfile({
         role: "student",
-        grade: grade ?? student.grade,
-      }));
+        grade: profile.grade,
+        medium: profile.medium,
+      });
       const studentDest =
         next && next !== "/" && next !== "/account"
           ? next
@@ -138,14 +147,14 @@ export function GoogleCompleteScreen() {
   }, []);
 
   return (
-    <SipNenaOnboardingShell
+    <NenaLokaOnboardingShell
       brandSubtitle={brand.name}
       topBadge="Google sign-in"
       footer="Completing your sign-in"
     >
       <div
         data-testid="google-complete-card"
-        className="mx-auto w-full max-w-md space-y-4 rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-8 text-center shadow-sm"
+        className="mx-auto w-full max-w-md space-y-4 rounded-3xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-8 text-center shadow-sm"
       >
         {errorMessage ? (
           <>
@@ -153,15 +162,15 @@ export function GoogleCompleteScreen() {
               className="mx-auto h-9 w-9 text-amber-600"
               aria-hidden
             />
-            <h1 className="text-xl font-extrabold text-[var(--sn-text-main)]">
+            <h1 className="text-xl font-extrabold text-[var(--nl-text-main)]">
               Could not complete sign-in
             </h1>
-            <p className="text-sm text-[var(--sn-text-secondary)]">
+            <p className="text-sm text-[var(--nl-text-secondary)]">
               {errorMessage}
             </p>
             <Link
               to="/login"
-              className="inline-flex min-h-11 items-center justify-center rounded-2xl bg-[var(--sn-primary)] px-5 text-sm font-bold text-white hover:bg-[var(--sn-primary-hover)]"
+              className="inline-flex min-h-11 items-center justify-center rounded-2xl bg-[var(--nl-primary)] px-5 text-sm font-bold text-white hover:bg-[var(--nl-primary-hover)]"
             >
               Back to Sign in
             </Link>
@@ -169,18 +178,18 @@ export function GoogleCompleteScreen() {
         ) : (
           <>
             <Loader2
-              className="mx-auto h-9 w-9 animate-spin text-[var(--sn-primary)]"
+              className="mx-auto h-9 w-9 animate-spin text-[var(--nl-primary)]"
               aria-hidden
             />
-            <h1 className="text-xl font-extrabold text-[var(--sn-text-main)]">
+            <h1 className="text-xl font-extrabold text-[var(--nl-text-main)]">
               Finishing Google sign-in…
             </h1>
-            <p className="text-sm text-[var(--sn-text-secondary)]">
+            <p className="text-sm text-[var(--nl-text-secondary)]">
               Checking your account and opening your portal.
             </p>
           </>
         )}
       </div>
-    </SipNenaOnboardingShell>
+    </NenaLokaOnboardingShell>
   );
 }

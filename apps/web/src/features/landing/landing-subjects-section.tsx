@@ -45,10 +45,10 @@ export function LandingSubjectsSection({
     <section id="subjects" className="py-6 sm:py-8">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="text-center sm:text-left">
-          <h2 className="text-xl font-extrabold text-[var(--sn-text-main)] sm:text-2xl">
+          <h2 className="text-xl font-extrabold text-[var(--nl-text-main)] sm:text-2xl">
             {t.schoolSubjectsTitle}
           </h2>
-          <p className="mt-1 text-xs text-[var(--sn-text-secondary)] sm:text-sm">
+          <p className="mt-1 text-xs text-[var(--nl-text-secondary)] sm:text-sm">
             {t.schoolSubjectsSubtitle}
           </p>
         </div>
@@ -59,7 +59,7 @@ export function LandingSubjectsSection({
               key={s.id}
               type="button"
               onClick={() => onSelectSubject(s.id)}
-              className="group flex items-center gap-3.5 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-4 text-left shadow-2xs transition hover:border-[var(--sn-border-selected)] hover:shadow-md active:scale-[0.99]"
+              className="group flex items-center gap-3.5 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-4 text-left shadow-2xs transition hover:border-[var(--nl-border-selected)] hover:shadow-md active:scale-[0.99]"
             >
               <div
                 className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border ${s.iconBg} ${s.colorClass} transition-transform group-hover:scale-105`}
@@ -67,17 +67,17 @@ export function LandingSubjectsSection({
                 {getSubjectIcon(s.id)}
               </div>
               <div className="min-w-0 flex-1">
-                <span className="block text-sm font-bold text-[var(--sn-text-main)] group-hover:text-[var(--sn-primary)] transition-colors">
+                <span className="block text-sm font-bold text-[var(--nl-text-main)] group-hover:text-[var(--nl-primary)] transition-colors">
                   {s.titleEn}
                 </span>
-                <span className="block text-xs font-semibold text-[var(--sn-text-secondary)]">
+                <span className="block text-xs font-semibold text-[var(--nl-text-secondary)]">
                   {s.titleSi}
                 </span>
-                <span className="block text-xs text-[var(--sn-text-muted)]">
+                <span className="block text-xs text-[var(--nl-text-muted)]">
                   {s.titleTa}
                 </span>
               </div>
-              <ArrowRight className="h-4 w-4 text-slate-300 transition-transform group-hover:translate-x-1 group-hover:text-[var(--sn-primary)]" />
+              <ArrowRight className="h-4 w-4 text-slate-300 transition-transform group-hover:translate-x-1 group-hover:text-[var(--nl-primary)]" />
             </button>
           ))}
         </div>

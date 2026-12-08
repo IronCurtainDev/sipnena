@@ -86,10 +86,10 @@ export function ParentLinksChooserCards({
   return (
     <section className="space-y-3">
       <div>
-        <h3 className="text-lg font-extrabold text-[var(--sn-text-main)]">
+        <h3 className="text-lg font-extrabold text-[var(--nl-text-main)]">
           {copy.chooseHeading}
         </h3>
-        <p className="mt-1 text-sm text-[var(--sn-text-secondary)]">
+        <p className="mt-1 text-sm text-[var(--nl-text-secondary)]">
           {copy.chooseSub}
         </p>
       </div>
@@ -109,7 +109,7 @@ export function ParentLinksChooserCards({
               key={to}
               to={to}
               data-testid={testId}
-              className="group flex flex-col justify-between rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-6 shadow-xs transition hover:border-[var(--sn-primary)]"
+              className="group flex flex-col justify-between rounded-3xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-6 shadow-xs transition hover:border-[var(--nl-primary)]"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
@@ -118,18 +118,18 @@ export function ParentLinksChooserCards({
                   >
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <span className="rounded-full bg-[var(--sn-surface-muted)] px-3 py-1 text-xs font-extrabold text-[var(--sn-text-main)]">
+                  <span className="rounded-full bg-[var(--nl-surface-muted)] px-3 py-1 text-xs font-extrabold text-[var(--nl-text-main)]">
                     {badge}
                   </span>
                 </div>
-                <h4 className="mt-4 text-lg font-extrabold text-[var(--sn-text-main)]">
+                <h4 className="mt-4 text-lg font-extrabold text-[var(--nl-text-main)]">
                   {title}
                 </h4>
-                <p className="mt-1 text-sm text-[var(--sn-text-secondary)]">
+                <p className="mt-1 text-sm text-[var(--nl-text-secondary)]">
                   {description}
                 </p>
               </div>
-              <span className="mt-5 inline-flex min-h-[44px] items-center text-sm font-bold text-[var(--sn-primary)] group-hover:underline">
+              <span className="mt-5 inline-flex min-h-[44px] items-center text-sm font-bold text-[var(--nl-primary)] group-hover:underline">
                 {cta} →
               </span>
             </Link>

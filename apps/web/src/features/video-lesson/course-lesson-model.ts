@@ -1,3 +1,4 @@
+import type { WatchRange } from "@repo/contracts";
 import type { Item, PublishStatus } from "@/data/courses";
 import type { PrototypeState } from "@/lib/prototype-state";
 import type { QuizQuestion } from "@/features/quiz/types";
@@ -19,7 +20,9 @@ export interface LessonFileItem {
 }
 
 export interface AuthoredLessonView {
-  kind: "video" | "quiz" | "lab" | "assignment";
+  kind: "video" | "quiz" | "lab" | "assignment" | "reading";
+  lessonKind?: string;
+  unitTitle?: string;
   title: string;
   labPrompt: string;
   overviewTitle: string;
@@ -33,6 +36,11 @@ export interface AuthoredLessonView {
   quizTitle: string;
   quizId?: string;
   quizQuestionIds?: string[];
+  quizAttempts?: Array<{
+    score: number;
+    total: number;
+    at: string;
+  }>;
   assignment?: {
     instructions: string;
     dueAt?: string;
@@ -42,15 +50,35 @@ export interface AuthoredLessonView {
     attachmentUrl?: string;
   };
   dueAt?: string;
+  durationMin?: number | null;
+  videoDurationSec?: number | null;
+  watchedRanges?: WatchRange[];
+  watchedPercent?: number;
+  watchedSec?: number;
+  lastPositionSec?: number;
+  viewCount?: number;
+  studentNotes?: string | null;
+  progressStatus?: "not-started" | "in-progress" | "completed";
   videoItem?: Extract<Item, { type: "video" }>;
   status?: PublishStatus;
 }
 
 export interface CourseLessonBundle {
+  courseTitle?: string;
+  courseSubject?: string;
+  courseGrade?: number;
+  coverImageUrl?: string;
+  teacherName?: string;
+  totalWatchedSec?: number;
   playlist: PlaylistSection[];
   byId: Record<string, AuthoredLessonView>;
   sidebarFiles: LessonFileItem[];
-  sidebarQuizzes: { id: string; title: string; questionCount: number }[];
+  sidebarQuizzes: {
+    id: string;
+    title: string;
+    questionCount: number;
+    metaLabel?: string;
+  }[];
   firstId: string | null;
   resolvedCourseId?: string;
 }
@@ -125,6 +153,15 @@ export function flatLessons(playlist: PlaylistSection[]): LessonPlaylistItem[] {
   return playlist.flatMap((section) => section.lessons);
 }
 
+export function prevItemId(
+  playlist: PlaylistSection[],
+  id: string,
+): string | null {
+  const items = flatLessons(playlist);
+  const index = items.findIndex((item) => item.id === id);
+  return index > 0 ? (items[index - 1]?.id ?? null) : null;
+}
+
 export function nextItemId(
   playlist: PlaylistSection[],
   id: string,
@@ -143,6 +180,34 @@ export function nextQuizItem(
   return (
     items.slice(index + 1).find((item) => item.iconType === "quiz") ?? null
   );
+}
+
+/** Resolves the lesson a quiz should return to (last visited lesson or unit's first lesson). */
+export function findQuizReturnLessonId(
+  bundle: CourseLessonBundle | null | undefined,
+  activeLessonId: string,
+  lastNonQuizLessonId: string | null,
+): string | null {
+  if (!bundle) return null;
+  if (
+    lastNonQuizLessonId &&
+    lastNonQuizLessonId !== activeLessonId &&
+    bundle.byId[lastNonQuizLessonId] &&
+    bundle.byId[lastNonQuizLessonId]?.kind !== "quiz"
+  ) {
+    return lastNonQuizLessonId;
+  }
+  const unit = bundle.playlist.find((section) =>
+    section.lessons.some((lesson) => lesson.id === activeLessonId),
+  );
+  const unitLesson = unit?.lessons.find(
+    (lesson) => lesson.id !== activeLessonId && lesson.iconType !== "quiz",
+  );
+  if (unitLesson) return unitLesson.id;
+  const fallback = flatLessons(bundle.playlist).find(
+    (lesson) => lesson.id !== activeLessonId && lesson.iconType !== "quiz",
+  );
+  return fallback?.id ?? null;
 }
 
 export function buildCourseLessonModel(

@@ -123,6 +123,7 @@ describe("parent portal API", () => {
         courseId: string;
         completedLessons: number;
         inProgressLessons: number;
+        totalPublishedLessons: number;
       }>;
     };
     expect(coursesBody.data).toEqual(
@@ -131,9 +132,12 @@ describe("parent portal API", () => {
           courseId: course.id,
           completedLessons: 1,
           inProgressLessons: 0,
+          totalPublishedLessons: expect.any(Number),
         }),
       ]),
     );
+    const matched = coursesBody.data.find((row) => row.courseId === course.id);
+    expect(matched?.totalPublishedLessons).toBeGreaterThanOrEqual(1);
   });
 
   it("creates own link request and admin can approve it", async () => {

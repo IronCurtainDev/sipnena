@@ -1,18 +1,14 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, BarChart3 } from "lucide-react";
-import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
+import { AlertTriangle, ArrowLeft, BarChart3 } from "lucide-react";
+import { NenaLokaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { formatGrade, formatMedium } from "@/lib/i18n-common";
 import { useOptionalRouteParam } from "@/lib/route-params";
-import { ParentChildStatRow } from "./child-detail-panels";
 import { ParentUnlinkedChildNotice } from "./issues-panels";
-import {
-  mapChildCoursesToStats,
-  mapParentChildToStudent,
-  mapRelationship,
-} from "./parent-api-mappers";
+import { mapParentChildToStudent, mapRelationship } from "./parent-api-mappers";
+import { ParentChildReportTabs } from "./parent-child-report-tabs";
 import { PARENT_COPY } from "./strings";
-import { useParentChildCourses, useParentMe } from "./use-parent-api";
+import { useParentChildReport, useParentMe } from "./use-parent-api";
 
 export function ParentChildDetailScreen() {
   const studentId = useOptionalRouteParam("studentId");
@@ -23,30 +19,29 @@ export function ParentChildDetailScreen() {
   const childRow = (me.data?.children ?? []).find(
     (row) => row.studentUserId === studentId,
   );
-  const courses = useParentChildCourses(childRow?.studentUserId);
+  const reportQuery = useParentChildReport(childRow?.studentUserId);
 
   if (!me.isPending && (!studentId || !childRow)) {
     return (
-      <SipNenaPortalShell title={copy.pageTitle} roleOverride="parent">
+      <NenaLokaPortalShell title={copy.pageTitle} roleOverride="parent">
         <ParentUnlinkedChildNotice />
-      </SipNenaPortalShell>
+      </NenaLokaPortalShell>
     );
   }
 
   if (!childRow) {
     return (
-      <SipNenaPortalShell title={copy.pageTitle} roleOverride="parent">
-        <p className="text-sm text-[var(--sn-text-secondary)]">Loading…</p>
-      </SipNenaPortalShell>
+      <NenaLokaPortalShell title={copy.pageTitle} roleOverride="parent">
+        <p className="text-sm text-[var(--nl-text-secondary)]">Loading…</p>
+      </NenaLokaPortalShell>
     );
   }
 
   const student = mapParentChildToStudent(childRow);
-  const stats = mapChildCoursesToStats(courses.data ?? []);
   const relationship = mapRelationship(childRow.relationship);
 
   return (
-    <SipNenaPortalShell
+    <NenaLokaPortalShell
       title={student.name}
       roleOverride="parent"
       toastMessage={toast}
@@ -55,63 +50,63 @@ export function ParentChildDetailScreen() {
         <Link
           to="/parent"
           aria-label={copy.backToChildren}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] text-[var(--sn-text-main)]"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] text-[var(--nl-text-main)] hover:bg-[var(--nl-cream)]"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden />
         </Link>
         <div className="min-w-0 flex-1">
-          <h2 className="truncate text-2xl font-extrabold text-[var(--sn-text-main)]">
+          <h2 className="truncate text-2xl font-extrabold text-[var(--nl-text-main)]">
             {student.name}
           </h2>
-          <p className="text-sm text-[var(--sn-text-secondary)]">
+          <p className="text-sm text-[var(--nl-text-secondary)]">
             {formatGrade("en", student.grade)} ·{" "}
             {formatMedium("en", student.medium)} ·{" "}
             {copy.relationship[relationship]}
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() =>
-            void navigate({
-              to: "/parent/child/$studentId/progress",
-              params: { studentId: student.id },
-            })
-          }
-          className="inline-flex h-12 items-center gap-2 rounded-2xl bg-[var(--sn-primary)] px-4 text-sm font-bold text-white"
-        >
-          <BarChart3 className="h-4 w-4" aria-hidden />
-          Progress
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() =>
+              void navigate({
+                to: "/parent/child/$studentId/issues",
+                params: { studentId: student.id },
+              })
+            }
+            className="inline-flex h-11 items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 text-sm font-bold text-rose-900 hover:bg-rose-100"
+          >
+            <AlertTriangle className="h-4 w-4" aria-hidden />
+            Issues &amp; alerts
+          </button>
+          <button
+            type="button"
+            onClick={() =>
+              void navigate({
+                to: "/parent/child/$studentId/progress",
+                params: { studentId: student.id },
+              })
+            }
+            className="inline-flex h-11 items-center gap-2 rounded-xl bg-[var(--nl-primary)] px-4 text-sm font-bold text-white hover:bg-[var(--nl-primary-hover)]"
+          >
+            <BarChart3 className="h-4 w-4" aria-hidden />
+            Progress summary
+          </button>
+        </div>
       </div>
 
-      <ParentChildStatRow stats={stats} copy={copy} />
-
-      <section className="mt-4 space-y-3 rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5">
-        <h3 className="text-base font-extrabold text-[var(--sn-text-main)]">
-          Courses
-        </h3>
-        {stats.courseProgress.length === 0 ? (
-          <p className="text-sm text-[var(--sn-text-secondary)]">
-            No course enrollments yet.
-          </p>
-        ) : (
-          <ul className="space-y-2">
-            {stats.courseProgress.map((row) => (
-              <li
-                key={row.courseId}
-                className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--sn-border)] px-4 py-3"
-              >
-                <span className="font-bold text-[var(--sn-text-main)]">
-                  {row.title}
-                </span>
-                <span className="text-sm font-semibold text-[var(--sn-primary)]">
-                  {row.percent}%
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-    </SipNenaPortalShell>
+      {reportQuery.isPending ? (
+        <div className="space-y-3 rounded-3xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-6">
+          <div className="h-6 w-48 animate-pulse rounded-lg bg-[var(--nl-olive)]" />
+          <div className="h-24 w-full animate-pulse rounded-2xl bg-[var(--nl-cream)]" />
+        </div>
+      ) : reportQuery.isError || !reportQuery.data ? (
+        <p className="rounded-2xl border border-rose-200 bg-rose-50 p-5 text-sm font-semibold text-rose-900">
+          Could not load your child&apos;s detailed learning report. Please try
+          again.
+        </p>
+      ) : (
+        <ParentChildReportTabs report={reportQuery.data} />
+      )}
+    </NenaLokaPortalShell>
   );
 }

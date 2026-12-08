@@ -52,7 +52,7 @@ export function QuizSidebar({ t }: QuizSidebarProps) {
       <div className="rounded-3xl border border-slate-200/90 bg-white p-5 sm:p-6 space-y-4 shadow-xs">
         <div className="flex items-center justify-between border-b border-slate-100 pb-3">
           <div className="flex items-center gap-2">
-            <GraduationCap className="h-4 w-4 text-[var(--sn-primary)]" />
+            <GraduationCap className="h-4 w-4 text-[var(--nl-primary)]" />
             <h3 className="text-sm font-bold text-slate-900">
               {t.topicsTitle}
             </h3>
@@ -68,7 +68,7 @@ export function QuizSidebar({ t }: QuizSidebarProps) {
               key={i}
               className="flex items-start gap-3 rounded-xl border border-slate-100 bg-slate-50/50 p-3"
             >
-              <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--sn-sage)] text-xs font-bold text-[var(--sn-primary)]">
+              <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--nl-sage)] text-xs font-bold text-[var(--nl-primary)]">
                 {i + 1}
               </div>
               <div className="space-y-0.5 min-w-0">
@@ -85,8 +85,8 @@ export function QuizSidebar({ t }: QuizSidebarProps) {
       </div>
 
       {/* Syllabus Sync Footer */}
-      <div className="rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-olive)]/40 p-4 space-y-1">
-        <div className="text-xs font-bold text-[var(--sn-text-main)]">
+      <div className="rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-olive)]/40 p-4 space-y-1">
+        <div className="text-xs font-bold text-[var(--nl-text-main)]">
           {t.syllabusSyncTitle}
         </div>
         <p className="text-xs leading-relaxed text-slate-600">

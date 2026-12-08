@@ -28,7 +28,7 @@ export function CourseBreadcrumbBar({
           type="button"
           onClick={onBackToCourses}
           aria-label={t.backAria}
-          className="flex h-12 w-12 -ml-2 items-center justify-center rounded-full text-[var(--sn-text-main)] transition hover:bg-slate-200/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)]"
+          className="flex h-12 w-12 -ml-2 items-center justify-center rounded-full text-[var(--nl-text-main)] transition hover:bg-slate-200/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)]"
         >
           <ArrowLeft className="h-6 w-6" aria-hidden="true" />
         </button>
@@ -38,7 +38,7 @@ export function CourseBreadcrumbBar({
             type="button"
             onClick={onShare}
             aria-label={t.shareAria}
-            className="flex h-12 w-12 items-center justify-center rounded-full text-[var(--sn-text-secondary)] transition hover:bg-slate-200/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)]"
+            className="flex h-12 w-12 items-center justify-center rounded-full text-[var(--nl-text-secondary)] transition hover:bg-slate-200/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)]"
           >
             <Share2 className="h-6 w-6" aria-hidden="true" />
           </button>
@@ -48,10 +48,10 @@ export function CourseBreadcrumbBar({
             onClick={onToggleSave}
             aria-label={isSaved ? t.savedAria : t.saveAria}
             aria-pressed={isSaved}
-            className={`flex h-12 w-12 items-center justify-center rounded-full transition hover:bg-slate-200/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] ${
+            className={`flex h-12 w-12 items-center justify-center rounded-full transition hover:bg-slate-200/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)] ${
               isSaved
-                ? "text-[var(--sn-primary)]"
-                : "text-[var(--sn-text-secondary)]"
+                ? "text-[var(--nl-primary)]"
+                : "text-[var(--nl-text-secondary)]"
             }`}
           >
             <Bookmark
@@ -71,7 +71,7 @@ export function CourseBreadcrumbBar({
           <button
             type="button"
             onClick={onBackToCourses}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-2 text-[var(--sn-text-muted)] transition hover:text-[var(--sn-text-main)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)]"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-2 text-[var(--nl-text-muted)] transition hover:text-[var(--nl-text-main)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)]"
           >
             <Home className="h-4 w-4" aria-hidden="true" />
             <span>{t.breadcrumbCourses}</span>
@@ -84,7 +84,7 @@ export function CourseBreadcrumbBar({
               <button
                 type="button"
                 onClick={onBackToCourses}
-                className="min-h-[44px] rounded-lg px-2 text-[var(--sn-text-muted)] transition hover:text-[var(--sn-text-main)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)]"
+                className="min-h-[44px] rounded-lg px-2 text-[var(--nl-text-muted)] transition hover:text-[var(--nl-text-main)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)]"
               >
                 {subjectLabel}
               </button>
@@ -95,7 +95,7 @@ export function CourseBreadcrumbBar({
             </>
           ) : null}
 
-          <span className="max-w-[280px] truncate font-bold text-[var(--sn-text-main)]">
+          <span className="max-w-[280px] truncate font-bold text-[var(--nl-text-main)]">
             {courseTitle || t.breadcrumbCourses}
           </span>
         </nav>
@@ -103,7 +103,7 @@ export function CourseBreadcrumbBar({
         <button
           type="button"
           onClick={onBackToCourses}
-          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-3 text-sm font-semibold text-[var(--sn-primary)] transition hover:bg-[var(--sn-olive)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)]"
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-3 text-sm font-semibold text-[var(--nl-primary)] transition hover:bg-[var(--nl-olive)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)]"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>{t.breadcrumbCourses}</span>

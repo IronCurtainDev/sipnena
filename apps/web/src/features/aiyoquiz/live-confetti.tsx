@@ -1,4 +1,4 @@
-/** Lightweight SipNena-colored confetti burst for celebrating leaderboards. */
+/** Lightweight NenaLoka-colored confetti burst for celebrating leaderboards. */
 export function AiyoConfetti() {
   const bits = Array.from({ length: 36 }, (_, index) => index);
   return (

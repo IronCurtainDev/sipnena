@@ -92,15 +92,15 @@ export function NewCourseDialog({
       aria-labelledby="new-course-dialog-title"
       className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/50 p-4 backdrop-blur-xs sm:items-center"
     >
-      <div className="w-full max-w-lg space-y-5 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-6 shadow-xl">
+      <div className="w-full max-w-lg space-y-5 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-6 shadow-xl">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wide text-[var(--sn-primary)]">
+            <p className="text-xs font-bold uppercase tracking-wide text-[var(--nl-primary)]">
               {step + 1} / 2 · {extra.newCourseSteps[step]}
             </p>
             <h2
               id="new-course-dialog-title"
-              className="mt-1 text-xl font-bold text-[var(--sn-text-main)]"
+              className="mt-1 text-xl font-bold text-[var(--nl-text-main)]"
             >
               {copy.newCourseBtn}
             </h2>
@@ -109,7 +109,7 @@ export function NewCourseDialog({
             type="button"
             onClick={onClose}
             aria-label={extra.stepBack}
-            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--sn-border)] text-[var(--sn-text-secondary)]"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--nl-border)] text-[var(--nl-text-secondary)]"
           >
             <X className="h-5 w-5" />
           </button>
@@ -122,7 +122,7 @@ export function NewCourseDialog({
               <select
                 value={grade}
                 onChange={(e) => setGrade(Number(e.target.value) as Grade)}
-                className="min-h-12 w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 text-base"
+                className="min-h-12 w-full rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3 text-base"
               >
                 {GRADES.map((g) => (
                   <option key={g} value={g}>
@@ -136,7 +136,7 @@ export function NewCourseDialog({
               <select
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
-                className="min-h-12 w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 text-base"
+                className="min-h-12 w-full rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3 text-base"
               >
                 {SUBJECTS.map((s) => (
                   <option key={s} value={s}>
@@ -150,7 +150,7 @@ export function NewCourseDialog({
               <select
                 value={medium}
                 onChange={(e) => setMedium(e.target.value as Medium)}
-                className="min-h-12 w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 text-base"
+                className="min-h-12 w-full rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3 text-base"
               >
                 {MEDIUMS.map((m) => (
                   <option key={m} value={m}>
@@ -164,7 +164,7 @@ export function NewCourseDialog({
               <select
                 value={term}
                 onChange={(e) => setTerm(Number(e.target.value) as 1 | 2 | 3)}
-                className="min-h-12 w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 text-base"
+                className="min-h-12 w-full rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3 text-base"
               >
                 <option value={1}>{TERM_NAME_MAP["Term 1"]}</option>
                 <option value={2}>{TERM_NAME_MAP["Term 2"]}</option>
@@ -178,7 +178,7 @@ export function NewCourseDialog({
                 onChange={(e) =>
                   setVisibility(e.target.value as CourseVisibility)
                 }
-                className="min-h-12 w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 text-base"
+                className="min-h-12 w-full rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3 text-base"
               >
                 <option value="public">Public (anyone)</option>
                 <option value="assigned">Assigned students only</option>
@@ -209,7 +209,7 @@ export function NewCourseDialog({
           <button
             type="button"
             onClick={step === 0 ? onClose : () => setStep(0)}
-            className="min-h-12 rounded-xl border border-[var(--sn-border)] px-4 text-sm font-bold text-[var(--sn-text-main)]"
+            className="min-h-12 rounded-xl border border-[var(--nl-border)] px-4 text-sm font-bold text-[var(--nl-text-main)]"
           >
             {step === 0 ? "Cancel" : extra.stepBack}
           </button>
@@ -217,7 +217,7 @@ export function NewCourseDialog({
             <button
               type="button"
               onClick={() => setStep(1)}
-              className="min-h-12 rounded-xl bg-[var(--sn-primary)] px-5 text-sm font-bold text-white"
+              className="min-h-12 rounded-xl bg-[var(--nl-primary)] px-5 text-sm font-bold text-white"
             >
               {extra.stepNext}
             </button>
@@ -227,7 +227,7 @@ export function NewCourseDialog({
               onClick={handleSubmit}
               disabled={createMutation.isPending}
               data-testid="confirm-create-course"
-              className="min-h-12 rounded-xl bg-[var(--sn-primary)] px-5 text-sm font-bold text-white disabled:opacity-50"
+              className="min-h-12 rounded-xl bg-[var(--nl-primary)] px-5 text-sm font-bold text-white disabled:opacity-50"
             >
               {createMutation.isPending
                 ? "Creating…"

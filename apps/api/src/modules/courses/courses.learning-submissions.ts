@@ -18,6 +18,7 @@ import {
   requireOwnedCourse,
 } from "./courses.guards";
 import { mapSubmission } from "./courses.learning-maps";
+import { recordLearningEvent } from "./courses.tracing";
 
 async function requireLessonInCourse(
   db: ReturnType<typeof createDb>,
@@ -25,7 +26,7 @@ async function requireLessonInCourse(
   lessonId: string,
 ) {
   const [lesson] = await db
-    .select({ id: courseLesson.id })
+    .select({ id: courseLesson.id, title: courseLesson.title })
     .from(courseLesson)
     .where(
       and(eq(courseLesson.id, lessonId), eq(courseLesson.courseId, courseId)),
@@ -34,6 +35,7 @@ async function requireLessonInCourse(
   if (!lesson) {
     throw new AppError("COURSE_LESSON_NOT_FOUND", "Lesson not found", 404);
   }
+  return lesson;
 }
 
 export async function submitAssignment(
@@ -46,7 +48,7 @@ export async function submitAssignment(
   if (!(await findEnrollment(db, courseId, studentUserId))) {
     throw new AppError("FORBIDDEN", "You are not enrolled in this course", 403);
   }
-  await requireLessonInCourse(db, courseId, lessonId);
+  const lesson = await requireLessonInCourse(db, courseId, lessonId);
   const [student] = await db
     .select({ name: user.name })
     .from(user)
@@ -63,6 +65,7 @@ export async function submitAssignment(
       ),
     )
     .limit(1);
+  const submissionId = existing?.id ?? crypto.randomUUID();
   if (existing) {
     await db
       .update(courseAssignmentSubmission)
@@ -77,33 +80,41 @@ export async function submitAssignment(
         gradedAt: null,
       })
       .where(eq(courseAssignmentSubmission.id, existing.id));
-    const [row] = await db
-      .select()
-      .from(courseAssignmentSubmission)
-      .where(eq(courseAssignmentSubmission.id, existing.id))
-      .limit(1);
-    return mapSubmission(row!);
+  } else {
+    await db.insert(courseAssignmentSubmission).values({
+      id: submissionId,
+      courseId,
+      lessonId,
+      studentUserId,
+      studentName: student?.name ?? studentUserId,
+      textBody: input.text,
+      fileId: input.fileId ?? null,
+      photoLabel: input.photoLabel ?? null,
+      submittedAt: now,
+      score: null,
+      maxScore: input.maxScore,
+      teacherComment: null,
+      gradedAt: null,
+    });
   }
-  const id = crypto.randomUUID();
-  await db.insert(courseAssignmentSubmission).values({
-    id,
+  await recordLearningEvent(db, {
+    studentUserId,
     courseId,
     lessonId,
-    studentUserId,
-    studentName: student?.name ?? studentUserId,
-    textBody: input.text,
-    fileId: input.fileId ?? null,
-    photoLabel: input.photoLabel ?? null,
-    submittedAt: now,
-    score: null,
-    maxScore: input.maxScore,
-    teacherComment: null,
-    gradedAt: null,
+    eventType: "assignment_submitted",
+    summary: existing
+      ? `Updated assignment "${lesson.title}"`
+      : `Submitted assignment "${lesson.title}"`,
+    metadata: {
+      submissionId,
+      maxScore: input.maxScore,
+      hasPhoto: Boolean(input.fileId),
+    },
   });
   const [row] = await db
     .select()
     .from(courseAssignmentSubmission)
-    .where(eq(courseAssignmentSubmission.id, id))
+    .where(eq(courseAssignmentSubmission.id, submissionId))
     .limit(1);
   return mapSubmission(row!);
 }
@@ -228,6 +239,23 @@ export async function gradeSubmission(
       gradedAt: now,
     })
     .where(eq(courseAssignmentSubmission.id, submissionId));
+  const [lesson] = await db
+    .select({ title: courseLesson.title })
+    .from(courseLesson)
+    .where(eq(courseLesson.id, row.lessonId))
+    .limit(1);
+  await recordLearningEvent(db, {
+    studentUserId: row.studentUserId,
+    courseId,
+    lessonId: row.lessonId,
+    eventType: "assignment_graded",
+    summary: `Graded "${lesson?.title ?? "Assignment"}": ${input.score}/${row.maxScore}`,
+    metadata: {
+      submissionId,
+      score: input.score,
+      maxScore: row.maxScore,
+    },
+  });
   const [updated] = await db
     .select()
     .from(courseAssignmentSubmission)

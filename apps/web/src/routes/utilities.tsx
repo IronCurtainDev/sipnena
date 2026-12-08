@@ -1,8 +1,7 @@
 import { GlobalSearchScreen } from "@/features/search/screen";
 import { ProgressAndMistakesScreen } from "@/features/progress/screen";
 import { LiveAndAskHubScreen } from "@/features/student-hubs/live-ask-screen";
-import { SavedBookmarksScreen } from "@/features/saved/screen";
-import { DownloadsScreen } from "@/features/downloads/screen";
+import { StudentComingSoonScreen } from "@/features/student-hubs/coming-soon-screen";
 import { NotificationsScreen } from "@/features/notifications/screen";
 import { HelpAndSupportScreen } from "@/features/help-legal/help-screen";
 import { LegalDocumentScreen } from "@/features/help-legal/legal-screen";
@@ -25,11 +24,21 @@ export function QuizHistoryPage() {
 }
 
 export function SavedPage() {
-  return <SavedBookmarksScreen />;
+  return (
+    <StudentComingSoonScreen
+      title="Saved"
+      description="Bookmarks need a server-backed saved-items API. Use Subjects to reopen enrolled courses for now."
+    />
+  );
 }
 
 export function DownloadsPage() {
-  return <DownloadsScreen />;
+  return (
+    <StudentComingSoonScreen
+      title="Downloads"
+      description="Offline downloads need private R2 packaging and a downloads API before they can go live."
+    />
+  );
 }
 
 export function NotificationsPage() {

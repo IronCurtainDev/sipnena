@@ -15,15 +15,16 @@ import {
 } from "./components/layout/status-pages";
 import { OrganizationGate } from "./features/organizations/organization-gate";
 import {
+  rejectAdminPortalAccess,
   requireAdminSession,
   requireParentSession,
   requireSession,
   requireStudentSession,
   requireTeacherSession,
 } from "./lib/auth/route-guards";
-import { safeRedirect } from "./lib/auth/redirect";
+import { safeAdminRedirect, safeRedirect } from "./lib/auth/redirect";
 import * as Pages from "./route-components";
-import { createSipnenaPortalRoutes } from "./sipnena-portal-routes";
+import { createNenalokaPortalRoutes } from "./nenaloka-portal-routes";
 
 const rootRoute = createRootRoute({
   component: AppShell,
@@ -70,6 +71,18 @@ function publicPage<const Path extends string>(
   return createRoute({
     getParentRoute: () => rootRoute,
     path,
+    component: Component,
+  });
+}
+
+function portalPublicPage<const Path extends string>(
+  path: Path,
+  Component: RouteComponent,
+) {
+  return createRoute({
+    getParentRoute: () => rootRoute,
+    path,
+    beforeLoad: rejectAdminPortalAccess,
     component: Component,
   });
 }
@@ -203,7 +216,7 @@ const loginAdminRoute = createRoute({
   validateSearch: (search: Record<string, unknown>): { redirect?: string } => ({
     redirect:
       typeof search.redirect === "string"
-        ? safeRedirect(search.redirect)
+        ? safeAdminRedirect(search.redirect)
         : undefined,
   }),
 });
@@ -220,15 +233,20 @@ const routeTree = rootRoute.addChildren([
   publicPage("/preparing-courses", Pages.PreparingCoursesPage),
   publicPage("/forgot-password", Pages.ForgotPasswordPage),
   publicPage("/reset-password", Pages.ResetPasswordPage),
-  ...createSipnenaPortalRoutes(
+  ...createNenalokaPortalRoutes(
     rootRoute,
     publicPage as (path: string, Component: RouteComponent) => AnyRoute,
+    portalPublicPage as (path: string, Component: RouteComponent) => AnyRoute,
     teacherPage as (path: string, Component: RouteComponent) => AnyRoute,
     adminPage as (path: string, Component: RouteComponent) => AnyRoute,
     studentPage as (path: string, Component: RouteComponent) => AnyRoute,
     parentPage as (path: string, Component: RouteComponent) => AnyRoute,
   ),
-  ...createAiyoquizRoutes(rootRoute, requireSession),
+  ...createAiyoquizRoutes(
+    rootRoute,
+    requireTeacherSession,
+    rejectAdminPortalAccess,
+  ),
   loginRoute,
   loginStudentRoute,
   loginTeacherRoute,

@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useQueries, useQuery } from "@tanstack/react-query";
 import { Clock, Users } from "lucide-react";
-import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
+import { NenaLokaPortalShell } from "@/features/portal-shell/portal-shell";
 import { listOwnCourses } from "./api-courses";
 import {
   listCourseAccessRequests,
@@ -67,24 +67,24 @@ export function StudentsHubScreen() {
   const classCount = classesQuery.data?.data.length ?? 0;
 
   return (
-    <SipNenaPortalShell title="Students" roleOverride="teacher">
-      <section className="space-y-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-cream)] p-5">
+    <NenaLokaPortalShell title="Students" roleOverride="teacher">
+      <section className="space-y-3 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-cream)] p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-extrabold text-[var(--sn-primary)]">
+            <h1 className="text-2xl font-extrabold text-[var(--nl-primary)]">
               Students
             </h1>
-            <p className="mt-1 text-sm text-[var(--sn-text-secondary)]">
+            <p className="mt-1 text-sm text-[var(--nl-text-secondary)]">
               Choose a course to manage who can learn.
             </p>
             {classCount > 0 ? (
-              <p className="mt-1 text-xs font-semibold text-[var(--sn-text-muted)]">
+              <p className="mt-1 text-xs font-semibold text-[var(--nl-text-muted)]">
                 {classCount} class{classCount === 1 ? "" : "es"} linked to your
                 account.
               </p>
             ) : null}
           </div>
-          <span className="inline-flex items-center gap-2 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3.5 py-2 text-sm font-bold text-[var(--sn-primary)]">
+          <span className="inline-flex items-center gap-2 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3.5 py-2 text-sm font-bold text-[var(--nl-primary)]">
             <Users className="h-4 w-4" />
             {totalApproved} approved seats
           </span>
@@ -114,20 +114,20 @@ export function StudentsHubScreen() {
       ) : null}
 
       <section className="mt-4 space-y-3">
-        <h2 className="text-base font-extrabold text-[var(--sn-primary)]">
+        <h2 className="text-base font-extrabold text-[var(--nl-primary)]">
           Your courses
         </h2>
         {ownedCourses.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[var(--sn-border)] bg-[var(--sn-surface)] p-8 text-center">
-            <p className="text-sm font-bold text-[var(--sn-text-main)]">
+          <div className="rounded-2xl border border-dashed border-[var(--nl-border)] bg-[var(--nl-surface)] p-8 text-center">
+            <p className="text-sm font-bold text-[var(--nl-text-main)]">
               No courses yet
             </p>
-            <p className="mt-1 text-xs text-[var(--sn-text-secondary)]">
+            <p className="mt-1 text-xs text-[var(--nl-text-secondary)]">
               Create a course first, then manage student access here.
             </p>
             <Link
               to="/teacher/courses"
-              className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-[var(--sn-primary)] px-4 text-xs font-bold text-white"
+              className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-[var(--nl-primary)] px-4 text-xs font-bold text-white"
             >
               Go to My Courses
             </Link>
@@ -145,6 +145,6 @@ export function StudentsHubScreen() {
           </div>
         )}
       </section>
-    </SipNenaPortalShell>
+    </NenaLokaPortalShell>
   );
 }

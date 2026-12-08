@@ -6,7 +6,7 @@ import { RolesManagement } from "@/features/access/roles-management";
 import { AuditLogManagement } from "@/features/admin/audit-log-management";
 import { FileManagement } from "@/features/admin/file-management";
 import { UserManagement } from "@/features/admin/user-management";
-import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
+import { NenaLokaPortalShell } from "@/features/portal-shell/portal-shell";
 import { authClient } from "@/lib/auth/client";
 import { AdminAccessGuard } from "./admin-access-guard";
 
@@ -24,31 +24,31 @@ function PlatformPage({
   children: ReactNode;
 }) {
   return (
-    <SipNenaPortalShell title={title} roleOverride="admin">
+    <NenaLokaPortalShell title={title} roleOverride="admin">
       <AdminAccessGuard anyOf={[permission]}>
         {() => (
           <div className="space-y-5">
             <header className="space-y-1">
-              <div className="flex items-center gap-2 text-[var(--sn-primary)]">
+              <div className="flex items-center gap-2 text-[var(--nl-primary)]">
                 <Icon className="h-5 w-5" aria-hidden="true" />
                 <p className="text-xs font-bold uppercase tracking-wide">
                   Platform
                 </p>
               </div>
-              <h2 className="text-2xl font-extrabold text-[var(--sn-text-main)]">
+              <h2 className="text-2xl font-extrabold text-[var(--nl-text-main)]">
                 {title}
               </h2>
-              <p className="text-sm text-[var(--sn-text-secondary)]">
+              <p className="text-sm text-[var(--nl-text-secondary)]">
                 {subtitle}
               </p>
             </header>
-            <section className="rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 shadow-xs sm:p-6">
+            <section className="rounded-3xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5 shadow-xs sm:p-6">
               {children}
             </section>
           </div>
         )}
       </AdminAccessGuard>
-    </SipNenaPortalShell>
+    </NenaLokaPortalShell>
   );
 }
 

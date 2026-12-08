@@ -48,7 +48,7 @@ export function MobileCompletionView({
         <button
           type="button"
           onClick={onProfileClick}
-          className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--sn-primary)] text-white shadow-sm hover:bg-[var(--sn-primary-hover)] transition"
+          className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--nl-primary)] text-white shadow-sm hover:bg-[var(--nl-primary-hover)] transition"
           aria-label="Profile (Me)"
         >
           <User className="h-4 w-4" />
@@ -64,7 +64,7 @@ export function MobileCompletionView({
             <span>{strings.pillCourseCompleted}</span>
           </div>
 
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--sn-olive)] px-3.5 py-1 text-xs font-medium text-[var(--sn-primary)]">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--nl-olive)] px-3.5 py-1 text-xs font-medium text-[var(--nl-primary)]">
             <FlaskConical className="h-3.5 w-3.5" />
             <span>{strings.pillSubjectGrade}</span>
           </div>
@@ -86,8 +86,8 @@ export function MobileCompletionView({
           </h1>
 
           {/* Course Title Banner */}
-          <div className="mt-3 w-full rounded-2xl bg-[var(--sn-olive)]/70 px-4 py-2.5 text-center">
-            <span className="text-sm font-bold text-[var(--sn-text-main)] sm:text-base">
+          <div className="mt-3 w-full rounded-2xl bg-[var(--nl-olive)]/70 px-4 py-2.5 text-center">
+            <span className="text-sm font-bold text-[var(--nl-text-main)] sm:text-base">
               {strings.courseTitle}
             </span>
           </div>
@@ -112,7 +112,7 @@ export function MobileCompletionView({
             </div>
 
             <div className="flex flex-col items-center text-center border-x border-slate-200/60 px-1">
-              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--sn-sage)] text-[var(--sn-primary)]">
+              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--nl-sage)] text-[var(--nl-primary)]">
                 <BookOpen className="h-4 w-4" />
               </div>
               <span className="mt-1 text-xs font-bold text-slate-900">
@@ -158,7 +158,7 @@ export function MobileCompletionView({
           <button
             type="button"
             onClick={onOpenCertificate}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--sn-primary)] py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[var(--sn-primary-hover)] active:scale-[0.99]"
+            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--nl-primary)] py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[var(--nl-primary-hover)] active:scale-[0.99]"
           >
             <Award className="h-4 w-4" />
             <span>{strings.getCertificateBtn}</span>
@@ -168,7 +168,7 @@ export function MobileCompletionView({
           <button
             type="button"
             onClick={onOpenRating}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white py-3 text-sm font-semibold text-[var(--sn-text-main)] shadow-sm transition-all hover:bg-slate-50 active:scale-[0.99]"
+            className="flex w-full items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white py-3 text-sm font-semibold text-[var(--nl-text-main)] shadow-sm transition-all hover:bg-slate-50 active:scale-[0.99]"
           >
             <Star className="h-4 w-4 text-amber-500 fill-amber-500" />
             <span>{strings.rateCourseBtn}</span>
@@ -178,7 +178,7 @@ export function MobileCompletionView({
           <button
             type="button"
             onClick={onFindNextCourse}
-            className="flex w-full items-center justify-center gap-1.5 rounded-2xl bg-[var(--sn-olive)]/80 py-3 text-xs font-semibold text-[var(--sn-text-main)] transition-all hover:bg-[var(--sn-sage)] active:scale-[0.99]"
+            className="flex w-full items-center justify-center gap-1.5 rounded-2xl bg-[var(--nl-olive)]/80 py-3 text-xs font-semibold text-[var(--nl-text-main)] transition-all hover:bg-[var(--nl-sage)] active:scale-[0.99]"
           >
             <span>{strings.findNextCourseBtn}</span>
             <ArrowRight className="h-3.5 w-3.5" />

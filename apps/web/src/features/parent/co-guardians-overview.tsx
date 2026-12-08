@@ -51,17 +51,17 @@ export function ParentCoGuardiansOverview({
   return (
     <section
       data-testid="parent-co-guardians-overview"
-      className="space-y-4 rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 shadow-xs sm:p-6"
+      className="space-y-4 rounded-3xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5 shadow-xs sm:p-6"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <Users className="h-5 w-5 text-[var(--sn-primary)]" aria-hidden />
-            <h3 className="text-lg font-extrabold text-[var(--sn-text-main)]">
+            <Users className="h-5 w-5 text-[var(--nl-primary)]" aria-hidden />
+            <h3 className="text-lg font-extrabold text-[var(--nl-text-main)]">
               Other Parents &amp; Guardians With Access
             </h3>
           </div>
-          <p className="text-sm text-[var(--sn-text-secondary)]">
+          <p className="text-sm text-[var(--nl-text-secondary)]">
             Only adults linked to your own children are listed here. If you do
             not recognize someone or spot wrong details, report it to school
             admin immediately.
@@ -103,18 +103,18 @@ export function ParentCoGuardiansOverview({
             <article
               key={guardian.id}
               data-testid={`parent-co-guardian-card-${guardian.id}`}
-              className="flex flex-col justify-between gap-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] p-4"
+              className="flex flex-col justify-between gap-3 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] p-4"
             >
               <div className="space-y-3">
                 <div className="flex items-center gap-3">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[var(--sn-primary)] text-xs font-extrabold text-white">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[var(--nl-primary)] text-xs font-extrabold text-white">
                     {guardian.initials}
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-extrabold text-[var(--sn-text-main)]">
+                    <p className="truncate text-sm font-extrabold text-[var(--nl-text-main)]">
                       {guardian.name}
                     </p>
-                    <p className="truncate text-xs text-[var(--sn-text-secondary)]">
+                    <p className="truncate text-xs text-[var(--nl-text-secondary)]">
                       {maskGuardianEmail(guardian.email)}
                     </p>
                   </div>
@@ -124,13 +124,13 @@ export function ParentCoGuardiansOverview({
                   {sharedChildren.map((shared) => (
                     <li
                       key={`${guardian.id}-${shared.studentId}`}
-                      className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 py-2"
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3 py-2"
                     >
                       <div className="min-w-0">
-                        <p className="truncate text-xs font-extrabold text-[var(--sn-text-main)]">
+                        <p className="truncate text-xs font-extrabold text-[var(--nl-text-main)]">
                           {shared.studentName}
                         </p>
-                        <p className="text-xs font-semibold text-[var(--sn-primary)]">
+                        <p className="text-xs font-semibold text-[var(--nl-primary)]">
                           {copy.relationship[shared.relationship]}
                         </p>
                       </div>
@@ -164,9 +164,9 @@ export function ParentCoGuardiansOverview({
       {myReports.length > 0 ? (
         <div
           data-testid="parent-guardian-reports-list"
-          className="space-y-2.5 border-t border-[var(--sn-border)] pt-4"
+          className="space-y-2.5 border-t border-[var(--nl-border)] pt-4"
         >
-          <h4 className="text-sm font-extrabold text-[var(--sn-text-main)]">
+          <h4 className="text-sm font-extrabold text-[var(--nl-text-main)]">
             Your submitted access reports ({myReports.length})
           </h4>
           <ul className="space-y-2">
@@ -174,10 +174,10 @@ export function ParentCoGuardiansOverview({
               <li
                 key={r.id}
                 data-testid={`parent-guardian-report-${r.id}`}
-                className="space-y-1.5 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] p-3.5 text-xs"
+                className="space-y-1.5 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] p-3.5 text-xs"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="font-extrabold text-[var(--sn-text-main)]">
+                  <p className="font-extrabold text-[var(--nl-text-main)]">
                     {r.targetGuardianName
                       ? `${r.targetGuardianName} · ${r.studentName}`
                       : r.studentName}{" "}
@@ -206,7 +206,7 @@ export function ParentCoGuardiansOverview({
                     </span>
                   </span>
                 </div>
-                <p className="text-[var(--sn-text-secondary)]">
+                <p className="text-[var(--nl-text-secondary)]">
                   “{r.details}” · Sent {formatDate(r.createdAt)}
                 </p>
                 {r.resolutionNote ? (

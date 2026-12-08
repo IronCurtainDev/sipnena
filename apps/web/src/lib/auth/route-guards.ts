@@ -5,13 +5,24 @@ import { authClient } from "./client";
 import { hasRole } from "./roles";
 import { safeRedirect } from "./redirect";
 
-export async function requireSession({
-  location,
-}: {
-  location: ParsedLocation;
-}) {
+type SessionLocation = { location: ParsedLocation };
+
+async function loadSession() {
   const { data, error } = await authClient.getSession();
   if (error) throw new Error(error.message ?? "Unable to check your session.");
+  return data;
+}
+
+/** Signed-in admins stay in `/admin/*`; unsigned visitors are left alone. */
+export async function rejectAdminPortalAccess() {
+  const data = await loadSession();
+  if (data && hasRole(data.user.role, "admin")) {
+    throw redirect({ to: "/admin", replace: true });
+  }
+}
+
+export async function requireSession({ location }: SessionLocation) {
+  const data = await loadSession();
   if (!data)
     throw redirect({
       to: "/login",
@@ -20,13 +31,8 @@ export async function requireSession({
     });
 }
 
-export async function requireAdminSession({
-  location,
-}: {
-  location: ParsedLocation;
-}) {
-  const { data, error } = await authClient.getSession();
-  if (error) throw new Error(error.message ?? "Unable to check your session.");
+export async function requireAdminSession({ location }: SessionLocation) {
+  const data = await loadSession();
   if (!data) {
     throw redirect({
       to: "/login/admin",
@@ -46,13 +52,8 @@ export async function requireAdminSession({
   }
 }
 
-export async function requireTeacherSession({
-  location,
-}: {
-  location: ParsedLocation;
-}) {
-  const { data, error } = await authClient.getSession();
-  if (error) throw new Error(error.message ?? "Unable to check your session.");
+export async function requireTeacherSession({ location }: SessionLocation) {
+  const data = await loadSession();
   if (!data) {
     throw redirect({
       to: "/login/teacher",
@@ -60,18 +61,16 @@ export async function requireTeacherSession({
       replace: true,
     });
   }
-  if (!hasRole(data.user.role, "teacher", "admin")) {
+  if (hasRole(data.user.role, "admin")) {
+    throw redirect({ to: "/admin", replace: true });
+  }
+  if (!hasRole(data.user.role, "teacher")) {
     throw redirect({ to: "/login/teacher", replace: true });
   }
 }
 
-export async function requireStudentSession({
-  location,
-}: {
-  location: ParsedLocation;
-}) {
-  const { data, error } = await authClient.getSession();
-  if (error) throw new Error(error.message ?? "Unable to check your session.");
+export async function requireStudentSession({ location }: SessionLocation) {
+  const data = await loadSession();
   if (!data) {
     throw redirect({
       to: "/login/student",
@@ -79,18 +78,16 @@ export async function requireStudentSession({
       replace: true,
     });
   }
-  if (!hasRole(data.user.role, "student", "user", "admin")) {
+  if (hasRole(data.user.role, "admin")) {
+    throw redirect({ to: "/admin", replace: true });
+  }
+  if (!hasRole(data.user.role, "student", "user")) {
     throw redirect({ to: "/login/student", replace: true });
   }
 }
 
-export async function requireParentSession({
-  location,
-}: {
-  location: ParsedLocation;
-}) {
-  const { data, error } = await authClient.getSession();
-  if (error) throw new Error(error.message ?? "Unable to check your session.");
+export async function requireParentSession({ location }: SessionLocation) {
+  const data = await loadSession();
   if (!data) {
     throw redirect({
       to: "/login/parent",
@@ -98,7 +95,10 @@ export async function requireParentSession({
       replace: true,
     });
   }
-  if (!hasRole(data.user.role, "parent", "admin")) {
+  if (hasRole(data.user.role, "admin")) {
+    throw redirect({ to: "/admin", replace: true });
+  }
+  if (!hasRole(data.user.role, "parent")) {
     throw redirect({ to: "/login/parent", replace: true });
   }
 }

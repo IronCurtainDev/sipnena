@@ -29,25 +29,25 @@ export function ScheduleSessionCard({
   onStart,
 }: ScheduleSessionCardProps) {
   return (
-    <article className="flex flex-col justify-between rounded-[2rem] border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 shadow-xs">
+    <article className="flex flex-col justify-between rounded-[2rem] border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5 shadow-xs">
       <div>
-        <p className="text-base font-bold text-[var(--sn-primary)]">
+        <p className="text-base font-bold text-[var(--nl-primary)]">
           {formatStartsAt(session.startsAt)}
         </p>
-        <h3 className="mt-3 text-lg leading-snug font-extrabold text-[var(--sn-text-main)]">
+        <h3 className="mt-3 text-lg leading-snug font-extrabold text-[var(--nl-text-main)]">
           {session.title}
         </h3>
         {session.notes ? (
-          <p className="mt-2 text-base text-[var(--sn-text-secondary)]">
+          <p className="mt-2 text-base text-[var(--nl-text-secondary)]">
             {session.notes}
           </p>
         ) : null}
         {session.meetingUrl ? (
-          <p className="mt-2 truncate text-base font-semibold text-[var(--sn-primary)]">
+          <p className="mt-2 truncate text-base font-semibold text-[var(--nl-primary)]">
             {session.meetingUrl}
           </p>
         ) : (
-          <p className="mt-2 text-base text-[var(--sn-text-muted)]">
+          <p className="mt-2 text-base text-[var(--nl-text-muted)]">
             {copy.meetingUrlMissing}
           </p>
         )}
@@ -57,7 +57,7 @@ export function ScheduleSessionCard({
         <button
           type="button"
           onClick={() => onStart(session)}
-          className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-2xl bg-[var(--sn-primary)] px-4 text-sm font-bold text-white"
+          className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-2xl bg-[var(--nl-primary)] px-4 text-sm font-bold text-white"
         >
           <Video className="h-4 w-4" />
           {copy.openMeetingBtn}
@@ -65,7 +65,7 @@ export function ScheduleSessionCard({
         <button
           type="button"
           onClick={() => onEdit(session)}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-2xl border border-[var(--sn-border)] px-4 text-sm font-bold"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-2xl border border-[var(--nl-border)] px-4 text-sm font-bold"
         >
           <Pencil className="h-4 w-4" />
           {copy.editSessionBtn}

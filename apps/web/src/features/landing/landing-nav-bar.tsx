@@ -38,10 +38,10 @@ export function LandingNavBar({
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--sn-border)] bg-[var(--sn-cream)]/95 backdrop-blur-md">
-      <div className="border-b border-[var(--sn-border)]/70 bg-[var(--sn-surface-muted)] px-4 py-1.5 sm:px-6">
+    <header className="sticky top-0 z-40 border-b border-[var(--nl-border)] bg-[var(--nl-cream)]/95 backdrop-blur-md">
+      <div className="border-b border-[var(--nl-border)]/70 bg-[var(--nl-surface-muted)] px-4 py-1.5 sm:px-6">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 text-xs">
-          <span className="font-bold text-[var(--sn-text-secondary)]">
+          <span className="font-bold text-[var(--nl-text-secondary)]">
             Separate Portals:
           </span>
           <div className="flex flex-wrap items-center gap-1.5">
@@ -78,33 +78,33 @@ export function LandingNavBar({
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           className="text-left focus:outline-none"
         >
-          <span className="text-lg font-black tracking-tight text-[var(--sn-text-main)] sm:text-xl">
+          <span className="text-lg font-black tracking-tight text-[var(--nl-text-main)] sm:text-xl">
             {t.brandName}
           </span>
         </button>
 
         <nav
           aria-label="Main menu"
-          className="hidden items-center gap-8 text-sm font-medium text-[var(--sn-text-secondary)] lg:flex"
+          className="hidden items-center gap-8 text-sm font-medium text-[var(--nl-text-secondary)] lg:flex"
         >
           <button
             type="button"
             onClick={() => handleNavClick("grades")}
-            className="hover:text-[var(--sn-primary)]"
+            className="hover:text-[var(--nl-primary)]"
           >
             {t.navGrades}
           </button>
           <button
             type="button"
             onClick={() => handleNavClick("subjects")}
-            className="hover:text-[var(--sn-primary)]"
+            className="hover:text-[var(--nl-primary)]"
           >
             {t.navSubjects}
           </button>
           <button
             type="button"
             onClick={() => handleNavClick("parents")}
-            className="hover:text-[var(--sn-primary)]"
+            className="hover:text-[var(--nl-primary)]"
           >
             {t.navParents}
           </button>
@@ -114,7 +114,7 @@ export function LandingNavBar({
           <button
             type="button"
             onClick={onLogin}
-            className="hidden text-sm font-bold text-[var(--sn-text-main)] hover:text-[var(--sn-primary)] lg:block"
+            className="hidden text-sm font-bold text-[var(--nl-text-main)] hover:text-[var(--nl-primary)] lg:block"
           >
             {t.navLogin}
           </button>
@@ -122,7 +122,7 @@ export function LandingNavBar({
           <button
             type="button"
             onClick={onStartFree}
-            className="rounded-full bg-[var(--sn-primary)] px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-[var(--sn-primary-hover)]"
+            className="rounded-full bg-[var(--nl-primary)] px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-[var(--nl-primary-hover)]"
           >
             {t.startFreeBtn}
           </button>
@@ -132,7 +132,7 @@ export function LandingNavBar({
             aria-label="Open menu"
             aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen((open) => !open)}
-            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--sn-border)] bg-white text-[var(--sn-text-main)] lg:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--nl-border)] bg-white text-[var(--nl-text-main)] lg:hidden"
           >
             {mobileMenuOpen ? (
               <X className="h-5 w-5" />
@@ -146,27 +146,27 @@ export function LandingNavBar({
       {mobileMenuOpen ? (
         <nav
           aria-label="Mobile menu"
-          className="border-t border-[var(--sn-border)] bg-[var(--sn-cream)] px-4 py-4 lg:hidden"
+          className="border-t border-[var(--nl-border)] bg-[var(--nl-cream)] px-4 py-4 lg:hidden"
         >
           <div className="mx-auto flex max-w-6xl flex-col gap-3">
             <button
               type="button"
               onClick={() => handleNavClick("grades")}
-              className="text-left text-sm font-semibold text-[var(--sn-text-secondary)]"
+              className="text-left text-sm font-semibold text-[var(--nl-text-secondary)]"
             >
               {t.navGrades}
             </button>
             <button
               type="button"
               onClick={() => handleNavClick("subjects")}
-              className="text-left text-sm font-semibold text-[var(--sn-text-secondary)]"
+              className="text-left text-sm font-semibold text-[var(--nl-text-secondary)]"
             >
               {t.navSubjects}
             </button>
             <button
               type="button"
               onClick={() => handleNavClick("parents")}
-              className="text-left text-sm font-semibold text-[var(--sn-text-secondary)]"
+              className="text-left text-sm font-semibold text-[var(--nl-text-secondary)]"
             >
               {t.navParents}
             </button>
@@ -176,7 +176,7 @@ export function LandingNavBar({
                 setMobileMenuOpen(false);
                 onLogin();
               }}
-              className="text-left text-sm font-semibold text-[var(--sn-text-secondary)]"
+              className="text-left text-sm font-semibold text-[var(--nl-text-secondary)]"
             >
               {t.navLogin}
             </button>

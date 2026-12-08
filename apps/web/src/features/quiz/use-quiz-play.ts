@@ -1,20 +1,25 @@
 import { useCallback, useMemo, useState } from "react";
 import { useNavigate, useSearch } from "@tanstack/react-router";
-import {
-  recordStudentQuizAttempt,
-  resolveActiveStudentId,
-  studentCanAccessCourse,
-  useCoursesStore,
-} from "@/data/courses";
-import { scorePlayableQuiz } from "@/features/video-lesson/course-lesson-model";
-import { buildPlayableQuestions } from "./build-playable-questions";
+import { buildPlayableQuestionsFromApi } from "./build-playable-questions";
 import { parseQuizSearch } from "./quiz-search";
 import { QUIZ_STRINGS } from "./strings";
+import {
+  useStudentQuiz,
+  useSubmitQuizAttemptMutation,
+} from "@/features/student/use-student-quiz";
+
+const LETTERS = ["A", "B", "C", "D"] as const;
+
+function letterToIndex(letter: string): number {
+  const idx = LETTERS.indexOf(letter as (typeof LETTERS)[number]);
+  return idx >= 0 ? idx : 0;
+}
 
 export function useQuizPlay() {
   const navigate = useNavigate();
   const search = parseQuizSearch(useSearch({ strict: false }));
-  const { store } = useCoursesStore();
+  const quizQuery = useStudentQuiz(search.quizId);
+  const submitAttempt = useSubmitQuizAttemptMutation();
   const [activeNav, setActiveNav] = useState("courses");
   const [isStarted, setIsStarted] = useState(false);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -24,41 +29,22 @@ export function useQuizPlay() {
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   const t = QUIZ_STRINGS;
-  const studentId = resolveActiveStudentId(store.activeStudentId);
+  const quiz = quizQuery.data;
 
-  const resolvedQuiz = useMemo(() => {
-    if (search.quizId) {
-      return store.quizzes.find(
-        (q) => q.id === search.quizId && q.status === "published",
-      );
-    }
-    return store.quizzes.find(
-      (q) =>
-        q.status === "published" &&
-        q.courseId &&
-        studentCanAccessCourse(store, q.courseId, studentId),
-    );
-  }, [search.quizId, store, studentId]);
+  const courseId = search.courseId ?? quiz?.courseId ?? "";
+  const lessonId = search.lessonId ?? "";
 
-  const courseId = search.courseId ?? resolvedQuiz?.courseId ?? "";
-  const lessonId =
-    search.lessonId ??
-    store.lessons.find((l) => l.quizId === resolvedQuiz?.id)?.id ??
-    "";
-
+  const quizQuestions = quiz?.questions;
   const questions = useMemo(() => {
-    if (!resolvedQuiz) return [];
-    const source = resolvedQuiz.questionIds
-      .map((id) => store.questions.find((q) => q.id === id))
-      .filter((q): q is NonNullable<typeof q> => Boolean(q));
-    return buildPlayableQuestions(source);
-  }, [resolvedQuiz, store.questions]);
+    if (!quizQuestions?.length) return [];
+    return buildPlayableQuestionsFromApi(quizQuestions);
+  }, [quizQuestions]);
 
   const question = questions[currentQuestionIndex] ?? questions[0];
   const quizSearch = {
     courseId: courseId || undefined,
     lessonId: lessonId || undefined,
-    quizId: resolvedQuiz?.id,
+    quizId: search.quizId ?? quiz?.id,
   };
   const lessonPath = courseId
     ? {
@@ -100,14 +86,11 @@ export function useQuizPlay() {
   const handleCheck = () => {
     if (!selectedOption || !question) return;
     setIsChecked(true);
-    const correct = question.options.find((o) => o.isCorrect)?.id;
-    showToast(
-      selectedOption === correct ? t.toastCorrect : t.toastCheckExplanation,
-    );
+    showToast(t.toastCheckExplanation);
   };
 
   const handleNext = () => {
-    if (!question) return;
+    if (!question || !quiz?.id) return;
     const nextAnswers = { ...answers, [question.id]: selectedOption ?? "" };
     setAnswers(nextAnswers);
     if (currentQuestionIndex + 1 < questions.length) {
@@ -116,19 +99,27 @@ export function useQuizPlay() {
       setIsChecked(false);
       return;
     }
-    const scored = scorePlayableQuiz(questions, nextAnswers);
-    if (resolvedQuiz && courseId && lessonId && studentId) {
-      recordStudentQuizAttempt(studentId, courseId, lessonId, {
-        quizId: resolvedQuiz.id,
-        score: scored.score,
-        total: scored.totalQuestions,
-        answers: questions.map((q) =>
-          Math.max(0, (nextAnswers[q.id] ?? "A").charCodeAt(0) - 65),
-        ),
-      });
+    if (!courseId || !lessonId) {
+      showToast("Missing course or lesson for this quiz.");
+      return;
     }
-    showToast(t.toastCompleted);
-    void navigate({ to: "/student/quiz-result", search: quizSearch });
+    const answerIndexes = questions.map((q) =>
+      letterToIndex(nextAnswers[q.id] ?? "A"),
+    );
+    void submitAttempt
+      .mutateAsync({
+        quizId: quiz.id,
+        courseId,
+        lessonId,
+        answers: answerIndexes,
+      })
+      .then(() => {
+        showToast(t.toastCompleted);
+        void navigate({ to: "/student/quiz-result", search: quizSearch });
+      })
+      .catch(() => {
+        showToast("Could not save your quiz attempt.");
+      });
   };
 
   return {
@@ -141,6 +132,9 @@ export function useQuizPlay() {
     isChecked,
     toastMsg,
     lessonPath,
+    isLoading: quizQuery.isLoading,
+    isError: quizQuery.isError,
+    isSubmitting: submitAttempt.isPending,
     handleNavTab,
     handleStart,
     handleExitQuestions,

@@ -36,6 +36,9 @@ export const studentProfile = sqliteTable(
     grade: integer("grade").notNull(),
     medium: text("medium").notNull(),
     avatarInitials: text("avatar_initials").notNull().default(""),
+    nameLocked: integer("name_locked", { mode: "boolean" })
+      .notNull()
+      .default(false),
     phone: text("phone"),
     notes: text("notes"),
     status: text("status").notNull().default("active"),

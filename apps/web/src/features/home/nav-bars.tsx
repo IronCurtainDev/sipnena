@@ -41,10 +41,10 @@ export function TabletRail({ activeTab }: NavProps) {
   return (
     <aside
       aria-label="Primary tablet navigation"
-      className="sticky top-0 hidden h-svh w-20 shrink-0 flex-col items-center justify-between overflow-y-auto border-r border-[var(--sn-border)] bg-[var(--sn-surface)] py-5 sm:flex lg:hidden"
+      className="sticky top-0 hidden h-svh w-20 shrink-0 flex-col items-center justify-between overflow-y-auto border-r border-[var(--nl-border)] bg-[var(--nl-surface)] py-5 sm:flex lg:hidden"
     >
       <div className="flex w-full flex-col items-center gap-5 px-1.5">
-        <div className="px-1 text-center text-xs font-black leading-tight text-[var(--sn-primary)]">
+        <div className="px-1 text-center text-xs font-black leading-tight text-[var(--nl-primary)]">
           Sip
           <br />
           Nena
@@ -59,10 +59,10 @@ export function TabletRail({ activeTab }: NavProps) {
                 key={item.id}
                 to={item.to}
                 aria-current={isActive ? "page" : undefined}
-                className={`flex min-h-[56px] w-full flex-col items-center justify-center gap-1 rounded-xl px-1 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] ${
+                className={`flex min-h-[56px] w-full flex-col items-center justify-center gap-1 rounded-xl px-1 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)] ${
                   isActive
-                    ? "bg-[var(--sn-surface-selected)] text-[var(--sn-primary)]"
-                    : "text-[var(--sn-text-secondary)] hover:bg-[var(--sn-surface-muted)] hover:text-[var(--sn-text-main)]"
+                    ? "bg-[var(--nl-surface-selected)] text-[var(--nl-primary)]"
+                    : "text-[var(--nl-text-secondary)] hover:bg-[var(--nl-surface-muted)] hover:text-[var(--nl-text-main)]"
                 }`}
               >
                 <Icon className="h-5 w-5" aria-hidden="true" />
@@ -76,7 +76,7 @@ export function TabletRail({ activeTab }: NavProps) {
       </div>
 
       <div className="mt-4 px-2 text-center">
-        <span className="rounded-md bg-[var(--sn-surface-selected)] px-2 py-0.5 text-xs font-bold text-[var(--sn-primary)]">
+        <span className="rounded-md bg-[var(--nl-surface-selected)] px-2 py-0.5 text-xs font-bold text-[var(--nl-primary)]">
           O/L
         </span>
       </div>
@@ -88,7 +88,7 @@ export function MobileBottomNav({ activeTab }: NavProps) {
   return (
     <nav
       aria-label="Primary mobile navigation"
-      className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 gap-1 border-t border-[var(--sn-border)] bg-[var(--sn-surface)]/95 px-2 py-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] shadow-lg backdrop-blur-md sm:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 gap-1 border-t border-[var(--nl-border)] bg-[var(--nl-surface)]/95 px-2 py-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] shadow-lg backdrop-blur-md sm:hidden"
     >
       {COMPACT_LINKS.map((item) => {
         const Icon = item.icon;
@@ -98,10 +98,10 @@ export function MobileBottomNav({ activeTab }: NavProps) {
             key={item.id}
             to={item.to}
             aria-current={isActive ? "page" : undefined}
-            className={`flex min-h-[52px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] ${
+            className={`flex min-h-[52px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)] ${
               isActive
-                ? "bg-[var(--sn-surface-selected)] text-[var(--sn-primary)]"
-                : "text-[var(--sn-text-muted)] hover:text-[var(--sn-text-main)]"
+                ? "bg-[var(--nl-surface-selected)] text-[var(--nl-primary)]"
+                : "text-[var(--nl-text-muted)] hover:text-[var(--nl-text-main)]"
             }`}
           >
             <Icon className="h-5 w-5" aria-hidden="true" />
@@ -124,7 +124,7 @@ export function HomeTopBar({ onProfileClick }: { onProfileClick: () => void }) {
     displayName.length > 14 ? `${displayName.slice(0, 12)}…` : displayName;
 
   return (
-    <header className="sticky top-0 z-20 border-b border-[var(--sn-border)] bg-[var(--sn-surface)]/95 backdrop-blur-md">
+    <header className="sticky top-0 z-20 border-b border-[var(--nl-border)] bg-[var(--nl-surface)]/95 backdrop-blur-md">
       <div className="flex h-16 items-center justify-between px-4 sm:hidden">
         <div className="flex items-center gap-2">
           <span
@@ -132,7 +132,7 @@ export function HomeTopBar({ onProfileClick }: { onProfileClick: () => void }) {
           >
             {studentTheme.portalBadge}
           </span>
-          <h1 className="text-base font-bold tracking-tight text-[var(--sn-text-main)]">
+          <h1 className="text-base font-bold tracking-tight text-[var(--nl-text-main)]">
             {t.mobileHeaderTitle}
           </h1>
         </div>
@@ -141,7 +141,7 @@ export function HomeTopBar({ onProfileClick }: { onProfileClick: () => void }) {
           <Link
             to="/student/search"
             aria-label={"Search"}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] text-[var(--sn-text-main)]"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] text-[var(--nl-text-main)]"
           >
             <Search className="h-4 w-4" />
           </Link>
@@ -149,7 +149,7 @@ export function HomeTopBar({ onProfileClick }: { onProfileClick: () => void }) {
             type="button"
             onClick={onProfileClick}
             aria-label={t.profileAria}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--sn-primary)] text-white shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)]"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--nl-primary)] text-white shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)]"
           >
             <User className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -163,8 +163,8 @@ export function HomeTopBar({ onProfileClick }: { onProfileClick: () => void }) {
           >
             {studentTheme.portalBadge}
           </span>
-          <div className="hidden items-center gap-2 rounded-full border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] px-3 py-1 text-xs font-semibold text-[var(--sn-text-secondary)] xl:inline-flex">
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--sn-primary)]" />
+          <div className="hidden items-center gap-2 rounded-full border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] px-3 py-1 text-xs font-semibold text-[var(--nl-text-secondary)] xl:inline-flex">
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--nl-primary)]" />
             <span>{t.topContextPill}</span>
           </div>
         </div>
@@ -173,14 +173,14 @@ export function HomeTopBar({ onProfileClick }: { onProfileClick: () => void }) {
           <Link
             to="/student/search"
             aria-label={"Search"}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] text-[var(--sn-text-main)] hover:bg-[var(--sn-sage)]"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] text-[var(--nl-text-main)] hover:bg-[var(--nl-sage)]"
           >
             <Search className="h-4 w-4" />
           </Link>
           <Link
             to="/student/notifications"
             aria-label={"Notifications"}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] text-[var(--sn-text-main)] hover:bg-[var(--sn-sage)]"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] text-[var(--nl-text-main)] hover:bg-[var(--nl-sage)]"
           >
             <Bell className="h-4 w-4" />
           </Link>
@@ -189,16 +189,16 @@ export function HomeTopBar({ onProfileClick }: { onProfileClick: () => void }) {
             type="button"
             onClick={onProfileClick}
             aria-label={t.profileAria}
-            className="flex min-h-11 items-center gap-2.5 rounded-full p-1 transition hover:bg-[var(--sn-surface-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)]"
+            className="flex min-h-11 items-center gap-2.5 rounded-full p-1 transition hover:bg-[var(--nl-surface-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)]"
           >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--sn-primary)] font-bold text-white shadow-xs">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--nl-primary)] font-bold text-white shadow-xs">
               {displayInitial}
             </span>
             <span className="hidden text-left text-xs sm:block">
-              <span className="block font-bold text-[var(--sn-text-main)]">
+              <span className="block font-bold text-[var(--nl-text-main)]">
                 {shortName}
               </span>
-              <span className="block font-semibold text-[var(--sn-primary)]">
+              <span className="block font-semibold text-[var(--nl-primary)]">
                 {t.gradeLabel}
               </span>
             </span>

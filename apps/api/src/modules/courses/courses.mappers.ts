@@ -9,6 +9,10 @@ import type {
   courseLesson as lessonTable,
   courseUnit as unitTable,
 } from "../../db/schema/courses";
+import {
+  posterFromLessonItemsJson,
+  withDerivedCoverImageUrl,
+} from "./courses.cover-preview";
 
 type CourseRow = typeof courseTable.$inferSelect;
 type UnitRow = typeof unitTable.$inferSelect;
@@ -27,7 +31,10 @@ function parseItems(raw: string): CourseLesson["items"] {
   }
 }
 
-export function mapCourse(row: CourseRow): Course {
+export function mapCourse(
+  row: CourseRow,
+  options?: { derivedCoverImageUrl?: string | null },
+): Course {
   return {
     id: row.id,
     ownerUserId: row.ownerUserId,
@@ -44,7 +51,10 @@ export function mapCourse(row: CourseRow): Course {
     audience: row.audience as Course["audience"],
     releaseAt: row.releaseAt,
     teacherName: row.teacherName,
-    coverImageUrl: row.coverImageUrl,
+    coverImageUrl: withDerivedCoverImageUrl(
+      row.coverImageUrl,
+      options?.derivedCoverImageUrl,
+    ),
     syllabusRef: row.syllabusRef,
     hoursLabel: row.hoursLabel,
     createdAt: row.createdAt,
@@ -91,8 +101,18 @@ export function mapCourseDetail(
   units: UnitRow[],
   lessons: LessonRow[],
 ): CourseDetail {
+  let derivedCover: string | null = null;
+  if (!row.coverImageUrl?.trim()) {
+    const ordered = [...lessons].sort(
+      (a, b) => a.sortOrder - b.sortOrder || a.id.localeCompare(b.id),
+    );
+    for (const lesson of ordered) {
+      derivedCover = posterFromLessonItemsJson(lesson.itemsJson);
+      if (derivedCover) break;
+    }
+  }
   return {
-    ...mapCourse(row),
+    ...mapCourse(row, { derivedCoverImageUrl: derivedCover }),
     units: units.map(mapUnit),
     lessons: lessons.map(mapLesson),
   };

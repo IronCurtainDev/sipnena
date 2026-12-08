@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, Monitor, Smartphone } from "lucide-react";
-import { SipNenaCourseDetailScreen } from "@/features/course-detail/screen";
-import { SipNenaVideoLessonScreen } from "@/features/video-lesson/screen";
+import { NenaLokaCourseDetailScreen } from "@/features/course-detail/screen";
+import { NenaLokaVideoLessonScreen } from "@/features/video-lesson/screen";
 import { useOptionalRouteParam } from "@/lib/route-params";
 import { BUILDER_EXTRA_COPY } from "./course-builder-strings";
 
@@ -17,14 +17,14 @@ export function TeacherCoursePreviewScreen() {
   const [viewport, setViewport] = useState<"desktop" | "phone">("desktop");
 
   return (
-    <div className="min-h-svh bg-[var(--sn-page-bg)] text-[var(--sn-text-main)]">
+    <div className="min-h-svh bg-[var(--nl-page-bg)] text-[var(--nl-text-main)]">
       <div className="sticky top-0 z-40 border-b border-amber-300 bg-amber-50 px-4 py-3 text-amber-950 shadow-xs sm:px-6 xl:px-8">
         <div className="flex w-full flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-3">
             <Link
               to="/teacher/courses/$courseId"
               params={{ courseId }}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-amber-300 bg-white px-3 text-sm font-bold text-[var(--sn-primary)]"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-amber-300 bg-white px-3 text-sm font-bold text-[var(--nl-primary)]"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>{extra.backToBuilder}</span>
@@ -53,8 +53,8 @@ export function TeacherCoursePreviewScreen() {
                 onClick={() => setViewMode("lesson")}
                 className={`min-h-9 rounded-lg px-2.5 text-xs font-bold ${
                   viewMode === "lesson"
-                    ? "bg-[var(--sn-primary)] text-white"
-                    : "text-[var(--sn-text-main)]"
+                    ? "bg-[var(--nl-primary)] text-white"
+                    : "text-[var(--nl-text-main)]"
                 }`}
               >
                 {extra.viewLessonPlayer}
@@ -64,8 +64,8 @@ export function TeacherCoursePreviewScreen() {
                 onClick={() => setViewMode("course")}
                 className={`min-h-9 rounded-lg px-2.5 text-xs font-bold ${
                   viewMode === "course"
-                    ? "bg-[var(--sn-primary)] text-white"
-                    : "text-[var(--sn-text-main)]"
+                    ? "bg-[var(--nl-primary)] text-white"
+                    : "text-[var(--nl-text-main)]"
                 }`}
               >
                 {extra.viewCoursePage}
@@ -79,8 +79,8 @@ export function TeacherCoursePreviewScreen() {
                 aria-label={extra.desktopFrame}
                 className={`inline-flex min-h-9 items-center gap-1 rounded-lg px-2.5 text-xs font-bold ${
                   viewport === "desktop"
-                    ? "bg-[var(--sn-primary)] text-white"
-                    : "text-[var(--sn-text-main)]"
+                    ? "bg-[var(--nl-primary)] text-white"
+                    : "text-[var(--nl-text-main)]"
                 }`}
               >
                 <Monitor className="h-3.5 w-3.5" />
@@ -92,8 +92,8 @@ export function TeacherCoursePreviewScreen() {
                 aria-label={extra.phoneFrame}
                 className={`inline-flex min-h-9 items-center gap-1 rounded-lg px-2.5 text-xs font-bold ${
                   viewport === "phone"
-                    ? "bg-[var(--sn-primary)] text-white"
-                    : "text-[var(--sn-text-main)]"
+                    ? "bg-[var(--nl-primary)] text-white"
+                    : "text-[var(--nl-text-main)]"
                 }`}
               >
                 <Smartphone className="h-3.5 w-3.5" />
@@ -112,7 +112,7 @@ export function TeacherCoursePreviewScreen() {
         }
       >
         {viewMode === "course" ? (
-          <SipNenaCourseDetailScreen
+          <NenaLokaCourseDetailScreen
             courseIdOverride={courseId}
             includeDrafts={includeDrafts}
             teacherPreview
@@ -122,7 +122,7 @@ export function TeacherCoursePreviewScreen() {
             }}
           />
         ) : (
-          <SipNenaVideoLessonScreen
+          <NenaLokaVideoLessonScreen
             courseIdOverride={courseId}
             initialLessonId={previewLessonId}
             includeDrafts={includeDrafts}

@@ -7,7 +7,7 @@ test("all primary routes recover cleanly from legacy & malformed localStorage st
   page.on("pageerror", (e) => errors.push(e.message));
   await page.addInitScript(() => {
     localStorage.setItem(
-      "sipnena_prototype_state_v1",
+      "nenaloka_prototype_state_v1",
       JSON.stringify({
         doubts: null,
         bankSlips: null,
@@ -30,7 +30,7 @@ test("all primary routes recover cleanly from legacy & malformed localStorage st
       }),
     );
     localStorage.setItem(
-      "sipnena_state_v2",
+      "nenaloka_state_v2",
       JSON.stringify({
         version: 2,
         courses: [
@@ -95,7 +95,10 @@ test("all primary routes recover cleanly from legacy & malformed localStorage st
         ],
       }),
     );
-    localStorage.setItem("sipnena_syllabus_v1", JSON.stringify([{ grade: 8 }]));
+    localStorage.setItem(
+      "nenaloka_syllabus_v1",
+      JSON.stringify([{ grade: 8 }]),
+    );
   });
 
   const routes = [

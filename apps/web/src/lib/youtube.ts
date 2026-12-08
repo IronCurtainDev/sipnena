@@ -45,6 +45,14 @@ export function isYoutubeUrl(raw: string | undefined | null): boolean {
   return parseYoutubeVideoId(raw) !== null;
 }
 
+/** Public YouTube thumbnail URL for a watch/share/embed URL, or null. */
+export function youtubePosterUrl(
+  raw: string | undefined | null,
+): string | null {
+  const id = parseYoutubeVideoId(raw);
+  return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : null;
+}
+
 /** Minimal chrome for in-lesson playback (API-driven controls). */
 export const YOUTUBE_LESSON_PLAYER_VARS = {
   controls: 0,
@@ -82,6 +90,10 @@ export type YoutubePlayer = {
   seekTo: (seconds: number, allowSeekAhead: boolean) => void;
   getCurrentTime: () => number;
   getDuration: () => number;
+  mute?: () => void;
+  unMute?: () => void;
+  isMuted?: () => boolean;
+  setPlaybackRate?: (suggestedRate: number) => void;
   getAvailableQualityLevels?: () => string[];
   getPlaybackQuality?: () => string;
   setPlaybackQuality?: (suggestedQuality: string) => void;

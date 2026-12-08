@@ -49,7 +49,7 @@ export function CreateAccountForm({
       grade,
     }));
     try {
-      localStorage.setItem("sipnena_student_grade", String(selectedGrade));
+      localStorage.setItem("nenaloka_student_grade", String(selectedGrade));
     } catch {
       // Ignore storage restrictions
     }
@@ -109,7 +109,7 @@ export function CreateAccountForm({
           data-testid="google-register-submit"
           disabled={action.pending}
           onClick={handleGoogleRegister}
-          className="flex min-h-[52px] w-full items-center justify-center gap-3 rounded-xl border border-slate-300 bg-white px-5 text-sm font-bold text-slate-900 shadow-xs transition-colors hover:border-[var(--sn-primary)] hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] focus-visible:ring-offset-2 disabled:opacity-50 sm:text-base"
+          className="flex min-h-[52px] w-full items-center justify-center gap-3 rounded-xl border border-slate-300 bg-white px-5 text-sm font-bold text-slate-900 shadow-xs transition-colors hover:border-[var(--nl-primary)] hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)] focus-visible:ring-offset-2 disabled:opacity-50 sm:text-base"
         >
           <GoogleIcon />
           <span>{t.googleBtn}</span>
@@ -128,7 +128,7 @@ export function CreateAccountForm({
 
         <div className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3">
           <Lightbulb
-            className="mt-0.5 h-4 w-4 shrink-0 text-[var(--sn-primary)]"
+            className="mt-0.5 h-4 w-4 shrink-0 text-[var(--nl-primary)]"
             aria-hidden="true"
           />
           <p className="text-xs leading-relaxed text-slate-700">
@@ -145,7 +145,7 @@ export function CreateAccountForm({
                 ? "border-emerald-200 bg-emerald-50 text-emerald-800"
                 : feedback.type === "warning"
                   ? "border-amber-200 bg-amber-50 text-amber-800"
-                  : "border-[var(--sn-border)] bg-[var(--sn-olive)] text-[var(--sn-text-main)]"
+                  : "border-[var(--nl-border)] bg-[var(--nl-olive)] text-[var(--nl-text-main)]"
             }`}
           >
             {feedback.text}
@@ -159,7 +159,7 @@ export function CreateAccountForm({
           <button
             type="button"
             onClick={onLoginClick}
-            className="rounded px-1 py-0.5 font-semibold text-[var(--sn-primary)] hover:underline focus:outline-none"
+            className="rounded px-1 py-0.5 font-semibold text-[var(--nl-primary)] hover:underline focus:outline-none"
           >
             {t.logInLink}
           </button>

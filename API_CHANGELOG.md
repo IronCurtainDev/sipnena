@@ -12,7 +12,15 @@ Each entry should include:
 
 Application API changes remain additive. Removed fields, tightened validation, changed error meanings, and authentication changes require an explicit compatibility decision and a new API version when they cannot remain backward compatible.
 
-## Unreleased (OpenAPI 1.10.0)
+## Unreleased (OpenAPI 1.11.0)
+
+- Student portal product APIs: `GET /api/v1/student/courses/quizzes/{quizId}`, `POST /api/v1/student/courses/quizzes/{quizId}/attempts` (server-side scoring; play payload omits answers), `GET /api/v1/student/courses/live-sessions`, `GET`/`PATCH /api/v1/student/me`, `GET /api/v1/student/teachers`, `GET /api/v1/student/teachers/{teacherId}`.
+- New permissions `quiz:get-enrolled`, `student-profile:get-own`, `student-profile:update-own`, `teacher:list-directory`, `teacher:get-directory`; migration `0019_student_phase1_phase2_permissions` (grants to `student` and `user`).
+- Paid checkout remains deferred; non-free courses continue to use access requests + teacher grants.
+- Mobile impact: additive only. Reviewers: Hono/React and Flutter developers.
+- Rollout: apply migrations through `0019_student_phase1_phase2_permissions` before deploying the Worker.
+
+## Previously unreleased (OpenAPI 1.10.0)
 
 - Parent self-serve link verification: `POST /api/v1/parent/link-requests`, `GET /api/v1/parent/link-requests`. Admin approve/reject unchanged.
 - Student reads: `GET /api/v1/student/courses/doubts`, `GET /api/v1/student/courses/submissions` (own submissions); student announcements list is enrollment-scoped.
@@ -36,7 +44,7 @@ Application API changes remain additive. Removed fields, tightened validation, c
 
 ## Previously unreleased (OpenAPI 1.7.0)
 
-- Added SipNena courses LMS domain (tables + permissions in migration `0015_lovely_redwing`) originally under shared `/api/v1/courses/*` and `/api/v1/teachers/me`; superseded by role mounts in 1.8.0 before mobile consumption.
+- Added NenaLoka courses LMS domain (tables + permissions in migration `0015_lovely_redwing`) originally under shared `/api/v1/courses/*` and `/api/v1/teachers/me`; superseded by role mounts in 1.8.0 before mobile consumption.
 - Added atomic course/enrollment/submission/class/announcement/live-session/doubt/quiz/teacher-profile permissions; teacher and default `user` role grants.
 - Added error codes `COURSE_*`, `TEACHER_PROFILE_NOT_FOUND`, `TEACHER_DISABLED`.
 - Admin web login and `/admin` route guard require an admin-capable session.

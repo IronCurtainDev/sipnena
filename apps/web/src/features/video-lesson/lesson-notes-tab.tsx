@@ -1,144 +1,117 @@
 import { useState, type FormEvent } from "react";
+import { Check, Save } from "lucide-react";
 
 interface LessonNotesTabProps {
+  lessonKey?: string;
+  savedNote?: string | null;
+  onSaveNote?: (note: string) => Promise<void> | void;
+  savingNote?: boolean;
   onToast: (msg: string) => void;
   revisionNotes?: { title: string; body: string }[];
   emptyLabel?: string;
 }
 
-interface SavedNote {
-  id: string;
-  timestamp: string;
-  text: string;
-}
-
-const REVISION_POINTS = [
-  {
-    title: "Light travels straight",
-    body: "In a uniform medium, light moves in straight lines. Ray arrows show the direction.",
-  },
-  {
-    title: "Normal line",
-    body: "An imaginary line at 90° to the mirror at the point of incidence.",
-  },
-  {
-    title: "Law of reflection (i = r)",
-    body: "Angle of incidence equals angle of reflection, both measured from the normal.",
-  },
-  {
-    title: "Concave focus",
-    body: "For a concave mirror, f is half of radius R. Formula: f = R / 2.",
-  },
-];
-
 export function LessonNotesTab({
+  lessonKey,
+  savedNote,
+  onSaveNote,
+  savingNote = false,
   onToast,
-  revisionNotes,
+  revisionNotes = [],
   emptyLabel,
 }: LessonNotesTabProps) {
-  const points = revisionNotes ?? REVISION_POINTS;
-  const [personalNotes, setPersonalNotes] = useState<SavedNote[]>(() =>
-    revisionNotes
-      ? []
-      : [
-          {
-            id: "note-1",
-            timestamp: "Today",
-            text: "Normal is always 90° to the mirror. Measure i and r from the normal.",
-          },
-        ],
-  );
-  const [newNoteText, setNewNoteText] = useState("");
+  const syncKey = `${lessonKey ?? ""}:${savedNote ?? ""}`;
+  const [prevSyncKey, setPrevSyncKey] = useState(syncKey);
+  const [draft, setDraft] = useState(savedNote ?? "");
+  const [lastSaved, setLastSaved] = useState(savedNote ?? "");
 
-  const handleAddNote = (e: FormEvent) => {
+  if (syncKey !== prevSyncKey) {
+    setPrevSyncKey(syncKey);
+    setDraft(savedNote ?? "");
+    setLastSaved(savedNote ?? "");
+  }
+
+  const isDirty = draft.trim() !== lastSaved.trim();
+
+  const handleSave = async (e: FormEvent) => {
     e.preventDefault();
-    if (!newNoteText.trim()) return;
-    setPersonalNotes([
-      {
-        id: `note-${Date.now()}`,
-        timestamp: "Just now",
-        text: newNoteText.trim(),
-      },
-      ...personalNotes,
-    ]);
-    setNewNoteText("");
+    const cleaned = draft.trim();
+    if (onSaveNote) {
+      await onSaveNote(cleaned);
+      setLastSaved(cleaned);
+      return;
+    }
+    setLastSaved(cleaned);
     onToast("Note saved.");
   };
 
   return (
     <div className="space-y-6">
-      <section className="space-y-3">
-        <h3 className="text-base font-bold text-[var(--sn-text-main)]">
-          Key revision points
-        </h3>
-        {points.length === 0 ? (
-          <p className="text-base text-[var(--sn-text-secondary)]">
-            {emptyLabel}
-          </p>
-        ) : null}
-        <ol className="space-y-3">
-          {points.map((point, index) => (
-            <li
-              key={point.title}
-              className="border-t border-[var(--sn-border)] pt-3 first:border-t-0 first:pt-0"
+      <section className="space-y-3 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-base font-bold text-[var(--nl-text-main)]">
+            My study notes
+          </h3>
+          {!isDirty && lastSaved ? (
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-800">
+              <Check className="h-3.5 w-3.5" aria-hidden="true" />
+              Saved to your study record
+            </span>
+          ) : null}
+        </div>
+        <p className="text-xs text-[var(--nl-text-secondary)]">
+          Jot down formulas, definitions, or questions to revise before exams.
+          Notes stay linked to this lesson across sessions.
+        </p>
+        <form onSubmit={(e) => void handleSave(e)} className="space-y-3">
+          <textarea
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            rows={4}
+            placeholder="Write your key takeaways for this lesson…"
+            className="w-full rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface-muted)]/35 px-4 py-3 text-sm text-[var(--nl-text-main)] outline-none focus:border-[var(--nl-primary)] focus:bg-[var(--nl-surface)]"
+          />
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-xs text-[var(--nl-text-muted)]">
+              {draft.length} characters
+            </span>
+            <button
+              type="submit"
+              disabled={!isDirty || savingNote}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--nl-primary)] px-5 text-sm font-bold text-[var(--nl-cream)] transition hover:bg-[var(--nl-primary-hover)] disabled:opacity-50"
             >
-              <p className="text-sm font-bold text-[var(--sn-primary)]">
-                {index + 1}. {point.title.replace(/^\d+\.\s*/, "")}
-              </p>
-              <p className="mt-1 text-base text-[var(--sn-text-secondary)]">
-                {point.body}
-              </p>
-            </li>
-          ))}
-        </ol>
+              <Save className="h-4 w-4" aria-hidden="true" />
+              <span>{savingNote ? "Saving…" : "Save notes"}</span>
+            </button>
+          </div>
+        </form>
       </section>
 
-      <section className="space-y-3">
-        <h3 className="text-base font-bold text-[var(--sn-text-main)]">
-          My notes
+      <section className="space-y-3 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5">
+        <h3 className="text-base font-bold text-[var(--nl-text-main)]">
+          Key revision points
         </h3>
-        <form onSubmit={handleAddNote} className="space-y-2">
-          <textarea
-            value={newNoteText}
-            onChange={(e) => setNewNoteText(e.target.value)}
-            rows={3}
-            placeholder="Write a short note…"
-            className="w-full rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-4 py-3 text-base text-[var(--sn-text-main)] outline-none focus:border-[var(--sn-primary)]"
-          />
-          <button
-            type="submit"
-            className="inline-flex min-h-[48px] items-center rounded-2xl bg-[var(--sn-primary)] px-5 text-sm font-bold text-[var(--sn-cream)]"
-          >
-            Save note
-          </button>
-        </form>
-        <ul className="space-y-3">
-          {personalNotes.map((note) => (
-            <li
-              key={note.id}
-              className="border-t border-[var(--sn-border)] pt-3"
-            >
-              <p className="text-sm text-[var(--sn-text-muted)]">
-                {note.timestamp}
-              </p>
-              <p className="text-base text-[var(--sn-text-main)]">
-                {note.text}
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setPersonalNotes((prev) =>
-                    prev.filter((n) => n.id !== note.id),
-                  );
-                  onToast("Note removed");
-                }}
-                className="mt-1 text-sm font-semibold text-[var(--sn-primary)]"
+        {revisionNotes.length === 0 ? (
+          <p className="text-sm text-[var(--nl-text-secondary)]">
+            {emptyLabel ?? "No revision points added for this lesson yet."}
+          </p>
+        ) : (
+          <ol className="space-y-3">
+            {revisionNotes.map((point, index) => (
+              <li
+                key={`${point.title}-${index}`}
+                className="border-t border-[var(--nl-border)] pt-3 first:border-t-0 first:pt-0"
               >
-                Remove
-              </button>
-            </li>
-          ))}
-        </ul>
+                <p className="text-sm font-bold text-[var(--nl-primary)]">
+                  {index + 1}. {point.title.replace(/^\d+\.\s*/, "")}
+                </p>
+                <p className="mt-1 max-w-prose text-sm leading-relaxed text-[var(--nl-text-secondary)]">
+                  {point.body}
+                </p>
+              </li>
+            ))}
+          </ol>
+        )}
       </section>
     </div>
   );

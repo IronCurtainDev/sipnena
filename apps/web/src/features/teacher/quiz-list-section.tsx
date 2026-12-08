@@ -44,7 +44,7 @@ export function QuizListSection({
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-wrap items-end gap-3">
           <div>
-            <p className="mb-1.5 text-xs font-bold text-[var(--sn-text-secondary)]">
+            <p className="mb-1.5 text-xs font-bold text-[var(--nl-text-secondary)]">
               {copy.gradeColon}
             </p>
             <div className="flex flex-wrap gap-2">
@@ -53,8 +53,8 @@ export function QuizListSection({
                 onClick={() => onGradeFilter("all")}
                 className={`min-h-11 rounded-xl px-3 text-sm font-bold ${
                   gradeFilter === "all"
-                    ? "bg-[var(--sn-primary)] text-white"
-                    : "bg-[var(--sn-olive)] text-[var(--sn-primary)]"
+                    ? "bg-[var(--nl-primary)] text-white"
+                    : "bg-[var(--nl-olive)] text-[var(--nl-primary)]"
                 }`}
               >
                 {copy.allGradesFilter}
@@ -66,8 +66,8 @@ export function QuizListSection({
                   onClick={() => onGradeFilter(grade)}
                   className={`min-h-11 rounded-xl px-3 text-sm font-bold ${
                     gradeFilter === grade
-                      ? "bg-[var(--sn-primary)] text-white"
-                      : "bg-[var(--sn-olive)] text-[var(--sn-primary)]"
+                      ? "bg-[var(--nl-primary)] text-white"
+                      : "bg-[var(--nl-olive)] text-[var(--nl-primary)]"
                   }`}
                 >
                   {formatGrade("en", grade)}
@@ -75,12 +75,12 @@ export function QuizListSection({
               ))}
             </div>
           </div>
-          <label className="block text-xs font-bold text-[var(--sn-text-secondary)]">
+          <label className="block text-xs font-bold text-[var(--nl-text-secondary)]">
             <span className="mb-1.5 block">{copy.subjectField}</span>
             <select
               value={subjectFilter}
               onChange={(e) => onSubjectFilter(e.target.value)}
-              className="min-h-11 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 text-sm font-semibold"
+              className="min-h-11 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3 text-sm font-semibold"
             >
               {SUBJECTS.map((subject) => (
                 <option key={subject} value={subject}>
@@ -97,7 +97,7 @@ export function QuizListSection({
             type="button"
             onClick={onImportJson}
             data-testid="teacher-quizzes-import-json-btn"
-            className="inline-flex min-h-12 items-center gap-2 rounded-2xl border border-[var(--sn-primary)] bg-[var(--sn-surface)] px-4 text-sm font-extrabold text-[var(--sn-primary)] hover:bg-[var(--sn-olive)]"
+            className="inline-flex min-h-12 items-center gap-2 rounded-2xl border border-[var(--nl-primary)] bg-[var(--nl-surface)] px-4 text-sm font-extrabold text-[var(--nl-primary)] hover:bg-[var(--nl-olive)]"
           >
             <FileJson className="h-4 w-4" aria-hidden="true" />
             <span>Import JSON</span>
@@ -115,7 +115,7 @@ export function QuizListSection({
       </div>
 
       {filteredQuizzes.length === 0 ? (
-        <div className="rounded-3xl border border-dashed border-[var(--sn-border)] bg-[var(--sn-surface)] p-8 text-center text-base text-[var(--sn-text-secondary)]">
+        <div className="rounded-3xl border border-dashed border-[var(--nl-border)] bg-[var(--nl-surface)] p-8 text-center text-base text-[var(--nl-text-secondary)]">
           {copy.emptyQuizzes}
         </div>
       ) : (
@@ -144,7 +144,7 @@ export function QuizListSection({
                 <button
                   type="button"
                   onClick={() => onPrint(quiz)}
-                  className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--sn-border)] px-3 text-xs font-bold text-[var(--sn-primary)] hover:bg-[var(--sn-olive)]"
+                  className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--nl-border)] px-3 text-xs font-bold text-[var(--nl-primary)] hover:bg-[var(--nl-olive)]"
                 >
                   <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
                   Print / PDF paper
@@ -152,7 +152,7 @@ export function QuizListSection({
                 <button
                   type="button"
                   onClick={() => onExportJson(quiz)}
-                  className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--sn-border)] px-3 text-xs font-bold text-[var(--sn-text-main)] hover:bg-[var(--sn-olive)]"
+                  className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--nl-border)] px-3 text-xs font-bold text-[var(--nl-text-main)] hover:bg-[var(--nl-olive)]"
                 >
                   <FileJson className="h-3.5 w-3.5" aria-hidden="true" />
                   Export JSON

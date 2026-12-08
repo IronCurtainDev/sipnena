@@ -76,7 +76,7 @@ function getStaleReloadKey(error: unknown): string {
       : typeof error === "string"
         ? error
         : "unknown";
-  return `sipnena_stale_reload:${window.location.pathname}:${msg}`;
+  return `nenaloka_stale_reload:${window.location.pathname}:${msg}`;
 }
 
 export function RouteErrorPage({ error, reset }: Partial<ErrorComponentProps>) {

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useOptionalRouteParam } from "@/lib/route-params";
 import { ArrowLeft, Clock, Pause, Play, RotateCcw } from "lucide-react";
-import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
+import { NenaLokaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { usePrototypeState } from "@/lib/prototype-state";
 import { McqAnswerSheet } from "./mcq-sheet";
@@ -53,7 +53,7 @@ function PastPaperViewerBody({ paper }: { paper: PastPaperItem }) {
   };
 
   return (
-    <SipNenaPortalShell
+    <NenaLokaPortalShell
       title={paper.title}
       roleOverride="student"
       toastMessage={toast}
@@ -61,14 +61,14 @@ function PastPaperViewerBody({ paper }: { paper: PastPaperItem }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           to="/student/past-papers"
-          className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-[var(--sn-primary)] hover:underline"
+          className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-[var(--nl-primary)] hover:underline"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>{copy.backLink}</span>
         </Link>
 
-        <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-2 shadow-xs">
-          <div className="inline-flex rounded-xl bg-[var(--sn-surface-muted)] p-0.5 text-xs font-bold">
+        <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-2 shadow-xs">
+          <div className="inline-flex rounded-xl bg-[var(--nl-surface-muted)] p-0.5 text-xs font-bold">
             <button
               type="button"
               onClick={() => {
@@ -77,8 +77,8 @@ function PastPaperViewerBody({ paper }: { paper: PastPaperItem }) {
               }}
               className={`min-h-10 rounded-lg px-3 py-1.5 ${
                 mode === "practice"
-                  ? "bg-[var(--sn-primary)] text-white"
-                  : "text-[var(--sn-text-secondary)]"
+                  ? "bg-[var(--nl-primary)] text-white"
+                  : "text-[var(--nl-text-secondary)]"
               }`}
             >
               {copy.practiceMode}
@@ -88,8 +88,8 @@ function PastPaperViewerBody({ paper }: { paper: PastPaperItem }) {
               onClick={() => setMode("exam")}
               className={`min-h-10 rounded-lg px-3 py-1.5 ${
                 mode === "exam"
-                  ? "bg-[var(--sn-primary)] text-white"
-                  : "text-[var(--sn-text-secondary)]"
+                  ? "bg-[var(--nl-primary)] text-white"
+                  : "text-[var(--nl-text-secondary)]"
               }`}
             >
               {copy.examMode}
@@ -98,15 +98,15 @@ function PastPaperViewerBody({ paper }: { paper: PastPaperItem }) {
 
           {mode === "exam" ? (
             <div className="flex items-center gap-1.5 pl-1">
-              <Clock className="h-4 w-4 text-[var(--sn-primary)]" />
-              <span className="font-mono text-sm font-extrabold text-[var(--sn-text-main)]">
+              <Clock className="h-4 w-4 text-[var(--nl-primary)]" />
+              <span className="font-mono text-sm font-extrabold text-[var(--nl-text-main)]">
                 {formatClock(secondsLeft)}
               </span>
               <button
                 type="button"
                 onClick={() => setTimerRunning((v) => !v)}
                 aria-label={copy.examMode}
-                className="rounded-lg bg-[var(--sn-olive)] p-1.5 text-[var(--sn-primary)]"
+                className="rounded-lg bg-[var(--nl-olive)] p-1.5 text-[var(--nl-primary)]"
               >
                 {timerRunning ? (
                   <Pause className="h-3.5 w-3.5" />
@@ -170,7 +170,7 @@ function PastPaperViewerBody({ paper }: { paper: PastPaperItem }) {
           onToggleAll={toggleAllSchemes}
         />
       ) : null}
-    </SipNenaPortalShell>
+    </NenaLokaPortalShell>
   );
 }
 

@@ -1,6 +1,7 @@
 import type {
   CreateParentOwnLinkRequest,
   ParentChildCourse,
+  ParentChildReport,
   ParentMe,
   ParentOwnLinkRequest,
 } from "@repo/contracts";
@@ -18,6 +19,18 @@ export async function listParentChildCourses(studentUserId: string) {
   return (
     await request<{ data: ParentChildCourse[] }>(
       `${base}/children/${encodeURIComponent(studentUserId)}/courses`,
+    )
+  ).data;
+}
+
+export async function getParentChildReport(
+  studentUserId: string,
+  courseId?: string | null,
+) {
+  const qs = courseId ? `?courseId=${encodeURIComponent(courseId)}` : "";
+  return (
+    await request<{ data: ParentChildReport }>(
+      `${base}/children/${encodeURIComponent(studentUserId)}/report${qs}`,
     )
   ).data;
 }

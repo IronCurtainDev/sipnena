@@ -1,28 +1,50 @@
-import { PastPapersCatalogScreen } from "@/features/past-papers/catalog-screen";
-import { PastPaperViewerScreen } from "@/features/past-papers/viewer-screen";
-import { TermTestsScreen } from "@/features/term-tests/screen";
-import { NotesAndMaterialsScreen } from "@/features/notes/screen";
 import { LiveAndScheduleScreen } from "@/features/live-schedule/screen";
 import { DoubtsAndQaScreen } from "@/features/doubts/screen";
+import { StudentComingSoonScreen } from "@/features/student-hubs/coming-soon-screen";
 
 export function PastPapersPage() {
-  return <PastPapersCatalogScreen />;
+  return (
+    <StudentComingSoonScreen
+      title="Past papers"
+      description="Past-paper packs will appear here after teachers publish them from the CMS. Mock catalogs are no longer shown."
+    />
+  );
 }
 
 export function PastPaperDetailPage() {
-  return <PastPaperViewerScreen />;
+  return (
+    <StudentComingSoonScreen
+      title="Past paper"
+      description="Individual past-paper viewers will open here once content is published."
+    />
+  );
 }
 
 export function TermTestsPage() {
-  return <TermTestsScreen />;
+  return (
+    <StudentComingSoonScreen
+      title="Term tests"
+      description="Term-test packs need a content library and R2 storage before they go live."
+    />
+  );
 }
 
 export function NotesPage() {
-  return <NotesAndMaterialsScreen />;
+  return (
+    <StudentComingSoonScreen
+      title="Notes & materials"
+      description="Study notes and downloadable materials will ship with the teacher content library."
+    />
+  );
 }
 
 export function CourseMaterialsPage() {
-  return <NotesAndMaterialsScreen courseScoped />;
+  return (
+    <StudentComingSoonScreen
+      title="Course materials"
+      description="Course file packs will appear here when teachers attach materials to published courses."
+    />
+  );
 }
 
 export function LiveClassesPage() {

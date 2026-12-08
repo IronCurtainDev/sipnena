@@ -31,6 +31,13 @@ export const EN_PROFILE_STRINGS: ProfileStrings = {
   settingGradeTitle: "Grade",
   settingGradeSub: "Grade 8 • Change to 6, 7, 9, 10 ...",
   changeGradeBtn: "Change Grade",
+  settingNameTitle: "Set your name",
+  settingNameSub: "Choose the name teachers and parents see",
+  settingNameLockedSub: "Only an admin can change your name now",
+  settingNameHint:
+    "You can set this once. After that only an admin can change it.",
+  settingNameFieldLabel: "Display name",
+  settingNameSaveBtn: "Save name",
   settingPasswordTitle: "Change password",
   settingPasswordSub: "Keep your account secure",
   updatePasswordBtn: "Update",

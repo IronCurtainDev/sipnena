@@ -50,7 +50,7 @@ export function TeacherCourseCard({
         : "border-slate-200 bg-slate-100 text-slate-700";
 
   return (
-    <article className="flex flex-col justify-between rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 shadow-xs transition hover:border-[var(--sn-border-selected)]">
+    <article className="flex flex-col justify-between rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5 shadow-xs transition hover:border-[var(--nl-border-selected)]">
       <div>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
@@ -79,7 +79,7 @@ export function TeacherCourseCard({
               <span>{pendingCount} pending</span>
             </Link>
           ) : (
-            <span className="text-xs font-semibold text-[var(--sn-text-muted)]">
+            <span className="text-xs font-semibold text-[var(--nl-text-muted)]">
               {copy.freeLabel}
             </span>
           )}
@@ -89,7 +89,7 @@ export function TeacherCourseCard({
           <Link
             to="/teacher/courses/$courseId"
             params={{ courseId: course.id }}
-            className="mb-3.5 block overflow-hidden rounded-xl border border-[var(--sn-border)]"
+            className="mb-3.5 block overflow-hidden rounded-xl border border-[var(--nl-border)]"
           >
             <img
               src={course.coverImageUrl}
@@ -102,19 +102,19 @@ export function TeacherCourseCard({
         <Link
           to="/teacher/courses/$courseId"
           params={{ courseId: course.id }}
-          className="block text-lg font-extrabold leading-snug text-[var(--sn-primary)] hover:underline"
+          className="block text-lg font-extrabold leading-snug text-[var(--nl-primary)] hover:underline"
         >
           {course.title}
         </Link>
-        <p className="mt-1.5 text-sm text-[var(--sn-text-muted)]">
+        <p className="mt-1.5 text-sm text-[var(--nl-text-muted)]">
           {formatGrade("en", course.grade)} ·{" "}
           {formatSubject("en", course.subject)} ·{" "}
           {formatMedium("en", course.medium)} · {TERM_NAME_MAP[termKey]}
         </p>
 
         <div className="mt-4 flex flex-wrap gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--sn-surface-muted)] px-2.5 py-1 text-xs font-bold text-[var(--sn-text-main)]">
-            <BookOpen className="h-3.5 w-3.5 text-[var(--sn-primary)]" />
+          <span className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--nl-surface-muted)] px-2.5 py-1 text-xs font-bold text-[var(--nl-text-main)]">
+            <BookOpen className="h-3.5 w-3.5 text-[var(--nl-primary)]" />
             <span>{copy.editCurriculumBtn}</span>
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-800">
@@ -125,14 +125,14 @@ export function TeacherCourseCard({
       </div>
 
       {dupOpen ? (
-        <div className="mt-4 flex flex-wrap items-center gap-2 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] p-3">
-          <label className="text-xs font-bold text-[var(--sn-text-main)]">
+        <div className="mt-4 flex flex-wrap items-center gap-2 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] p-3">
+          <label className="text-xs font-bold text-[var(--nl-text-main)]">
             {extra.duplicateMediumPrompt}:
           </label>
           <select
             value={dupMedium}
             onChange={(e) => setDupMedium(e.target.value as Medium)}
-            className="min-h-10 rounded-lg border border-[var(--sn-border)] bg-[var(--sn-surface)] px-2 text-xs font-bold"
+            className="min-h-10 rounded-lg border border-[var(--nl-border)] bg-[var(--nl-surface)] px-2 text-xs font-bold"
           >
             {(["si", "ta", "en"] as const).map((m) => (
               <option key={m} value={m}>
@@ -146,18 +146,18 @@ export function TeacherCourseCard({
               setDupOpen(false);
               onDuplicate(course, dupMedium);
             }}
-            className="min-h-10 rounded-lg bg-[var(--sn-primary)] px-3 text-xs font-bold text-white"
+            className="min-h-10 rounded-lg bg-[var(--nl-primary)] px-3 text-xs font-bold text-white"
           >
             {extra.duplicateCourseBtn}
           </button>
         </div>
       ) : null}
 
-      <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[var(--sn-border)] pt-4">
+      <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[var(--nl-border)] pt-4">
         <Link
           to="/teacher/courses/$courseId"
           params={{ courseId: course.id }}
-          className="inline-flex min-h-11 flex-1 items-center justify-center whitespace-nowrap rounded-xl bg-[var(--sn-primary)] px-4 text-sm font-bold text-white hover:bg-[var(--sn-primary-hover)]"
+          className="inline-flex min-h-11 flex-1 items-center justify-center whitespace-nowrap rounded-xl bg-[var(--nl-primary)] px-4 text-sm font-bold text-white hover:bg-[var(--nl-primary-hover)]"
         >
           {copy.editCurriculumBtn} Course
         </Link>
@@ -168,7 +168,7 @@ export function TeacherCourseCard({
           className={`inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border px-3.5 text-xs font-bold transition ${
             pendingCount > 0
               ? "border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100"
-              : "border-[var(--sn-border)] text-[var(--sn-primary)] hover:bg-[var(--sn-olive)]"
+              : "border-[var(--nl-border)] text-[var(--nl-primary)] hover:bg-[var(--nl-olive)]"
           }`}
         >
           <ShieldCheck className="h-4 w-4" />
@@ -179,7 +179,7 @@ export function TeacherCourseCard({
           onClick={() => setDupOpen((v) => !v)}
           aria-label={extra.duplicateCourseBtn}
           title={extra.duplicateCourseBtn}
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--sn-border)] text-[var(--sn-primary)] hover:bg-[var(--sn-olive)]"
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--nl-border)] text-[var(--nl-primary)] hover:bg-[var(--nl-olive)]"
         >
           <Copy className="h-4 w-4" />
         </button>
@@ -188,7 +188,7 @@ export function TeacherCourseCard({
           onClick={() => onDelete(course)}
           aria-label={copy.deleteCourseBtn}
           title={copy.deleteCourseBtn}
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--sn-border)] text-red-700 hover:bg-red-50"
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--nl-border)] text-red-700 hover:bg-red-50"
         >
           <Trash2 className="h-4 w-4" />
         </button>

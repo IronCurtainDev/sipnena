@@ -59,7 +59,7 @@ export function LoginForm({
     <section
       aria-labelledby="login-heading"
       data-testid={
-        role === "teacher" ? "teacher-login-form" : "sipnena-login-form"
+        role === "teacher" ? "teacher-login-form" : "nenaloka-login-form"
       }
       className="flex flex-col justify-between px-5 py-6 animate-lang-switch sm:px-8 sm:py-8 md:col-span-7 lg:px-10"
     >
@@ -82,7 +82,7 @@ export function LoginForm({
           data-testid="google-login-submit"
           disabled={action.pending}
           onClick={handleGoogle}
-          className="flex min-h-[52px] w-full items-center justify-center gap-3 rounded-xl border border-slate-300 bg-white px-5 text-sm font-bold text-slate-900 shadow-xs transition-colors hover:border-[var(--sn-primary)] hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] focus-visible:ring-offset-2 disabled:opacity-50 sm:text-base"
+          className="flex min-h-[52px] w-full items-center justify-center gap-3 rounded-xl border border-slate-300 bg-white px-5 text-sm font-bold text-slate-900 shadow-xs transition-colors hover:border-[var(--nl-primary)] hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)] focus-visible:ring-offset-2 disabled:opacity-50 sm:text-base"
         >
           <GoogleIcon />
           <span>{t.googleBtn}</span>
@@ -99,8 +99,8 @@ export function LoginForm({
           </p>
         ) : null}
 
-        <div className="flex items-start gap-2.5 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-olive)]/60 p-3.5">
-          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--sn-primary)]" />
+        <div className="flex items-start gap-2.5 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-olive)]/60 p-3.5">
+          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--nl-primary)]" />
           <p className="text-xs leading-relaxed text-slate-700 sm:text-sm">
             {t.safetyBannerText}
           </p>
@@ -115,7 +115,7 @@ export function LoginForm({
                 ? "border-emerald-200 bg-emerald-50 text-emerald-800"
                 : statusMsg.type === "warning"
                   ? "border-amber-200 bg-amber-50 text-amber-800"
-                  : "border-[var(--sn-border)] bg-[var(--sn-olive)] text-[var(--sn-text-main)]"
+                  : "border-[var(--nl-border)] bg-[var(--nl-olive)] text-[var(--nl-text-main)]"
             }`}
           >
             {statusMsg.text}
@@ -129,7 +129,7 @@ export function LoginForm({
           <button
             type="button"
             onClick={onCreateAccountClick}
-            className="rounded px-1 py-0.5 font-semibold text-[var(--sn-primary)] hover:underline focus:outline-none"
+            className="rounded px-1 py-0.5 font-semibold text-[var(--nl-primary)] hover:underline focus:outline-none"
           >
             {t.createAccountLink}
           </button>

@@ -27,6 +27,11 @@ export const courseSubmissionParamsSchema = z.object({
   submissionId: z.string().min(1).max(128),
 });
 
+export const courseStudentParamsSchema = z.object({
+  id: z.string().min(1).max(128),
+  studentUserId: z.string().min(1).max(128),
+});
+
 export const courseLiveSessionIdParamsSchema = z.object({
   sessionId: z.string().min(1).max(128),
 });

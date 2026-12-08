@@ -1,12 +1,12 @@
 # Extractable components
 
-## SipNenaOnboardingShell
+## NenaLokaOnboardingShell
 
 - Source: `apps/web/src/features/login/screen.tsx` / `apps/web/src/features/create-account/screen.tsx` (to be shared)
 - Category: layout
 - Description: Sticky header with back, brand mark, trust badge, language switcher; footer
 - Extractable props: showBack (boolean), brandSubtitle (string), topBadge (string), footer (string), langSwitcherAria (string)
-- Hardcoded: SipNena name, BookOpen mark, blue primary
+- Hardcoded: NenaLoka name, BookOpen mark, blue primary
 
 ## CompactLanguageSwitcher
 

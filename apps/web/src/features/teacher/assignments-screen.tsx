@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useMutation, useQueries, useQuery } from "@tanstack/react-query";
 import { FileCheck2 } from "lucide-react";
 import type { Course, CourseAssignmentSubmission } from "@repo/contracts";
-import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
+import { NenaLokaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { listOwnCourses } from "./api-courses";
 import {
@@ -82,21 +82,21 @@ export function TeacherAssignmentsScreen() {
   });
 
   return (
-    <SipNenaPortalShell
+    <NenaLokaPortalShell
       title={t.title}
       roleOverride="teacher"
       toastMessage={toast}
     >
-      <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-cream)] p-5">
+      <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-cream)] p-5">
         <div>
-          <h1 className="text-2xl font-extrabold text-[var(--sn-primary)]">
+          <h1 className="text-2xl font-extrabold text-[var(--nl-primary)]">
             {t.title}
           </h1>
-          <p className="mt-1 text-sm text-[var(--sn-text-secondary)]">
+          <p className="mt-1 text-sm text-[var(--nl-text-secondary)]">
             {t.subtitle}
           </p>
         </div>
-        <span className="inline-flex items-center gap-2 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 py-2 text-sm font-bold text-[var(--sn-primary)]">
+        <span className="inline-flex items-center gap-2 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3 py-2 text-sm font-bold text-[var(--nl-primary)]">
           <FileCheck2 className="h-4 w-4" />
           {rows.length} {t.submissionsLabel}
         </span>
@@ -122,8 +122,8 @@ export function TeacherAssignmentsScreen() {
             onClick={() => setStatusFilter(id)}
             className={`min-h-11 rounded-xl px-4 text-sm font-bold ${
               statusFilter === id
-                ? "bg-[var(--sn-primary)] text-white"
-                : "border border-[var(--sn-border)] bg-[var(--sn-surface)]"
+                ? "bg-[var(--nl-primary)] text-white"
+                : "border border-[var(--nl-border)] bg-[var(--nl-surface)]"
             }`}
           >
             {label}
@@ -132,7 +132,7 @@ export function TeacherAssignmentsScreen() {
       </div>
 
       {visible.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[var(--sn-border)] bg-[var(--sn-surface)] p-8 text-center text-base text-[var(--sn-text-muted)]">
+        <div className="rounded-2xl border border-dashed border-[var(--nl-border)] bg-[var(--nl-surface)] p-8 text-center text-base text-[var(--nl-text-muted)]">
           {t.empty}
         </div>
       ) : (
@@ -156,6 +156,6 @@ export function TeacherAssignmentsScreen() {
           ))}
         </div>
       )}
-    </SipNenaPortalShell>
+    </NenaLokaPortalShell>
   );
 }

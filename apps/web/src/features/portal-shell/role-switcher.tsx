@@ -83,7 +83,7 @@ export function PrototypeRoleSwitcher({
               onClick={() => handleSelect(role)}
               aria-pressed={isActive}
               data-testid={`role-switch-${role}`}
-              className={`min-h-[44px] rounded-full text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)] ${
+              className={`min-h-[44px] rounded-full text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)] ${
                 compact ? "flex-1 px-2 py-1" : "px-3 py-1"
               } ${
                 isActive

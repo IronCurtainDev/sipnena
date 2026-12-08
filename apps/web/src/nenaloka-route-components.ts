@@ -75,7 +75,7 @@ export const ParentSchedulePage = lazyRouteComponent(
   "ParentSchedulePage",
 );
 
-export * from "./sipnena-admin-route-components";
+export * from "./nenaloka-admin-route-components";
 
 export const TeacherHomePage = lazyRouteComponent(
   () => import("./routes/portals"),

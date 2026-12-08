@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { Plus, Radio } from "lucide-react";
 import type { CourseLiveSession } from "@repo/contracts";
-import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
+import { NenaLokaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import {
   createCourseLiveSession,
@@ -96,17 +96,17 @@ export function TeacherScheduleScreen() {
   };
 
   return (
-    <SipNenaPortalShell
+    <NenaLokaPortalShell
       title={copy.schedulePageTitle}
       roleOverride="teacher"
       toastMessage={toast}
     >
       <section className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <h2 className="text-3xl font-extrabold tracking-tight text-[var(--sn-primary)]">
+          <h2 className="text-3xl font-extrabold tracking-tight text-[var(--nl-primary)]">
             {copy.scheduleHeading}
           </h2>
-          <p className="mt-1 text-base text-[var(--sn-text-secondary)]">
+          <p className="mt-1 text-base text-[var(--nl-text-secondary)]">
             {copy.scheduleSub}
           </p>
         </div>
@@ -114,7 +114,7 @@ export function TeacherScheduleScreen() {
           type="button"
           onClick={() => setEditingId("new")}
           data-testid="teacher-new-live-session"
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-[var(--sn-primary)] px-6 text-base font-bold text-white hover:bg-[var(--sn-primary-hover)]"
+          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-[var(--nl-primary)] px-6 text-base font-bold text-white hover:bg-[var(--nl-primary-hover)]"
         >
           <Plus className="h-5 w-5" />
           <span>{copy.newSessionBtn}</span>
@@ -123,18 +123,18 @@ export function TeacherScheduleScreen() {
 
       <section data-testid="teacher-live-sessions" className="mt-6">
         {sessions.length === 0 ? (
-          <div className="rounded-[2rem] border-2 border-dashed border-[var(--sn-border)] bg-[var(--sn-olive)]/20 p-10 text-center">
-            <Radio className="mx-auto h-10 w-10 text-[var(--sn-primary)] opacity-40" />
-            <h3 className="mt-4 text-xl font-extrabold text-[var(--sn-primary)]">
+          <div className="rounded-[2rem] border-2 border-dashed border-[var(--nl-border)] bg-[var(--nl-olive)]/20 p-10 text-center">
+            <Radio className="mx-auto h-10 w-10 text-[var(--nl-primary)] opacity-40" />
+            <h3 className="mt-4 text-xl font-extrabold text-[var(--nl-primary)]">
               {copy.emptyHeading}
             </h3>
-            <p className="mt-2 text-base text-[var(--sn-text-secondary)]">
+            <p className="mt-2 text-base text-[var(--nl-text-secondary)]">
               {copy.emptyBody}
             </p>
             <button
               type="button"
               onClick={() => setEditingId("new")}
-              className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-2xl bg-[var(--sn-primary)] px-6 text-base font-bold text-white"
+              className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-2xl bg-[var(--nl-primary)] px-6 text-base font-bold text-white"
             >
               <Plus className="h-4 w-4" />
               <span>{copy.newSessionBtn}</span>
@@ -165,6 +165,6 @@ export function TeacherScheduleScreen() {
           onClose={() => setEditingId(null)}
         />
       ) : null}
-    </SipNenaPortalShell>
+    </NenaLokaPortalShell>
   );
 }

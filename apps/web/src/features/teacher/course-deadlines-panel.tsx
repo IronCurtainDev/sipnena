@@ -65,18 +65,18 @@ export function CourseDeadlinesPanel({
   return (
     <section
       data-testid="teacher-deadlines-tracker"
-      className="space-y-4 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5"
+      className="space-y-4 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="flex items-center gap-2 text-lg font-extrabold text-[var(--sn-text-main)]">
+          <h2 className="flex items-center gap-2 text-lg font-extrabold text-[var(--nl-text-main)]">
             <CalendarClock
-              className="h-5 w-5 text-[var(--sn-primary)]"
+              className="h-5 w-5 text-[var(--nl-primary)]"
               aria-hidden="true"
             />
             <span>Deadline &amp; Completion Tracker</span>
           </h2>
-          <p className="mt-0.5 text-sm text-[var(--sn-text-secondary)]">
+          <p className="mt-0.5 text-sm text-[var(--nl-text-secondary)]">
             Check who completed videos, notes, quizzes, and assignments before
             the deadline. Missed deadlines trigger automatic alerts for students
             and parents.
@@ -85,7 +85,7 @@ export function CourseDeadlinesPanel({
       </div>
 
       {rows.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-[var(--sn-border)] bg-[var(--sn-surface-muted)] p-4 text-sm text-[var(--sn-text-secondary)]">
+        <p className="rounded-xl border border-dashed border-[var(--nl-border)] bg-[var(--nl-surface-muted)] p-4 text-sm text-[var(--nl-text-secondary)]">
           No deadlines set on published lessons yet. Add a deadline date to any
           video, note, quiz, or assignment in the Course Builder to track
           completion here.
@@ -124,7 +124,7 @@ export function CourseDeadlinesPanel({
               <article
                 key={row.lesson.id}
                 data-testid={`deadline-row-${row.lesson.id}`}
-                className="space-y-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)]/60 p-4"
+                className="space-y-3 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface-muted)]/60 p-4"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <button
@@ -133,7 +133,7 @@ export function CourseDeadlinesPanel({
                     className="min-w-0 flex-1 text-left"
                   >
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full bg-[var(--sn-olive)] px-2.5 py-0.5 text-xs font-bold capitalize text-[var(--sn-primary)]">
+                      <span className="rounded-full bg-[var(--nl-olive)] px-2.5 py-0.5 text-xs font-bold capitalize text-[var(--nl-primary)]">
                         {lessonKindLabel(row.lesson.kind)}
                       </span>
                       <span
@@ -151,7 +151,7 @@ export function CourseDeadlinesPanel({
                         </span>
                       ) : null}
                     </div>
-                    <h3 className="mt-1.5 text-base font-extrabold text-[var(--sn-text-main)]">
+                    <h3 className="mt-1.5 text-base font-extrabold text-[var(--nl-text-main)]">
                       {title}
                     </h3>
                     <div className="mt-1.5 flex flex-wrap gap-3 text-xs font-bold">
@@ -169,7 +169,7 @@ export function CourseDeadlinesPanel({
                         </span>
                       ) : null}
                       {row.counts.pending > 0 ? (
-                        <span className="text-[var(--sn-text-secondary)]">
+                        <span className="text-[var(--nl-text-secondary)]">
                           Pending: {row.counts.pending}
                         </span>
                       ) : null}
@@ -182,7 +182,7 @@ export function CourseDeadlinesPanel({
                         type="button"
                         data-testid={`notify-missing-${row.lesson.id}`}
                         onClick={handleRemind}
-                        className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[var(--sn-primary)] px-3.5 text-xs font-bold text-white hover:bg-[var(--sn-primary-hover)]"
+                        className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[var(--nl-primary)] px-3.5 text-xs font-bold text-white hover:bg-[var(--nl-primary-hover)]"
                       >
                         <BellRing className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>
@@ -196,7 +196,7 @@ export function CourseDeadlinesPanel({
                       type="button"
                       onClick={() => setExpandedId(open ? null : row.lesson.id)}
                       aria-label={open ? "Hide students" : "Show students"}
-                      className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)]"
+                      className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)]"
                     >
                       {open ? (
                         <ChevronUp className="h-4 w-4" />
@@ -208,9 +208,9 @@ export function CourseDeadlinesPanel({
                 </div>
 
                 {open ? (
-                  <div className="border-t border-[var(--sn-border)] pt-3">
+                  <div className="border-t border-[var(--nl-border)] pt-3">
                     {row.entries.length === 0 ? (
-                      <p className="text-sm text-[var(--sn-text-muted)]">
+                      <p className="text-sm text-[var(--nl-text-muted)]">
                         No students are enrolled in this course yet.
                       </p>
                     ) : (
@@ -220,18 +220,18 @@ export function CourseDeadlinesPanel({
                           return (
                             <li
                               key={entry.studentId}
-                              className="flex items-center justify-between gap-2 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 py-2"
+                              className="flex items-center justify-between gap-2 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3 py-2"
                             >
                               <button
                                 type="button"
                                 onClick={() => onSelectStudent(entry.studentId)}
-                                className="min-w-0 truncate text-left text-sm font-bold text-[var(--sn-primary)] hover:underline"
+                                className="min-w-0 truncate text-left text-sm font-bold text-[var(--nl-primary)] hover:underline"
                               >
                                 {entry.studentName}
                               </button>
                               <div className="flex shrink-0 items-center gap-1.5">
                                 {entry.scoreLabel ? (
-                                  <span className="text-xs font-bold text-[var(--sn-text-secondary)]">
+                                  <span className="text-xs font-bold text-[var(--nl-text-secondary)]">
                                     {entry.scoreLabel}
                                   </span>
                                 ) : null}

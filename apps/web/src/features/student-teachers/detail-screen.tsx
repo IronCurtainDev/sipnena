@@ -1,38 +1,94 @@
+import { useMemo } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
-import { useCoursesStore } from "@/data/courses";
-import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
+import { ArrowLeft, Users } from "lucide-react";
+import { NenaLokaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
-import { useOptionalRouteParam } from "@/lib/route-params";
 import {
-  usePrototypeState,
-  type TeacherLiveSession,
-} from "@/lib/prototype-state";
+  useStudentCatalog,
+  useStudentLiveSessions,
+} from "@/features/student/use-student-courses";
+import { useStudentTeacher } from "@/features/student/use-student-teachers";
+import { formatSubject } from "@/lib/i18n-common";
+import { useOptionalRouteParam } from "@/lib/route-params";
 import { STUDENT_TEACHERS_COPY } from "./strings";
 import { TeacherDetailCourses } from "./teacher-detail-courses";
 import { TeacherDetailSessions } from "./teacher-detail-sessions";
+import type { TeacherPublicSession } from "./teacher-session-types";
 import { TeacherDrawerProfile } from "./teacher-drawer-profile";
+
+const DAY_ORDER = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const;
+
+function mapLiveSession(
+  session: {
+    id: string;
+    courseId: string;
+    title: string;
+    startsAt: string;
+    meetingUrl: string | null;
+  },
+  course?: { subject: string; grade: number },
+): TeacherPublicSession {
+  const start = new Date(session.startsAt);
+  const day = DAY_ORDER[start.getDay()] ?? "Mon";
+  return {
+    id: session.id,
+    day,
+    time: start.toLocaleTimeString("en-GB", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+    }),
+    subject: course ? formatSubject("en", course.subject) : "Live",
+    grade: course?.grade ?? 8,
+    topic: session.title,
+    channel: session.meetingUrl?.includes("zoom") ? "Zoom Live" : "Live class",
+    meetingUrl: session.meetingUrl ?? undefined,
+  };
+}
 
 export function StudentTeacherDetailScreen() {
   const teacherId = useOptionalRouteParam("teacherId");
-  const { store } = useCoursesStore();
-  const { state } = usePrototypeState();
+  const teacherQuery = useStudentTeacher(teacherId);
+  const catalogQuery = useStudentCatalog({ limit: 50 });
+  const liveQuery = useStudentLiveSessions();
   const { toast, showToast } = useToastMessage();
   const copy = STUDENT_TEACHERS_COPY;
 
-  const teacher = store.teachers.find(
-    (item) => item.id === teacherId && item.status === "active",
+  const teacher = teacherQuery.data;
+  const courses = useMemo(
+    () =>
+      (catalogQuery.data?.data ?? []).filter(
+        (course) => course.ownerUserId === teacherId,
+      ),
+    [catalogQuery.data?.data, teacherId],
   );
-  const courses = teacher
-    ? store.courses.filter((course) => course.teacherId === teacher.id)
-    : [];
-  const sessions = teacher
-    ? state.teacherLiveSessions.filter(
-        (session) => session.teacherId === teacher.id,
-      )
-    : [];
 
-  const joinSession = (session: TeacherLiveSession) => {
+  const courseById = useMemo(
+    () => new Map(courses.map((course) => [course.id, course])),
+    [courses],
+  );
+
+  const sessions = useMemo(() => {
+    const rows = (liveQuery.data?.data ?? []).filter(
+      (session): session is typeof session & { courseId: string } =>
+        Boolean(session.courseId) && courseById.has(session.courseId!),
+    );
+    return rows
+      .map((session) =>
+        mapLiveSession(session, courseById.get(session.courseId)),
+      )
+      .sort(
+        (a, b) =>
+          new Date(
+            liveQuery.data?.data.find((s) => s.id === a.id)?.startsAt ?? 0,
+          ).getTime() -
+          new Date(
+            liveQuery.data?.data.find((s) => s.id === b.id)?.startsAt ?? 0,
+          ).getTime(),
+      );
+  }, [courseById, liveQuery.data?.data]);
+
+  const joinSession = (session: TeacherPublicSession) => {
     if (!session.meetingUrl) {
       showToast(copy.meetingMissing);
       return;
@@ -42,7 +98,7 @@ export function StudentTeacherDetailScreen() {
   };
 
   return (
-    <SipNenaPortalShell
+    <NenaLokaPortalShell
       title={teacher?.name ?? copy.pageTitle}
       roleOverride="student"
       toastMessage={toast}
@@ -50,33 +106,57 @@ export function StudentTeacherDetailScreen() {
       <div className="w-full space-y-6">
         <Link
           to="/student/teachers"
-          className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[var(--sn-primary)] hover:underline"
+          className="inline-flex min-h-12 items-center gap-2 rounded-xl px-1 text-sm font-bold text-[var(--nl-primary)] transition hover:bg-[var(--nl-olive)] hover:underline"
         >
-          <ArrowLeft className="h-4 w-4" />
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           {copy.backToTeachers}
         </Link>
 
-        {!teacher ? (
-          <section className="rounded-[2rem] border-2 border-dashed border-[var(--sn-border)] bg-white p-10 text-center">
-            <h2 className="text-xl font-extrabold text-[var(--sn-primary)]">
+        {teacherQuery.isLoading ? (
+          <p className="text-sm text-[var(--nl-text-secondary)]">
+            Loading teacher…
+          </p>
+        ) : !teacher ? (
+          <section className="rounded-[2rem] border-2 border-dashed border-[var(--nl-border)] bg-white/70 p-10 text-center">
+            <Users
+              className="mx-auto h-10 w-10 text-[var(--nl-primary)] opacity-40"
+              aria-hidden="true"
+            />
+            <h2 className="mt-4 text-xl font-extrabold text-[var(--nl-primary)]">
               {copy.notFoundTitle}
             </h2>
-            <p className="mt-2 text-base text-[var(--sn-text-secondary)]">
+            <p className="mt-2 text-base text-[var(--nl-text-secondary)]">
               {copy.notFoundBody}
             </p>
+            <Link
+              to="/student/teachers"
+              className="mt-6 inline-flex min-h-12 items-center justify-center rounded-xl bg-[var(--nl-primary)] px-5 text-sm font-bold text-white transition hover:bg-[var(--nl-primary-hover)]"
+            >
+              {copy.backToTeachers}
+            </Link>
           </section>
         ) : (
           <>
-            <TeacherDrawerProfile copy={copy} teacher={teacher} />
-            <TeacherDetailSessions
+            <TeacherDrawerProfile
               copy={copy}
-              sessions={sessions}
-              onJoin={joinSession}
+              teacher={teacher}
+              courseCount={courses.length}
+              sessionCount={sessions.length}
             />
-            <TeacherDetailCourses copy={copy} courses={courses} />
+
+            <section className="rounded-t-[1.5rem] bg-[var(--nl-olive)]/40 px-0 py-6 sm:py-8">
+              <div className="space-y-8">
+                <TeacherDetailSessions
+                  copy={copy}
+                  sessions={sessions}
+                  onJoin={joinSession}
+                />
+                <TeacherDetailCourses copy={copy} courses={courses} />
+              </div>
+            </section>
           </>
         )}
       </div>
-    </SipNenaPortalShell>
+    </NenaLokaPortalShell>
   );
 }

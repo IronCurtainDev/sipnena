@@ -55,7 +55,7 @@ export function MobileQuizView({
           <button
             type="button"
             onClick={() => onNavTab?.("me")}
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--sn-primary)] text-white transition hover:bg-[var(--sn-primary-hover)]"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--nl-primary)] text-white transition hover:bg-[var(--nl-primary-hover)]"
             aria-label={t.profileAria}
           >
             <User className="h-4 w-4" />
@@ -67,7 +67,7 @@ export function MobileQuizView({
         <div className="space-y-2 border-b border-slate-200 bg-white px-4 py-3">
           <div className="flex items-center justify-between text-xs font-bold">
             <div className="flex items-center gap-1.5 text-slate-800">
-              <span className="h-2 w-2 rounded-full bg-[var(--sn-primary)]" />
+              <span className="h-2 w-2 rounded-full bg-[var(--nl-primary)]" />
               <span>
                 {t.questionProgressPrefix} {question.questionNumber}{" "}
                 {t.questionProgressOf} {question.totalQuestions}
@@ -86,7 +86,7 @@ export function MobileQuizView({
 
           <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
             <div
-              className="h-full bg-[var(--sn-primary)] transition-all duration-300"
+              className="h-full bg-[var(--nl-primary)] transition-all duration-300"
               style={{
                 width: `${(question.questionNumber / question.totalQuestions) * 100}%`,
               }}
@@ -141,13 +141,13 @@ export function MobileQuizView({
                 </div>
               </div>
 
-              <div className="space-y-2 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-olive)]/70 p-3.5">
+              <div className="space-y-2 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-olive)]/70 p-3.5">
                 <div className="flex items-center justify-between text-xs font-bold">
                   <span className="flex items-center gap-1.5 text-slate-700">
                     <CheckCircle2 className="h-4 w-4 text-emerald-600" />
                     {t.targetScoreLabel}
                   </span>
-                  <span className="rounded-md bg-white px-2 py-0.5 font-bold text-[var(--sn-primary)] shadow-2xs">
+                  <span className="rounded-md bg-white px-2 py-0.5 font-bold text-[var(--nl-primary)] shadow-2xs">
                     {t.targetScorePassBadge}
                   </span>
                 </div>
@@ -161,7 +161,7 @@ export function MobileQuizView({
 
               <div className="space-y-2 text-xs font-medium text-slate-700">
                 <div className="flex items-center gap-2">
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[var(--sn-sage)] text-xs font-bold text-[var(--sn-primary)]">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[var(--nl-sage)] text-xs font-bold text-[var(--nl-primary)]">
                     1
                   </span>
                   <span>{t.mobileBullet1}</span>
@@ -194,7 +194,7 @@ export function MobileQuizView({
               <button
                 type="button"
                 onClick={onStart}
-                className="flex min-h-[50px] w-full items-center justify-center gap-2 rounded-2xl bg-[var(--sn-primary)] px-6 font-bold text-white shadow-md hover:bg-[var(--sn-primary-hover)] active:scale-[0.99]"
+                className="flex min-h-[50px] w-full items-center justify-center gap-2 rounded-2xl bg-[var(--nl-primary)] px-6 font-bold text-white shadow-md hover:bg-[var(--nl-primary-hover)] active:scale-[0.99]"
               >
                 <span>{t.startQuizBtn}</span>
                 <span>→</span>
@@ -203,7 +203,7 @@ export function MobileQuizView({
               <button
                 type="button"
                 onClick={onReviewNotes}
-                className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl text-xs font-bold text-[var(--sn-primary)] hover:underline"
+                className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl text-xs font-bold text-[var(--nl-primary)] hover:underline"
               >
                 <BookOpen className="h-4 w-4" />
                 <span>{t.reviewNotesBtn}</span>

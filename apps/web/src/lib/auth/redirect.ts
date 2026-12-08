@@ -21,6 +21,18 @@ export function safeRedirect(value: unknown, fallback = "/account"): string {
   }
 }
 
+/** Admin login may only return to `/admin` or `/admin/*`. */
+export function safeAdminRedirect(value: unknown, fallback = "/admin"): string {
+  const path = safeRedirect(value, fallback);
+  try {
+    const { pathname } = new URL(path, window.location.origin);
+    if (pathname === "/admin" || pathname.startsWith("/admin/")) return path;
+  } catch {
+    return fallback;
+  }
+  return fallback;
+}
+
 export function searchParam(name: string): string {
   return new URLSearchParams(window.location.search).get(name) ?? "";
 }

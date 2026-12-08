@@ -6,7 +6,7 @@ import {
   MessageCircle,
   ShieldCheck,
 } from "lucide-react";
-import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
+import { NenaLokaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useToastMessage } from "@/features/portal-shell/use-toast";
 import { PublicPageShell } from "./public-page-shell";
 import { HELP_COPY } from "./strings";
@@ -21,14 +21,14 @@ export function HelpAndSupportScreen() {
 
   const content = (
     <>
-      <section className="flex flex-col justify-between gap-4 rounded-3xl bg-[var(--sn-primary)] p-6 text-[var(--sn-cream)] sm:flex-row sm:items-center">
+      <section className="flex flex-col justify-between gap-4 rounded-3xl bg-[var(--nl-primary)] p-6 text-[var(--nl-cream)] sm:flex-row sm:items-center">
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold">
             <ShieldCheck className="h-3.5 w-3.5" />
             <span>{copy.deskBadge}</span>
           </span>
           <h2 className="mt-2 text-xl font-extrabold">{copy.heroHeading}</h2>
-          <p className="mt-1 text-xs text-[var(--sn-cream)]/85">
+          <p className="mt-1 text-xs text-[var(--nl-cream)]/85">
             {copy.heroSub}
           </p>
         </div>
@@ -42,9 +42,9 @@ export function HelpAndSupportScreen() {
         </button>
       </section>
 
-      <section className="space-y-3 rounded-3xl border border-[var(--sn-border)] bg-white p-5 shadow-xs">
-        <h3 className="flex items-center gap-2 text-base font-extrabold text-[var(--sn-text-main)]">
-          <HelpCircle className="h-5 w-5 text-[var(--sn-primary)]" />
+      <section className="space-y-3 rounded-3xl border border-[var(--nl-border)] bg-white p-5 shadow-xs">
+        <h3 className="flex items-center gap-2 text-base font-extrabold text-[var(--nl-text-main)]">
+          <HelpCircle className="h-5 w-5 text-[var(--nl-primary)]" />
           <span>{copy.faqHeading}</span>
         </h3>
         <div className="divide-y divide-slate-100">
@@ -56,7 +56,7 @@ export function HelpAndSupportScreen() {
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setOpenIdx(isOpen ? null : idx)}
-                  className="flex w-full items-center justify-between gap-3 text-left text-sm font-extrabold text-[var(--sn-text-main)]"
+                  className="flex w-full items-center justify-between gap-3 text-left text-sm font-extrabold text-[var(--nl-text-main)]"
                 >
                   <span>{item.q}</span>
                   <ChevronDown
@@ -66,7 +66,7 @@ export function HelpAndSupportScreen() {
                   />
                 </button>
                 {isOpen && (
-                  <p className="mt-2 text-xs leading-relaxed text-[var(--sn-text-secondary)] sm:text-sm">
+                  <p className="mt-2 text-xs leading-relaxed text-[var(--nl-text-secondary)] sm:text-sm">
                     {item.a}
                   </p>
                 )}
@@ -79,13 +79,13 @@ export function HelpAndSupportScreen() {
       <section className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Link
           to="/terms"
-          className="rounded-2xl border border-[var(--sn-border)] bg-white p-4 text-xs font-bold text-[var(--sn-primary)] hover:bg-[var(--sn-olive)]"
+          className="rounded-2xl border border-[var(--nl-border)] bg-white p-4 text-xs font-bold text-[var(--nl-primary)] hover:bg-[var(--nl-olive)]"
         >
           {copy.termsLink}
         </Link>
         <Link
           to="/privacy"
-          className="rounded-2xl border border-[var(--sn-border)] bg-white p-4 text-xs font-bold text-[var(--sn-primary)] hover:bg-[var(--sn-olive)]"
+          className="rounded-2xl border border-[var(--nl-border)] bg-white p-4 text-xs font-bold text-[var(--nl-primary)] hover:bg-[var(--nl-olive)]"
         >
           {copy.privacyLink}
         </Link>
@@ -95,13 +95,13 @@ export function HelpAndSupportScreen() {
 
   if (inStudentPortal) {
     return (
-      <SipNenaPortalShell
+      <NenaLokaPortalShell
         title="Help & Support"
         roleOverride="student"
         toastMessage={toast}
       >
         {content}
-      </SipNenaPortalShell>
+      </NenaLokaPortalShell>
     );
   }
 

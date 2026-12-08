@@ -29,13 +29,13 @@ function TextRows({
 }) {
   return (
     <fieldset className="space-y-3">
-      <legend className="text-base font-bold text-[var(--sn-text-main)]">
+      <legend className="text-base font-bold text-[var(--nl-text-main)]">
         {heading}
       </legend>
       {rows.map((row, index) => (
         <div
           key={row.id}
-          className="space-y-2 rounded-xl border border-[var(--sn-border)] p-3"
+          className="space-y-2 rounded-xl border border-[var(--nl-border)] p-3"
         >
           <label className="block text-base font-bold">
             <span className="mb-1.5 block">{titlePlaceholder}</span>
@@ -51,7 +51,7 @@ function TextRows({
                   ),
                 )
               }
-              className="w-full rounded-xl border border-[var(--sn-border)] px-3 py-3 text-base"
+              className="w-full rounded-xl border border-[var(--nl-border)] px-3 py-3 text-base"
             />
           </label>
           <label className="block text-base font-bold">
@@ -68,7 +68,7 @@ function TextRows({
                   ),
                 )
               }
-              className="w-full rounded-xl border border-[var(--sn-border)] px-3 py-3 text-base"
+              className="w-full rounded-xl border border-[var(--nl-border)] px-3 py-3 text-base"
             />
           </label>
           <button
@@ -88,7 +88,7 @@ function TextRows({
             { id: `block-${Date.now()}`, title: "", body: "" },
           ])
         }
-        className="inline-flex min-h-12 items-center rounded-xl border border-dashed border-[var(--sn-border)] px-3 text-base font-bold text-[var(--sn-primary)]"
+        className="inline-flex min-h-12 items-center rounded-xl border border-dashed border-[var(--nl-border)] px-3 text-base font-bold text-[var(--nl-primary)]"
       >
         {addLabel}
       </button>
@@ -118,7 +118,7 @@ export function LessonAuthoredFields({
             type="text"
             value={lesson.overviewTitle}
             onChange={(event) => patch({ overviewTitle: event.target.value })}
-            className="w-full rounded-xl border border-[var(--sn-border)] px-3 py-3 text-base"
+            className="w-full rounded-xl border border-[var(--nl-border)] px-3 py-3 text-base"
           />
         </label>
         <label
@@ -131,7 +131,7 @@ export function LessonAuthoredFields({
             rows={3}
             value={lesson.overviewBody}
             onChange={(event) => patch({ overviewBody: event.target.value })}
-            className="w-full rounded-xl border border-[var(--sn-border)] px-3 py-3 text-base"
+            className="w-full rounded-xl border border-[var(--nl-border)] px-3 py-3 text-base"
           />
         </label>
         <label
@@ -144,7 +144,7 @@ export function LessonAuthoredFields({
             type="text"
             value={lesson.formula}
             onChange={(event) => patch({ formula: event.target.value })}
-            className="w-full rounded-xl border border-[var(--sn-border)] px-3 py-3 text-base"
+            className="w-full rounded-xl border border-[var(--nl-border)] px-3 py-3 text-base"
           />
         </label>
         <label
@@ -157,7 +157,7 @@ export function LessonAuthoredFields({
             rows={2}
             value={lesson.educatorNote}
             onChange={(event) => patch({ educatorNote: event.target.value })}
-            className="w-full rounded-xl border border-[var(--sn-border)] px-3 py-3 text-base"
+            className="w-full rounded-xl border border-[var(--nl-border)] px-3 py-3 text-base"
           />
         </label>
       </fieldset>
@@ -186,7 +186,7 @@ export function LessonAuthoredFields({
         {lesson.files.map((file, index) => (
           <div
             key={file.id}
-            className="space-y-2 rounded-xl border border-[var(--sn-border)] p-3"
+            className="space-y-2 rounded-xl border border-[var(--nl-border)] p-3"
           >
             <label className="block text-base font-bold">
               <span className="mb-1.5 block">{copy.fileTitle}</span>
@@ -202,7 +202,7 @@ export function LessonAuthoredFields({
                     ),
                   })
                 }
-                className="w-full rounded-xl border border-[var(--sn-border)] px-3 py-3 text-base"
+                className="w-full rounded-xl border border-[var(--nl-border)] px-3 py-3 text-base"
               />
             </label>
             <label className="block text-base font-bold">
@@ -220,7 +220,7 @@ export function LessonAuthoredFields({
                     ),
                   })
                 }
-                className="w-full rounded-xl border border-[var(--sn-border)] px-3 py-3 text-base"
+                className="w-full rounded-xl border border-[var(--nl-border)] px-3 py-3 text-base"
               />
             </label>
             <button
@@ -246,7 +246,7 @@ export function LessonAuthoredFields({
               ],
             })
           }
-          className="inline-flex min-h-12 items-center rounded-xl border border-dashed border-[var(--sn-border)] px-3 text-base font-bold text-[var(--sn-primary)]"
+          className="inline-flex min-h-12 items-center rounded-xl border border-dashed border-[var(--nl-border)] px-3 text-base font-bold text-[var(--nl-primary)]"
         >
           {copy.addFile}
         </button>

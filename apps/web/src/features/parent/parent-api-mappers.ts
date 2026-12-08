@@ -27,11 +27,7 @@ export function mapChildCoursesToStats(
   courses: ParentChildCourse[],
 ): ParentChildStats {
   const courseProgress: ParentCourseProgressRow[] = courses.map((course) => {
-    const total = Math.max(
-      course.completedLessons + course.inProgressLessons,
-      course.completedLessons,
-      1,
-    );
+    const total = Math.max(course.totalPublishedLessons, 1);
     return {
       courseId: course.courseId,
       title: course.title,
@@ -46,8 +42,14 @@ export function mapChildCoursesToStats(
       (sum, course) => sum + course.completedLessons,
       0,
     ),
-    quizAttempts: 0,
-    overdueCount: 0,
+    quizAttempts: courses.reduce(
+      (sum, course) => sum + (course.quizAttemptsCount ?? 0),
+      0,
+    ),
+    overdueCount: courses.reduce(
+      (sum, course) => sum + (course.overdueCount ?? 0),
+      0,
+    ),
     upcomingCount: 0,
     courseProgress,
   };

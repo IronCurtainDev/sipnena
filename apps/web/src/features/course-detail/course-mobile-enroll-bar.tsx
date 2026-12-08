@@ -34,11 +34,11 @@ export function CourseMobileEnrollBar({
   const hasStarted = Boolean(resume?.started);
 
   return (
-    <div className="fixed inset-x-0 bottom-[calc(68px+env(safe-area-inset-bottom,0px))] z-20 flex items-center justify-between gap-3 border-t border-[var(--sn-border)] bg-[var(--sn-surface)] px-4 py-3 shadow-lg sm:hidden">
+    <div className="fixed inset-x-0 bottom-[calc(68px+env(safe-area-inset-bottom,0px))] z-20 flex items-center justify-between gap-3 border-t border-[var(--nl-border)] bg-[var(--nl-surface)] px-4 py-3 shadow-lg sm:hidden">
       <div className="min-w-0">
         {hasAccess && resume ? (
           <>
-            <div className="text-lg font-bold text-[var(--sn-text-main)]">
+            <div className="text-lg font-bold text-[var(--nl-text-main)]">
               {resume.percent}%
             </div>
             <div className="truncate text-xs font-semibold text-emerald-800">
@@ -48,7 +48,7 @@ export function CourseMobileEnrollBar({
         ) : (
           <>
             <div className="flex items-baseline gap-2">
-              <span className="text-xl font-bold text-[var(--sn-text-main)]">
+              <span className="text-xl font-bold text-[var(--nl-text-main)]">
                 {course.priceCurrent}
               </span>
             </div>
@@ -63,7 +63,7 @@ export function CourseMobileEnrollBar({
         <button
           type="button"
           onClick={onStartLearning}
-          className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--sn-primary)] px-5 text-base font-bold text-white"
+          className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--nl-primary)] px-5 text-base font-bold text-white"
         >
           <span>
             {hasStarted ? t.continueLearningBtn : t.startFirstLessonBtn}
@@ -73,7 +73,7 @@ export function CourseMobileEnrollBar({
       ) : !studentSignedIn ? (
         <Link
           to={course.isPublic ? "/signup" : "/login"}
-          className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-xl bg-[var(--sn-primary)] px-5 text-sm font-bold text-white"
+          className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-xl bg-[var(--nl-primary)] px-5 text-sm font-bold text-white"
         >
           {course.isPublic ? "Create Account" : "Student Sign In"}
         </Link>
@@ -89,7 +89,7 @@ export function CourseMobileEnrollBar({
         <button
           type="button"
           onClick={onRequestAccess}
-          className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[var(--sn-primary)] px-4 text-sm font-bold text-white"
+          className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[var(--nl-primary)] px-4 text-sm font-bold text-white"
         >
           <span>Ask Access</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />

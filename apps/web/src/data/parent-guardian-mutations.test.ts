@@ -42,26 +42,26 @@ describe("parent guardian login", () => {
 
   it("logs in a seeded parent with password", () => {
     const guardian = loginParentGuardianAccount(
-      "priyani@sipnena.test",
+      "priyani@nenaloka.test",
       "password123",
     );
-    expect(guardian.email).toBe("priyani@sipnena.test");
+    expect(guardian.email).toBe("priyani@nenaloka.test");
   });
 
   it("rejects wrong password", () => {
     expect(() =>
-      loginParentGuardianAccount("priyani@sipnena.test", "wrong-pass"),
+      loginParentGuardianAccount("priyani@nenaloka.test", "wrong-pass"),
     ).toThrow(ParentGuardianMutationError);
   });
 
   it("registers then logs in with stored password", () => {
     registerParentGuardianAccount({
       name: "New Parent",
-      email: "newparent@sipnena.test",
+      email: "newparent@nenaloka.test",
       password: "password123",
     });
     const guardian = loginParentGuardianAccount(
-      "newparent@sipnena.test",
+      "newparent@nenaloka.test",
       "password123",
     );
     expect(guardian.name).toBe("New Parent");

@@ -1,6 +1,6 @@
 # Layouts
 
-SipNena onboarding uses full-bleed root routes (not AuthLayout). Legacy auth pages still use AuthLayout.
+NenaLoka onboarding uses full-bleed root routes (not AuthLayout). Legacy auth pages still use AuthLayout.
 
 ### `apps/web/src/components/layout/auth-layout.tsx`
 
@@ -179,7 +179,7 @@ export function AppShell() {
 }
 ```
 
-### `apps/web/src/features/onboarding/sipnena-screen.tsx`
+### `apps/web/src/features/onboarding/nenaloka-screen.tsx`
 
 ```tsx
 import { useEffect, useState } from "react";
@@ -195,7 +195,7 @@ import {
   type AppLanguage,
 } from "./language-preference";
 
-export function SipNenaLanguageSetupScreen() {
+export function NenaLokaLanguageSetupScreen() {
   const navigate = useNavigate();
   const [selectedLang, setSelectedLang] =
     useState<AppLanguage>(getSavedLanguage);
@@ -208,9 +208,9 @@ export function SipNenaLanguageSetupScreen() {
         setSelectedLang(customEvent.detail);
       }
     };
-    window.addEventListener("sipnena_language_change", handleSync);
+    window.addEventListener("nenaloka_language_change", handleSync);
     return () => {
-      window.removeEventListener("sipnena_language_change", handleSync);
+      window.removeEventListener("nenaloka_language_change", handleSync);
     };
   }, []);
 
@@ -310,7 +310,7 @@ import { LoginHighlightCard } from "./highlight-card";
 import { LoginForm } from "./login-form";
 import { LOGIN_STRINGS } from "./strings";
 
-export function SipNenaLoginScreen() {
+export function NenaLokaLoginScreen() {
   const navigate = useNavigate();
   const [selectedLang, setSelectedLang] =
     useState<AppLanguage>(getSavedLanguage);
@@ -322,9 +322,9 @@ export function SipNenaLoginScreen() {
         setSelectedLang(customEvent.detail);
       }
     };
-    window.addEventListener("sipnena_language_change", handleSync);
+    window.addEventListener("nenaloka_language_change", handleSync);
     return () => {
-      window.removeEventListener("sipnena_language_change", handleSync);
+      window.removeEventListener("nenaloka_language_change", handleSync);
     };
   }, []);
 
@@ -373,7 +373,7 @@ export function SipNenaLoginScreen() {
             </div>
             <div className="min-w-0">
               <span className="text-sm sm:text-base font-bold text-slate-900 tracking-tight leading-none block truncate">
-                SipNena
+                NenaLoka
               </span>
               <span className="text-[11px] text-slate-500 font-medium truncate hidden min-[480px]:block">
                 {t.brandSubtitle}
@@ -452,9 +452,9 @@ export function CreateAccountScreen() {
         setSelectedLang(customEvent.detail);
       }
     };
-    window.addEventListener("sipnena_language_change", handleSync);
+    window.addEventListener("nenaloka_language_change", handleSync);
     return () => {
-      window.removeEventListener("sipnena_language_change", handleSync);
+      window.removeEventListener("nenaloka_language_change", handleSync);
     };
   }, []);
 

@@ -37,6 +37,11 @@ export const parentChildCourseSchema = z
     enrolledAt: z.iso.datetime(),
     completedLessons: z.number().int().nonnegative(),
     inProgressLessons: z.number().int().nonnegative(),
+    totalPublishedLessons: z.number().int().nonnegative(),
+    totalWatchedSec: z.number().int().nonnegative().optional(),
+    quizAttemptsCount: z.number().int().nonnegative().optional(),
+    overdueCount: z.number().int().nonnegative().optional(),
+    lastActivityAt: z.string().nullable().optional(),
   })
   .meta({ id: "ParentChildCourse" });
 

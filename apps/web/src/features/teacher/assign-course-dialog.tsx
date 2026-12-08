@@ -35,17 +35,17 @@ export function AssignCourseDialog({
       aria-labelledby="assign-course-title"
       className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/50 p-4 backdrop-blur-xs sm:items-center"
     >
-      <div className="w-full max-w-lg space-y-4 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-6 shadow-xl">
+      <div className="w-full max-w-lg space-y-4 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-6 shadow-xl">
         <div className="flex items-center justify-between gap-2">
           <div>
             <h2
               id="assign-course-title"
-              className="flex items-center gap-2 text-xl font-bold text-[var(--sn-text-main)]"
+              className="flex items-center gap-2 text-xl font-bold text-[var(--nl-text-main)]"
             >
-              <ShieldCheck className="h-5 w-5 text-[var(--sn-primary)]" />
+              <ShieldCheck className="h-5 w-5 text-[var(--nl-primary)]" />
               <span>{extra.assignDialogTitle}</span>
             </h2>
-            <p className="mt-0.5 text-xs font-semibold text-[var(--sn-primary)]">
+            <p className="mt-0.5 text-xs font-semibold text-[var(--nl-primary)]">
               Course: {targetCourseTitle}
             </p>
           </div>
@@ -53,13 +53,13 @@ export function AssignCourseDialog({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--sn-border)]"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--nl-border)]"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <p className="text-sm text-[var(--sn-text-secondary)]">
+        <p className="text-sm text-[var(--nl-text-secondary)]">
           Approve requests and grant or revoke access on the Students page for
           this course. Keep management in one place.
         </p>
@@ -68,7 +68,7 @@ export function AssignCourseDialog({
           <button
             type="button"
             onClick={onClose}
-            className="min-h-12 rounded-xl border border-[var(--sn-border)] px-4 text-sm font-bold"
+            className="min-h-12 rounded-xl border border-[var(--nl-border)] px-4 text-sm font-bold"
           >
             {extra.stepBack}
           </button>
@@ -76,7 +76,7 @@ export function AssignCourseDialog({
             to="/teacher/courses/$courseId/students"
             params={{ courseId }}
             onClick={onClose}
-            className="inline-flex min-h-12 items-center rounded-xl bg-[var(--sn-primary)] px-4 text-sm font-bold text-white"
+            className="inline-flex min-h-12 items-center rounded-xl bg-[var(--nl-primary)] px-4 text-sm font-bold text-white"
           >
             Open Students
           </Link>

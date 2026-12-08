@@ -4,6 +4,7 @@ import {
   createDoubtRequestSchema,
   doubtResponseSchema,
   doubtsListResponseSchema,
+  liveSessionsListResponseSchema,
   opsListQuerySchema,
 } from "@repo/contracts";
 import { requirePermission } from "../../middleware/auth.middleware";
@@ -14,6 +15,7 @@ import {
   listDoubtsForStudent,
   upvoteDoubt,
 } from "./courses.comms";
+import { listLiveSessionsForStudent } from "./courses.live-sessions-student";
 import { courseDoubtUpvoteParamsSchema } from "./courses.params";
 import {
   courseSessionUserId,
@@ -45,6 +47,32 @@ export const studentCommsRoutes = createRouter()
     async (c) =>
       c.json(
         await listAnnouncementsForStudent(
+          c.env,
+          courseSessionUserId(c),
+          c.req.valid("query"),
+        ),
+        200,
+      ),
+  )
+  .openapi(
+    createRoute({
+      ...studentCoursesOpenApi,
+      method: "get",
+      path: "/live-sessions",
+      operationId: "studentListCourseLiveSessions",
+      middleware: [requirePermission("live-session:list")] as const,
+      request: { query: courseFilterQuerySchema },
+      responses: {
+        200: {
+          description: "Live sessions for enrolled courses",
+          content: json(liveSessionsListResponseSchema),
+        },
+        ...errorResponses,
+      },
+    }),
+    async (c) =>
+      c.json(
+        await listLiveSessionsForStudent(
           c.env,
           courseSessionUserId(c),
           c.req.valid("query"),

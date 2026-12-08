@@ -23,12 +23,12 @@ export function CourseAnnounceForm({
   });
 
   return (
-    <section className="rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-4">
-      <h2 className="flex items-center gap-2 text-sm font-extrabold text-[var(--sn-primary)]">
+    <section className="rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-4">
+      <h2 className="flex items-center gap-2 text-sm font-extrabold text-[var(--nl-primary)]">
         <Megaphone className="h-4 w-4" />
         Announce to enrolled students
       </h2>
-      <p className="mt-1 text-xs text-[var(--sn-text-secondary)]">
+      <p className="mt-1 text-xs text-[var(--nl-text-secondary)]">
         Posts appear on the student home feed and notifications.
       </p>
       <textarea
@@ -36,7 +36,7 @@ export function CourseAnnounceForm({
         onChange={(e) => setMessage(e.target.value)}
         rows={3}
         placeholder="e.g. Live revision class tomorrow at 5 PM"
-        className="mt-3 w-full rounded-xl border border-[var(--sn-border)] bg-white px-3 py-2 text-sm text-[var(--sn-text-main)]"
+        className="mt-3 w-full rounded-xl border border-[var(--nl-border)] bg-white px-3 py-2 text-sm text-[var(--nl-text-main)]"
         data-testid="course-announce-input"
       />
       <button
@@ -44,7 +44,7 @@ export function CourseAnnounceForm({
         data-testid="course-announce-submit"
         disabled={!message.trim() || postMutation.isPending}
         onClick={() => postMutation.mutate(message.trim())}
-        className="mt-2 inline-flex min-h-11 items-center rounded-xl bg-[var(--sn-primary)] px-4 text-xs font-bold text-white disabled:opacity-50"
+        className="mt-2 inline-flex min-h-11 items-center rounded-xl bg-[var(--nl-primary)] px-4 text-xs font-bold text-white disabled:opacity-50"
       >
         Post announcement
       </button>

@@ -72,7 +72,7 @@ export function UserTable({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)]",
+        "overflow-hidden rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)]",
         isFetching && "opacity-70 transition-opacity",
       )}
     >
@@ -144,8 +144,8 @@ export function UserTable({
           })}
         </TableBody>
       </Table>
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--sn-border)] bg-[var(--sn-cream)]/40 p-3">
-        <span className="text-sm font-semibold text-[var(--sn-text-muted)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--nl-border)] bg-[var(--nl-cream)]/40 p-3">
+        <span className="text-sm font-semibold text-[var(--nl-text-muted)]">
           Page {page} of {pageCount} · {total}{" "}
           {total === 1 ? "account" : "accounts"}
         </span>
@@ -157,7 +157,7 @@ export function UserTable({
             onClick={() =>
               onOffsetChange(Math.max(0, offset - ADMIN_USER_PAGE_SIZE))
             }
-            className="min-h-10 rounded-xl border-[var(--sn-border)] bg-[var(--sn-surface)]"
+            className="min-h-10 rounded-xl border-[var(--nl-border)] bg-[var(--nl-surface)]"
           >
             <ChevronLeft />
             Previous
@@ -167,7 +167,7 @@ export function UserTable({
             size="sm"
             disabled={offset + ADMIN_USER_PAGE_SIZE >= total || isFetching}
             onClick={() => onOffsetChange(offset + ADMIN_USER_PAGE_SIZE)}
-            className="min-h-10 rounded-xl border-[var(--sn-border)] bg-[var(--sn-surface)]"
+            className="min-h-10 rounded-xl border-[var(--nl-border)] bg-[var(--nl-surface)]"
           >
             Next
             <ChevronRight />

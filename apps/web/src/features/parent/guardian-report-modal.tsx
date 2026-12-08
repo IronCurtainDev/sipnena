@@ -69,7 +69,7 @@ export function ParentGuardianReportModal({
       aria-labelledby="guardian-report-modal-title"
       data-testid="parent-guardian-report-modal"
     >
-      <div className="w-full max-w-lg rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-6 shadow-xl">
+      <div className="w-full max-w-lg rounded-3xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-6 shadow-xl">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-rose-100 text-rose-800">
@@ -78,11 +78,11 @@ export function ParentGuardianReportModal({
             <div>
               <h2
                 id="guardian-report-modal-title"
-                className="text-lg font-extrabold text-[var(--sn-text-main)]"
+                className="text-lg font-extrabold text-[var(--nl-text-main)]"
               >
                 Report guardian or access issue
               </h2>
-              <p className="text-xs text-[var(--sn-text-secondary)]">
+              <p className="text-xs text-[var(--nl-text-secondary)]">
                 Sent privately to school admin for immediate review.
               </p>
             </div>
@@ -91,7 +91,7 @@ export function ParentGuardianReportModal({
             type="button"
             onClick={onClose}
             aria-label="Close report dialog"
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-[var(--sn-border)] text-[var(--sn-text-secondary)] hover:bg-[var(--sn-surface-muted)]"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-[var(--nl-border)] text-[var(--nl-text-secondary)] hover:bg-[var(--nl-surface-muted)]"
           >
             <X className="h-4 w-4" aria-hidden />
           </button>
@@ -141,14 +141,14 @@ export function ParentGuardianReportModal({
             </div>
           ) : linkedChildren.length > 1 ? (
             <label className="block space-y-1.5">
-              <span className="text-sm font-bold text-[var(--sn-text-main)]">
+              <span className="text-sm font-bold text-[var(--nl-text-main)]">
                 Which child is this about?
               </span>
               <select
                 value={studentId}
                 onChange={(e) => setStudentId(e.target.value)}
                 data-testid="parent-report-child-select"
-                className="h-12 w-full rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3.5 text-sm text-[var(--sn-text-main)]"
+                className="h-12 w-full rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3.5 text-sm text-[var(--nl-text-main)]"
               >
                 {linkedChildren.map((child) => (
                   <option key={child.id} value={child.id}>
@@ -158,20 +158,20 @@ export function ParentGuardianReportModal({
               </select>
             </label>
           ) : activeChild ? (
-            <p className="rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] px-3.5 py-2.5 text-xs font-bold text-[var(--sn-text-main)]">
+            <p className="rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] px-3.5 py-2.5 text-xs font-bold text-[var(--nl-text-main)]">
               Child: {activeChild.name}
             </p>
           ) : null}
 
           <label className="block space-y-1.5">
-            <span className="text-sm font-bold text-[var(--sn-text-main)]">
+            <span className="text-sm font-bold text-[var(--nl-text-main)]">
               What is the issue?
             </span>
             <select
               value={reason}
               onChange={(e) => setReason(e.target.value as GuardianIssueReason)}
               data-testid="parent-report-reason"
-              className="h-12 w-full rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3.5 text-sm text-[var(--sn-text-main)]"
+              className="h-12 w-full rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3.5 text-sm text-[var(--nl-text-main)]"
             >
               {REASON_OPTIONS.map((opt) => (
                 <option key={opt} value={opt}>
@@ -182,7 +182,7 @@ export function ParentGuardianReportModal({
           </label>
 
           <label className="block space-y-1.5">
-            <span className="text-sm font-bold text-[var(--sn-text-main)]">
+            <span className="text-sm font-bold text-[var(--nl-text-main)]">
               Tell school admin what happened
             </span>
             <textarea
@@ -192,7 +192,7 @@ export function ParentGuardianReportModal({
               required
               placeholder="Explain why this access should be reviewed or removed, and include a phone number if staff should call you."
               data-testid="parent-report-details"
-              className="w-full rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3.5 py-3 text-sm text-[var(--sn-text-main)]"
+              className="w-full rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3.5 py-3 text-sm text-[var(--nl-text-main)]"
             />
           </label>
 
@@ -207,7 +207,7 @@ export function ParentGuardianReportModal({
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex h-12 items-center rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-5 text-sm font-bold text-[var(--sn-text-main)]"
+              className="inline-flex h-12 items-center rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-5 text-sm font-bold text-[var(--nl-text-main)]"
             >
               Cancel
             </button>

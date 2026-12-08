@@ -29,7 +29,7 @@ export function QuizSettingsFields({
               title: e.target.value,
             })
           }
-          className="min-h-11 w-full rounded-xl border border-[var(--sn-border)] px-3 text-base"
+          className="min-h-11 w-full rounded-xl border border-[var(--nl-border)] px-3 text-base"
         />
       </label>
       <label className="space-y-1 text-sm font-bold">
@@ -45,7 +45,7 @@ export function QuizSettingsFields({
               passMark: Math.max(1, Number(e.target.value) || 1),
             })
           }
-          className="min-h-11 w-full rounded-xl border border-[var(--sn-border)] px-3 text-base"
+          className="min-h-11 w-full rounded-xl border border-[var(--nl-border)] px-3 text-base"
         />
       </label>
       <label className="space-y-1 text-sm font-bold">
@@ -59,7 +59,7 @@ export function QuizSettingsFields({
               dueAt: e.target.value || undefined,
             })
           }
-          className="min-h-11 w-full rounded-xl border border-[var(--sn-border)] px-3 text-base"
+          className="min-h-11 w-full rounded-xl border border-[var(--nl-border)] px-3 text-base"
         />
       </label>
       <label className="space-y-1 text-sm font-bold">
@@ -72,7 +72,7 @@ export function QuizSettingsFields({
               status: e.target.value as PublishStatus,
             })
           }
-          className="min-h-11 w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-2 text-sm"
+          className="min-h-11 w-full rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-2 text-sm"
         >
           <option value="draft">Draft</option>
           <option value="published">Published</option>
@@ -106,8 +106,8 @@ export function QuizQuestionRail({
           key={q.id}
           className={`flex items-center gap-1 rounded-xl border p-2 ${
             idx === activeIdx
-              ? "border-[var(--sn-primary)] bg-[var(--sn-surface-selected)]"
-              : "border-[var(--sn-border)]"
+              ? "border-[var(--nl-primary)] bg-[var(--nl-surface-selected)]"
+              : "border-[var(--nl-border)]"
           }`}
         >
           <button
@@ -164,7 +164,7 @@ export function QuizQuestionRail({
       <button
         type="button"
         onClick={onAdd}
-        className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-[var(--sn-border)] text-xs font-bold text-[var(--sn-primary)]"
+        className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-[var(--nl-border)] text-xs font-bold text-[var(--nl-primary)]"
       >
         <Plus className="h-4 w-4" />
         <span>Add question</span>
@@ -183,8 +183,8 @@ export function QuizBankAttachPanel({
   onAttach: (question: Question) => void;
 }) {
   return (
-    <div className="space-y-2 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] p-3">
-      <p className="text-xs font-bold uppercase text-[var(--sn-primary)]">
+    <div className="space-y-2 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] p-3">
+      <p className="text-xs font-bold uppercase text-[var(--nl-primary)]">
         Question Bank — click to attach
       </p>
       <div className="grid max-h-48 grid-cols-1 gap-2 overflow-y-auto sm:grid-cols-2">
@@ -195,10 +195,10 @@ export function QuizBankAttachPanel({
               key={q.id}
               type="button"
               onClick={() => onAttach(q)}
-              className="flex min-h-11 items-center justify-between gap-2 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 py-2 text-left text-xs font-semibold hover:bg-[var(--sn-olive)]"
+              className="flex min-h-11 items-center justify-between gap-2 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3 py-2 text-left text-xs font-semibold hover:bg-[var(--nl-olive)]"
             >
               <span className="line-clamp-2">{pickLocalized(q.prompt)}</span>
-              <Plus className="h-4 w-4 shrink-0 text-[var(--sn-primary)]" />
+              <Plus className="h-4 w-4 shrink-0 text-[var(--nl-primary)]" />
             </button>
           ))}
       </div>

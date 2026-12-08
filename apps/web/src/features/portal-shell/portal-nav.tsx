@@ -44,7 +44,7 @@ export function PortalDesktopNav({
     <>
       <aside
         aria-label="Primary portal navigation"
-        className={`sticky top-0 hidden h-svh w-[272px] shrink-0 flex-col justify-between overflow-y-auto border-r p-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex ${theme.sidebarBgCls} ${theme.sidebarBorderCls}`}
+        className={`sn-scroll-pane sticky top-0 hidden h-svh w-[272px] shrink-0 flex-col justify-between overflow-y-auto border-r p-4 lg:flex ${theme.sidebarBgCls} ${theme.sidebarBorderCls}`}
       >
         <div className="space-y-5">
           <div className="flex items-start justify-between gap-2 px-2 pt-1">
@@ -73,7 +73,7 @@ export function PortalDesktopNav({
             {isStudent ? (
               <Link
                 to="/student/me"
-                className="shrink-0 rounded-lg bg-[var(--sn-olive)] px-2.5 py-1.5 text-xs font-bold text-[var(--sn-primary)] hover:bg-[var(--sn-sage)]"
+                className="shrink-0 rounded-lg bg-[var(--nl-olive)] px-2.5 py-1.5 text-xs font-bold text-[var(--nl-primary)] hover:bg-[var(--nl-sage)]"
               >
                 {grade >= 10 ? labels.olBadge : gradeLabel}
               </Link>
@@ -193,7 +193,7 @@ export function PortalDesktopNav({
 
       <aside
         aria-label="Tablet navigation"
-        className={`sticky top-0 hidden h-svh w-20 shrink-0 flex-col items-center justify-between overflow-y-auto border-r py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex lg:hidden ${theme.sidebarBgCls} ${theme.sidebarBorderCls}`}
+        className={`sn-scroll-pane sticky top-0 hidden h-svh w-20 shrink-0 flex-col items-center justify-between overflow-y-auto border-r py-4 sm:flex lg:hidden ${theme.sidebarBgCls} ${theme.sidebarBorderCls}`}
       >
         <div className="flex w-full flex-col items-center gap-3 px-1.5">
           <Link

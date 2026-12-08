@@ -1,5 +1,5 @@
 ---
-description: Keep AiyoQuiz grade/subject data isolated from SipNena main product
+description: Keep AiyoQuiz grade/subject data isolated from NenaLoka main product
 globs:
   - apps/web/src/features/aiyoquiz/**
   - apps/api/src/modules/aiyoquiz/**
@@ -10,11 +10,11 @@ globs:
 
 # AiyoQuiz isolation
 
-AiyoQuiz is a standalone module. Its grade/subject catalog must not mix with SipNena’s Grades 6–11 course, syllabus, or onboarding subjects.
+AiyoQuiz is a standalone module. Its grade/subject catalog must not mix with NenaLoka’s Grades 6–11 course, syllabus, or onboarding subjects.
 
 - Own contracts only: `AIYO_GRADES`, `AIYO_LEARNER_GROUPS`, `AIYO_SUBJECTS` under `packages/contracts/src/aiyoquiz/`.
 - Own UI catalog: `apps/web/src/features/aiyoquiz/catalogue.ts` (school bands vs adult common subjects).
-- Own D1 tables: `aiyo_*` only. Same Worker `DB` binding is fine; do not add FKs or shared curriculum tables with SipNena courses.
+- Own D1 tables: `aiyo_*` only. Same Worker `DB` binding is fine; do not add FKs or shared curriculum tables with NenaLoka courses.
 - Do not import `course-types`, `syllabus-store`, `pick-subjects`, or teacher course `GRADES`/`SUBJECTS` into AiyoQuiz.
-- Do not use `AIYO_*` enums for SipNena course, Exam Prep, or NIE syllabus UI.
+- Do not use `AIYO_*` enums for NenaLoka course, Exam Prep, or NIE syllabus UI.
 - Prefer one Worker / one D1 (see `docs/architecture.md`). A second D1 for AiyoQuiz needs an explicit product decision.

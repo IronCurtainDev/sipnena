@@ -1,12 +1,18 @@
 import type { ParentChildCourse, ParentMe } from "@repo/contracts";
-import { and, eq, inArray, sql } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import { createDb } from "../../db/client";
 import { parentStudentLink, studentProfile } from "../../db/schema/admin-ops";
 import { user } from "../../db/schema/auth.generated";
-import { course } from "../../db/schema/courses";
-import { courseEnrollment, courseProgress } from "../../db/schema/courses-ops";
+import { course, courseLesson } from "../../db/schema/courses";
+import {
+  courseAssignmentSubmission,
+  courseEnrollment,
+  courseProgress,
+} from "../../db/schema/courses-ops";
 import { AppError } from "../../lib/errors";
 import type { AppEnv } from "../../types/context";
+import { parseQuizAttemptsJson } from "../courses/courses.tracing";
+import { computeAssignmentTracking } from "../courses/courses.tracking-builder";
 
 export async function getParentMe(
   env: AppEnv["Bindings"],
@@ -102,37 +108,96 @@ export async function listChildCourses(
   if (enrollments.length === 0) return [];
 
   const courseIds = enrollments.map((row) => row.courseId);
-  const progressRows = await db
-    .select({
-      courseId: courseProgress.courseId,
-      status: courseProgress.status,
-      count: sql<number>`count(*)`.mapWith(Number),
-    })
-    .from(courseProgress)
-    .where(
-      and(
-        eq(courseProgress.studentUserId, studentUserId),
-        inArray(courseProgress.courseId, courseIds),
+  const [progressRows, publishedLessons, submissions] = await Promise.all([
+    db
+      .select()
+      .from(courseProgress)
+      .where(
+        and(
+          eq(courseProgress.studentUserId, studentUserId),
+          inArray(courseProgress.courseId, courseIds),
+        ),
       ),
-    )
-    .groupBy(courseProgress.courseId, courseProgress.status);
+    db
+      .select({
+        id: courseLesson.id,
+        courseId: courseLesson.courseId,
+        kind: courseLesson.kind,
+        dueAt: courseLesson.dueAt,
+      })
+      .from(courseLesson)
+      .where(
+        and(
+          inArray(courseLesson.courseId, courseIds),
+          eq(courseLesson.status, "published"),
+        ),
+      ),
+    db
+      .select()
+      .from(courseAssignmentSubmission)
+      .where(
+        and(
+          eq(courseAssignmentSubmission.studentUserId, studentUserId),
+          inArray(courseAssignmentSubmission.courseId, courseIds),
+        ),
+      ),
+  ]);
 
-  const completed = new Map<string, number>();
-  const inProgress = new Map<string, number>();
-  for (const row of progressRows) {
-    if (row.status === "completed") completed.set(row.courseId, row.count);
-    if (row.status === "in-progress") inProgress.set(row.courseId, row.count);
-  }
+  const progressByLesson = new Map(progressRows.map((r) => [r.lessonId, r]));
+  const subByLesson = new Map(submissions.map((s) => [s.lessonId, s]));
+  const nowMs = Date.now();
 
-  return enrollments.map((row) => ({
-    courseId: row.courseId,
-    title: row.title,
-    subject: row.subject,
-    grade: row.grade as ParentChildCourse["grade"],
-    medium: row.medium as ParentChildCourse["medium"],
-    status: row.status,
-    enrolledAt: row.enrolledAt,
-    completedLessons: completed.get(row.courseId) ?? 0,
-    inProgressLessons: inProgress.get(row.courseId) ?? 0,
-  }));
+  return enrollments.map((row) => {
+    const courseLessons = publishedLessons.filter(
+      (l) => l.courseId === row.courseId,
+    );
+    const courseProg = progressRows.filter((p) => p.courseId === row.courseId);
+    let completedLessons = 0;
+    let inProgressLessons = 0;
+    let totalWatchedSec = 0;
+    let quizAttemptsCount = 0;
+    let lastActivityAt: string | null = null;
+    for (const p of courseProg) {
+      if (p.status === "completed") completedLessons += 1;
+      else if (p.status === "in-progress") inProgressLessons += 1;
+      totalWatchedSec += p.watchedSec ?? 0;
+      quizAttemptsCount += parseQuizAttemptsJson(p.quizAttemptsJson).length;
+      if (!lastActivityAt || p.updatedAt > lastActivityAt) {
+        lastActivityAt = p.updatedAt;
+      }
+    }
+    let overdueCount = 0;
+    for (const lesson of courseLessons) {
+      if (lesson.kind === "assignment") {
+        const track = computeAssignmentTracking({
+          dueAt: lesson.dueAt,
+          submission: subByLesson.get(lesson.id),
+          nowMs,
+        });
+        if (track.isOverdue) overdueCount += 1;
+      } else if (
+        lesson.dueAt &&
+        progressByLesson.get(lesson.id)?.status !== "completed"
+      ) {
+        const dueMs = Date.parse(lesson.dueAt);
+        if (Number.isFinite(dueMs) && dueMs < nowMs) overdueCount += 1;
+      }
+    }
+    return {
+      courseId: row.courseId,
+      title: row.title,
+      subject: row.subject,
+      grade: row.grade as ParentChildCourse["grade"],
+      medium: row.medium as ParentChildCourse["medium"],
+      status: row.status,
+      enrolledAt: row.enrolledAt,
+      completedLessons,
+      inProgressLessons,
+      totalPublishedLessons: courseLessons.length,
+      totalWatchedSec,
+      quizAttemptsCount,
+      overdueCount,
+      lastActivityAt,
+    };
+  });
 }

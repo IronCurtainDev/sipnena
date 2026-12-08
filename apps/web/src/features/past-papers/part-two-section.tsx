@@ -20,18 +20,18 @@ export function PartTwoSection({
   const copy = PAST_PAPERS_COPY;
 
   return (
-    <section className="rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 shadow-xs">
+    <section className="rounded-3xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5 shadow-xs">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
         <div>
-          <h2 className="text-lg font-extrabold text-[var(--sn-text-main)]">
+          <h2 className="text-lg font-extrabold text-[var(--nl-text-main)]">
             {copy.part2Title}
           </h2>
-          <p className="text-xs text-[var(--sn-text-muted)]">{copy.part2Sub}</p>
+          <p className="text-xs text-[var(--nl-text-muted)]">{copy.part2Sub}</p>
         </div>
         <button
           type="button"
           onClick={onToggleAll}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-olive)] px-4 py-2 text-xs font-bold text-[var(--sn-primary)] hover:bg-[var(--sn-sage)]"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-olive)] px-4 py-2 text-xs font-bold text-[var(--nl-primary)] hover:bg-[var(--nl-sage)]"
         >
           <Eye className="h-4 w-4" />
           <span>
@@ -46,17 +46,17 @@ export function PartTwoSection({
           return (
             <div
               key={q.id}
-              className="rounded-2xl border border-[var(--sn-border)] bg-white p-4"
+              className="rounded-2xl border border-[var(--nl-border)] bg-white p-4"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="rounded-full bg-[var(--sn-surface-muted)] px-2.5 py-0.5 text-xs font-bold text-[var(--sn-primary)]">
+                <span className="rounded-full bg-[var(--nl-surface-muted)] px-2.5 py-0.5 text-xs font-bold text-[var(--nl-primary)]">
                   {q.numberLabel} • {q.marks} {copy.marksWord}
                 </span>
-                <h3 className="text-sm font-extrabold text-[var(--sn-text-main)]">
+                <h3 className="text-sm font-extrabold text-[var(--nl-text-main)]">
                   {q.title}
                 </h3>
               </div>
-              <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-[var(--sn-text-secondary)]">
+              <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-[var(--nl-text-secondary)]">
                 {q.prompt}
               </p>
 
@@ -64,7 +64,7 @@ export function PartTwoSection({
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => onToggleOne(q.id)}
-                className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-[var(--sn-olive)] px-3.5 py-2 text-xs font-bold text-[var(--sn-primary)]"
+                className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-[var(--nl-olive)] px-3.5 py-2 text-xs font-bold text-[var(--nl-primary)]"
               >
                 <span>{isOpen ? copy.hideSchemeBtn : copy.showSchemeBtn}</span>
                 <ChevronDown

@@ -44,7 +44,7 @@ export function ResultSidebarWidgets({
             <button
               type="button"
               onClick={onStartNextLesson}
-              className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--sn-primary)] px-4 text-xs font-bold text-white shadow-md hover:bg-[var(--sn-primary-hover)] transition active:scale-[0.99]"
+              className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--nl-primary)] px-4 text-xs font-bold text-white shadow-md hover:bg-[var(--nl-primary-hover)] transition active:scale-[0.99]"
             >
               <span>{t.startLessonBtn}</span>
               <ArrowRight className="h-4 w-4" />
@@ -55,7 +55,7 @@ export function ResultSidebarWidgets({
         /* If Need Review: Refresher Topics widget */
         <div className="rounded-3xl border border-slate-200/90 bg-white p-5 sm:p-6 space-y-3.5 shadow-xs">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
-            <BookOpen className="h-4 w-4 text-[var(--sn-primary)]" />
+            <BookOpen className="h-4 w-4 text-[var(--nl-primary)]" />
             <span>{t.refresherTopicsTitle}</span>
           </div>
 
@@ -63,7 +63,7 @@ export function ResultSidebarWidgets({
             <button
               type="button"
               onClick={() => onReviewLesson(t.refresher1Title)}
-              className="flex w-full items-center justify-between rounded-xl border border-slate-100 bg-slate-50 p-3 text-left hover:bg-[var(--sn-olive)]/60 transition"
+              className="flex w-full items-center justify-between rounded-xl border border-slate-100 bg-slate-50 p-3 text-left hover:bg-[var(--nl-olive)]/60 transition"
             >
               <div className="min-w-0">
                 <div className="truncate text-xs font-bold text-slate-900">
@@ -77,7 +77,7 @@ export function ResultSidebarWidgets({
             <button
               type="button"
               onClick={() => onReviewLesson(t.refresher2Title)}
-              className="flex w-full items-center justify-between rounded-xl border border-slate-100 bg-slate-50 p-3 text-left hover:bg-[var(--sn-olive)]/60 transition"
+              className="flex w-full items-center justify-between rounded-xl border border-slate-100 bg-slate-50 p-3 text-left hover:bg-[var(--nl-olive)]/60 transition"
             >
               <div className="min-w-0">
                 <div className="truncate text-xs font-bold text-slate-900">
@@ -95,7 +95,7 @@ export function ResultSidebarWidgets({
       <div className="rounded-3xl border border-slate-200/90 bg-white p-5 space-y-2 shadow-xs">
         <div className="flex items-center justify-between text-xs font-bold text-slate-700">
           <span>{t.formulaCardTitle}</span>
-          <span className="font-mono text-sm text-[var(--sn-primary)]">Σ</span>
+          <span className="font-mono text-sm text-[var(--nl-primary)]">Σ</span>
         </div>
         <div className="rounded-xl bg-slate-50 p-3 font-mono text-xs font-bold text-slate-800 text-center">
           f = R / 2
@@ -106,16 +106,16 @@ export function ResultSidebarWidgets({
       </div>
 
       {/* Teacher's Voice & WhatsApp Support */}
-      <div className="rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-olive)]/40 p-5 space-y-3.5 shadow-xs">
+      <div className="rounded-3xl border border-[var(--nl-border)] bg-[var(--nl-olive)]/40 p-5 space-y-3.5 shadow-xs">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--sn-primary)] text-white font-bold text-sm shadow-2xs">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--nl-primary)] text-white font-bold text-sm shadow-2xs">
             MJ
           </div>
           <div className="min-w-0">
             <div className="truncate text-xs font-bold text-slate-900">
               {t.teacherName}
             </div>
-            <div className="truncate text-xs font-semibold text-[var(--sn-primary)]">
+            <div className="truncate text-xs font-semibold text-[var(--nl-primary)]">
               {t.teacherTitle}
             </div>
           </div>

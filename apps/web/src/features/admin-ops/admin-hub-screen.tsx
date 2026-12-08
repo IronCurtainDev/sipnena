@@ -6,7 +6,7 @@ import {
   adminAreaPermissions,
   type Access,
 } from "@/features/access/use-access";
-import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
+import { NenaLokaPortalShell } from "@/features/portal-shell/portal-shell";
 import { AdminAccessGuard } from "./admin-access-guard";
 import { AdminHubActionBanners } from "./admin-hub-alerts";
 import { ADMIN_HUB_COPY } from "./admin-hub-strings";
@@ -27,16 +27,16 @@ function AdminHubContent({ access }: { access: Access }) {
   return (
     <>
       <header className="space-y-1">
-        <div className="flex items-center gap-2 text-[var(--sn-primary)]">
+        <div className="flex items-center gap-2 text-[var(--nl-primary)]">
           <ShieldCheck className="h-5 w-5" aria-hidden="true" />
           <p className="text-xs font-bold uppercase tracking-wide">
             Operations
           </p>
         </div>
-        <h2 className="text-2xl font-extrabold text-[var(--sn-text-main)]">
+        <h2 className="text-2xl font-extrabold text-[var(--nl-text-main)]">
           {copy.heroTitle}
         </h2>
-        <p className="text-sm text-[var(--sn-text-secondary)]">
+        <p className="text-sm text-[var(--nl-text-secondary)]">
           {copy.heroSub}
         </p>
       </header>
@@ -67,10 +67,10 @@ function AdminHubContent({ access }: { access: Access }) {
 
 export function AdminHubScreen() {
   return (
-    <SipNenaPortalShell title={ADMIN_HUB_COPY.pageTitle} roleOverride="admin">
+    <NenaLokaPortalShell title={ADMIN_HUB_COPY.pageTitle} roleOverride="admin">
       <AdminAccessGuard anyOf={adminAreaPermissions}>
         {(access) => <AdminHubContent access={access} />}
       </AdminAccessGuard>
-    </SipNenaPortalShell>
+    </NenaLokaPortalShell>
   );
 }

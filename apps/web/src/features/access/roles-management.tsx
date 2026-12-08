@@ -51,7 +51,7 @@ export function RolesManagement() {
   return (
     <section className="grid grid-cols-1 gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-[var(--sn-text-secondary)]">
+        <p className="text-sm text-[var(--nl-text-secondary)]">
           Group permissions into roles, then assign roles to users.
         </p>
         {canCreate && (
@@ -75,7 +75,7 @@ export function RolesManagement() {
       ) : !roles.data.length ? (
         <EmptyState icon={ShieldCheck} title="No roles yet." />
       ) : (
-        <ul className="divide-y divide-[var(--sn-border)] rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)]">
+        <ul className="divide-y divide-[var(--nl-border)] rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)]">
           {roles.data.map((role) => (
             <li
               key={role.id}

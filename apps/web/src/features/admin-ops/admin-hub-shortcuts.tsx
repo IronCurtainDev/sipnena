@@ -42,9 +42,9 @@ export function AdminHubShortcuts({
         cta: copy.teachersCta,
         badge: `${data?.teachers?.total ?? 0} ${copy.teacherCountLabel}`,
         icon: GraduationCap,
-        iconCls: "bg-[var(--sn-olive)] text-[var(--sn-primary)]",
-        hoverCls: "hover:border-[var(--sn-primary)]",
-        ctaCls: "text-[var(--sn-primary)]",
+        iconCls: "bg-[var(--nl-olive)] text-[var(--nl-primary)]",
+        hoverCls: "hover:border-[var(--nl-primary)]",
+        ctaCls: "text-[var(--nl-primary)]",
         visible: access.can("teacher:list"),
       },
       {
@@ -101,7 +101,7 @@ export function AdminHubShortcuts({
           <Link
             key={to}
             to={to}
-            className={`group flex flex-col justify-between rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-6 shadow-xs transition ${hoverCls}`}
+            className={`group flex flex-col justify-between rounded-3xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-6 shadow-xs transition ${hoverCls}`}
             data-testid={testId}
           >
             <div>
@@ -111,14 +111,14 @@ export function AdminHubShortcuts({
                 >
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <span className="rounded-full bg-[var(--sn-surface-muted)] px-3 py-1 text-xs font-extrabold text-[var(--sn-text-main)]">
+                <span className="rounded-full bg-[var(--nl-surface-muted)] px-3 py-1 text-xs font-extrabold text-[var(--nl-text-main)]">
                   {badge}
                 </span>
               </div>
-              <h3 className="mt-4 text-lg font-extrabold text-[var(--sn-text-main)]">
+              <h3 className="mt-4 text-lg font-extrabold text-[var(--nl-text-main)]">
                 {title}
               </h3>
-              <p className="mt-1 text-sm text-[var(--sn-text-secondary)]">
+              <p className="mt-1 text-sm text-[var(--nl-text-secondary)]">
                 {description}
               </p>
             </div>

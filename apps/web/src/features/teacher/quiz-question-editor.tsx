@@ -69,7 +69,7 @@ export function QuizQuestionEditor({
               prompt: e.target.value,
             })
           }
-          className="w-full rounded-xl border border-[var(--sn-border)] p-3 text-base"
+          className="w-full rounded-xl border border-[var(--nl-border)] p-3 text-base"
         />
       </label>
 
@@ -82,7 +82,7 @@ export function QuizQuestionEditor({
             <button
               type="button"
               onClick={addOption}
-              className="inline-flex min-h-10 items-center gap-1 rounded-xl border border-[var(--sn-border)] px-3 text-xs font-bold text-[var(--sn-primary)]"
+              className="inline-flex min-h-10 items-center gap-1 rounded-xl border border-[var(--nl-border)] px-3 text-xs font-bold text-[var(--nl-primary)]"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Add option</span>
@@ -100,7 +100,7 @@ export function QuizQuestionEditor({
               aria-label={`Mark option ${OPTION_LETTERS[idx]} correct`}
               className="h-5 w-5 shrink-0"
             />
-            <span className="w-6 shrink-0 text-sm font-extrabold text-[var(--sn-primary)]">
+            <span className="w-6 shrink-0 text-sm font-extrabold text-[var(--nl-primary)]">
               {OPTION_LETTERS[idx]}
             </span>
             <input
@@ -109,7 +109,7 @@ export function QuizQuestionEditor({
               value={pickLocalized(opt)}
               onChange={(e) => updateOption(idx, e.target.value)}
               placeholder={`Option ${OPTION_LETTERS[idx]}`}
-              className="min-h-11 flex-1 rounded-xl border border-[var(--sn-border)] px-3 text-base"
+              className="min-h-11 flex-1 rounded-xl border border-[var(--nl-border)] px-3 text-base"
             />
             {question.options.length > 2 ? (
               <button
@@ -136,7 +136,7 @@ export function QuizQuestionEditor({
               explanation: e.target.value,
             })
           }
-          className="w-full rounded-xl border border-[var(--sn-border)] p-3 text-base"
+          className="w-full rounded-xl border border-[var(--nl-border)] p-3 text-base"
         />
       </label>
 
@@ -151,7 +151,7 @@ export function QuizQuestionEditor({
                 source: e.target.value as Question["source"],
               })
             }
-            className="min-h-11 w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-2 text-sm"
+            className="min-h-11 w-full rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-2 text-sm"
           >
             <option value="teacher">Teacher</option>
             <option value="past-paper">Past Paper</option>
@@ -168,7 +168,7 @@ export function QuizQuestionEditor({
                 difficulty: Number(e.target.value) as 1 | 2 | 3,
               })
             }
-            className="min-h-11 w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-2 text-sm"
+            className="min-h-11 w-full rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-2 text-sm"
           >
             <option value={1}>Easy (1)</option>
             <option value={2}>Medium (2)</option>
@@ -184,7 +184,7 @@ export function QuizQuestionEditor({
               onChange({ ...question, imageUrl: e.target.value || undefined })
             }
             placeholder="https://..."
-            className="min-h-11 w-full rounded-xl border border-[var(--sn-border)] px-3 text-sm"
+            className="min-h-11 w-full rounded-xl border border-[var(--nl-border)] px-3 text-sm"
           />
         </label>
       </div>

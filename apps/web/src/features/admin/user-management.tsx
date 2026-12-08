@@ -54,7 +54,7 @@ export function UserManagement({ currentUserId }: { currentUserId: string }) {
   return (
     <section className="grid gap-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <p className="text-sm text-[var(--sn-text-secondary)]">
+        <p className="text-sm text-[var(--nl-text-secondary)]">
           {users.data
             ? `${users.data.total} ${
                 users.data.total === 1 ? "account" : "accounts"

@@ -88,7 +88,7 @@ export function TeacherHomeAlerts({
                   {pendingAccessRequests.length} course access request
                   {pendingAccessRequests.length === 1 ? "" : "s"}
                 </h3>
-                <p className="mt-0.5 text-xs text-[var(--sn-text-secondary)]">
+                <p className="mt-0.5 text-xs text-[var(--nl-text-secondary)]">
                   Students are waiting for permission to join your courses.
                 </p>
               </div>

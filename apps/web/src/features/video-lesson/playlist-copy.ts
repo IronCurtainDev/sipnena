@@ -1,3 +1,5 @@
+import type { LessonPlaylistItem, PlaylistSection } from "./types";
+
 /** Playlist lesson titles keyed by lesson id. */
 export const PLAYLIST_LESSON_TITLES: Record<string, string> = {
   les1: "Introduction to light & rays",
@@ -16,13 +18,68 @@ export const PLAYLIST_LESSON_TITLES: Record<string, string> = {
 };
 
 export const PLAYLIST_STATUS = {
-  done: "Done",
+  done: "Completed",
+  notDone: "Not completed",
   locked: "Locked",
   quiz: "Quiz",
   nowPlaying: "Now playing",
   show: "Show",
   hide: "Hide",
 };
+
+const KIND_LABELS: Record<LessonPlaylistItem["iconType"], string> = {
+  video: "Video",
+  quiz: "Quiz",
+  lab: "Lab",
+  assignment: "Assignment",
+  reading: "Reading",
+  pdf: "PDF",
+  live: "Live",
+};
+
+export function playlistKindLabel(
+  iconType: LessonPlaylistItem["iconType"],
+): string {
+  return KIND_LABELS[iconType] ?? "Lesson";
+}
+
+export function playlistProgress(playlist: PlaylistSection[]): {
+  completed: number;
+  total: number;
+  percent: number;
+} {
+  const lessons = playlist.flatMap((section) => section.lessons);
+  const total = lessons.length;
+  const completed = lessons.filter((lesson) => lesson.isCompleted).length;
+  return {
+    completed,
+    total,
+    percent: total > 0 ? Math.round((completed / total) * 100) : 0,
+  };
+}
+
+export function playlistRemainingLabel(
+  completed: number,
+  total: number,
+): string {
+  return `${completed} of ${total} lessons completed`;
+}
+
+export function playlistPercentLabel(percent: number): string {
+  return `${percent}% complete`;
+}
+
+export function playlistItemStatusLabel(options: {
+  lesson: LessonPlaylistItem;
+  isActive: boolean;
+}): string {
+  const { lesson, isActive } = options;
+  const kind = playlistKindLabel(lesson.iconType);
+  if (lesson.isLocked) return `${kind} · ${PLAYLIST_STATUS.locked}`;
+  if (lesson.isCompleted) return `${kind} · ${PLAYLIST_STATUS.done}`;
+  if (isActive) return `${kind} · ${PLAYLIST_STATUS.nowPlaying}`;
+  return `${kind} · ${PLAYLIST_STATUS.notDone}`;
+}
 
 export function lessonTitle(
   _lang: string,

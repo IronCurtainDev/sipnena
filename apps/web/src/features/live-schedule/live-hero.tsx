@@ -19,7 +19,7 @@ export function LiveHero({
   onChannel: (kind: "meeting" | "youtube") => void;
 }) {
   return (
-    <section className="rounded-3xl bg-[var(--sn-primary)] p-5 text-[var(--sn-cream)] shadow-sm sm:p-6">
+    <section className="rounded-3xl bg-[var(--nl-primary)] p-5 text-[var(--nl-cream)] shadow-sm sm:p-6">
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
         <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-2">
@@ -40,7 +40,7 @@ export function LiveHero({
             {formatGrade("en", liveSession.grade)}{" "}
             {formatSubject("en", liveSession.subject)}: {liveSession.topic}
           </h2>
-          <p className="text-xs text-[var(--sn-cream)]/85 sm:text-sm">
+          <p className="text-xs text-[var(--nl-cream)]/85 sm:text-sm">
             {liveSession.teacher} • {liveSession.mediumLabel} •{" "}
             {copy.lowDataSupported}
           </p>
@@ -50,7 +50,7 @@ export function LiveHero({
           <button
             type="button"
             onClick={onJoin}
-            className="inline-flex min-h-[46px] items-center gap-2 rounded-2xl bg-[var(--sn-cream)] px-5 text-xs font-extrabold text-[var(--sn-primary)] hover:bg-[var(--sn-olive)]"
+            className="inline-flex min-h-[46px] items-center gap-2 rounded-2xl bg-[var(--nl-cream)] px-5 text-xs font-extrabold text-[var(--nl-primary)] hover:bg-[var(--nl-olive)]"
           >
             <Play className="h-4 w-4 fill-current" />
             <span>{copy.joinMockPlayerBtn}</span>

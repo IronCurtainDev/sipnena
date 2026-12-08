@@ -1,5 +1,5 @@
-import { SipNenaLandingScreen } from "@/features/landing/screen";
+import { IctClassLandingScreen } from "@/features/ict-class/screen";
 
 export function LandingPage() {
-  return <SipNenaLandingScreen />;
+  return <IctClassLandingScreen />;
 }

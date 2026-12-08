@@ -1,22 +1,10 @@
-import type {
-  CourseDetail,
-  CourseLesson,
-  CourseProgress,
-} from "@repo/contracts";
-import type { Item } from "@/data/courses";
+import type { CourseDetail, CourseLesson } from "@repo/contracts";
 import type {
   CourseDetailData,
   LessonType,
 } from "@/features/course-detail/mock-data";
-import type {
-  AuthoredLessonView,
-  CourseLessonBundle,
-  LessonFileItem,
-} from "@/features/video-lesson/course-lesson-model";
-import type {
-  LessonPlaylistItem,
-  PlaylistSection,
-} from "@/features/video-lesson/types";
+
+export { buildApiCourseLessonBundle } from "./course-lesson-api-bundle";
 
 const KIND_LABELS: Record<CourseLesson["kind"], string> = {
   video: "Video lesson",
@@ -57,13 +45,6 @@ function mediumLabel(medium: "si" | "ta" | "en"): string {
   if (medium === "si") return "Sinhala Medium";
   if (medium === "ta") return "Tamil Medium";
   return "English Medium";
-}
-
-function asItems(raw: CourseLesson["items"]): Item[] {
-  return raw.filter((item): item is Item => {
-    if (!item || typeof item !== "object" || !("type" in item)) return false;
-    return typeof (item as { type: unknown }).type === "string";
-  });
 }
 
 export function mapApiCourseDetail(
@@ -138,126 +119,5 @@ export function mapApiCourseDetail(
     isAssigned: course.visibility === "assigned",
     isPublic: course.visibility !== "assigned",
     coverImageUrl: course.coverImageUrl ?? undefined,
-  };
-}
-
-function buildAuthoredLesson(lesson: CourseLesson): AuthoredLessonView {
-  const items = asItems(lesson.items);
-  const textItem = items.find((it) => it.type === "text");
-  const formulaItem = items.find((it) => it.type === "formula");
-  const teacherNoteItem = items.find((it) => it.type === "teacherNote");
-  const videoItem = items.find((it) => it.type === "video");
-  const assignItem = items.find((it) => it.type === "assignment");
-  const ruleItems = items
-    .filter((it) => it.type === "rule")
-    .map((it) => ({ title: it.title, body: it.body }));
-  const noteItems = items
-    .filter((it) => it.type === "note")
-    .map((it) => ({ title: it.title, body: it.body }));
-  const files: LessonFileItem[] = items
-    .filter((it) => it.type === "file")
-    .map((it) => ({
-      id: it.id,
-      title: it.title || it.fileName,
-      meta: it.fileName,
-      url: it.url || undefined,
-      fileName: it.fileName,
-    }));
-
-  const viewKind: AuthoredLessonView["kind"] =
-    lesson.kind === "quiz"
-      ? "quiz"
-      : lesson.kind === "lab"
-        ? "lab"
-        : lesson.kind === "assignment"
-          ? "assignment"
-          : "video";
-
-  return {
-    kind: viewKind,
-    title: lesson.title,
-    labPrompt: textItem?.type === "text" ? textItem.body : "",
-    overviewTitle:
-      textItem?.type === "text"
-        ? textItem.heading || lesson.title
-        : lesson.title,
-    overviewBody: textItem?.type === "text" ? textItem.body : "",
-    formula: formulaItem?.type === "formula" ? formulaItem.latexOrText : "",
-    educatorNote:
-      teacherNoteItem?.type === "teacherNote" ? teacherNoteItem.body : "",
-    rules: ruleItems,
-    revisionNotes: noteItems,
-    files,
-    questions: lesson.kind === "quiz" ? [] : null,
-    quizTitle: lesson.title,
-    quizId: lesson.quizId ?? undefined,
-    assignment:
-      assignItem?.type === "assignment"
-        ? {
-            instructions: assignItem.instructions,
-            dueAt: assignItem.dueAt ?? lesson.dueAt ?? undefined,
-            maxScore: assignItem.maxScore ?? 10,
-            submissionMode: assignItem.submissionMode,
-            attachmentName: assignItem.attachmentName,
-            attachmentUrl: assignItem.attachmentUrl,
-          }
-        : undefined,
-    dueAt: lesson.dueAt ?? undefined,
-    videoItem: videoItem?.type === "video" ? videoItem : undefined,
-    status: lesson.status,
-  };
-}
-
-export function buildApiCourseLessonBundle(
-  course: CourseDetail,
-  progress: CourseProgress[],
-): CourseLessonBundle {
-  const completedSet = new Set(
-    progress
-      .filter((row) => row.status === "completed")
-      .map((row) => row.lessonId),
-  );
-  const units = [...course.units].sort((a, b) => a.order - b.order);
-  const byId: Record<string, AuthoredLessonView> = {};
-  const sidebarFiles: LessonFileItem[] = [];
-  let number = 1;
-
-  const playlist: PlaylistSection[] = units.map((unit, uIdx) => {
-    const lessons = course.lessons
-      .filter((l) => l.unitId === unit.id)
-      .sort((a, b) => a.order - b.order);
-    return {
-      id: unit.id,
-      titleKey: unit.title || `Unit ${uIdx + 1}`,
-      statusBadgeKey: unit.title || `Unit ${uIdx + 1}`,
-      statusColor: "blue" as const,
-      status: unit.status,
-      totalDuration: String(lessons.length),
-      lessons: lessons.map((lesson) => {
-        const view = buildAuthoredLesson(lesson);
-        byId[lesson.id] = view;
-        sidebarFiles.push(...view.files);
-        const item: LessonPlaylistItem = {
-          id: lesson.id,
-          number: number++,
-          titleKey: lesson.title,
-          duration: `${lesson.durationMin ?? 12} min`,
-          typeKey: lesson.kind,
-          iconType: lesson.kind,
-          isCompleted: completedSet.has(lesson.id),
-          status: lesson.status,
-        };
-        return item;
-      }),
-    };
-  });
-
-  return {
-    playlist,
-    byId,
-    sidebarFiles,
-    sidebarQuizzes: [],
-    firstId: playlist.flatMap((s) => s.lessons)[0]?.id ?? null,
-    resolvedCourseId: course.id,
   };
 }

@@ -1,11 +1,11 @@
 import { useNavigate } from "@tanstack/react-router";
 import { BookOpen, Check, ShieldCheck, Smartphone } from "lucide-react";
 import { AnimatedStudentsScene } from "@/components/app/animated-students-scene";
-import { SipNenaOnboardingShell } from "@/components/layout/sipnena-auth-shell";
-import { SipNenaSignupForm } from "./signup-form";
+import { NenaLokaOnboardingShell } from "@/components/layout/nenaloka-auth-shell";
+import { NenaLokaSignupForm } from "./signup-form";
 import { SIGNUP_STRINGS } from "./strings";
 
-export function SipNenaSignupScreen() {
+export function NenaLokaSignupScreen() {
   const navigate = useNavigate();
   const t = SIGNUP_STRINGS;
 
@@ -36,7 +36,7 @@ export function SipNenaSignupScreen() {
   ];
 
   return (
-    <SipNenaOnboardingShell
+    <NenaLokaOnboardingShell
       brandSubtitle={t.brandSubtitle}
       topBadge={t.topBadge}
       footer={t.pageBottomFooter}
@@ -46,7 +46,7 @@ export function SipNenaSignupScreen() {
       <div className="grid w-full grid-cols-1 overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm sm:rounded-3xl md:grid-cols-12">
         <aside
           aria-label={t.leftTitle}
-          className="hidden flex-col justify-between border-b border-slate-200 bg-gradient-to-b from-slate-50 to-[var(--sn-olive)]/40 p-6 md:col-span-5 md:flex md:border-b-0 md:border-r lg:p-8"
+          className="hidden flex-col justify-between border-b border-slate-200 bg-gradient-to-b from-slate-50 to-[var(--nl-olive)]/40 p-6 md:col-span-5 md:flex md:border-b-0 md:border-r lg:p-8"
         >
           <div className="space-y-5">
             <AnimatedStudentsScene />
@@ -66,7 +66,7 @@ export function SipNenaSignupScreen() {
                     <li key={b.title} className="flex items-start gap-2.5">
                       <span
                         aria-hidden="true"
-                        className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--sn-sage)] text-[var(--sn-primary)]"
+                        className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--nl-sage)] text-[var(--nl-primary)]"
                       >
                         <Icon className="h-3.5 w-3.5" />
                       </span>
@@ -90,8 +90,8 @@ export function SipNenaSignupScreen() {
           </div>
         </aside>
 
-        <SipNenaSignupForm t={t} />
+        <NenaLokaSignupForm t={t} />
       </div>
-    </SipNenaOnboardingShell>
+    </NenaLokaOnboardingShell>
   );
 }

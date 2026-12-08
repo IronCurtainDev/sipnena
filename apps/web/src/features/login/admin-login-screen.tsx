@@ -1,14 +1,14 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Eye, EyeOff, ShieldCheck } from "lucide-react";
-import { SipNenaOnboardingShell } from "@/components/layout/sipnena-auth-shell";
+import { NenaLokaOnboardingShell } from "@/components/layout/nenaloka-auth-shell";
 import { getMyAccess } from "@/features/access/api";
 import { adminAreaPermissions } from "@/features/access/use-access";
 import { useAction } from "@/hooks/use-action";
 import { queryClient } from "@/lib/api/query-client";
 import { authClient, checkAuth } from "@/lib/auth/client";
 import { hasRole } from "@/lib/auth/roles";
-import { safeRedirect, searchParam } from "@/lib/auth/redirect";
+import { safeAdminRedirect, searchParam } from "@/lib/auth/redirect";
 import { brand } from "@/lib/brand";
 
 export function AdminLoginScreen() {
@@ -19,7 +19,7 @@ export function AdminLoginScreen() {
   const [showPassword, setShowPassword] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const destination = safeRedirect(searchParam("redirect"), "/admin");
+  const destination = safeAdminRedirect(searchParam("redirect"), "/admin");
   const callbackURL = `${window.location.origin}${destination}`;
 
   const handleSubmit = (event: FormEvent) => {
@@ -61,7 +61,7 @@ export function AdminLoginScreen() {
   };
 
   return (
-    <SipNenaOnboardingShell
+    <NenaLokaOnboardingShell
       brandSubtitle={brand.name}
       topBadge="School Admin Sign in"
       footer="Students, parents, and teachers sign in with Google."
@@ -71,23 +71,23 @@ export function AdminLoginScreen() {
       <form
         onSubmit={handleSubmit}
         data-testid="admin-login-form"
-        className="mx-auto w-full max-w-lg space-y-5 rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-6 shadow-sm sm:p-8"
+        className="mx-auto w-full max-w-lg space-y-5 rounded-3xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-6 shadow-sm sm:p-8"
       >
         <div className="space-y-1">
           <h1
             data-testid="login-heading"
-            className="text-2xl font-extrabold text-[var(--sn-text-main)]"
+            className="text-2xl font-extrabold text-[var(--nl-text-main)]"
           >
             Admin sign in
           </h1>
-          <p className="text-sm text-[var(--sn-text-secondary)]">
+          <p className="text-sm text-[var(--nl-text-secondary)]">
             Sign in with your administrator email and password to manage
             teachers, roles, and parent links.
           </p>
         </div>
 
         <label className="block space-y-1.5">
-          <span className="text-sm font-bold text-[var(--sn-text-main)]">
+          <span className="text-sm font-bold text-[var(--nl-text-main)]">
             Admin email
           </span>
           <input
@@ -100,12 +100,12 @@ export function AdminLoginScreen() {
             spellCheck={false}
             required
             placeholder="admin@school.edu"
-            className="h-12 w-full rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-4 text-base text-[var(--sn-text-main)] caret-[var(--sn-text-main)] placeholder:text-[var(--sn-text-muted)] outline-none transition-[border-color,box-shadow] focus:border-[var(--sn-primary)] focus:shadow-[0_0_0_3px_rgb(1_71_46_/0.12)]"
+            className="h-12 w-full rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-4 text-base text-[var(--nl-text-main)] caret-[var(--nl-text-main)] placeholder:text-[var(--nl-text-muted)] outline-none transition-[border-color,box-shadow] focus:border-[var(--nl-primary)] focus:shadow-[0_0_0_3px_rgb(1_71_46_/0.12)]"
           />
         </label>
 
         <label className="block space-y-1.5">
-          <span className="text-sm font-bold text-[var(--sn-text-main)]">
+          <span className="text-sm font-bold text-[var(--nl-text-main)]">
             Password
           </span>
           <div className="relative">
@@ -117,13 +117,13 @@ export function AdminLoginScreen() {
               autoComplete="current-password"
               required
               placeholder="Enter your password"
-              className="h-12 w-full rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] pl-4 pr-11 text-base text-[var(--sn-text-main)] caret-[var(--sn-text-main)] placeholder:text-[var(--sn-text-muted)] outline-none transition-[border-color,box-shadow] focus:border-[var(--sn-primary)] focus:shadow-[0_0_0_3px_rgb(1_71_46_/0.12)]"
+              className="h-12 w-full rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] pl-4 pr-11 text-base text-[var(--nl-text-main)] caret-[var(--nl-text-main)] placeholder:text-[var(--nl-text-muted)] outline-none transition-[border-color,box-shadow] focus:border-[var(--nl-primary)] focus:shadow-[0_0_0_3px_rgb(1_71_46_/0.12)]"
             />
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
               aria-label={showPassword ? "Hide password" : "Show password"}
-              className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-xl text-[var(--sn-text-secondary)] hover:bg-[var(--sn-olive)] hover:text-[var(--sn-text-main)]"
+              className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-xl text-[var(--nl-text-secondary)] hover:bg-[var(--nl-olive)] hover:text-[var(--nl-text-main)]"
             >
               {showPassword ? (
                 <EyeOff className="h-4 w-4" />
@@ -134,8 +134,8 @@ export function AdminLoginScreen() {
           </div>
         </label>
 
-        <div className="flex items-center gap-2.5 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-olive)]/60 p-3 text-xs text-[var(--sn-text-secondary)]">
-          <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--sn-primary)]" />
+        <div className="flex items-center gap-2.5 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-olive)]/60 p-3 text-xs text-[var(--nl-text-secondary)]">
+          <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--nl-primary)]" />
           <span>
             Teachers register in Admin and sign in with Google using the exact
             registered email.
@@ -152,22 +152,22 @@ export function AdminLoginScreen() {
           type="submit"
           data-testid="login-submit"
           disabled={action.pending}
-          className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[var(--sn-primary)] text-sm font-bold text-white hover:bg-[var(--sn-primary-hover)] disabled:opacity-50"
+          className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[var(--nl-primary)] text-sm font-bold text-white hover:bg-[var(--nl-primary-hover)] disabled:opacity-50"
         >
           <span>Sign in</span>
           <ArrowRight className="h-4 w-4" aria-hidden />
         </button>
 
-        <p className="text-center text-sm text-[var(--sn-text-muted)]">
+        <p className="text-center text-sm text-[var(--nl-text-muted)]">
           Not an admin?{" "}
           <Link
             to="/login"
-            className="font-bold text-[var(--sn-primary)] hover:underline"
+            className="font-bold text-[var(--nl-primary)] hover:underline"
           >
             Back to Google sign in
           </Link>
         </p>
       </form>
-    </SipNenaOnboardingShell>
+    </NenaLokaOnboardingShell>
   );
 }

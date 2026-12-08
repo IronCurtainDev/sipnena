@@ -196,6 +196,7 @@ export function buildStoreCourseLessonBundle(
 
   const allLessons = playlist.flatMap((s) => s.lessons);
   return {
+    coverImageUrl: course.coverImageUrl,
     playlist,
     byId,
     sidebarFiles,

@@ -52,8 +52,8 @@ export function PickSubjectsContent({
       {/* Top Mobile Title / Desktop Subheader Row */}
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[var(--sn-sage)] text-[var(--sn-primary)]">
-            <span className="w-2 h-2 rounded-full bg-[var(--sn-primary)]" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[var(--nl-sage)] text-[var(--nl-primary)]">
+            <span className="w-2 h-2 rounded-full bg-[var(--nl-primary)]" />
             <span>{t.stepPillDesktop}</span>
           </div>
 
@@ -64,7 +64,7 @@ export function PickSubjectsContent({
                 onClick={() => onChangeGrade(8)}
                 className={`rounded-full px-2.5 py-1 transition ${
                   !isOL
-                    ? "bg-white text-[var(--sn-primary)] shadow-2xs"
+                    ? "bg-white text-[var(--nl-primary)] shadow-2xs"
                     : "text-slate-500"
                 }`}
               >
@@ -75,7 +75,7 @@ export function PickSubjectsContent({
                 onClick={() => onChangeGrade(11)}
                 className={`rounded-full px-2.5 py-1 transition ${
                   isOL
-                    ? "bg-[var(--sn-primary)] text-white shadow-2xs"
+                    ? "bg-[var(--nl-primary)] text-white shadow-2xs"
                     : "text-slate-500"
                 }`}
               >
@@ -96,7 +96,7 @@ export function PickSubjectsContent({
             <div
               className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-bold shrink-0 ${
                 hasAtLeastOne
-                  ? "bg-[var(--sn-olive)] border-[var(--sn-border)] text-[var(--sn-primary)]"
+                  ? "bg-[var(--nl-olive)] border-[var(--nl-border)] text-[var(--nl-primary)]"
                   : "bg-amber-50 border-amber-200 text-amber-700"
               }`}
             >
@@ -109,9 +109,9 @@ export function PickSubjectsContent({
         {showHelp && (
           <div
             role="status"
-            className="rounded-xl border border-[var(--sn-border)] bg-[var(--sn-olive)]/60 p-3 flex items-start gap-2.5 text-xs sm:text-sm text-slate-800 animate-page-enter"
+            className="rounded-xl border border-[var(--nl-border)] bg-[var(--nl-olive)]/60 p-3 flex items-start gap-2.5 text-xs sm:text-sm text-slate-800 animate-page-enter"
           >
-            <Lightbulb className="w-4 h-4 text-[var(--sn-primary)] shrink-0 mt-0.5" />
+            <Lightbulb className="w-4 h-4 text-[var(--nl-primary)] shrink-0 mt-0.5" />
             <p className="leading-relaxed">{t.helpCalloutText}</p>
           </div>
         )}
@@ -179,7 +179,7 @@ export function PickSubjectsContent({
           type="button"
           onClick={onProceed}
           disabled={!hasAtLeastOne}
-          className="w-full sm:w-auto min-h-[46px] px-6 rounded-xl font-bold flex items-center justify-center gap-2 bg-[var(--sn-primary)] text-white hover:bg-[var(--sn-primary-hover)] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-xs"
+          className="w-full sm:w-auto min-h-[46px] px-6 rounded-xl font-bold flex items-center justify-center gap-2 bg-[var(--nl-primary)] text-white hover:bg-[var(--nl-primary-hover)] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-xs"
         >
           <span>{t.continueBtn}</span>
           <ArrowRight className="w-4 h-4" />

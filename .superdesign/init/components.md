@@ -319,7 +319,7 @@ export const TOKENS = {
 } as const;
 
 export const ONBOARDING_CONFIG = {
-  brandName: "SipNena",
+  brandName: "NenaLoka",
   gradesRange: "Grades 6–11",
   languages: [
     {

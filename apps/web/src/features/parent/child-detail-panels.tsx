@@ -39,7 +39,7 @@ export function ParentChildStatRow({
   return (
     <section className="grid grid-cols-2 gap-4 lg:grid-cols-4">
       <StatCard
-        icon={<BookOpen className="h-5 w-5 text-[var(--sn-primary)]" />}
+        icon={<BookOpen className="h-5 w-5 text-[var(--nl-primary)]" />}
         label={copy.enrolledCourses}
         value={stats.enrolledCourses}
       />
@@ -50,7 +50,7 @@ export function ParentChildStatRow({
         valueClassName="text-emerald-700"
       />
       <StatCard
-        icon={<PenLine className="h-5 w-5 text-[var(--sn-primary)]" />}
+        icon={<PenLine className="h-5 w-5 text-[var(--nl-primary)]" />}
         label={copy.quizAttempts}
         value={stats.quizAttempts}
       />
@@ -91,20 +91,20 @@ export function ParentChildQuizPanel({
     <section className="space-y-6 lg:col-span-8">
       <div className="space-y-4">
         <div className="flex items-center justify-between gap-3">
-          <h3 className="flex items-center gap-2 text-lg font-extrabold text-[var(--sn-text-main)]">
+          <h3 className="flex items-center gap-2 text-lg font-extrabold text-[var(--nl-text-main)]">
             <TrendingUp className="h-5 w-5" aria-hidden />
             {copy.recentQuizScores}
           </h3>
           <button
             type="button"
             onClick={onViewProgress}
-            className="text-sm font-bold text-[var(--sn-primary)] hover:underline"
+            className="text-sm font-bold text-[var(--nl-primary)] hover:underline"
           >
             {copy.viewProgress}
           </button>
         </div>
         {attempts.length === 0 ? (
-          <p className="rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 text-sm text-[var(--sn-text-secondary)]">
+          <p className="rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5 text-sm text-[var(--nl-text-secondary)]">
             {copy.noQuizzes}
           </p>
         ) : (
@@ -118,14 +118,14 @@ export function ParentChildQuizPanel({
               return (
                 <div
                   key={`${att.quizId}-${att.at}-${idx}`}
-                  className="rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-4 shadow-xs"
+                  className="rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-4 shadow-xs"
                 >
                   <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <span className="font-bold text-[var(--sn-text-main)]">
+                      <span className="font-bold text-[var(--nl-text-main)]">
                         {title}
                       </span>
-                      <p className="text-xs text-[var(--sn-text-muted)]">
+                      <p className="text-xs text-[var(--nl-text-muted)]">
                         {att.at.slice(0, 10)}
                       </p>
                     </div>
@@ -139,7 +139,7 @@ export function ParentChildQuizPanel({
                       >
                         {passed ? "Passed" : "Needs practice"}
                       </span>
-                      <span className="rounded-full bg-[var(--sn-olive)] px-3 py-1 text-sm font-bold text-[var(--sn-text-main)]">
+                      <span className="rounded-full bg-[var(--nl-olive)] px-3 py-1 text-sm font-bold text-[var(--nl-text-main)]">
                         {att.score}/{att.total}
                       </span>
                     </div>
@@ -153,12 +153,12 @@ export function ParentChildQuizPanel({
       </div>
 
       <div className="space-y-3">
-        <h3 className="flex items-center gap-2 text-lg font-extrabold text-[var(--sn-text-main)]">
+        <h3 className="flex items-center gap-2 text-lg font-extrabold text-[var(--nl-text-main)]">
           <FileCheck2 className="h-5 w-5" aria-hidden />
           <span>Assignment Submissions</span>
         </h3>
         {submissions.length === 0 ? (
-          <p className="rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 text-sm text-[var(--sn-text-secondary)]">
+          <p className="rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5 text-sm text-[var(--nl-text-secondary)]">
             No assignment submissions yet for this child.
           </p>
         ) : (
@@ -178,19 +178,19 @@ export function ParentChildQuizPanel({
               return (
                 <div
                   key={sub.id}
-                  className="rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-4 shadow-xs"
+                  className="rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-4 shadow-xs"
                 >
                   <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <span className="font-bold text-[var(--sn-text-main)]">
+                      <span className="font-bold text-[var(--nl-text-main)]">
                         {title}
                       </span>
-                      <p className="text-xs text-[var(--sn-text-muted)]">
+                      <p className="text-xs text-[var(--nl-text-muted)]">
                         Submitted {sub.submittedAt.slice(0, 10)}
                         {late ? " · Late" : " · On time"}
                       </p>
                     </div>
-                    <span className="rounded-full bg-[var(--sn-olive)] px-3 py-1 text-sm font-bold text-[var(--sn-text-main)]">
+                    <span className="rounded-full bg-[var(--nl-olive)] px-3 py-1 text-sm font-bold text-[var(--nl-text-main)]">
                       {sub.score !== undefined
                         ? `${sub.score}/${sub.maxScore}`
                         : copy.submittedLabel}
@@ -200,7 +200,7 @@ export function ParentChildQuizPanel({
                     <ProgressBar value={pct} label={title} />
                   ) : null}
                   {sub.teacherComment ? (
-                    <p className="mt-2 text-xs font-semibold text-[var(--sn-text-secondary)]">
+                    <p className="mt-2 text-xs font-semibold text-[var(--nl-text-secondary)]">
                       Teacher comment: {sub.teacherComment}
                     </p>
                   ) : null}
@@ -225,34 +225,34 @@ export function ParentChildTimetablePanel({ copy }: { copy: ParentCopy }) {
 
   return (
     <aside className="lg:col-span-4">
-      <div className="rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-6 shadow-xs">
+      <div className="rounded-3xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-6 shadow-xs">
         <div className="mb-4 flex items-center justify-between gap-2">
-          <h3 className="flex items-center gap-2 text-lg font-extrabold text-[var(--sn-text-main)]">
+          <h3 className="flex items-center gap-2 text-lg font-extrabold text-[var(--nl-text-main)]">
             <Calendar className="h-5 w-5" aria-hidden />
             {copy.timetableHeading}
           </h3>
           <Link
             to="/parent/schedule"
-            className="text-xs font-bold text-[var(--sn-primary)] hover:underline"
+            className="text-xs font-bold text-[var(--nl-primary)] hover:underline"
           >
             {copy.fullTimetableLink}
           </Link>
         </div>
         <div className="space-y-3">
           {upcoming.length === 0 ? (
-            <p className="rounded-xl border border-dashed border-[var(--sn-border)] bg-[var(--sn-surface-muted)] p-3 text-sm text-[var(--sn-text-secondary)]">
+            <p className="rounded-xl border border-dashed border-[var(--nl-border)] bg-[var(--nl-surface-muted)] p-3 text-sm text-[var(--nl-text-secondary)]">
               {copy.noUpcomingClasses}
             </p>
           ) : (
             upcoming.map((slot) => (
               <div
                 key={slot.id}
-                className="flex items-center justify-between gap-2 rounded-xl bg-[var(--sn-surface-muted)] p-3"
+                className="flex items-center justify-between gap-2 rounded-xl bg-[var(--nl-surface-muted)] p-3"
               >
-                <span className="text-sm font-bold text-[var(--sn-text-main)]">
+                <span className="text-sm font-bold text-[var(--nl-text-main)]">
                   {DAY_LABELS[slot.day]} · {slot.time}
                 </span>
-                <span className="truncate text-sm text-[var(--sn-text-secondary)]">
+                <span className="truncate text-sm text-[var(--nl-text-secondary)]">
                   {formatSubject("en", slot.subject)}
                 </span>
               </div>
@@ -268,7 +268,7 @@ function StatCard({
   icon,
   label,
   value,
-  valueClassName = "text-[var(--sn-text-main)]",
+  valueClassName = "text-[var(--nl-text-main)]",
 }: {
   icon: ReactNode;
   label: string;
@@ -276,8 +276,8 @@ function StatCard({
   valueClassName?: string;
 }) {
   return (
-    <div className="rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-6 shadow-xs">
-      <div className="flex items-center gap-2 text-sm font-bold text-[var(--sn-text-secondary)]">
+    <div className="rounded-3xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-6 shadow-xs">
+      <div className="flex items-center gap-2 text-sm font-bold text-[var(--nl-text-secondary)]">
         {icon}
         <span>{label}</span>
       </div>

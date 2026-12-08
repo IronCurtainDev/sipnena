@@ -6,9 +6,9 @@ import { isRecord, normalizeCourseStore } from "./courses-store-sanitize";
 import { stripCatalogSeedCourses } from "./courses-store-strip";
 import type { PrototypeState } from "@/lib/prototype-seed";
 
-export const COURSE_STORE_KEY = "sipnena_state_v2";
-const LEGACY_STATE_KEY = "sipnena_prototype_state_v1";
-const COURSE_STORE_EVENT = "sipnena:courses-updated";
+export const COURSE_STORE_KEY = "nenaloka_state_v2";
+const LEGACY_STATE_KEY = "nenaloka_prototype_state_v1";
+const COURSE_STORE_EVENT = "nenaloka:courses-updated";
 
 /** Resolves the signed-in localStorage student, or empty when none. */
 export function resolveActiveStudentId(

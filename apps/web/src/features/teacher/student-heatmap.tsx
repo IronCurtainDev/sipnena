@@ -22,21 +22,21 @@ export function StudentHeatmap({
   if (units.length === 0 || students.length === 0) return null;
 
   return (
-    <section className="space-y-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-4">
-      <h2 className="text-lg font-bold text-[var(--sn-text-main)]">
+    <section className="space-y-3 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-4">
+      <h2 className="text-lg font-bold text-[var(--nl-text-main)]">
         {"Unit Completion Heatmap"}
       </h2>
       <div className="overflow-x-auto pb-2">
         <table className="min-w-full border-separate border-spacing-1 text-left text-xs">
           <thead>
             <tr>
-              <th className="sticky left-0 z-10 bg-[var(--sn-surface)] px-3 py-2 font-bold text-[var(--sn-text-main)]">
+              <th className="sticky left-0 z-10 bg-[var(--nl-surface)] px-3 py-2 font-bold text-[var(--nl-text-main)]">
                 Student
               </th>
               {units.map((u) => (
                 <th
                   key={u.id}
-                  className="min-w-[110px] px-2 py-2 font-bold text-[var(--sn-text-muted)]"
+                  className="min-w-[110px] px-2 py-2 font-bold text-[var(--nl-text-muted)]"
                 >
                   <span className="line-clamp-2">{pickLocalized(u.title)}</span>
                 </th>
@@ -49,11 +49,11 @@ export function StudentHeatmap({
 
               return (
                 <tr key={stu.id}>
-                  <td className="sticky left-0 z-10 bg-[var(--sn-surface)] px-3 py-2 font-bold">
+                  <td className="sticky left-0 z-10 bg-[var(--nl-surface)] px-3 py-2 font-bold">
                     <button
                       type="button"
                       onClick={() => onSelectStudent(stu.id)}
-                      className="min-h-10 text-left font-bold text-[var(--sn-primary)] hover:underline"
+                      className="min-h-10 text-left font-bold text-[var(--nl-primary)] hover:underline"
                     >
                       {stu.name}
                     </button>

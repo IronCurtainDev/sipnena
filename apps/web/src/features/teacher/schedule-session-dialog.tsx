@@ -37,7 +37,7 @@ export function ScheduleSessionDialog({
         <div className="flex items-start justify-between gap-3 px-4 pt-4 sm:px-5 sm:pt-5">
           <h2
             id="teacher-live-dialog-title"
-            className="text-lg font-extrabold text-[var(--sn-text-main)]"
+            className="text-lg font-extrabold text-[var(--nl-text-main)]"
           >
             {title}
           </h2>
@@ -45,7 +45,7 @@ export function ScheduleSessionDialog({
             type="button"
             onClick={onClose}
             aria-label={copy.cancelBtn}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--sn-border)] text-[var(--sn-text-main)] hover:bg-[var(--sn-cream)]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--nl-border)] text-[var(--nl-text-main)] hover:bg-[var(--nl-cream)]"
           >
             <X className="h-4 w-4" />
           </button>

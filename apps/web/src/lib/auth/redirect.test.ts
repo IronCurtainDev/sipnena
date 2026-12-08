@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { safeRedirect, searchParam } from "./redirect";
+import { safeAdminRedirect, safeRedirect, searchParam } from "./redirect";
 
 beforeEach(() => {
   vi.stubGlobal("window", {
@@ -39,5 +39,13 @@ describe("authentication return paths", () => {
     expect(searchParam("redirect")).toBe("/files");
     expect(searchParam("token")).toBe("a+b");
     expect(searchParam("missing")).toBe("");
+  });
+
+  it("keeps admin login returns inside /admin", () => {
+    expect(safeAdminRedirect("/admin/users")).toBe("/admin/users");
+    expect(safeAdminRedirect("/admin?tab=roles")).toBe("/admin?tab=roles");
+    expect(safeAdminRedirect("/account")).toBe("/admin");
+    expect(safeAdminRedirect("/teacher")).toBe("/admin");
+    expect(safeAdminRedirect("/student/notes")).toBe("/admin");
   });
 });

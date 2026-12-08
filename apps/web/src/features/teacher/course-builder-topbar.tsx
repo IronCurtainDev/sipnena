@@ -45,14 +45,14 @@ export function CourseBuilderTopbar({
 
   return (
     <div
-      className="space-y-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-cream)] p-4"
+      className="space-y-3 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-cream)] p-4"
       data-testid="teacher-course-builder-topbar"
     >
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex min-w-0 flex-1 items-center gap-3">
           <Link
             to="/teacher/courses"
-            className="inline-flex min-h-12 shrink-0 items-center gap-1 rounded-xl px-2 text-base font-bold text-[var(--sn-primary)]"
+            className="inline-flex min-h-12 shrink-0 items-center gap-1 rounded-xl px-2 text-base font-bold text-[var(--nl-primary)]"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>{copy.backToLibrary}</span>
@@ -62,13 +62,13 @@ export function CourseBuilderTopbar({
             value={title}
             onChange={(e) => onTitleChange(e.target.value)}
             aria-label={copy.titleField}
-            className="min-w-0 flex-1 truncate rounded-xl border border-transparent bg-transparent px-2 py-2 text-lg font-bold text-[var(--sn-text-main)] outline-none hover:border-[var(--sn-border)] focus:border-[var(--sn-primary)]"
+            className="min-w-0 flex-1 truncate rounded-xl border border-transparent bg-transparent px-2 py-2 text-lg font-bold text-[var(--nl-text-main)] outline-none hover:border-[var(--nl-border)] focus:border-[var(--nl-primary)]"
           />
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <span
-            className="rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 py-2 text-xs font-bold text-[var(--sn-text-muted)]"
+            className="rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3 py-2 text-xs font-bold text-[var(--nl-text-muted)]"
             data-testid="builder-save-indicator"
           >
             {saveLabel}
@@ -80,7 +80,7 @@ export function CourseBuilderTopbar({
             onChange={(e) =>
               onStatusChange(e.target.value as PublishStatus, releaseAt)
             }
-            className="min-h-12 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 text-sm font-bold text-[var(--sn-primary)]"
+            className="min-h-12 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3 text-sm font-bold text-[var(--nl-primary)]"
           >
             <option value="draft">{extra.statusDraft}</option>
             <option value="scheduled">{extra.statusScheduled}</option>
@@ -88,8 +88,8 @@ export function CourseBuilderTopbar({
           </select>
 
           {status === "scheduled" ? (
-            <label className="inline-flex min-h-12 items-center gap-1.5 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-2.5 text-xs font-semibold">
-              <CalendarClock className="h-4 w-4 text-[var(--sn-primary)]" />
+            <label className="inline-flex min-h-12 items-center gap-1.5 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-2.5 text-xs font-semibold">
+              <CalendarClock className="h-4 w-4 text-[var(--nl-primary)]" />
               <input
                 type="datetime-local"
                 value={(releaseAt ?? "").slice(0, 16)}
@@ -103,7 +103,7 @@ export function CourseBuilderTopbar({
           <button
             type="button"
             onClick={onOpenAssign}
-            className="inline-flex min-h-12 items-center gap-1.5 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3.5 text-sm font-bold text-[var(--sn-primary)] hover:bg-[var(--sn-olive)]"
+            className="inline-flex min-h-12 items-center gap-1.5 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3.5 text-sm font-bold text-[var(--nl-primary)] hover:bg-[var(--nl-olive)]"
           >
             <Users className="h-4 w-4" />
             <span>{extra.assignBtn}</span>
@@ -113,7 +113,7 @@ export function CourseBuilderTopbar({
             to="/teacher/courses/$courseId/preview"
             params={{ courseId }}
             data-testid="teacher-course-preview"
-            className="inline-flex min-h-12 items-center gap-1.5 rounded-xl bg-[var(--sn-primary)] px-4 text-sm font-bold text-white"
+            className="inline-flex min-h-12 items-center gap-1.5 rounded-xl bg-[var(--nl-primary)] px-4 text-sm font-bold text-white"
           >
             <Eye className="h-4 w-4" />
             <span>{copy.previewBtn}</span>
@@ -121,7 +121,7 @@ export function CourseBuilderTopbar({
         </div>
       </div>
 
-      <p className="text-xs font-semibold text-[var(--sn-text-secondary)]">
+      <p className="text-xs font-semibold text-[var(--nl-text-secondary)]">
         {counts.totalLessons} lessons · {counts.publishedLessons} published ·{" "}
         {counts.scheduledLessons} scheduled · {counts.draftLessons} drafts
       </p>

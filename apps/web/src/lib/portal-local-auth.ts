@@ -11,7 +11,7 @@ import {
 import { updatePrototypeState } from "@/lib/prototype-state";
 
 /** Login hint account — seeded in D1 so AiyoQuiz host APIs work. */
-export const PROTOTYPE_TEACHER_EMAIL = "teacher@sipnena.test";
+export const PROTOTYPE_TEACHER_EMAIL = "teacher@nenaloka.test";
 
 export type LocalLoginResult =
   | { kind: "teacher"; redirectTo: "/teacher" }

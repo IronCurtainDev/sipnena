@@ -1,11 +1,11 @@
-import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { CheckCircle2, FileText, ImagePlus, Send } from "lucide-react";
+import { uploadFile } from "@/features/files/mutations";
 import {
-  getLatestSubmission,
-  resolveActiveStudentId,
-  submitStudentAssignment,
-  useCoursesStore,
-} from "@/data/courses";
+  useStudentSubmissions,
+  useSubmitAssignmentMutation,
+} from "@/features/student/use-student-courses";
+
 interface AssignmentLessonPanelProps {
   lessonId: string;
   courseId: string;
@@ -32,6 +32,7 @@ const COPY = {
   submittedBanner: "Submitted to your teacher",
   gradedLabel: "Teacher Score",
   teacherNoteLabel: "Teacher comment",
+  submitting: "Submitting…",
 };
 
 export function AssignmentLessonPanel({
@@ -47,51 +48,82 @@ export function AssignmentLessonPanel({
   onToast,
 }: AssignmentLessonPanelProps) {
   const t = COPY;
-  const { store } = useCoursesStore();
-  const studentId = resolveActiveStudentId(store.activeStudentId);
-  const latestSubmission = getLatestSubmission(store, lessonId, studentId);
+  const { data: submissionsRes } = useStudentSubmissions(courseId);
+  const submitMutation = useSubmitAssignmentMutation();
+  const latestSubmission = (submissionsRes?.data ?? []).find(
+    (row) => row.lessonId === lessonId,
+  );
   const isGraded = Boolean(latestSubmission?.gradedAt);
   const [editing, setEditing] = useState(!latestSubmission);
   const [textAnswer, setTextAnswer] = useState(latestSubmission?.text ?? "");
-  const [imageDataUrl, setImageDataUrl] = useState<string | undefined>(
-    latestSubmission?.imageDataUrl,
+  const [photoFile, setPhotoFile] = useState<File | null>(null);
+  const [photoPreview, setPhotoPreview] = useState<string | undefined>();
+  const [prevSubmissionId, setPrevSubmissionId] = useState(
+    latestSubmission?.id,
   );
+
+  if (latestSubmission?.id !== prevSubmissionId) {
+    setPrevSubmissionId(latestSubmission?.id);
+    setTextAnswer(latestSubmission?.text ?? "");
+    setEditing(!latestSubmission);
+  }
+
+  useEffect(() => {
+    return () => {
+      if (photoPreview) URL.revokeObjectURL(photoPreview);
+    };
+  }, [photoPreview]);
 
   const handlePhoto = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === "string") {
-        setImageDataUrl(reader.result);
-      }
-    };
-    reader.readAsDataURL(file);
+    if (photoPreview) URL.revokeObjectURL(photoPreview);
+    setPhotoFile(file);
+    setPhotoPreview(URL.createObjectURL(file));
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!textAnswer.trim() && !imageDataUrl) return;
-    submitStudentAssignment({
-      lessonId,
-      courseId,
-      studentId,
-      textAnswer,
-      maxScore,
-      imageDataUrl,
-    });
-    setEditing(false);
-    onToast(t.submittedBanner);
+    if (!textAnswer.trim() && !photoFile) return;
+    try {
+      let fileId: string | undefined;
+      let photoLabel: string | undefined;
+      if (photoFile) {
+        const uploaded = await uploadFile(photoFile);
+        fileId = uploaded.id;
+        photoLabel = photoFile.name.slice(0, 120);
+      }
+      await submitMutation.mutateAsync({
+        courseId,
+        lessonId,
+        text: textAnswer.trim(),
+        maxScore,
+        fileId,
+        photoLabel,
+      });
+      setEditing(false);
+      setPhotoFile(null);
+      if (photoPreview) {
+        URL.revokeObjectURL(photoPreview);
+        setPhotoPreview(undefined);
+      }
+      onToast(t.submittedBanner);
+    } catch (err) {
+      onToast(err instanceof Error ? err.message : "Could not submit");
+    }
   };
+
+  const pending = submitMutation.isPending;
+  const hasPhoto = Boolean(photoFile || latestSubmission?.fileId);
 
   return (
-    <section className="space-y-4 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 sm:p-6">
+    <section className="space-y-4 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--sn-olive)] px-3 py-1 text-xs font-bold text-[var(--sn-primary)]">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--nl-olive)] px-3 py-1 text-xs font-bold text-[var(--nl-primary)]">
           <FileText className="h-4 w-4" aria-hidden="true" />
           {t.kicker}
         </span>
-        <div className="flex flex-wrap items-center gap-3 text-sm font-medium text-[var(--sn-text-muted)]">
+        <div className="flex flex-wrap items-center gap-3 text-sm font-medium text-[var(--nl-text-muted)]">
           <span>
             {t.maxScoreLabel}: {maxScore}
           </span>
@@ -103,8 +135,8 @@ export function AssignmentLessonPanel({
         </div>
       </div>
 
-      <h2 className="text-xl font-bold text-[var(--sn-text-main)]">{title}</h2>
-      <p className="text-base leading-relaxed text-[var(--sn-text-secondary)]">
+      <h2 className="text-xl font-bold text-[var(--nl-text-main)]">{title}</h2>
+      <p className="text-base leading-relaxed text-[var(--nl-text-secondary)]">
         {instructions}
       </p>
 
@@ -114,7 +146,7 @@ export function AssignmentLessonPanel({
           target="_blank"
           rel="noopener noreferrer"
           download={attachmentName ?? "assignment.pdf"}
-          className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-cream)] px-4 py-2 text-sm font-bold text-[var(--sn-primary)] hover:bg-[var(--sn-olive)]"
+          className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-cream)] px-4 py-2 text-sm font-bold text-[var(--nl-primary)] hover:bg-[var(--nl-olive)]"
         >
           <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{attachmentName ?? "assignment.pdf"}</span>
@@ -150,10 +182,10 @@ export function AssignmentLessonPanel({
       ) : null}
 
       {!isGraded && editing ? (
-        <form onSubmit={handleSubmit} className="space-y-3 pt-1">
+        <form onSubmit={(e) => void handleSubmit(e)} className="space-y-3 pt-1">
           {submissionMode !== "image_only" ? (
             <label className="block space-y-1.5">
-              <span className="text-sm font-bold text-[var(--sn-text-main)]">
+              <span className="text-sm font-bold text-[var(--nl-text-main)]">
                 {t.answerLabel}
               </span>
               <textarea
@@ -161,16 +193,16 @@ export function AssignmentLessonPanel({
                 value={textAnswer}
                 onChange={(e) => setTextAnswer(e.target.value)}
                 placeholder={t.answerPlaceholder}
-                className="w-full rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] p-3 text-base text-[var(--sn-text-main)] focus:bg-[var(--sn-surface)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sn-primary)]"
+                className="w-full rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] p-3 text-base text-[var(--nl-text-main)] focus:bg-[var(--nl-surface)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nl-primary)]"
               />
             </label>
           ) : null}
 
           <div className="flex flex-wrap items-center justify-between gap-3">
             {submissionMode !== "text_only" ? (
-              <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3.5 text-sm font-semibold text-[var(--sn-text-main)] hover:bg-[var(--sn-olive)]">
+              <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3.5 text-sm font-semibold text-[var(--nl-text-main)] hover:bg-[var(--nl-olive)]">
                 <ImagePlus
-                  className="h-4 w-4 text-[var(--sn-primary)]"
+                  className="h-4 w-4 text-[var(--nl-primary)]"
                   aria-hidden="true"
                 />
                 <span>{t.attachPhoto}</span>
@@ -188,35 +220,40 @@ export function AssignmentLessonPanel({
             <button
               type="submit"
               disabled={
-                submissionMode === "image_only"
-                  ? !imageDataUrl
+                pending ||
+                (submissionMode === "image_only"
+                  ? !photoFile && !hasPhoto
                   : submissionMode === "text_only"
                     ? !textAnswer.trim()
-                    : !textAnswer.trim() && !imageDataUrl
+                    : !textAnswer.trim() && !photoFile)
               }
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--sn-primary)] px-5 text-sm font-bold text-[var(--sn-cream)] transition hover:bg-[var(--sn-primary-hover)] disabled:opacity-50"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--nl-primary)] px-5 text-sm font-bold text-[var(--nl-cream)] transition hover:bg-[var(--nl-primary-hover)] disabled:opacity-50"
             >
               <Send className="h-4 w-4" aria-hidden="true" />
-              <span>{latestSubmission ? t.updateBtn : t.submitBtn}</span>
+              <span>
+                {pending
+                  ? t.submitting
+                  : latestSubmission
+                    ? t.updateBtn
+                    : t.submitBtn}
+              </span>
             </button>
           </div>
 
-          {imageDataUrl ? (
+          {photoPreview ? (
             <img
-              src={imageDataUrl}
-              alt="Submitted work"
-              className="max-h-56 rounded-xl border border-[var(--sn-border)] object-contain"
+              src={photoPreview}
+              alt="Selected work"
+              className="max-h-56 rounded-xl border border-[var(--nl-border)] object-contain"
             />
           ) : null}
         </form>
       ) : null}
 
-      {!isGraded && !editing && latestSubmission?.imageDataUrl ? (
-        <img
-          src={latestSubmission.imageDataUrl}
-          alt="Submitted work"
-          className="max-h-56 rounded-xl border border-[var(--sn-border)] object-contain"
-        />
+      {!isGraded && !editing && latestSubmission?.photoLabel ? (
+        <p className="text-sm text-[var(--nl-text-muted)]">
+          Attached: {latestSubmission.photoLabel}
+        </p>
       ) : null}
     </section>
   );

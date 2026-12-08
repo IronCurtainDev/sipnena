@@ -112,16 +112,16 @@ export function AccessRequestsPanel({
             >
               <span
                 aria-hidden="true"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--sn-sage)] text-xs font-extrabold text-[var(--sn-primary)]"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--nl-sage)] text-xs font-extrabold text-[var(--nl-primary)]"
               >
                 {initialsFor(req.studentName)}
               </span>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-extrabold text-[var(--sn-text-main)]">
+                <p className="truncate text-sm font-extrabold text-[var(--nl-text-main)]">
                   {req.studentName}
                 </p>
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[var(--sn-text-muted)]">
-                  <span className="font-semibold text-[var(--sn-primary)]">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[var(--nl-text-muted)]">
+                  <span className="font-semibold text-[var(--nl-primary)]">
                     {courseTitle}
                   </span>
                   {dateLabel ? <span>· {dateLabel}</span> : null}
@@ -132,7 +132,7 @@ export function AccessRequestsPanel({
                   type="button"
                   disabled={decideMutation.isPending}
                   onClick={() => void handleDecision(req, "approved")}
-                  className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[var(--sn-primary)] px-3 text-xs font-bold text-white hover:bg-[var(--sn-primary-hover)] disabled:opacity-50"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[var(--nl-primary)] px-3 text-xs font-bold text-white hover:bg-[var(--nl-primary-hover)] disabled:opacity-50"
                 >
                   <Check className="h-4 w-4" />
                   Approve

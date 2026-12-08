@@ -96,7 +96,7 @@ export function CourseBuilderCurriculumLayout({
         <button
           type="button"
           onClick={() => onMobileEditorOpen(false)}
-          className="mb-3 inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[var(--sn-border)] bg-[var(--sn-surface)] px-3 text-sm font-bold text-[var(--sn-primary)] lg:hidden"
+          className="mb-3 inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3 text-sm font-bold text-[var(--nl-primary)] lg:hidden"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>{extra.mobileBackToTree}</span>

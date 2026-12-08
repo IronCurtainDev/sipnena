@@ -22,7 +22,7 @@ function formatSignupError(raw: string, t: SignupStrings): string {
   return raw;
 }
 
-export function SipNenaSignupForm({ t }: { t: SignupStrings }) {
+export function NenaLokaSignupForm({ t }: { t: SignupStrings }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -86,7 +86,7 @@ export function SipNenaSignupForm({ t }: { t: SignupStrings }) {
   return (
     <section
       aria-labelledby="signup-heading"
-      data-testid="sipnena-signup-form"
+      data-testid="nenaloka-signup-form"
       className="flex flex-col justify-between px-5 py-6 sm:px-8 sm:py-8 md:col-span-7 lg:px-10 animate-lang-switch"
     >
       <div>
@@ -150,7 +150,7 @@ export function SipNenaSignupForm({ t }: { t: SignupStrings }) {
               }}
               placeholder={t.namePlaceholder}
               required
-              className="min-h-[46px] w-full rounded-xl border border-transparent bg-slate-100 px-3.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-[var(--sn-primary)] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--sn-primary)]/20 sm:text-base"
+              className="min-h-[46px] w-full rounded-xl border border-transparent bg-slate-100 px-3.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-[var(--nl-primary)] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--nl-primary)]/20 sm:text-base"
             />
           </div>
 
@@ -174,7 +174,7 @@ export function SipNenaSignupForm({ t }: { t: SignupStrings }) {
               }}
               placeholder={t.emailPlaceholder}
               required
-              className="min-h-[46px] w-full rounded-xl border border-transparent bg-slate-100 px-3.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-[var(--sn-primary)] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--sn-primary)]/20 sm:text-base"
+              className="min-h-[46px] w-full rounded-xl border border-transparent bg-slate-100 px-3.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-[var(--nl-primary)] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--nl-primary)]/20 sm:text-base"
             />
           </div>
 
@@ -204,7 +204,7 @@ export function SipNenaSignupForm({ t }: { t: SignupStrings }) {
                 }}
                 placeholder={t.passwordPlaceholder}
                 required
-                className="min-h-[46px] w-full rounded-xl border border-transparent bg-slate-100 pl-3.5 pr-11 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-[var(--sn-primary)] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--sn-primary)]/20 sm:text-base"
+                className="min-h-[46px] w-full rounded-xl border border-transparent bg-slate-100 pl-3.5 pr-11 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-[var(--nl-primary)] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--nl-primary)]/20 sm:text-base"
               />
               <button
                 type="button"
@@ -236,7 +236,7 @@ export function SipNenaSignupForm({ t }: { t: SignupStrings }) {
             type="submit"
             data-testid="signup-submit"
             disabled={action.pending}
-            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--sn-primary)] px-6 text-base font-semibold text-white shadow-xs transition-colors hover:bg-[var(--sn-primary-hover)] disabled:opacity-50"
+            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--nl-primary)] px-6 text-base font-semibold text-white shadow-xs transition-colors hover:bg-[var(--nl-primary-hover)] disabled:opacity-50"
           >
             <span>{action.pending ? t.pendingBtn : t.submitBtn}</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -250,7 +250,7 @@ export function SipNenaSignupForm({ t }: { t: SignupStrings }) {
           <Link
             to="/login"
             search={destination !== "/" ? { redirect: destination } : undefined}
-            className="font-semibold text-[var(--sn-primary)] hover:underline"
+            className="font-semibold text-[var(--nl-primary)] hover:underline"
           >
             {t.signInLink}
           </Link>

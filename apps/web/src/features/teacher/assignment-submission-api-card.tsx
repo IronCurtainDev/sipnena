@@ -32,13 +32,13 @@ export function AssignmentSubmissionApiCard({
   const [busy, setBusy] = useState(false);
 
   return (
-    <article className="space-y-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5">
+    <article className="space-y-3 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="text-lg font-bold text-[var(--sn-primary)]">
+          <h2 className="text-lg font-bold text-[var(--nl-primary)]">
             {sub.studentName}
           </h2>
-          <p className="text-sm text-[var(--sn-text-muted)]">
+          <p className="text-sm text-[var(--nl-text-muted)]">
             {formatGrade("en", course.grade)} · {course.title} · {sub.lessonId}
           </p>
         </div>
@@ -56,7 +56,7 @@ export function AssignmentSubmissionApiCard({
           <button
             type="button"
             onClick={() => setOpen((prev) => !prev)}
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[var(--sn-border)] px-3 text-xs font-bold text-[var(--sn-primary)] hover:bg-[var(--sn-olive)]"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[var(--nl-border)] px-3 text-xs font-bold text-[var(--nl-primary)] hover:bg-[var(--nl-olive)]"
           >
             <Eye className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{open ? t.hideReviewBtn : t.reviewBtn}</span>
@@ -65,19 +65,19 @@ export function AssignmentSubmissionApiCard({
       </div>
 
       {open ? (
-        <div className="space-y-3 border-t border-[var(--sn-border)] pt-3">
+        <div className="space-y-3 border-t border-[var(--nl-border)] pt-3">
           <div className="space-y-2">
-            <p className="text-xs font-bold uppercase tracking-wide text-[var(--sn-text-muted)]">
+            <p className="text-xs font-bold uppercase tracking-wide text-[var(--nl-text-muted)]">
               {t.studentWorkLabel} ·{" "}
               {new Date(sub.submittedAt).toLocaleDateString("en-LK")}
             </p>
             {sub.text ? (
-              <p className="rounded-xl bg-[var(--sn-surface-muted)] p-3 text-base text-[var(--sn-text-main)]">
+              <p className="rounded-xl bg-[var(--nl-surface-muted)] p-3 text-base text-[var(--nl-text-main)]">
                 {sub.text}
               </p>
             ) : null}
             {sub.photoLabel ? (
-              <p className="text-sm text-[var(--sn-text-secondary)]">
+              <p className="text-sm text-[var(--nl-text-secondary)]">
                 Attachment: {sub.photoLabel}
               </p>
             ) : null}
@@ -94,7 +94,7 @@ export function AssignmentSubmissionApiCard({
                 max={maxScore}
                 value={score}
                 onChange={(e) => setScore(e.target.value)}
-                className="min-h-11 w-full rounded-xl border border-[var(--sn-border)] px-3 text-base"
+                className="min-h-11 w-full rounded-xl border border-[var(--nl-border)] px-3 text-base"
               />
             </label>
             <label className="space-y-1 text-sm font-bold sm:col-span-7">
@@ -104,7 +104,7 @@ export function AssignmentSubmissionApiCard({
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}
                 placeholder={t.feedbackPlaceholder}
-                className="min-h-11 w-full rounded-xl border border-[var(--sn-border)] px-3 text-base"
+                className="min-h-11 w-full rounded-xl border border-[var(--nl-border)] px-3 text-base"
               />
             </label>
             <button
@@ -125,7 +125,7 @@ export function AssignmentSubmissionApiCard({
                   }
                 })();
               }}
-              className="min-h-11 rounded-xl bg-[var(--sn-primary)] px-4 text-sm font-bold text-white disabled:opacity-50 sm:col-span-3"
+              className="min-h-11 rounded-xl bg-[var(--nl-primary)] px-4 text-sm font-bold text-white disabled:opacity-50 sm:col-span-3"
             >
               {t.saveGradeBtn}
             </button>

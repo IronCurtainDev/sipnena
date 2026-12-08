@@ -77,7 +77,7 @@ test.skip("full localStorage tuition workflow: teacher course + deadlines -> stu
   // 3. Sign in as student Kasun Perera via Google callback and verify /home deadlines, /notifications alerts, and lesson completion.
   let googleSession = {
     name: "Kasun Perera",
-    email: "kasun@sipnena.test",
+    email: "kasun@nenaloka.test",
     role: "user",
   };
   await page.route("**/api/auth/get-session", async (route) => {
@@ -124,7 +124,7 @@ test.skip("full localStorage tuition workflow: teacher course + deadlines -> stu
   // 4. Parent signs in via Google callback and checks child progress + missed-deadline alerts.
   googleSession = {
     name: "Priyani Perera",
-    email: "priyani@sipnena.test",
+    email: "priyani@nenaloka.test",
     role: "user",
   };
   await page.goto("/login/google-complete?role=parent&mode=login");
@@ -211,7 +211,7 @@ test.skip("full localStorage tuition workflow: teacher course + deadlines -> stu
   // Re-sign in as teacher via Google callback and check Teacher portal + Course Preview for zero cross-portal links.
   googleSession = {
     name: "Test Teacher",
-    email: "teacher@sipnena.test",
+    email: "teacher@nenaloka.test",
     role: "teacher,user",
   };
   await page.goto("/login/google-complete?role=teacher&mode=login");

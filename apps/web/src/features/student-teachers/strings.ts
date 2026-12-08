@@ -8,9 +8,12 @@ export type StudentTeachersCopy = {
   noResultsTitle: string;
   noResultsBody: string;
   profileHeading: string;
+  profileFallback: string;
   subjectsLabel: string;
   coursesLabel: string;
+  coursesSub: string;
   sessionsLabel: string;
+  sessionsSub: string;
   noSubjects: string;
   noCourses: string;
   noSessions: string;
@@ -18,6 +21,7 @@ export type StudentTeachersCopy = {
   courseFilterLabel: string;
   joinBtn: string;
   openCourseBtn: string;
+  viewProfileBtn: string;
   backToTeachers: string;
   notFoundTitle: string;
   notFoundBody: string;
@@ -37,9 +41,12 @@ export const STUDENT_TEACHERS_COPY: StudentTeachersCopy = {
   noResultsTitle: "No matches",
   noResultsBody: "Try another name or subject.",
   profileHeading: "Teacher profile",
+  profileFallback: "Browse this teacher's courses and upcoming sessions below.",
   subjectsLabel: "Subjects",
   coursesLabel: "Courses",
+  coursesSub: "Open a course to start learning with this teacher.",
   sessionsLabel: "Upcoming sessions",
+  sessionsSub: "Join live classes when the meeting link is ready.",
   noSubjects: "No subjects listed",
   noCourses: "No courses for this teacher yet",
   noSessions: "No upcoming online sessions",
@@ -47,6 +54,7 @@ export const STUDENT_TEACHERS_COPY: StudentTeachersCopy = {
   courseFilterLabel: "Filter courses",
   joinBtn: "Join",
   openCourseBtn: "Open",
+  viewProfileBtn: "View profile",
   backToTeachers: "All teachers",
   notFoundTitle: "Teacher not found",
   notFoundBody: "This teacher is missing or no longer active.",

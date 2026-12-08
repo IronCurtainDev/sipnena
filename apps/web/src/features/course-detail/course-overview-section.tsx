@@ -27,7 +27,7 @@ export function CourseOverviewSection({
   return (
     <section
       aria-labelledby="course-detail-heading"
-      className="space-y-3 rounded-2xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-4 sm:p-5"
+      className="space-y-3 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-4 sm:p-5"
     >
       <div className="flex flex-wrap items-center gap-2">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-sm font-bold text-emerald-800">
@@ -35,7 +35,7 @@ export function CourseOverviewSection({
           <span>{course.subjectGradePill}</span>
         </span>
 
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--sn-border)] bg-[var(--sn-olive)] px-3 py-1.5 text-sm font-semibold text-[var(--sn-primary)]">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--nl-border)] bg-[var(--nl-olive)] px-3 py-1.5 text-sm font-semibold text-[var(--nl-primary)]">
           <span>{course.mediumPill}</span>
         </span>
 
@@ -49,41 +49,41 @@ export function CourseOverviewSection({
 
       <h1
         id="course-detail-heading"
-        className="text-2xl font-bold leading-snug tracking-tight text-[var(--sn-text-main)] sm:text-3xl"
+        className="text-2xl font-bold leading-snug tracking-tight text-[var(--nl-text-main)] sm:text-3xl"
       >
         {course.title}
       </h1>
 
       {course.instructor.name ? (
         <div className="flex items-center gap-3">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--sn-sage)] text-xs font-bold text-[var(--sn-primary)]">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--nl-sage)] text-xs font-bold text-[var(--nl-primary)]">
             {course.instructor.initials}
           </span>
-          <span className="text-base font-bold text-[var(--sn-text-main)]">
+          <span className="text-base font-bold text-[var(--nl-text-main)]">
             {course.instructor.name}
           </span>
         </div>
       ) : null}
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[var(--sn-text-secondary)]">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[var(--nl-text-secondary)]">
         {course.rating ? (
           <span className="inline-flex items-center gap-1">
             <Star
               className="h-4 w-4 fill-amber-400 text-amber-600"
               aria-hidden="true"
             />
-            <strong className="text-[var(--sn-text-main)]">
+            <strong className="text-[var(--nl-text-main)]">
               {course.rating}
             </strong>
             {course.reviewsCount > 0 ? (
-              <span className="text-[var(--sn-text-muted)]">
+              <span className="text-[var(--nl-text-muted)]">
                 ({course.reviewsCount} {t.reviewsWord})
               </span>
             ) : null}
           </span>
         ) : null}
 
-        <span className="inline-flex items-center gap-1 text-[var(--sn-text-muted)]">
+        <span className="inline-flex items-center gap-1 text-[var(--nl-text-muted)]">
           <Clock className="h-4 w-4" aria-hidden="true" />
           <span>
             {course.duration} · {course.lessonsTotal} {t.lessonsTotalWord}
@@ -94,7 +94,7 @@ export function CourseOverviewSection({
       {description ? (
         <div className="space-y-2 pt-1">
           <p
-            className={`text-base leading-relaxed text-[var(--sn-text-secondary)] sm:block ${
+            className={`text-base leading-relaxed text-[var(--nl-text-secondary)] sm:block ${
               isDescExpanded ? "" : "line-clamp-3 sm:line-clamp-none"
             }`}
           >
@@ -104,7 +104,7 @@ export function CourseOverviewSection({
             type="button"
             onClick={onToggleDesc}
             aria-expanded={isDescExpanded}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-1 text-base font-bold text-[var(--sn-primary)] sm:hidden"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-1 text-base font-bold text-[var(--nl-primary)] sm:hidden"
           >
             <span>{isDescExpanded ? t.showLessBtn : t.readMoreBtn}</span>
             {isDescExpanded ? (

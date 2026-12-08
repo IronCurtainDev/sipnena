@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { SipNenaOnboardingShell } from "@/components/layout/sipnena-auth-shell";
+import { NenaLokaOnboardingShell } from "@/components/layout/nenaloka-auth-shell";
 import { GoogleIcon } from "@/components/ui/google-icon";
 import { useAction } from "@/hooks/use-action";
 import { useAppConfig } from "@/lib/api/config";
@@ -41,7 +41,7 @@ export function ParentCreateAccountScreen() {
   };
 
   return (
-    <SipNenaOnboardingShell
+    <NenaLokaOnboardingShell
       brandSubtitle={t.brandSubtitle}
       topBadge={t.topBadge}
       footer={t.footer}
@@ -49,14 +49,14 @@ export function ParentCreateAccountScreen() {
       backAria={t.backBtn}
     >
       <div
-        className="mx-auto w-full max-w-lg space-y-5 rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-6 shadow-sm sm:p-8"
+        className="mx-auto w-full max-w-lg space-y-5 rounded-3xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-6 shadow-sm sm:p-8"
         data-testid="parent-create-form"
       >
         <div className="space-y-1">
-          <h1 className="text-2xl font-extrabold text-[var(--sn-text-main)]">
+          <h1 className="text-2xl font-extrabold text-[var(--nl-text-main)]">
             {t.title}
           </h1>
-          <p className="text-base text-[var(--sn-text-secondary)]">
+          <p className="text-base text-[var(--nl-text-secondary)]">
             {t.subtitle}
           </p>
         </div>
@@ -66,7 +66,7 @@ export function ParentCreateAccountScreen() {
           data-testid="google-register-submit"
           disabled={action.pending}
           onClick={handleGoogleRegister}
-          className="flex min-h-[52px] w-full items-center justify-center gap-3 rounded-2xl border border-slate-300 bg-white px-5 text-sm font-bold text-slate-900 shadow-xs transition-colors hover:border-[var(--sn-primary)] hover:bg-slate-50 disabled:opacity-50 sm:text-base"
+          className="flex min-h-[52px] w-full items-center justify-center gap-3 rounded-2xl border border-slate-300 bg-white px-5 text-sm font-bold text-slate-900 shadow-xs transition-colors hover:border-[var(--nl-primary)] hover:bg-slate-50 disabled:opacity-50 sm:text-base"
         >
           <GoogleIcon />
           <span>{t.submitBtn}</span>
@@ -83,37 +83,37 @@ export function ParentCreateAccountScreen() {
           </p>
         ) : null}
 
-        <p className="rounded-2xl bg-[var(--sn-olive)]/60 px-4 py-3 text-sm text-[var(--sn-text-secondary)]">
+        <p className="rounded-2xl bg-[var(--nl-olive)]/60 px-4 py-3 text-sm text-[var(--nl-text-secondary)]">
           {t.schoolNote}
         </p>
 
         {feedback ? (
           <p
             role="alert"
-            className={`text-sm font-bold ${ok ? "text-emerald-700" : "text-[var(--sn-warning-text,#9A3412)]"}`}
+            className={`text-sm font-bold ${ok ? "text-emerald-700" : "text-[var(--nl-warning-text,#9A3412)]"}`}
           >
             {feedback}
           </p>
         ) : null}
 
-        <p className="text-center text-sm text-[var(--sn-text-muted)]">
+        <p className="text-center text-sm text-[var(--nl-text-muted)]">
           {t.loginPrompt}{" "}
           <Link
             to="/login/parent"
-            className="font-bold text-[var(--sn-primary)] hover:underline"
+            className="font-bold text-[var(--nl-primary)] hover:underline"
           >
             {t.loginLink}
           </Link>
         </p>
-        <p className="text-center text-sm text-[var(--sn-text-muted)]">
+        <p className="text-center text-sm text-[var(--nl-text-muted)]">
           <Link
             to="/create-account"
-            className="font-bold text-[var(--sn-primary)] hover:underline"
+            className="font-bold text-[var(--nl-primary)] hover:underline"
           >
             {t.backToRoles}
           </Link>
         </p>
       </div>
-    </SipNenaOnboardingShell>
+    </NenaLokaOnboardingShell>
   );
 }

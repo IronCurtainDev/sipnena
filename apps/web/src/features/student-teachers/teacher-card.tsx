@@ -1,22 +1,16 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
-import { TeacherAvatarBadge } from "@/components/ui/teacher-avatar-badge";
-import type { TeacherAccount } from "@/data/courses";
+import type { TeacherDirectoryCard } from "@repo/contracts";
+import { formatSubject } from "@/lib/i18n-common";
 import type { StudentTeachersCopy } from "./strings";
 
 interface TeacherCardProps {
-  teacher: TeacherAccount;
+  teacher: TeacherDirectoryCard;
   copy: StudentTeachersCopy;
   courseCount: number;
-  sessionCount: number;
 }
 
-export function TeacherCard({
-  teacher,
-  copy,
-  courseCount,
-  sessionCount,
-}: TeacherCardProps) {
+export function TeacherCard({ teacher, copy, courseCount }: TeacherCardProps) {
   const visibleSubjects = teacher.subjects.slice(0, 3);
 
   return (
@@ -24,45 +18,65 @@ export function TeacherCard({
       to="/student/teachers/$teacherId"
       params={{ teacherId: teacher.id }}
       data-testid={`student-teacher-card-${teacher.id}`}
-      className="group flex w-full items-center gap-4 rounded-2xl border border-[var(--sn-border)] bg-white p-4 text-left transition-colors hover:border-[var(--sn-primary)]"
+      className="group flex w-full flex-col overflow-hidden rounded-2xl border border-[var(--nl-border)] bg-white text-left shadow-xs transition-colors hover:border-[var(--nl-primary)]"
     >
-      <TeacherAvatarBadge
-        name={teacher.name}
-        avatarInitials={teacher.avatarInitials}
-        avatarUrl={teacher.avatarUrl}
-        className="h-14 w-14 bg-[var(--sn-sage)] text-lg font-extrabold text-[var(--sn-primary)]"
-      />
-      <div className="min-w-0 flex-1">
-        <h3 className="truncate text-base font-extrabold text-[var(--sn-primary)] group-hover:underline">
-          {teacher.name}
-        </h3>
-        <div className="mt-1.5 flex flex-wrap gap-1.5">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--nl-sage)]">
+        {teacher.avatarUrl ? (
+          <img
+            src={teacher.avatarUrl}
+            alt=""
+            className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          />
+        ) : (
+          <span
+            aria-hidden="true"
+            className="flex h-full w-full items-center justify-center bg-[linear-gradient(145deg,var(--nl-sage),var(--nl-olive))] text-4xl font-extrabold text-[var(--nl-primary)] sm:text-5xl"
+          >
+            {teacher.avatarInitials}
+          </span>
+        )}
+      </div>
+
+      <div className="flex flex-1 flex-col gap-3 p-4 sm:p-5">
+        <div className="min-w-0 space-y-1">
+          <h3 className="truncate text-lg font-extrabold text-[var(--nl-primary)] group-hover:underline">
+            {teacher.name}
+          </h3>
+          <p className="text-sm font-semibold text-[var(--nl-text-secondary)]">
+            {copy.courseCount(courseCount)}
+          </p>
+        </div>
+
+        <div className="flex flex-wrap gap-1.5">
           {visibleSubjects.length === 0 ? (
-            <span className="text-xs text-[var(--sn-text-muted)]">
+            <span className="text-sm text-[var(--nl-text-muted)]">
               {copy.noSubjects}
             </span>
           ) : (
             visibleSubjects.map((subject) => (
               <span
                 key={subject}
-                className="rounded border border-[var(--sn-border)] bg-[var(--sn-cream)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--sn-text-muted)]"
+                className="rounded-xl border border-[var(--nl-border)] bg-[var(--nl-cream)] px-2.5 py-1 text-xs font-bold text-[var(--nl-primary)]"
               >
-                {subject}
+                {formatSubject("en", subject)}
               </span>
             ))
           )}
           {teacher.subjects.length > visibleSubjects.length ? (
-            <span className="rounded border border-[var(--sn-border)] bg-[var(--sn-cream)] px-2 py-0.5 text-[10px] font-bold text-[var(--sn-text-muted)]">
+            <span className="rounded-xl border border-[var(--nl-border)] bg-[var(--nl-cream)] px-2.5 py-1 text-xs font-bold text-[var(--nl-text-muted)]">
               +{teacher.subjects.length - visibleSubjects.length}
             </span>
           ) : null}
         </div>
-        <p className="mt-2 text-xs font-semibold text-[var(--sn-text-secondary)]">
-          {copy.courseCount(courseCount)}
-          {sessionCount > 0 ? ` · ${copy.sessionCount(sessionCount)}` : ""}
-        </p>
+
+        <span className="mt-auto inline-flex min-h-12 items-center justify-between gap-2 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-cream)] px-3 text-sm font-bold text-[var(--nl-primary)]">
+          {copy.viewProfileBtn}
+          <ChevronRight
+            className="h-4 w-4 transition group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+            aria-hidden="true"
+          />
+        </span>
       </div>
-      <ChevronRight className="h-5 w-5 shrink-0 text-[var(--sn-text-muted)] group-hover:text-[var(--sn-primary)]" />
     </Link>
   );
 }

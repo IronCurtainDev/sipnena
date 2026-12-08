@@ -94,13 +94,13 @@ export function AdminParentLinksPending({
       : null;
 
   return (
-    <section className="space-y-4 rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 shadow-xs sm:p-6">
+    <section className="space-y-4 rounded-3xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5 shadow-xs sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-lg font-extrabold text-[var(--sn-text-main)]">
+          <h2 className="text-lg font-extrabold text-[var(--nl-text-main)]">
             {copy.queueHeading}
           </h2>
-          <p className="mt-0.5 text-sm text-[var(--sn-text-secondary)]">
+          <p className="mt-0.5 text-sm text-[var(--nl-text-secondary)]">
             {copy.queueSub}
           </p>
         </div>
@@ -125,8 +125,8 @@ export function AdminParentLinksPending({
               onClick={() => setTab(id)}
               className={`min-h-11 rounded-full px-4 text-xs font-extrabold transition ${
                 tab === id
-                  ? "bg-[var(--sn-primary)] text-white"
-                  : "border border-[var(--sn-border)] bg-[var(--sn-surface-muted)] text-[var(--sn-text-secondary)] hover:text-[var(--sn-text-main)]"
+                  ? "bg-[var(--nl-primary)] text-white"
+                  : "border border-[var(--nl-border)] bg-[var(--nl-surface-muted)] text-[var(--nl-text-secondary)] hover:text-[var(--nl-text-main)]"
               }`}
             >
               {label} ({count})
@@ -142,7 +142,7 @@ export function AdminParentLinksPending({
       ) : query.isError ? (
         <Feedback error={query.error} />
       ) : visible.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-[var(--sn-border)] p-6 text-center text-sm text-[var(--sn-text-secondary)]">
+        <p className="rounded-2xl border border-dashed border-[var(--nl-border)] p-6 text-center text-sm text-[var(--nl-text-secondary)]">
           {tab === "pending"
             ? copy.noPending
             : tab === "linked"

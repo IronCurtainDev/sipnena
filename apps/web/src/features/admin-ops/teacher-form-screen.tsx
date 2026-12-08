@@ -5,7 +5,7 @@ import { ArrowLeft, UserX } from "lucide-react";
 import { useState } from "react";
 import { Feedback } from "@/components/app/feedback";
 import { Skeleton } from "@/components/ui/skeleton";
-import { SipNenaPortalShell } from "@/features/portal-shell/portal-shell";
+import { NenaLokaPortalShell } from "@/features/portal-shell/portal-shell";
 import { useOptionalRouteParam } from "@/lib/route-params";
 import { normalizeSubjectsList } from "@/lib/subjects";
 import { AdminAccessGuard } from "./admin-access-guard";
@@ -93,7 +93,7 @@ function TeacherFormBody({
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-3xl border border-[var(--sn-border)] bg-[var(--sn-surface)] p-5 shadow-xs sm:p-6"
+      className="rounded-3xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-5 shadow-xs sm:p-6"
     >
       <TeacherFormFields copy={copy} values={values} onChange={setValues} />
 
@@ -103,10 +103,10 @@ function TeacherFormBody({
         </p>
       ) : null}
 
-      <div className="mt-6 flex flex-wrap justify-end gap-3 border-t border-[var(--sn-border)] pt-4">
+      <div className="mt-6 flex flex-wrap justify-end gap-3 border-t border-[var(--nl-border)] pt-4">
         <Link
           to="/admin/teachers"
-          className="inline-flex min-h-11 items-center rounded-xl border border-[var(--sn-border)] px-5 text-sm font-bold text-[var(--sn-text-main)] hover:bg-[var(--sn-cream)]"
+          className="inline-flex min-h-11 items-center rounded-xl border border-[var(--nl-border)] px-5 text-sm font-bold text-[var(--nl-text-main)] hover:bg-[var(--nl-cream)]"
         >
           {copy.cancelBtn}
         </Link>
@@ -114,7 +114,7 @@ function TeacherFormBody({
           type="submit"
           disabled={mutation.isPending}
           data-testid="admin-teacher-save"
-          className="inline-flex min-h-11 items-center rounded-xl bg-[var(--sn-primary)] px-6 text-sm font-extrabold text-white disabled:opacity-50"
+          className="inline-flex min-h-11 items-center rounded-xl bg-[var(--nl-primary)] px-6 text-sm font-extrabold text-white disabled:opacity-50"
         >
           {mutation.isPending ? "Saving…" : copy.saveBtn}
         </button>
@@ -128,19 +128,19 @@ export function AdminTeacherNewScreen() {
   const title = copy.dialogCreateTitle;
 
   return (
-    <SipNenaPortalShell title={title} roleOverride="admin">
+    <NenaLokaPortalShell title={title} roleOverride="admin">
       <AdminAccessGuard anyOf={["teacher:create"]}>
         {() => (
           <>
             <div>
               <Link
                 to="/admin/teachers"
-                className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--sn-primary)] hover:underline"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--nl-primary)] hover:underline"
               >
                 <ArrowLeft className="h-4 w-4" />
                 {copy.backToTeachers}
               </Link>
-              <h2 className="mt-2 text-2xl font-extrabold text-[var(--sn-text-main)]">
+              <h2 className="mt-2 text-2xl font-extrabold text-[var(--nl-text-main)]">
                 {title}
               </h2>
             </div>
@@ -148,7 +148,7 @@ export function AdminTeacherNewScreen() {
           </>
         )}
       </AdminAccessGuard>
-    </SipNenaPortalShell>
+    </NenaLokaPortalShell>
   );
 }
 
@@ -167,17 +167,17 @@ function AdminTeacherEditBody({ teacherId }: { teacherId: string }) {
     return (
       <div className="space-y-4">
         <Feedback error={teacherQuery.error} />
-        <section className="rounded-3xl border border-dashed border-[var(--sn-border)] bg-[var(--sn-surface)] p-8 text-center">
-          <UserX className="mx-auto h-10 w-10 text-[var(--sn-text-muted)]" />
-          <h3 className="mt-3 text-lg font-extrabold text-[var(--sn-text-main)]">
+        <section className="rounded-3xl border border-dashed border-[var(--nl-border)] bg-[var(--nl-surface)] p-8 text-center">
+          <UserX className="mx-auto h-10 w-10 text-[var(--nl-text-muted)]" />
+          <h3 className="mt-3 text-lg font-extrabold text-[var(--nl-text-main)]">
             {copy.notFoundTitle}
           </h3>
-          <p className="mt-1 text-sm text-[var(--sn-text-secondary)]">
+          <p className="mt-1 text-sm text-[var(--nl-text-secondary)]">
             {copy.notFoundDesc}
           </p>
           <Link
             to="/admin/teachers"
-            className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-[var(--sn-primary)] px-5 text-sm font-extrabold text-white"
+            className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-[var(--nl-primary)] px-5 text-sm font-extrabold text-white"
           >
             {copy.backToTeachers}
           </Link>
@@ -200,19 +200,19 @@ export function AdminTeacherEditScreen() {
   const title = copy.dialogEditTitle;
 
   return (
-    <SipNenaPortalShell title={title} roleOverride="admin">
+    <NenaLokaPortalShell title={title} roleOverride="admin">
       <AdminAccessGuard anyOf={["teacher:update"]}>
         {() => (
           <>
             <div>
               <Link
                 to="/admin/teachers"
-                className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--sn-primary)] hover:underline"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--nl-primary)] hover:underline"
               >
                 <ArrowLeft className="h-4 w-4" />
                 {copy.backToTeachers}
               </Link>
-              <h2 className="mt-2 text-2xl font-extrabold text-[var(--sn-text-main)]">
+              <h2 className="mt-2 text-2xl font-extrabold text-[var(--nl-text-main)]">
                 {title}
               </h2>
             </div>
@@ -220,6 +220,6 @@ export function AdminTeacherEditScreen() {
           </>
         )}
       </AdminAccessGuard>
-    </SipNenaPortalShell>
+    </NenaLokaPortalShell>
   );
 }

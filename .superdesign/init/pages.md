@@ -4,7 +4,7 @@
 
 Entry: apps/web/src/routes/welcome-language.tsx
 
-- apps/web/src/features/onboarding/sipnena-screen.tsx
+- apps/web/src/features/onboarding/nenaloka-screen.tsx
   - apps/web/src/features/onboarding/content.tsx
     - apps/web/src/features/onboarding/animated-students-scene.tsx
     - apps/web/src/features/onboarding/tokens.ts

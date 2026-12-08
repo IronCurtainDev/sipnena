@@ -55,7 +55,7 @@ export function YoutubeQualityMenu({
                 }}
                 className={`flex min-h-10 w-full items-center justify-between rounded-lg px-3 text-left text-xs font-semibold transition-colors ${
                   active
-                    ? "bg-[var(--sn-primary)] text-[var(--sn-cream)]"
+                    ? "bg-[var(--nl-primary)] text-[var(--nl-cream)]"
                     : "text-slate-200 hover:bg-white/10"
                 }`}
               >

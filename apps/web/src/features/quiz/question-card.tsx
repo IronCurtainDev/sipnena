@@ -32,7 +32,7 @@ export function QuestionCard({
       {/* Question Header & Title */}
       <div className="rounded-3xl border border-slate-200/90 bg-white p-5 sm:p-7 shadow-xs space-y-4">
         <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center rounded-lg bg-[var(--sn-olive)] px-2.5 py-1 text-xs font-bold text-[var(--sn-primary)]">
+          <span className="inline-flex items-center rounded-lg bg-[var(--nl-olive)] px-2.5 py-1 text-xs font-bold text-[var(--nl-primary)]">
             {t.gradeQuizBadge}
           </span>
           <span className="flex items-center gap-1 text-xs font-semibold text-slate-500">
@@ -72,7 +72,7 @@ export function QuestionCard({
             const isOptionCorrect = option.id === correctOption;
 
             let containerStyle =
-              "border-slate-200 bg-white hover:border-[var(--sn-border-selected)] hover:bg-[var(--sn-olive)]/30 text-slate-900";
+              "border-slate-200 bg-white hover:border-[var(--nl-border-selected)] hover:bg-[var(--nl-olive)]/30 text-slate-900";
             let badgeStyle = "bg-slate-100 text-slate-700";
 
             if (isChecked) {
@@ -91,8 +91,8 @@ export function QuestionCard({
               }
             } else if (isSelected) {
               containerStyle =
-                "border-[var(--sn-primary)] bg-[var(--sn-olive)]/70 text-[var(--sn-text-main)] ring-2 ring-[var(--sn-primary)]";
-              badgeStyle = "bg-[var(--sn-primary)] text-white";
+                "border-[var(--nl-primary)] bg-[var(--nl-olive)]/70 text-[var(--nl-text-main)] ring-2 ring-[var(--nl-primary)]";
+              badgeStyle = "bg-[var(--nl-primary)] text-white";
             }
 
             return (
@@ -144,7 +144,7 @@ export function QuestionCard({
                     <div
                       className={`h-5 w-5 rounded-full border-2 transition ${
                         isSelected
-                          ? "border-[var(--sn-primary)] bg-[var(--sn-primary)]"
+                          ? "border-[var(--nl-primary)] bg-[var(--nl-primary)]"
                           : "border-slate-300 bg-transparent"
                       }`}
                     >
@@ -203,7 +203,7 @@ export function QuestionCard({
             type="button"
             disabled={!selectedOption}
             onClick={onCheck}
-            className="flex min-h-[50px] w-full items-center justify-center gap-2 rounded-2xl bg-[var(--sn-primary)] px-6 font-bold text-white shadow-md transition hover:bg-[var(--sn-primary-hover)] disabled:opacity-40 disabled:pointer-events-none active:scale-[0.99]"
+            className="flex min-h-[50px] w-full items-center justify-center gap-2 rounded-2xl bg-[var(--nl-primary)] px-6 font-bold text-white shadow-md transition hover:bg-[var(--nl-primary-hover)] disabled:opacity-40 disabled:pointer-events-none active:scale-[0.99]"
           >
             <span>{t.checkAnswerBtn}</span>
             <ChevronRight className="h-4 w-4" />
@@ -212,7 +212,7 @@ export function QuestionCard({
           <button
             type="button"
             onClick={onNext}
-            className="flex min-h-[50px] w-full items-center justify-center gap-2 rounded-2xl bg-[var(--sn-primary)] px-6 font-bold text-white shadow-md transition hover:bg-[var(--sn-primary-hover)] active:scale-[0.99]"
+            className="flex min-h-[50px] w-full items-center justify-center gap-2 rounded-2xl bg-[var(--nl-primary)] px-6 font-bold text-white shadow-md transition hover:bg-[var(--nl-primary-hover)] active:scale-[0.99]"
           >
             <span>{t.nextQuestionBtn}</span>
             <ChevronRight className="h-4 w-4" />

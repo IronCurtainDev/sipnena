@@ -51,7 +51,7 @@ export function DesktopQuizView({
             <button
               type="button"
               onClick={() => onNavTab("me")}
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--sn-primary)] text-white shadow-xs hover:bg-[var(--sn-primary-hover)] transition"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--nl-primary)] text-white shadow-xs hover:bg-[var(--nl-primary-hover)] transition"
               aria-label={t.profileAria}
             >
               <User className="h-5 w-5" />
@@ -67,7 +67,7 @@ export function DesktopQuizView({
               <button
                 type="button"
                 onClick={onBackToCourse}
-                className="inline-flex items-center gap-1.5 font-bold text-[var(--sn-primary)] hover:underline"
+                className="inline-flex items-center gap-1.5 font-bold text-[var(--nl-primary)] hover:underline"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>{t.breadcrumbBack}</span>
@@ -76,7 +76,7 @@ export function DesktopQuizView({
               <button
                 type="button"
                 onClick={() => onNavTab("courses")}
-                className="text-slate-600 hover:text-[var(--sn-primary)] hover:underline transition"
+                className="text-slate-600 hover:text-[var(--nl-primary)] hover:underline transition"
               >
                 {t.breadcrumbSubject}
               </button>
@@ -84,7 +84,7 @@ export function DesktopQuizView({
               <button
                 type="button"
                 onClick={onBackToCourse}
-                className="text-slate-600 hover:text-[var(--sn-primary)] hover:underline transition"
+                className="text-slate-600 hover:text-[var(--nl-primary)] hover:underline transition"
               >
                 {t.breadcrumbTopic}
               </button>
@@ -92,7 +92,7 @@ export function DesktopQuizView({
               <button
                 type="button"
                 onClick={onReviewNotes}
-                className="text-slate-600 hover:text-[var(--sn-primary)] hover:underline transition"
+                className="text-slate-600 hover:text-[var(--nl-primary)] hover:underline transition"
               >
                 {t.breadcrumbUnit}
               </button>
@@ -104,7 +104,7 @@ export function DesktopQuizView({
 
             <div className="flex items-center gap-2">
               <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-bold text-slate-700 shadow-2xs">
-                <span className="h-2 w-2 rounded-full bg-[var(--sn-primary)]" />
+                <span className="h-2 w-2 rounded-full bg-[var(--nl-primary)]" />
                 <span>{t.badgeGrade}</span>
               </span>
               <span className="inline-flex items-center rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600">

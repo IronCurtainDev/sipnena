@@ -1,3 +1,5 @@
+import { ChevronRight, ClipboardCheck, Lock } from "lucide-react";
+
 interface PlaylistQuizItem {
   id: string;
   title: string;
@@ -12,66 +14,55 @@ interface PlaylistQuizzesTabProps {
   emptyLabel?: string;
 }
 
-const QUIZZES = [
-  {
-    id: "quiz-sec1",
-    title: "Section 1 quiz: Plane mirrors",
-    meta: "Done · 10/10",
-    locked: false,
-  },
-  {
-    id: "quiz-sec2",
-    title: "Section 2 quiz: Curved mirrors",
-    meta: "Ready · 10 questions",
-    locked: false,
-  },
-  {
-    id: "quiz-final",
-    title: "Unit final check",
-    meta: "Locked until section 2 is done",
-    locked: true,
-  },
-] as const;
-
 export function PlaylistQuizzesTab({
   onSelectLesson,
   onToast,
-  items,
+  items = [],
   emptyLabel,
 }: PlaylistQuizzesTabProps) {
-  const quizzes = items ?? QUIZZES;
-  if (quizzes.length === 0) {
+  if (items.length === 0) {
     return (
-      <p className="px-3 py-4 text-base text-[var(--sn-text-secondary)]">
-        {emptyLabel}
+      <p className="px-3 py-6 text-center text-sm text-[var(--nl-text-secondary)]">
+        {emptyLabel ?? "No quizzes in this course yet."}
       </p>
     );
   }
   return (
-    <ul className="max-h-[560px] space-y-1 overflow-y-auto pr-1">
-      {quizzes.map((quiz) => (
+    <ul className="space-y-1.5">
+      {items.map((quiz) => (
         <li key={quiz.id}>
           <button
             type="button"
             onClick={() => {
               if (quiz.locked) {
-                onToast?.(
-                  "Finish the section 2 quiz first to unlock this check.",
-                );
+                onToast?.("Complete earlier lessons to unlock this quiz.");
                 return;
               }
               onSelectLesson(quiz.id);
             }}
-            className={`flex min-h-[56px] w-full flex-col items-start justify-center rounded-xl px-3 py-2 text-left transition ${
-              quiz.locked ? "opacity-60" : "hover:bg-[var(--sn-cream)]"
+            className={`flex min-h-[56px] w-full items-center gap-3 rounded-xl border border-[var(--nl-border)]/70 px-3 py-2 text-left transition ${
+              quiz.locked ? "opacity-60" : "hover:bg-[var(--nl-cream)]"
             }`}
           >
-            <span className="text-sm font-bold text-[var(--sn-text-main)]">
-              {quiz.title}
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--nl-olive)] text-[var(--nl-primary)]">
+              {quiz.locked ? (
+                <Lock className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
+              )}
             </span>
-            <span className="text-sm text-[var(--sn-text-muted)]">
-              {quiz.meta}
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-sm font-bold text-[var(--nl-text-main)]">
+                {quiz.title}
+              </span>
+              <span className="block truncate text-xs text-[var(--nl-text-muted)]">
+                {quiz.meta}
+              </span>
             </span>
+            <ChevronRight
+              className="h-4 w-4 shrink-0 text-[var(--nl-text-muted)]"
+              aria-hidden="true"
+            />
           </button>
         </li>
       ))}
