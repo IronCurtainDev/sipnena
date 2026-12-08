@@ -8,7 +8,9 @@ export async function fetchLmsEnabled(): Promise<boolean> {
   if (cached !== undefined) return cached;
   try {
     const origin =
-      typeof window !== "undefined" ? window.location.origin : "http://localhost";
+      typeof window !== "undefined"
+        ? window.location.origin
+        : "http://localhost";
     const response = await fetch(`${origin}/api/config`, {
       headers: apiKeyHeaders,
     });
