@@ -97,10 +97,10 @@ Each environment is a separate Wrangler environment in `apps/api/wrangler.jsonc`
 
 **NenaLoka branch mapping (use this day to day):**
 
-| Git branch | Host                         | Wrangler target                         | Deployed by                                      |
-| ---------- | ---------------------------- | --------------------------------------- | ------------------------------------------------ |
-| `dev`      | `https://test.nenaloka.com`  | `env.dev-test` (`nenaloka-test`)        | **Deploy test** on every push to `dev` (and manual dispatch) |
-| `main`     | `https://nenaloka.com`       | production / root (`nenaloka`)          | Manual **Deploy** workflow from `main` only      |
+| Git branch | Host                        | Wrangler target                  | Deployed by                                                  |
+| ---------- | --------------------------- | -------------------------------- | ------------------------------------------------------------ |
+| `dev`      | `https://test.nenaloka.com` | `env.dev-test` (`nenaloka-test`) | **Deploy test** on every push to `dev` (and manual dispatch) |
+| `main`     | `https://nenaloka.com`      | production / root (`nenaloka`)   | Manual **Deploy** workflow from `main` only                  |
 
 Promote only after smoke-testing on the test host: merge or fast-forward `dev` into `main`, then run **Deploy**. Keep Google OAuth clients, `API_KEY`, and `BETTER_AUTH_SECRET` separate per Worker. The GitHub Environment named `staging` holds Cloudflare credentials for **test.nenaloka.com**; `production` holds credentials for **nenaloka.com**.
 
