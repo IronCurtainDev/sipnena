@@ -15,6 +15,7 @@ export const HELP_COPY: {
   platformBadge: string;
   lastUpdatedPrefix: string;
   chatWhatsappBtn: string;
+  contactHelpBtn: string;
   faqs: Array<{ q: string; a: string }>;
 } = {
   pageTitle: "Help, Support & FAQ",
@@ -25,13 +26,14 @@ export const HELP_COPY: {
   whatsappBtn: "WhatsApp Support",
   faqHeading: "Frequently Asked Questions",
   termsLink: "Terms of Service →",
-  privacyLink: "Child-Safe Privacy Policy →",
+  privacyLink: "Privacy Policy →",
   backHelpBtn: "← Help & FAQ",
   tabTerms: "Terms",
   tabPrivacy: "Privacy",
   platformBadge: "Sri Lanka General Education Platform",
   lastUpdatedPrefix: "Last updated:",
   chatWhatsappBtn: "Questions? Chat on WhatsApp",
+  contactHelpBtn: "Questions? Open Help & FAQ",
   faqs: [
     {
       q: "Are the tuition courses free for class students?",

@@ -9,6 +9,9 @@ const WHATSAPP_MESSAGE = encodeURIComponent(
 export const ICT_STRINGS = {
   brandName: brand.name,
   brandDomain: brand.domain.toUpperCase(),
+  pageTitle: `${brand.name} ICT Class · Grade 10`,
+  pageDescription:
+    `${brand.name} Grade 10 ICT Class with Dhanushan — live online via MS Teams, free LMS access, first day free.`,
   navCourse: "Course",
   navSchedule: "Schedule",
   navBenefits: "Benefits",

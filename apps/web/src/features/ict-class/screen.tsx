@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { brand } from "@/lib/brand";
 import { IctBenefits } from "./ict-benefits";
 import { IctFooter } from "./ict-footer";
 import { IctHero } from "./ict-hero";
@@ -9,6 +11,23 @@ import { ICT_STRINGS } from "./strings";
 
 export function IctClassLandingScreen() {
   const t = ICT_STRINGS;
+
+  useEffect(() => {
+    const previousTitle = document.title;
+    const description = document.querySelector('meta[name="description"]');
+    const previousDescription = description?.getAttribute("content") ?? "";
+    document.title = t.pageTitle;
+    description?.setAttribute("content", t.pageDescription);
+    return () => {
+      document.title = previousTitle || brand.name;
+      if (description) {
+        description.setAttribute(
+          "content",
+          previousDescription || brand.description,
+        );
+      }
+    };
+  }, [t.pageDescription, t.pageTitle]);
 
   const scrollToSection = (sectionId: string) => {
     if (sectionId === "top") {
