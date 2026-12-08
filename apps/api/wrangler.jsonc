@@ -74,8 +74,8 @@
     "EMAIL_MODE": "preview",
     "EMAIL_FROM": "NenaLoka <hello@nenaloka.com>",
     "ENABLE_ORGANIZATIONS": "true",
-    // Landing-only until LMS launch; flip to "true" to open login/portals.
-    "LMS_ENABLED": "false",
+    // Open login/portals for live courses (matches test host).
+    "LMS_ENABLED": "true",
   },
   "observability": {
     "enabled": true,
