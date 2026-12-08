@@ -37,16 +37,20 @@ export function IctNav({ t, onScrollTo }: IctNavProps) {
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <a
           href="#top"
-          className="text-sm font-extrabold tracking-wide text-white sm:text-base"
+          className="inline-flex shrink-0 items-center rounded-lg bg-white px-2 py-1 shadow-sm"
           onClick={(e) => {
             e.preventDefault();
             go("top");
           }}
         >
-          {t.brandName}
-          <span className="ml-1.5 font-semibold text-[var(--ict-cyan)]">
-            ICT
-          </span>
+          <img
+            src="/brand/nenaloka-ict-logo.png"
+            alt={`${t.brandName} ICT Class`}
+            className="h-8 w-auto sm:h-9"
+            width={134}
+            height={40}
+            decoding="async"
+          />
         </a>
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Page">
