@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 import type { LessonFileItem } from "./course-lesson-model";
 
@@ -11,6 +12,26 @@ export function canPreviewLessonFile(item: LessonFileItem) {
   );
 }
 
+/** Chrome blocks data: PDFs in iframes; blob: URLs preview reliably. */
+function dataUrlToObjectUrl(dataUrl: string): string | null {
+  const comma = dataUrl.indexOf(",");
+  if (comma < 0) return null;
+  const header = dataUrl.slice(0, comma);
+  const payload = dataUrl.slice(comma + 1);
+  const mimeMatch = /^data:([^;,]+)/i.exec(header);
+  const mime = mimeMatch?.[1] || "application/octet-stream";
+  try {
+    const binary = header.includes(";base64")
+      ? atob(payload)
+      : decodeURIComponent(payload);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+    return URL.createObjectURL(new Blob([bytes], { type: mime }));
+  } catch {
+    return null;
+  }
+}
+
 export function PdfPreviewModal({
   item,
   onClose,
@@ -18,7 +39,34 @@ export function PdfPreviewModal({
   item: LessonFileItem;
   onClose: () => void;
 }) {
-  if (!item.url) return null;
+  const rawUrl = item.url;
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    if (!rawUrl) {
+      setPreviewUrl(null);
+      setFailed(true);
+      return;
+    }
+    setFailed(false);
+    if (!rawUrl.startsWith("data:")) {
+      setPreviewUrl(rawUrl);
+      return;
+    }
+    const objectUrl = dataUrlToObjectUrl(rawUrl);
+    if (!objectUrl) {
+      setPreviewUrl(null);
+      setFailed(true);
+      return;
+    }
+    setPreviewUrl(objectUrl);
+    return () => URL.revokeObjectURL(objectUrl);
+  }, [rawUrl]);
+
+  if (!rawUrl) return null;
+  const isImage = rawUrl.startsWith("data:image/");
+
   return (
     <div
       role="dialog"
@@ -33,7 +81,7 @@ export function PdfPreviewModal({
           </p>
           <div className="flex items-center gap-2">
             <a
-              href={item.url}
+              href={rawUrl}
               download={item.fileName ?? item.title}
               className="inline-flex min-h-10 items-center rounded-xl bg-[var(--nl-primary)] px-3 text-xs font-bold text-white"
             >
@@ -49,17 +97,30 @@ export function PdfPreviewModal({
             </button>
           </div>
         </div>
-        <div className="flex-1 bg-slate-100 p-2">
-          {item.url.startsWith("data:image/") ? (
+        <div className="flex flex-1 items-center justify-center bg-slate-100 p-2">
+          {failed || !previewUrl ? (
+            <div className="space-y-3 px-6 text-center">
+              <p className="text-base font-semibold text-[var(--nl-text-main)]">
+                Preview could not open in the browser.
+              </p>
+              <a
+                href={rawUrl}
+                download={item.fileName ?? item.title}
+                className="inline-flex min-h-11 items-center rounded-xl bg-[var(--nl-primary)] px-4 text-sm font-bold text-white"
+              >
+                Download PDF instead
+              </a>
+            </div>
+          ) : isImage ? (
             <img
-              src={item.url}
+              src={previewUrl}
               alt={item.title}
               className="mx-auto max-h-full object-contain"
             />
           ) : (
             <iframe
               title={item.title}
-              src={item.url}
+              src={previewUrl}
               className="h-full w-full rounded-xl bg-white"
             />
           )}
