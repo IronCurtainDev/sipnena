@@ -76,6 +76,9 @@ test("blocks manual completion and drag-to-end cheating on video lessons", async
   // Drag the progress bar straight to 99% and let the video reach ENDED.
   const slider = page.getByRole("slider", { name: "Lesson progress" });
   await expect(slider).toBeVisible();
+  await expect
+    .poll(async () => slider.boundingBox(), { timeout: 10_000 })
+    .not.toBeNull();
   const box = await slider.boundingBox();
   expect(box).toBeTruthy();
   await page.mouse.move(box!.x + box!.width * 0.05, box!.y + box!.height / 2);
