@@ -79,7 +79,8 @@ for (const db of target.d1_databases ?? []) {
 if (!target.d1_databases?.length) problems.push("missing d1_databases");
 if (!vars.EMAIL_FROM || /@example\.(com|net|org)/i.test(vars.EMAIL_FROM))
   problems.push("EMAIL_FROM must use a verified sending domain");
-if (vars.EMAIL_MODE !== "resend") problems.push("EMAIL_MODE must be resend");
+if (vars.EMAIL_MODE !== "resend" && vars.EMAIL_MODE !== "preview")
+  problems.push("EMAIL_MODE must be resend or preview");
 const expectedEnvironment = production ? "production" : "staging";
 if (vars.ENVIRONMENT !== expectedEnvironment)
   problems.push(`ENVIRONMENT must be ${expectedEnvironment}`);
@@ -113,13 +114,13 @@ const secrets = spawnPnpmSync(
 );
 if (secrets.status !== 0) {
   throw new Error(
-    `Unable to check ${environment} secret names. Authenticate Wrangler and create API_KEY, BETTER_AUTH_SECRET and RESEND_API_KEY with wrangler secret put before deploying. See docs/setup.md.`,
+    `Unable to check ${environment} secret names. Authenticate Wrangler and create API_KEY and BETTER_AUTH_SECRET (plus RESEND_API_KEY when EMAIL_MODE=resend) with wrangler secret put before deploying. See docs/setup.md.`,
   );
 }
 const names = new Set(JSON.parse(secrets.stdout).map((secret) => secret.name));
-const missing = ["BETTER_AUTH_SECRET", "RESEND_API_KEY"].filter(
-  (name) => !names.has(name),
-);
+const missing = ["BETTER_AUTH_SECRET"].filter((name) => !names.has(name));
+if (vars.EMAIL_MODE === "resend" && !names.has("RESEND_API_KEY"))
+  missing.push("RESEND_API_KEY");
 if (!names.has("API_KEY") && !names.has("API_KEYS")) missing.push("API_KEYS");
 if (missing.length)
   throw new Error(

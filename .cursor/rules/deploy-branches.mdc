@@ -1,0 +1,22 @@
+---
+description: NenaLoka branch-to-environment deploy mapping (dev=test, main=live)
+alwaysApply: true
+---
+
+# Deploy branches (NenaLoka)
+
+Before any deploy or promotion work, follow this mapping. Details: [docs/setup.md](docs/setup.md).
+
+| Git branch | Host | Wrangler target | How to deploy |
+| --- | --- | --- | --- |
+| `dev` | https://test.nenaloka.com | `env.dev-test` (`nenaloka-test`) | Push to `dev` runs **Deploy test**; local fallback `VITE_API_KEY=… pnpm deploy:env dev-test` |
+| `main` | https://nenaloka.com | production / root (`nenaloka`) | Manual GitHub **Deploy** workflow from `main` only |
+
+## Rules
+
+- Test on **test.nenaloka.com** first. Do not promote untested work to live.
+- Promote with fast-forward or PR: merge `dev` → `main`, then run **Deploy** on `main`.
+- Do not deploy production from a laptop as the normal path (`tools/deploy.mjs` refuses production outside CI).
+- Keep Worker secrets and Google OAuth clients separate per host (never reuse production Google client on test).
+- GitHub Environment `staging` = test host credentials; `production` = live host credentials.
+- `EMAIL_MODE` may be `preview` or `resend`; require `RESEND_API_KEY` only when `resend`.

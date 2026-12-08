@@ -1,8 +1,8 @@
-name: Deploy staging
+name: Deploy test
 
 on:
   push:
-    branches: ["develop"]
+    branches: ["dev"]
   workflow_dispatch:
 
 permissions:
@@ -14,8 +14,9 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.ref == 'refs/heads/develop'
+    if: github.ref == 'refs/heads/dev'
     runs-on: ubuntu-latest
+    # GitHub Environment name stays `staging`; it deploys test.nenaloka.com (dev-test).
     environment: staging
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -26,11 +27,11 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
-      - run: pnpm deploy:check --env develop
+      - run: pnpm build && pnpm --filter @repo/api exec wrangler deploy --dry-run --env=dev-test
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
-      - name: Apply staging migrations and deploy
-        run: node tools/deploy.mjs develop
+      - name: Apply test migrations and deploy
+        run: node tools/deploy.mjs dev-test
         env:
           VITE_API_KEY: ${{ vars.VITE_API_KEY }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

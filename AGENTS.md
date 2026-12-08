@@ -3,6 +3,7 @@
 Build small MVPs for two developers. Read [architecture](docs/architecture.md) and the existing feature before adding code.
 
 - Product (NenaLoka / `nenaloka.com` web; centralized in `apps/web/src/lib/brand.ts` for future rebrands): English-only UI chrome. Course/study medium may still be Sinhala, Tamil, or English; teachers type content as free text in any language. Prefer plain language, large tap targets, and calm motion. Do not invent metrics or claim unfinished features.
+- Branches: `dev` → https://test.nenaloka.com (`env.dev-test`, **Deploy test** on push); `main` → https://nenaloka.com (production Worker, manual **Deploy** only). Test on the test host first, then promote `dev` into `main` and deploy live. Keep Google OAuth clients and Worker secrets separate per host. Details in [docs/setup.md](docs/setup.md).
 - Hono/React owns API, web, contracts, migrations, and deployment. Flutter owns `apps/mobile` and its toolchain; do not scaffold or choose mobile dependencies during unrelated API/web work.
 - Keep pages/screens at most 200 physical lines and other handwritten TypeScript/Dart files at most 300. Extract coherent responsibilities; never compress formatting to pass.
 - Start with feature routes, plain queries, and nearby UI. Add a coordination service only when needed. Avoid forwarding classes, empty abstractions, and generic frameworks.

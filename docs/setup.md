@@ -24,7 +24,7 @@ Use `.dev.vars` locally. In production, put public configuration under `vars` in
 | `MIN_MOBILE_VERSION`       | Optional `major.minor.patch`; older mobile builds are told to update (see [API](api.md))                                     |
 | `BETTER_AUTH_URL`          | Trusted web origin, e.g. `http://localhost:5173` or `https://app.example.com`                                                |
 | `BETTER_AUTH_SECRET`       | Unique random secret of at least 32 characters; secret store only                                                            |
-| `EMAIL_MODE`               | `preview` for local development; `resend` when deployed                                                                      |
+| `EMAIL_MODE`               | `preview` locally and allowed on deployed hosts until Resend is ready; `resend` when a verified sender is configured         |
 | `EMAIL_FROM`               | Sender name/address verified for your Resend domain                                                                          |
 | `RESEND_API_KEY`           | Resend secret; required for `resend` mode                                                                                    |
 | `GOOGLE_CLIENT_ID`         | Google web OAuth client ID; configure together with its secret                                                               |
@@ -87,30 +87,34 @@ Create a Google OAuth web client and register exactly these redirect patterns fo
 
 Set `BETTER_AUTH_URL` to the matching origin, without `/api/auth`. Add any required consent-screen test users. The mobile developer configures native clients and coordinates their token audiences with the backend owner. See [Google setup](https://better-auth.com/docs/authentication/google) and the [mobile handoff](mobile-handoff.md).
 
-For real email, verify a sending domain in Resend, configure `EMAIL_FROM`, add `RESEND_API_KEY`, and set `EMAIL_MODE=resend`. Local preview intentionally prints sensitive links in the development terminal; never enable it on a shared production environment.
+For real email, verify a sending domain in Resend, configure `EMAIL_FROM`, add `RESEND_API_KEY`, and set `EMAIL_MODE=resend`. Local preview intentionally prints sensitive links in the development terminal. Deployed hosts may keep `preview` until Resend is configured; switch to `resend` before relying on verification or password-reset email.
 
 ## Provision and deploy
 
 ### Environments
 
-Each environment is a separate Wrangler environment in `apps/api/wrangler.jsonc` with its own Worker, D1 database, private R2 bucket, rate-limit namespaces, secrets, and hostname. Environments are not tied to branches:
+Each environment is a separate Wrangler environment in `apps/api/wrangler.jsonc` with its own Worker, D1 database, private R2 bucket, rate-limit namespaces, secrets, and hostname.
+
+**NenaLoka branch mapping (use this day to day):**
+
+| Git branch | Host                         | Wrangler target                         | Deployed by                                      |
+| ---------- | ---------------------------- | --------------------------------------- | ------------------------------------------------ |
+| `dev`      | `https://test.nenaloka.com`  | `env.dev-test` (`nenaloka-test`)        | **Deploy test** on every push to `dev` (and manual dispatch) |
+| `main`     | `https://nenaloka.com`       | production / root (`nenaloka`)          | Manual **Deploy** workflow from `main` only      |
+
+Promote only after smoke-testing on the test host: merge or fast-forward `dev` into `main`, then run **Deploy**. Keep Google OAuth clients, `API_KEY`, and `BETTER_AUTH_SECRET` separate per Worker. The GitHub Environment named `staging` holds Cloudflare credentials for **test.nenaloka.com**; `production` holds credentials for **nenaloka.com**.
+
+Template / optional environments (still supported by `tools/deploy.mjs`):
 
 | Environment                                | Hostname                         | Deployed by                                                           |
 | ------------------------------------------ | -------------------------------- | --------------------------------------------------------------------- |
 | `dev-<name>` (optional, one per developer) | `https://dev-<name>.example.com` | That developer, locally: `pnpm deploy:env dev-<name>` from any branch |
-| `develop` (shared staging)                 | `https://develop.example.com`    | **Deploy staging** workflow on every push to `develop`                |
-| production (root configuration)            | `https://app.example.com`        | Manual **Deploy** workflow from `main`                                |
+| `develop` (legacy shared staging template) | `https://develop.example.com`    | Not used for NenaLoka; prefer `dev` → `dev-test`                      |
+| production (root configuration)            | `https://nenaloka.com`           | Manual **Deploy** workflow from `main`                                |
 
-`tools/deploy.mjs` accepts only `production`, `develop`, or a `dev-<name>` environment that exists in the Wrangler config. It refuses `develop` outside GitHub Actions, and it lists every placeholder or mismatched setting (resource IDs, `BETTER_AUTH_URL` versus `routes`, email settings, `ENVIRONMENT`) before touching Cloudflare. Non-production environments use `ENVIRONMENT: "staging"`, which behaves like production at runtime.
+`tools/deploy.mjs` accepts `production`, `develop`, or a `dev-<name>` environment that exists in the Wrangler config (including `dev-test`). It refuses `develop` and `production` outside GitHub Actions, and it lists every placeholder or mismatched setting (resource IDs, `BETTER_AUTH_URL` versus `routes`, email settings, `ENVIRONMENT`) before touching Cloudflare. Non-production environments use `ENVIRONMENT: "staging"`, which behaves like production at runtime. `EMAIL_MODE` may be `preview` or `resend`; `RESEND_API_KEY` is required only when `EMAIL_MODE` is `resend`.
 
-Replace `example.com` with the real domain in `apps/api/wrangler.jsonc`, then create the shared staging resources once:
-
-```sh
-pnpm --filter @repo/api exec wrangler d1 create <project>-develop
-pnpm --filter @repo/api exec wrangler r2 bucket create <project>-develop-files
-```
-
-Put the returned D1 ID in `env.develop`, configure its custom domain, and create its secrets as in the checklist below. For GitHub Actions, configure `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in the `staging` and `production` GitHub environments. The Flutter developer's staging flavor should point at the `develop` hostname.
+For GitHub Actions, configure `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in the `staging` and `production` GitHub environments, plus a `VITE_API_KEY` variable matching that environment’s Worker `API_KEY`. The Flutter developer's staging flavor should point at `https://test.nenaloka.com`.
 
 ### Add a developer environment
 
@@ -134,24 +138,33 @@ The template commits no personal environments. Add yours under `env` in `apps/ap
    done
    ```
 
-6. If Google sign-in is enabled, register `https://dev-<name>.example.com/api/auth/callback/google` (and the matching `develop`/production callbacks).
+6. If Google sign-in is enabled, register `https://dev-<name>.example.com/api/auth/callback/google` (and the matching `test.nenaloka.com` / `nenaloka.com` callbacks on separate OAuth clients).
 
-Use separate approved Resend senders or recipient restrictions for `dev-*` and `develop`; never enable preview email on a shared deployment.
+Use separate approved Resend senders or recipient restrictions for `dev-*` and test; prefer `EMAIL_MODE=resend` once a verified domain exists. `preview` is allowed for deploy validation before Resend is ready.
 
-### Day-to-day flow
+### Day-to-day flow (NenaLoka)
 
 ```sh
-git switch develop
-git pull origin develop
-git switch -c feature/my-change
-# implement and commit changes
-pnpm deploy:env dev-<name>
-git push -u origin feature/my-change
+git switch dev
+git pull origin dev
+# implement and commit on dev
+git push origin dev
+# → Deploy test workflow updates https://test.nenaloka.com
 ```
 
-After testing on your `dev-<name>` hostname, open a pull request into `develop`. A merge to `develop` runs the **Deploy staging** workflow and updates the `develop` hostname. After shared staging verification, open a pull request from `develop` into `main`; production is deployed manually from `main`.
+Smoke-test on https://test.nenaloka.com (landing, Google sign-in, LMS paths). When ready for live:
 
-Use only test accounts and approved test recipients in `dev-*` and `develop`. Never copy production data into either environment without sanitizing it first. Migrations are shared code but execute against the selected environment only; keep them additive and compatible with the currently deployed Worker. Deploying an older branch to your `dev-<name>` environment after a newer migration was applied there can leave the schema ahead of the code; recreate the D1 database if that happens.
+```sh
+git switch main
+git pull origin main
+git merge --ff-only origin/dev
+git push origin main
+# → run the manual Deploy workflow on main for https://nenaloka.com
+```
+
+Optional personal hosts still use `pnpm deploy:env dev-<name>` from a feature branch before merging into `dev`.
+
+Use only test accounts and approved test recipients on test/`dev-*`. Never copy production data into either environment without sanitizing it first. Migrations are shared code but execute against the selected environment only; keep them additive and compatible with the currently deployed Worker. Deploying an older branch to your `dev-<name>` environment after a newer migration was applied there can leave the schema ahead of the code; recreate the D1 database if that happens.
 
 Smoke-test each non-production deployment: registration and verification, login/logout, password reset, Google sign-in if enabled, private file upload/download/delete, cross-user authorization, and administrator access. Confirm the hostname, D1 database, and R2 bucket before investigating any data issue.
 
@@ -185,7 +198,7 @@ pnpm test:e2e
 pnpm deploy:check
 ```
 
-`deploy:check` builds and runs Wrangler's dry-run without provisioning or publishing; add `--env <name>` to check another environment. Production deploys only from GitHub Actions: `tools/deploy.mjs` refuses to deploy production or `develop` from a laptop.
+`deploy:check` builds and runs Wrangler's dry-run for production without provisioning or publishing. For test, run `pnpm build && pnpm --filter @repo/api exec wrangler deploy --dry-run --env=dev-test`. Production and legacy `develop` deploys only from GitHub Actions: `tools/deploy.mjs` refuses them from a laptop. `dev-test` may be deployed locally with `VITE_API_KEY=... pnpm deploy:env dev-test` when needed.
 
 For GitHub deployment, set `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets and the `VITE_API_KEY` variable in the repository's `production` environment. Give the token permissions needed for Worker deployment and secret-name inspection, D1 migrations and Time Travel, and the configured storage bindings. Runtime application secrets remain in Cloudflare. Run the manual **Deploy** workflow. It verifies code, contracts, build, and browser flows. It then rejects placeholder settings and missing secret names, rebuilds the web bundle with `VITE_API_KEY`, and records a D1 Time Travel bookmark (shown in the job summary). Only then does it apply migrations, deploy the Worker tagged with the commit, and smoke-test `/api/health`, `/api/config`, and `/`. No separate web deployment is needed.
 
