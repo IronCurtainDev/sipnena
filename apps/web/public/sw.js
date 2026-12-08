@@ -1,5 +1,5 @@
 /* global self, caches */
-const CACHE_NAME = "nenaloka-shell-v1";
+const CACHE_NAME = "nenaloka-shell-v2";
 const APP_SHELL_URLS = ["/", "/home", "/courses", "/offline", "/theme-init.js"];
 
 self.addEventListener("install", (event) => {

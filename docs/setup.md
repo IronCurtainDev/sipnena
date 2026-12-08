@@ -43,6 +43,8 @@ The browser bundle includes `VITE_API_KEY`, so treat this value as public and ro
 
 Local builds and browser tests use the demo key `dev-demo-api-key`. Deployments never ship it: `tools/deploy.mjs` refuses to run unless `VITE_API_KEY` is set to a non-demo value, then rebuilds the web bundle with it. In GitHub, set `VITE_API_KEY` as an environment **variable** (not secret) in the `staging` and `production` environments, matching a key in that environment's `API_KEY`/`API_KEYS` secrets. For a personal environment, export it before deploying: `VITE_API_KEY=... pnpm deploy:env dev-<name>`.
 
+For repeated laptop Wrangler deploys of `dev-test` / production, keep the host keys in ignored `.env.deploy` (see `.env.deploy.example`), then run `pnpm deploy:host dev-test` or `pnpm deploy:host production`. Never commit `.env.deploy`.
+
 Bindings are `DB` (D1), `FILES` (R2), `AUTH_RATE_LIMITER`, `EMAIL_RATE_LIMITER`, and `UPLOAD_RATE_LIMITER`. Native rate-limit bindings do not need a KV namespace. Use distinct rate-limit namespace IDs for independent apps in the same account.
 
 Production rejects email preview mode, missing required email/auth secrets, and incomplete Google configuration. Google can remain disabled by omitting both credentials; `/api/config` reports enabled capabilities without exposing secrets.

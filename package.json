@@ -18,6 +18,7 @@
     "check:schema": "pnpm --filter @repo/contracts build && node tools/check-schema.mjs",
     "deploy:check": "pnpm build && pnpm --filter @repo/api exec wrangler deploy --dry-run --env=\"\"",
     "deploy:env": "pnpm check && node tools/deploy.mjs",
+    "deploy:host": "node tools/deploy-host.mjs",
     "openapi:generate": "pnpm --filter @repo/api openapi:generate",
     "openapi:check": "pnpm --filter @repo/api openapi:check",
     "test:e2e": "playwright test",
