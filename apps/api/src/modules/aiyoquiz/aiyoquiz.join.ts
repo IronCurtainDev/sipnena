@@ -117,12 +117,7 @@ export const aiyoquizJoinRoutes = router
     const user = c.get("session").user;
     return c.json(
       {
-        data: await joinStudent(
-          c.env,
-          body.joinCode,
-          user.name,
-          body.avatar,
-        ),
+        data: await joinStudent(c.env, body.joinCode, user.name, body.avatar),
       },
       201,
     );

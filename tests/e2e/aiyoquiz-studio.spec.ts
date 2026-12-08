@@ -107,9 +107,9 @@ test("AiyoQuiz Studio is English-only with easy options, management, and status 
   await expect(
     studentOne.getByTestId("aiyoquiz-join-student-count"),
   ).toHaveText("0 students joined");
-  await expect(studentOne.getByTestId("aiyoquiz-join-profile-name")).toContainText(
-    "Studio Student One",
-  );
+  await expect(
+    studentOne.getByTestId("aiyoquiz-join-profile-name"),
+  ).toContainText("Studio Student One");
   await studentOne.getByRole("button", { name: "Join the game" }).click();
   await expect(studentOne.getByTestId("aiyoquiz-play")).toBeVisible();
   await expect(
