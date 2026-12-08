@@ -76,7 +76,7 @@ describe("parent link-request privacy & admin verification workflow", () => {
       childEmail: "kavindu@nenaloka.test",
       childGrade: 6,
       childMedium: "si",
-      contactPhone: "077 123 4567",
+      contactPhone: "077 558 5464",
       relationship: "mother",
       note: "Grade 6 morning class",
     });
@@ -93,7 +93,7 @@ describe("parent link-request privacy & admin verification workflow", () => {
     expect(req1.studentId).toBeNull();
     expect(req1.status).toBe("pending");
     expect(req1.childMedium).toBe("si");
-    expect(req1.contactPhone).toBe("077 123 4567");
+    expect(req1.contactPhone).toBe("077 558 5464");
     expect(req2.studentId).toBeNull();
     expect(req2.status).toBe("pending");
 

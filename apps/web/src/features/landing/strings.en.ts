@@ -1,4 +1,5 @@
 import { brand } from "@/lib/brand";
+import { supportWhatsApp } from "@/lib/contact";
 import type { LandingStrings } from "./strings.types";
 
 export const LANDING_STRINGS_EN: LandingStrings = {
@@ -43,7 +44,7 @@ export const LANDING_STRINGS_EN: LandingStrings = {
     "Start your first lesson in 30 seconds. No credit card or advance payment required.",
   footerTagline:
     "Online learning platform for school students, A/L, and adult learners",
-  whatsappContact: "Contact on WhatsApp: 077 123 4567 (8:00 AM – 8:00 PM)",
+  whatsappContact: `Contact on WhatsApp: ${supportWhatsApp.display} (8:00 AM – 8:00 PM)`,
   privacyPolicy: "Privacy Policy",
   termsOfService: "Terms of Service",
   forTeachers: "For teachers",

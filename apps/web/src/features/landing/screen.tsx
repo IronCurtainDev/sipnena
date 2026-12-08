@@ -1,4 +1,5 @@
 import { useNavigate } from "@tanstack/react-router";
+import { supportWhatsAppHref } from "@/lib/contact";
 import { LandingCtaBanner } from "./landing-cta-banner";
 import { LandingFaqSection } from "./landing-faq-section";
 import { LandingFooter } from "./landing-footer";
@@ -90,7 +91,7 @@ export function NenaLokaLandingScreen() {
 
       <LandingFooter
         onWhatsAppHelp={() => {
-          window.open("https://wa.me/94771234567", "_blank");
+          window.open(supportWhatsAppHref, "_blank");
         }}
         t={t}
       />

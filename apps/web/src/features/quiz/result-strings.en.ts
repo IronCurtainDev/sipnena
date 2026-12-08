@@ -1,3 +1,4 @@
+import { supportWhatsApp } from "@/lib/contact";
 import type { QuizResultStrings } from "./result-strings.types";
 
 export const EN_QUIZ_RESULT_STRINGS: QuizResultStrings = {
@@ -69,7 +70,7 @@ export const EN_QUIZ_RESULT_STRINGS: QuizResultStrings = {
   teacherTitle: "Science Specialist • Colombo Zone",
   teacherPraiseQuote:
     "\"Don't worry Kasun! Reflection concepts take a bit of sketching practice. Grab your ruler, look over Figure 1 & 2 in the reading lesson, and try again whenever you're ready.\"",
-  askTeacherWhatsApp: "Ask Teacher on WhatsApp (077 123 4567)",
+  askTeacherWhatsApp: `Ask Teacher on WhatsApp (${supportWhatsApp.display})`,
   nextInSyllabusTitle: "NEXT IN SYLLABUS • Unlocked ✓",
   nextLessonTitle:
     "Lesson 1.4 - Practical Ray Diagrams: Curved Mirrors & Real-World Ray Tracing",

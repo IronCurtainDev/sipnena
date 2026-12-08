@@ -1,4 +1,6 @@
 import { brand } from "@/lib/brand";
+import { supportWhatsApp } from "@/lib/contact";
+
 export const HELP_COPY: {
   pageTitle: string;
   deskBadge: string;
@@ -22,7 +24,7 @@ export const HELP_COPY: {
   deskBadge: `${brand.name} Student & Parent Desk (8 AM – 9 PM)`,
   heroHeading: "Need quick help with Courses, Mediums, or Tuition Classes?",
   heroSub: "Message our Sri Lankan support desk on WhatsApp anytime.",
-  whatsappToast: "Opening WhatsApp Support (+94 77 123 4567)...",
+  whatsappToast: `Opening WhatsApp Support (${supportWhatsApp.displayIntl})...`,
   whatsappBtn: "WhatsApp Support",
   faqHeading: "Frequently Asked Questions",
   termsLink: "Terms of Service →",

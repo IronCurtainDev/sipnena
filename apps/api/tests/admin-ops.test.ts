@@ -35,7 +35,7 @@ describe("admin operations API", () => {
       name: "Nimali Perera",
       email: "nimali.teacher@example.com",
       subjects: ["Science", "science", "Mathematics"],
-      phone: "077 123 4567",
+      phone: "077 558 5464",
       bio: "O/L Science teacher",
     });
     expect(created.status, await created.clone().text()).toBe(201);

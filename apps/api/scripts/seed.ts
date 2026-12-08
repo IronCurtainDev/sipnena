@@ -78,7 +78,7 @@ const TEACHER_PROFILES = [
     userId: "00000000-0000-4000-8000-000000000004",
     subjects: ["Science", "Mathematics"],
     bio: "Grade 6–11 Science and Mathematics tutor.",
-    phone: "077 123 4567",
+    phone: "077 558 5464",
     initials: "NT",
   },
   {

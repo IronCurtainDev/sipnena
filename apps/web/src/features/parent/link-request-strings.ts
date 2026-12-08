@@ -85,7 +85,7 @@ export const PARENT_LINK_REQUEST_COPY: ParentLinkRequestCopy = {
   childMediumNone: "Not sure",
   relationshipLabel: "Your relationship",
   phoneLabel: "Your phone / WhatsApp (optional)",
-  phonePlaceholder: "e.g., 077 123 4567",
+  phonePlaceholder: "e.g., 077 558 5464",
   phoneHint: "Helpful if staff need to call you to confirm guardianship.",
   noteLabel: "Note for school admin (optional)",
   notePlaceholder:

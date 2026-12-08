@@ -1,3 +1,4 @@
+import { supportWhatsAppHref } from "@/lib/contact";
 import type { AuthoredLessonView } from "./course-lesson-model";
 import type { VideoLessonStrings } from "./strings";
 
@@ -132,7 +133,7 @@ export function LessonOverviewTab({
           {t.educatorQuote}
         </p>
         <a
-          href="https://wa.me/94771234567"
+          href={supportWhatsAppHref}
           target="_blank"
           rel="noreferrer"
           className="inline-flex min-h-[48px] items-center rounded-2xl bg-[var(--nl-primary)] px-4 text-sm font-bold leading-snug text-[var(--nl-cream)] transition hover:bg-[var(--nl-primary-hover)]"

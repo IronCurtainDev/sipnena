@@ -22,7 +22,7 @@ void main() {
 
   group('AppRegex.digitsOnly', () {
     test('accepts a string containing only digits', () {
-      const value = '94771234567';
+      const value = '94775585464';
 
       final isValid = AppRegex.digitsOnly.hasMatch(value);
 
@@ -30,7 +30,7 @@ void main() {
     });
 
     test('rejects punctuation in a numeric string', () {
-      const value = '+94 77 123 4567';
+      const value = '+94 77 558 5464';
 
       final isValid = AppRegex.digitsOnly.hasMatch(value);
 
