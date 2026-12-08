@@ -171,7 +171,7 @@ export function LessonStageContent(props: LessonStageContentProps) {
           onToast={onToast}
         />
       ) : authored?.kind === "reading" ? (
-        <ReadingLessonCard authored={authored} />
+        <ReadingLessonCard authored={authored} onToast={onToast} />
       ) : authored?.kind === "lab" ? (
         <LabPanel
           kicker={lessonCopy?.labKicker}

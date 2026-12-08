@@ -5,6 +5,9 @@ import {
   useStudentSubmissions,
   useSubmitAssignmentMutation,
 } from "@/features/student/use-student-courses";
+import type { LessonFileItem } from "./course-lesson-model";
+import { LessonMaterialsList } from "./lesson-material-card";
+import { PdfPreviewModal } from "./pdf-preview-modal";
 
 interface AssignmentLessonPanelProps {
   lessonId: string;
@@ -61,6 +64,16 @@ export function AssignmentLessonPanel({
   const [prevSubmissionId, setPrevSubmissionId] = useState(
     latestSubmission?.id,
   );
+  const [preview, setPreview] = useState<LessonFileItem | null>(null);
+  const attachmentItem: LessonFileItem | null = attachmentUrl
+    ? {
+        id: "assignment-attachment",
+        title: attachmentName ?? "Assignment sheet",
+        meta: "PDF",
+        url: attachmentUrl,
+        fileName: attachmentName,
+      }
+    : null;
 
   if (latestSubmission?.id !== prevSubmissionId) {
     setPrevSubmissionId(latestSubmission?.id);
@@ -136,21 +149,21 @@ export function AssignmentLessonPanel({
       </div>
 
       <h2 className="text-xl font-bold text-[var(--nl-text-main)]">{title}</h2>
-      <p className="text-base leading-relaxed text-[var(--nl-text-secondary)]">
+      <p className="w-full whitespace-pre-wrap text-base leading-relaxed text-[var(--nl-text-secondary)]">
         {instructions}
       </p>
 
-      {attachmentUrl ? (
-        <a
-          href={attachmentUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          download={attachmentName ?? "assignment.pdf"}
-          className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-cream)] px-4 py-2 text-sm font-bold text-[var(--nl-primary)] hover:bg-[var(--nl-olive)]"
-        >
-          <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>{attachmentName ?? "assignment.pdf"}</span>
-        </a>
+      {attachmentItem ? (
+        <div className="space-y-2">
+          <h3 className="text-sm font-extrabold tracking-wide text-[var(--nl-primary)] uppercase">
+            Materials
+          </h3>
+          <LessonMaterialsList
+            items={[attachmentItem]}
+            onPreview={setPreview}
+            onToast={onToast}
+          />
+        </div>
       ) : null}
 
       {isGraded ? (
@@ -254,6 +267,10 @@ export function AssignmentLessonPanel({
         <p className="text-sm text-[var(--nl-text-muted)]">
           Attached: {latestSubmission.photoLabel}
         </p>
+      ) : null}
+
+      {preview ? (
+        <PdfPreviewModal item={preview} onClose={() => setPreview(null)} />
       ) : null}
     </section>
   );

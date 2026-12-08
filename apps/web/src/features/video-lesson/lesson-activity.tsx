@@ -1,4 +1,3 @@
-import { BookOpen } from "lucide-react";
 import { ApiInlineQuizPlayer } from "./api-inline-quiz";
 import type { CourseLessonCopy } from "./course-lesson-copy";
 import {
@@ -10,6 +9,8 @@ import { InlineQuizPlayer } from "./inline-quiz-player";
 import { SectionQuizBanner } from "./section-quiz-banner";
 import type { VideoLessonStrings } from "./strings";
 import type { LessonPlaylistItem, PlaylistSection } from "./types";
+
+export { ReadingLessonCard } from "./reading-lesson-card";
 
 export function LabPanel({
   kicker,
@@ -30,57 +31,6 @@ export function LabPanel({
         {prompt}
       </p>
     </section>
-  );
-}
-
-export function ReadingLessonCard({
-  authored,
-}: {
-  authored: AuthoredLessonView;
-}) {
-  return (
-    <article className="space-y-5 rounded-2xl border border-[var(--nl-border)] bg-[var(--nl-surface)] p-6 sm:p-7">
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--nl-olive)] px-3 py-1 text-xs font-bold text-[var(--nl-primary)]">
-          <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-          Reading Guide
-        </span>
-        {authored.durationMin ? (
-          <span className="text-xs font-semibold text-[var(--nl-text-muted)]">
-            ~{authored.durationMin} min read
-          </span>
-        ) : null}
-      </div>
-      <div className="space-y-2">
-        <h2 className="text-xl font-bold text-[var(--nl-text-main)] sm:text-2xl">
-          {authored.overviewTitle || authored.title}
-        </h2>
-        {authored.overviewBody ? (
-          <p className="max-w-prose text-base leading-relaxed text-[var(--nl-text-secondary)]">
-            {authored.overviewBody}
-          </p>
-        ) : null}
-      </div>
-      {authored.formula ? (
-        <p className="rounded-xl bg-[var(--nl-olive)] px-4 py-3 text-sm font-bold text-[var(--nl-text-main)]">
-          {authored.formula}
-        </p>
-      ) : null}
-      {authored.rules.length > 0 ? (
-        <ol className="space-y-3 border-t border-[var(--nl-border)] pt-4">
-          {authored.rules.map((rule, idx) => (
-            <li key={`${rule.title}-${idx}`} className="space-y-1">
-              <p className="text-sm font-bold text-[var(--nl-primary)]">
-                {idx + 1}. {rule.title}
-              </p>
-              <p className="max-w-prose text-sm leading-relaxed text-[var(--nl-text-secondary)]">
-                {rule.body}
-              </p>
-            </li>
-          ))}
-        </ol>
-      ) : null}
-    </article>
   );
 }
 

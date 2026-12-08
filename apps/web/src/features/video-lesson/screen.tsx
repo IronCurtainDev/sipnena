@@ -8,6 +8,7 @@ import { COURSE_LESSON_COPY } from "./course-lesson-copy";
 import { findQuizReturnLessonId } from "./course-lesson-model";
 import { DesktopLessonView } from "./desktop-lesson-view";
 import { LessonAccessGate } from "./lesson-access-gate";
+import { readingStageShowsOverview } from "./lesson-detail-tabs";
 import { MobileLessonView } from "./mobile-lesson-view";
 import { VIDEO_LESSON_STRINGS } from "./strings";
 import { useLessonBundle } from "./use-lesson-bundle";
@@ -74,6 +75,14 @@ export function NenaLokaVideoLessonScreen(props?: {
   const isQuizActive = bundle
     ? activeAuthored?.kind === "quiz"
     : resolvedLessonId.startsWith("quiz");
+  if (
+    readingStageShowsOverview(activeAuthored) &&
+    activeTab === "overview"
+  ) {
+    setActiveTab(
+      (activeAuthored?.files.length ?? 0) > 0 ? "downloads" : "notes",
+    );
+  }
   if (
     bundle &&
     activeAuthored &&

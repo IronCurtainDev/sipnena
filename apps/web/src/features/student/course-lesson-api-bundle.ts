@@ -58,13 +58,22 @@ function buildAuthoredLesson(
     .map((it) => ({ title: it.title, body: it.body }));
   const files: LessonFileItem[] = items
     .filter((it) => it.type === "file")
-    .map((it) => ({
-      id: it.id,
-      title: it.title || it.fileName,
-      meta: it.fileName,
-      url: it.url || undefined,
-      fileName: it.fileName,
-    }));
+    .map((it) => {
+      const sizeKb = "sizeKb" in it ? it.sizeKb : undefined;
+      const sizeLabel =
+        typeof sizeKb === "number" && sizeKb > 0
+          ? sizeKb >= 1024
+            ? `${(sizeKb / 1024).toFixed(1)} MB`
+            : `${sizeKb} KB`
+          : null;
+      return {
+        id: it.id,
+        title: it.title || it.fileName,
+        meta: sizeLabel ? `PDF · ${sizeLabel}` : it.fileName || "PDF",
+        url: it.url || undefined,
+        fileName: it.fileName,
+      };
+    });
 
   const viewKind: AuthoredLessonView["kind"] =
     lesson.kind === "quiz"

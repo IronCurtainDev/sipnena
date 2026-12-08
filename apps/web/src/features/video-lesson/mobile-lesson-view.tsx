@@ -8,6 +8,7 @@ import {
   prevItemId,
   type CourseLessonBundle,
 } from "./course-lesson-model";
+import { readingStageShowsOverview } from "./lesson-detail-tabs";
 import { LessonDiscussionTab } from "./lesson-discussion-tab";
 import { LessonDownloadsTab } from "./lesson-downloads-tab";
 import { LessonNotesTab } from "./lesson-notes-tab";
@@ -190,11 +191,13 @@ export function MobileLessonView({
           <div className="space-y-4">
             {mobileTab === "notes" ? (
               <div className="space-y-5">
-                <LessonOverviewTab
-                  t={t}
-                  authored={authored}
-                  emptyLabel={lessonCopy?.emptyOverview}
-                />
+                {readingStageShowsOverview(authored) ? null : (
+                  <LessonOverviewTab
+                    t={t}
+                    authored={authored}
+                    emptyLabel={lessonCopy?.emptyOverview}
+                  />
+                )}
                 <LessonNotesTab
                   lessonKey={activeLessonId}
                   savedNote={authored?.studentNotes}
