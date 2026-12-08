@@ -26,9 +26,21 @@ describe("HTTP contracts", () => {
     expect(await config.json()).toEqual({
       googleEnabled: false,
       organizationsEnabled: false,
+      lmsEnabled: true,
       apiVersion: "1",
       minSupportedMobileVersion: "1.4.0",
     });
+  });
+
+  it("reports lmsEnabled false when LMS_ENABLED is false", async () => {
+    const config = await request(
+      "/api/config",
+      {},
+      { LMS_ENABLED: "false", BETTER_AUTH_SECRET: undefined },
+    );
+    expect(config.status).toBe(200);
+    const body = (await config.json()) as { lmsEnabled: boolean };
+    expect(body.lmsEnabled).toBe(false);
   });
 
   it("enforces baseline security headers across API endpoints", async () => {

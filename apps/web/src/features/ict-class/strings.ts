@@ -2,7 +2,7 @@ import { brand } from "@/lib/brand";
 import { supportWhatsApp, supportWhatsAppHref } from "@/lib/contact";
 
 const WHATSAPP_MESSAGE = encodeURIComponent(
-  "Hi Dhanushan, I want to join the Grade 10 ICT Class.\nName:\nGrade:\nMedium (English/Sinhala):",
+  "Hello Dhanushan, I would like to enroll my child in the Grade 10 ICT Class. Please share the joining details.\nParent name:\nChild's name:\nGrade:\nMedium (English/Sinhala):",
 );
 
 export const ICT_STRINGS = {
@@ -28,7 +28,8 @@ export const ICT_STRINGS = {
   scheduleEyebrow: "English Medium · Starts Wed 09/12/2026",
   scheduleTime: "Wednesdays 7.00 PM – 9.00 PM",
   sinhalaSchedule: "Sinhala Medium: Call / WhatsApp for details",
-  whatsappHint: "WhatsApp name, grade & medium to join",
+  whatsappHint: "WhatsApp to enroll your child — name, grade & medium",
+  lmsComingSoonCta: "LMS launching soon",
   whatsappDisplay: supportWhatsApp.display,
   whatsappHref: `${supportWhatsAppHref}?text=${WHATSAPP_MESSAGE}`,
   benefitsHeading: "What you get in class",

@@ -16,6 +16,7 @@ const envSchema = z.object({
   BETTER_AUTH_URL: optional(z.url()),
   EMAIL_MODE: optional(z.enum(["preview", "resend"])),
   ENABLE_ORGANIZATIONS: optional(z.enum(["true", "false"])),
+  LMS_ENABLED: optional(z.enum(["true", "false"])),
   MIN_MOBILE_VERSION: optional(
     z.string().regex(/^\d+\.\d+\.\d+$/, "Use major.minor.patch"),
   ),

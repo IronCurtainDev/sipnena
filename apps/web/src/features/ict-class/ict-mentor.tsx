@@ -1,5 +1,5 @@
-import { Link } from "@tanstack/react-router";
 import { Globe2 } from "lucide-react";
+import { IctLmsLink } from "./ict-lms-link";
 import type { IctStrings } from "./strings";
 
 interface IctMentorProps {
@@ -55,13 +55,12 @@ export function IctMentor({ t }: IctMentorProps) {
               </p>
             </div>
           </div>
-          <Link
-            to="/login"
+          <IctLmsLink
             className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-[var(--ict-bg)] bg-transparent px-5 text-sm font-bold text-[var(--ict-bg)] transition hover:bg-[var(--ict-bg)] hover:text-white"
-            data-testid="ict-lms-login"
-          >
-            {t.lmsCta}
-          </Link>
+            openLabel={t.lmsCta}
+            soonLabel={t.lmsComingSoonCta}
+            testId="ict-lms-login"
+          />
         </div>
       </div>
     </section>

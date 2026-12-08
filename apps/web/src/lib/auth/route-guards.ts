@@ -1,6 +1,7 @@
 import { redirect, type ParsedLocation } from "@tanstack/react-router";
 import { adminAreaPermissions } from "@/features/access/use-access";
 import { getMyAccess } from "@/features/access/api";
+import { requireLmsEnabled } from "@/lib/api/lms-enabled";
 import { authClient } from "./client";
 import { hasRole } from "./roles";
 import { safeRedirect } from "./redirect";
@@ -15,6 +16,7 @@ async function loadSession() {
 
 /** Signed-in admins stay in `/admin/*`; unsigned visitors are left alone. */
 export async function rejectAdminPortalAccess() {
+  await requireLmsEnabled();
   const data = await loadSession();
   if (data && hasRole(data.user.role, "admin")) {
     throw redirect({ to: "/admin", replace: true });
@@ -22,6 +24,7 @@ export async function rejectAdminPortalAccess() {
 }
 
 export async function requireSession({ location }: SessionLocation) {
+  await requireLmsEnabled();
   const data = await loadSession();
   if (!data)
     throw redirect({
@@ -32,6 +35,7 @@ export async function requireSession({ location }: SessionLocation) {
 }
 
 export async function requireAdminSession({ location }: SessionLocation) {
+  await requireLmsEnabled();
   const data = await loadSession();
   if (!data) {
     throw redirect({
@@ -53,6 +57,7 @@ export async function requireAdminSession({ location }: SessionLocation) {
 }
 
 export async function requireTeacherSession({ location }: SessionLocation) {
+  await requireLmsEnabled();
   const data = await loadSession();
   if (!data) {
     throw redirect({
@@ -70,6 +75,7 @@ export async function requireTeacherSession({ location }: SessionLocation) {
 }
 
 export async function requireStudentSession({ location }: SessionLocation) {
+  await requireLmsEnabled();
   const data = await loadSession();
   if (!data) {
     throw redirect({
@@ -87,6 +93,7 @@ export async function requireStudentSession({ location }: SessionLocation) {
 }
 
 export async function requireParentSession({ location }: SessionLocation) {
+  await requireLmsEnabled();
   const data = await loadSession();
   if (!data) {
     throw redirect({

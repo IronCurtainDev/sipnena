@@ -5,6 +5,8 @@ export function getCapabilities(env: Bindings) {
   return {
     googleEnabled: Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET),
     organizationsEnabled: env.ENABLE_ORGANIZATIONS !== "false",
+    // Default open unless explicitly closed (production pre-launch sets false).
+    lmsEnabled: env.LMS_ENABLED !== "false",
   };
 }
 

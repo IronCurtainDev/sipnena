@@ -2149,6 +2149,10 @@
           "googleEnabled": {
             "type": "boolean"
           },
+          "lmsEnabled": {
+            "description": "When false, web clients should show landing/legal only and block login and LMS portals (pre-launch mode)",
+            "type": "boolean"
+          },
           "minSupportedMobileVersion": {
             "description": "Oldest mobile app version (major.minor.patch) the API still supports; older apps should require an update",
             "type": [
@@ -2163,6 +2167,7 @@
         "required": [
           "googleEnabled",
           "organizationsEnabled",
+          "lmsEnabled",
           "apiVersion",
           "minSupportedMobileVersion"
         ],

@@ -22,7 +22,9 @@ import {
   requireStudentSession,
   requireTeacherSession,
 } from "./lib/auth/route-guards";
-import { safeAdminRedirect, safeRedirect } from "./lib/auth/redirect";
+import { requireLmsEnabled } from "./lib/api/lms-enabled";
+import { safeRedirect } from "./lib/auth/redirect";
+import { createLoginRoutes } from "./login-routes";
 import * as Pages from "./route-components";
 import { createNenalokaPortalRoutes } from "./nenaloka-portal-routes";
 
@@ -43,6 +45,7 @@ const rootRoute = createRootRoute({
 const authLayout = createRoute({
   getParentRoute: () => rootRoute,
   id: "auth",
+  beforeLoad: requireLmsEnabled,
   component: Pages.AuthLayout,
 });
 
@@ -75,6 +78,19 @@ function publicPage<const Path extends string>(
   });
 }
 
+/** Public marketing/auth pages that stay closed while LMS is pre-launch. */
+function lmsPublicPage<const Path extends string>(
+  path: Path,
+  Component: RouteComponent,
+) {
+  return createRoute({
+    getParentRoute: () => rootRoute,
+    path,
+    beforeLoad: requireLmsEnabled,
+    component: Component,
+  });
+}
+
 function portalPublicPage<const Path extends string>(
   path: Path,
   Component: RouteComponent,
@@ -94,6 +110,7 @@ function redirectSearchPage<const Path extends string>(
   return createRoute({
     getParentRoute: () => rootRoute,
     path,
+    beforeLoad: requireLmsEnabled,
     component: Component,
     validateSearch: (
       search: Record<string, unknown>,
@@ -173,66 +190,19 @@ function appPage<const Path extends string>(
   });
 }
 
-const loginRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: "/login",
-  component: Pages.LoginPage,
-  validateSearch: (search: Record<string, unknown>): { redirect?: string } => ({
-    redirect:
-      typeof search.redirect === "string"
-        ? safeRedirect(search.redirect)
-        : undefined,
-  }),
-});
-
-const loginStudentRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: "/login/student",
-  component: Pages.LoginStudentPage,
-  validateSearch: (search: Record<string, unknown>): { redirect?: string } => ({
-    redirect:
-      typeof search.redirect === "string"
-        ? safeRedirect(search.redirect)
-        : undefined,
-  }),
-});
-
-const loginTeacherRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: "/login/teacher",
-  component: Pages.LoginTeacherPage,
-  validateSearch: (search: Record<string, unknown>): { redirect?: string } => ({
-    redirect:
-      typeof search.redirect === "string"
-        ? safeRedirect(search.redirect)
-        : undefined,
-  }),
-});
-
-const loginAdminRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: "/login/admin",
-  component: Pages.LoginAdminPage,
-  validateSearch: (search: Record<string, unknown>): { redirect?: string } => ({
-    redirect:
-      typeof search.redirect === "string"
-        ? safeAdminRedirect(search.redirect)
-        : undefined,
-  }),
-});
-
 const routeTree = rootRoute.addChildren([
   publicPage("/", Pages.HomePage),
   publicPage("/landing", Pages.LandingPage),
-  publicPage("/select-grade", Pages.SelectGradePage),
-  publicPage("/select-medium", Pages.SelectMediumPage),
+  publicPage("/coming-soon", Pages.ComingSoonPage),
+  lmsPublicPage("/select-grade", Pages.SelectGradePage),
+  lmsPublicPage("/select-medium", Pages.SelectMediumPage),
   redirectSearchPage("/create-account", Pages.CreateAccountPage),
   redirectSearchPage("/create-account/student", Pages.CreateAccountStudentPage),
-  publicPage("/create-account/parent", Pages.CreateAccountParentPage),
-  publicPage("/pick-subjects", Pages.PickSubjectsPage),
-  publicPage("/preparing-courses", Pages.PreparingCoursesPage),
-  publicPage("/forgot-password", Pages.ForgotPasswordPage),
-  publicPage("/reset-password", Pages.ResetPasswordPage),
+  lmsPublicPage("/create-account/parent", Pages.CreateAccountParentPage),
+  lmsPublicPage("/pick-subjects", Pages.PickSubjectsPage),
+  lmsPublicPage("/preparing-courses", Pages.PreparingCoursesPage),
+  lmsPublicPage("/forgot-password", Pages.ForgotPasswordPage),
+  lmsPublicPage("/reset-password", Pages.ResetPasswordPage),
   ...createNenalokaPortalRoutes(
     rootRoute,
     publicPage as (path: string, Component: RouteComponent) => AnyRoute,
@@ -247,13 +217,10 @@ const routeTree = rootRoute.addChildren([
     requireTeacherSession,
     rejectAdminPortalAccess,
   ),
-  loginRoute,
-  loginStudentRoute,
-  loginTeacherRoute,
-  loginAdminRoute,
-  publicPage("/login/parent", Pages.LoginParentPage),
-  publicPage("/login/google-complete", Pages.GoogleCompletePage),
-  publicPage("/signup", Pages.SignupPage),
+  ...createLoginRoutes(rootRoute, Pages),
+  lmsPublicPage("/login/parent", Pages.LoginParentPage),
+  lmsPublicPage("/login/google-complete", Pages.GoogleCompletePage),
+  lmsPublicPage("/signup", Pages.SignupPage),
   authLayout.addChildren([authPage("/verify-email", Pages.VerifyEmailPage)]),
   appLayout.addChildren([
     appPage("/account", Pages.AccountPage),

@@ -1,6 +1,6 @@
-import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { IctLmsLink } from "./ict-lms-link";
 import type { IctStrings } from "./strings";
 
 interface IctNavProps {
@@ -60,13 +60,12 @@ export function IctNav({ t, onScrollTo }: IctNavProps) {
               {label}
             </button>
           ))}
-          <Link
-            to="/login"
+          <IctLmsLink
             className="rounded-lg px-3 py-2 text-sm font-semibold text-[var(--ict-text-muted)] transition hover:bg-white/10 hover:text-white"
-            data-testid="ict-lms-access"
-          >
-            {t.navLms}
-          </Link>
+            openLabel={t.navLms}
+            soonLabel={t.lmsComingSoonCta}
+            testId="ict-lms-access"
+          />
           <a
             href={t.whatsappHref}
             target="_blank"
@@ -106,13 +105,12 @@ export function IctNav({ t, onScrollTo }: IctNavProps) {
                 {label}
               </button>
             ))}
-            <Link
-              to="/login"
+            <IctLmsLink
               className="rounded-xl px-3 py-3 text-base font-semibold text-white"
-              onClick={() => setOpen(false)}
-            >
-              {t.navLms}
-            </Link>
+              openLabel={t.navLms}
+              soonLabel={t.lmsComingSoonCta}
+              onNavigate={() => setOpen(false)}
+            />
             <a
               href={t.whatsappHref}
               target="_blank"

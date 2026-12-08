@@ -28,5 +28,7 @@ export type Bindings = {
   EMAIL_FROM?: string;
   EMAIL_MODE?: "preview" | "resend";
   ENABLE_ORGANIZATIONS?: "true" | "false";
+  /** When "false", public config reports lmsEnabled=false (landing-only). */
+  LMS_ENABLED?: "true" | "false";
   TURNSTILE_SECRET_KEY?: string;
 };

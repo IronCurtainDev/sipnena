@@ -15,6 +15,10 @@ export const configResponseSchema = z
   .object({
     googleEnabled: z.boolean(),
     organizationsEnabled: z.boolean(),
+    lmsEnabled: z.boolean().meta({
+      description:
+        "When false, web clients should show landing/legal only and block login and LMS portals (pre-launch mode)",
+    }),
     apiVersion: z.string(),
     minSupportedMobileVersion: z.string().nullable().meta({
       description:

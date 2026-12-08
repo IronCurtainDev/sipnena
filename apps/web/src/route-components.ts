@@ -17,6 +17,11 @@ export const HomePage = lazyRouteComponent(
   "HomePage",
 );
 
+export const ComingSoonPage = lazyRouteComponent(
+  () => import("./routes/coming-soon"),
+  "ComingSoonPage",
+);
+
 export const LoginPage = lazyRouteComponent(
   () => import("./routes/login"),
   "LoginPage",
