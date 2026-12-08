@@ -15,7 +15,7 @@
     "check": "pnpm check:lines && pnpm format:check && pnpm check:schema && pnpm lint:repo && turbo run typecheck lint test build && pnpm openapi:check",
     "security:audit": "pnpm audit --prod --audit-level high",
     "check:lines": "node tools/check-lines.mjs",
-    "check:schema": "node tools/check-schema.mjs",
+    "check:schema": "pnpm --filter @repo/contracts build && node tools/check-schema.mjs",
     "deploy:check": "pnpm build && pnpm --filter @repo/api exec wrangler deploy --dry-run --env=\"\"",
     "deploy:env": "pnpm check && node tools/deploy.mjs",
     "openapi:generate": "pnpm --filter @repo/api openapi:generate",
