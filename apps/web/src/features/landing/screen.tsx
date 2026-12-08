@@ -26,7 +26,7 @@ export function NenaLokaLandingScreen() {
   return (
     <div className="nenaloka-onboarding relative min-h-svh bg-[var(--nl-page-bg)] text-[var(--nl-text-main)] antialiased">
       <LandingNavBar
-        onStartFree={() => void navigate({ to: "/create-account" })}
+        onStartFree={() => void navigate({ to: "/login" })}
         onLogin={() => void navigate({ to: "/login" })}
         onScrollToSection={scrollToSection}
         onExploreCourses={() => void navigate({ to: "/student/courses" })}
@@ -35,7 +35,7 @@ export function NenaLokaLandingScreen() {
 
       <main>
         <LandingHero
-          onStartFree={() => void navigate({ to: "/create-account" })}
+          onStartFree={() => void navigate({ to: "/login" })}
           onForParents={() => scrollToSection("parents")}
           onWatchSample={() => void navigate({ to: "/student/lesson" })}
           t={t}
@@ -84,7 +84,7 @@ export function NenaLokaLandingScreen() {
         <LandingFaqSection t={t} />
 
         <LandingCtaBanner
-          onStartFree={() => void navigate({ to: "/create-account" })}
+          onStartFree={() => void navigate({ to: "/login" })}
           t={t}
         />
       </main>

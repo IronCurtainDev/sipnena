@@ -7,13 +7,22 @@ test("register, verify, sign in, update profile, and sign out", async ({
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   const email = `signup-${crypto.randomUUID()}@example.com`;
+  // Public /signup redirects to login; email registration stays via Better Auth API.
   await page.goto("/signup");
-  await expect(page.getByTestId("signup-heading")).toBeVisible();
-  await page.getByTestId("signup-name").fill("First User");
-  await page.getByTestId("signup-email").fill(email);
-  await page.getByTestId("signup-password").fill(password);
-  await page.getByTestId("signup-submit").click();
-  await expect(page).toHaveURL(/\/verify-email/);
+  await expect(page).toHaveURL(/\/login/);
+  const signup = await page.request.post("/api/auth/sign-up/email", {
+    headers: {
+      origin: "http://127.0.0.1:4173",
+      "x-api-key": "dev-demo-api-key",
+    },
+    data: {
+      email,
+      name: "First User",
+      password,
+      callbackURL: "http://127.0.0.1:4173/verify-email",
+    },
+  });
+  expect(signup.ok(), await signup.text()).toBe(true);
   await page.goto(await emailLink(email, "Verify"));
   const login = await page.request.post("/api/auth/sign-in/email", {
     headers: {

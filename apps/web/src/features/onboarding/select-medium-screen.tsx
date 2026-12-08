@@ -1,5 +1,5 @@
-import { Link, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, BookOpenCheck, Check, Languages } from "lucide-react";
+import { useNavigate } from "@tanstack/react-router";
+import { ArrowRight, Check, Languages } from "lucide-react";
 import { NenaLokaOnboardingShell } from "@/components/layout/nenaloka-auth-shell";
 import { updateStudentMe } from "@/features/student/api-student-me";
 import { syncLocalStudentProfile } from "@/features/student/sync-local-student-profile";
@@ -52,7 +52,6 @@ const MEDIUM_COPY = {
   title: "Choose your classroom study medium",
   subtitle:
     "All lessons include glossary terms so you can revise clearly before term tests and O/L exams.",
-  profileLink: "Or create student profile first",
   continueBtn: "Pick Subjects",
   langAria: "Change language",
 } as const;
@@ -158,15 +157,7 @@ export function SelectMediumScreen() {
           })}
         </div>
 
-        <div className="mt-6 flex flex-col items-center justify-between gap-3 border-t border-slate-200 pt-5 sm:flex-row">
-          <Link
-            to="/create-account"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--nl-primary)] hover:underline"
-          >
-            <BookOpenCheck className="h-4 w-4" />
-            <span>{copy.profileLink}</span>
-          </Link>
-
+        <div className="mt-6 flex flex-col items-end justify-end gap-3 border-t border-slate-200 pt-5 sm:flex-row">
           <button
             type="button"
             onClick={() => {

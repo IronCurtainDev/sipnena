@@ -80,13 +80,16 @@ test.skip("P0 & P3 nav gating, English-only UI, Admin Hub, Signup hygiene, and l
     if (msg.type() === "error") consoleErrors.push(msg.text());
   });
 
-  await page.goto("/signup");
-  await expect(page.getByTestId("nenaloka-signup-form")).toBeVisible();
+  await page.goto("/login");
+  await expect(page.getByTestId("login-role-student")).toBeVisible();
   expect(await page.locator("html").getAttribute("lang")).toBe("en");
   await expect(page.getByRole("button", { name: "සිංහල (සි)" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "தமிழ் (த)" })).toHaveCount(0);
-  const signupText = await page.locator("body").innerText();
-  expect(signupText).not.toMatch(/API key|team owner/i);
+  const loginText = await page.locator("body").innerText();
+  expect(loginText).not.toMatch(/API key|team owner/i);
+
+  await page.goto("/signup");
+  await expect(page).toHaveURL(/\/login/);
 
   await page.goto("/admin");
   await expect(page.getByTestId("admin-hub-teachers")).toBeVisible();

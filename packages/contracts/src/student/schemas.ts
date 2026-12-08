@@ -14,6 +14,7 @@ export const studentMeProfileSchema = z
     name: z.string().min(1),
     grade: courseGradeSchema,
     medium: courseMediumSchema,
+    subjects: z.array(z.string()),
     avatarInitials: z.string(),
     nameLocked: z.boolean(),
     createdAt: z.iso.datetime(),
@@ -26,6 +27,7 @@ export const updateStudentMeRequestSchema = z
     name: z.string().trim().min(1).max(120).optional(),
     grade: courseGradeSchema.optional(),
     medium: courseMediumSchema.optional(),
+    subjects: z.array(z.string().trim().min(1).max(64)).max(20).optional(),
     avatarInitials: z.string().trim().max(3).optional(),
   })
   .refine(

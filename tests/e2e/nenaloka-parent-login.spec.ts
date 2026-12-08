@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { adminSession } from "./helpers";
 
-test("login and create-account enforce Google-only auth for student, parent, and teacher", async ({
+test("login-only Google auth for student, parent, and teacher", async ({
   page,
 }) => {
   const socialCalls: Array<{ provider?: string; callbackURL?: string }> = [];
@@ -25,6 +25,7 @@ test("login and create-account enforce Google-only auth for student, parent, and
   await expect(page.getByTestId("login-role-teacher")).toBeVisible();
   await expect(page.getByTestId("register-role-student")).toHaveCount(0);
   await expect(page.getByTestId("register-role-parent")).toHaveCount(0);
+  await expect(page.getByTestId("login-to-create-account")).toHaveCount(0);
 
   // Student login: Google only (no email/password inputs)
   await page.getByTestId("login-role-student").click();
@@ -63,34 +64,20 @@ test("login and create-account enforce Google-only auth for student, parent, and
     "/login/google-complete?role=teacher&mode=login",
   );
 
-  // /create-account: Student and Parent Google registration only + Teacher login-only link
+  // Legacy register/signup URLs redirect to login
   await page.goto("/create-account");
-  await expect(page.getByTestId("register-role-student")).toBeVisible();
-  await expect(page.getByTestId("register-role-parent")).toBeVisible();
+  await expect(page).toHaveURL(/\/login/);
   await expect(page.getByTestId("login-role-student")).toBeVisible();
-  await expect(page.getByTestId("login-role-parent")).toBeVisible();
-  await expect(page.getByTestId("create-account-teacher-login")).toBeVisible();
+  await expect(page.getByTestId("register-role-student")).toHaveCount(0);
 
-  await page.getByTestId("register-role-student").click();
-  await expect(page).toHaveURL(/\/create-account\/student$/);
-  await expect(page.locator('input[type="email"]')).toHaveCount(0);
-  await expect(page.locator('input[type="password"]')).toHaveCount(0);
-  await page.getByTestId("google-register-submit").click();
-  await expect.poll(() => socialCalls.length).toBe(4);
-  expect(socialCalls[3]?.callbackURL).toContain(
-    "/login/google-complete?role=student&mode=register",
-  );
+  await page.goto("/create-account/student");
+  await expect(page).toHaveURL(/\/login/);
 
-  await page.goto("/create-account");
-  await page.getByTestId("register-role-parent").click();
-  await expect(page).toHaveURL(/\/create-account\/parent$/);
-  await expect(page.locator('input[type="email"]')).toHaveCount(0);
-  await expect(page.locator('input[type="password"]')).toHaveCount(0);
-  await page.getByTestId("google-register-submit").click();
-  await expect.poll(() => socialCalls.length).toBe(5);
-  expect(socialCalls[4]?.callbackURL).toContain(
-    "/login/google-complete?role=parent&mode=register",
-  );
+  await page.goto("/create-account/parent");
+  await expect(page).toHaveURL(/\/login/);
+
+  await page.goto("/signup");
+  await expect(page).toHaveURL(/\/login/);
 });
 
 test("admin registers teacher with Google email only (no password field)", async ({

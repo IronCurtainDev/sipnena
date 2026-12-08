@@ -1,5 +1,6 @@
 import { ChevronRight } from "lucide-react";
 import { useStudentEnrollments } from "@/features/student/use-student-courses";
+import { useStudentMe } from "@/features/student/use-student-me";
 import { HOME_SUBJECTS } from "./mock-data";
 import { HOME_STRINGS, type HomeStrings } from "./strings";
 
@@ -36,12 +37,13 @@ function normalizeSubjectId(subject: string): string {
 export function MySubjectsSection({ onSubjectClick }: CoursesAndSubjectsProps) {
   const t = HOME_STRINGS;
   const enrollmentsQuery = useStudentEnrollments();
+  const { data: me } = useStudentMe();
   const subjectIds = new Set<string>();
   for (const enrollment of enrollmentsQuery.data?.data ?? []) {
     subjectIds.add(normalizeSubjectId(enrollment.course.subject));
   }
-  for (const s of getChosenSubjectsFromStorage()) {
-    subjectIds.add(s);
+  for (const s of me?.subjects ?? getChosenSubjectsFromStorage()) {
+    subjectIds.add(s === "firstLang" ? "sinhala" : s);
   }
   const visibleSubjects = HOME_SUBJECTS.filter((sub) => subjectIds.has(sub.id));
 

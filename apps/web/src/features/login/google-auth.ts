@@ -61,6 +61,11 @@ export function readGoogleAuthError(): string | null {
       ? `The teacher account for ${email} is currently disabled. Contact your school administrator.`
       : "This teacher account is currently disabled. Contact your school administrator.";
   }
+  if (code === "parent_not_registered") {
+    return email
+      ? `No parent account is registered for ${email}. Ask your school administrator to register this Google email in Admin first.`
+      : "No parent account is registered for this Google email. Ask your school administrator to add it in Admin first.";
+  }
   if (code === "no_session") {
     return "Google sign-in did not complete. Please try again.";
   }

@@ -15,7 +15,7 @@ test("AiyoQuiz Studio is English-only with easy options, management, and status 
   await teacherAccount(page);
 
   // Product UI chrome is English-only; AiyoQuiz stays on the same lang.
-  await page.goto("/signup");
+  await page.goto("/login");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 
   await page.goto("/aiyoquiz/studio");

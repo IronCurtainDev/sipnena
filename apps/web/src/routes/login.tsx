@@ -1,9 +1,9 @@
+import { RedirectToLoginPage } from "@/features/auth/redirect-to-login";
 import { CreateAccountRoleChooseScreen } from "@/features/create-account/role-choose-screen";
 import { AdminLoginScreen } from "@/features/login/admin-login-screen";
 import { GoogleCompleteScreen } from "@/features/login/google-complete-screen";
 import { NenaLokaLoginScreen } from "@/features/login/screen";
 import { ParentLoginScreen } from "@/features/login/parent-login-screen";
-import { NenaLokaSignupScreen } from "@/features/signup/screen";
 
 export function LoginPage() {
   return <CreateAccountRoleChooseScreen mode="login" />;
@@ -30,5 +30,5 @@ export function GoogleCompletePage() {
 }
 
 export function SignupPage() {
-  return <NenaLokaSignupScreen />;
+  return <RedirectToLoginPage />;
 }

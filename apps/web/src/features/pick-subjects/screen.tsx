@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { NenaLokaOnboardingShell } from "@/components/layout/nenaloka-auth-shell";
+import { updateStudentMe } from "@/features/student/api-student-me";
+import { syncLocalStudentProfile } from "@/features/student/sync-local-student-profile";
 import { usePrototypeState } from "@/lib/prototype-state";
 import { DEFAULT_SELECTED_SUBJECTS } from "./config";
 import { PickSubjectsHighlightCard } from "./highlight-card";
@@ -10,6 +12,8 @@ import { PICK_SUBJECTS_STRINGS, type PickSubjectsStrings } from "./strings";
 export function PickSubjectsScreen() {
   const navigate = useNavigate();
   const { state, setGrade, update } = usePrototypeState();
+  const [saving, setSaving] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const [selectedSubjects, setSelectedSubjects] = useState<
     Record<string, boolean>
@@ -56,20 +60,30 @@ export function PickSubjectsScreen() {
             state.olBaskets.basket1,
             state.olBaskets.basket2,
             state.olBaskets.basket3,
-          ]
+          ].filter(Boolean)
         : Object.keys(selectedSubjects).filter((id) => selectedSubjects[id]);
-    update((prev) => ({ ...prev, selectedSubjects: chosen }));
-    if (typeof window !== "undefined") {
-      try {
-        localStorage.setItem(
-          "nenaloka_chosen_subjects",
-          JSON.stringify(chosen),
-        );
-      } catch {
-        // localStorage restricted
-      }
+    if (chosen.length === 0) {
+      setErrorMessage("Select at least one subject to continue.");
+      return;
     }
-    void navigate({ to: "/preparing-courses" });
+    setSaving(true);
+    setErrorMessage(null);
+    void updateStudentMe({ subjects: chosen })
+      .then((profile) => {
+        update((prev) => ({ ...prev, selectedSubjects: profile.subjects }));
+        syncLocalStudentProfile({
+          grade: profile.grade,
+          medium: profile.medium,
+          subjects: profile.subjects,
+        });
+        void navigate({ to: "/preparing-courses" });
+      })
+      .catch((err: unknown) => {
+        setErrorMessage(
+          err instanceof Error ? err.message : "Could not save subjects.",
+        );
+      })
+      .finally(() => setSaving(false));
   };
 
   return (
@@ -91,6 +105,8 @@ export function PickSubjectsScreen() {
           selectedSubjects={selectedSubjects}
           onToggleSubject={toggleSubject}
           onProceed={handleProceed}
+          saving={saving}
+          errorMessage={errorMessage}
         />
       </div>
     </NenaLokaOnboardingShell>

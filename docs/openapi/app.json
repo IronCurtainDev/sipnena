@@ -5910,6 +5910,12 @@
           "nameLocked": {
             "type": "boolean"
           },
+          "subjects": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
           "updatedAt": {
             "format": "date-time",
             "type": "string"
@@ -5920,6 +5926,7 @@
           "name",
           "grade",
           "medium",
+          "subjects",
           "avatarInitials",
           "nameLocked",
           "createdAt",
@@ -7792,6 +7799,15 @@
             "maxLength": 120,
             "minLength": 1,
             "type": "string"
+          },
+          "subjects": {
+            "items": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 20,
+            "type": "array"
           }
         },
         "type": "object"

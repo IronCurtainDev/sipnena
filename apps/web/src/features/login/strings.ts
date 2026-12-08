@@ -61,10 +61,10 @@ export const LOGIN_STRINGS: LoginStrings = {
   showPasswordAria: "Show password",
   hidePasswordAria: "Hide password",
   safetyBannerText:
-    "Student accounts use Google sign-in only. Your notes, progress, and marks stay safely linked to your Google account.",
+    "Student accounts use Google sign-in only. First sign-in sets up your grade, medium, and subjects. You can change subjects anytime from Me.",
   submitBtn: "Continue with Google",
-  noAccountPrompt: "Don't have a student account?",
-  createAccountLink: "Register with Google",
+  noAccountPrompt: "Student or parent?",
+  createAccountLink: "Choose another role",
   pageBottomFooter:
     "Made for school students, A/L & adult learners • Google Sign-In Only",
   langSwitcherAria: "Change language",

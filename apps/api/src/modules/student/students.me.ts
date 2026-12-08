@@ -5,7 +5,11 @@ import { studentProfile } from "../../db/schema/admin-ops";
 import { user } from "../../db/schema/auth.generated";
 import { AppError } from "../../lib/errors";
 import type { Bindings } from "../../types/bindings";
-import { initialsFromName } from "../admin/admin.guards";
+import {
+  initialsFromName,
+  normalizeSubjects,
+  parseSubjectsJson,
+} from "../admin/admin.guards";
 import { nowIso } from "../courses/courses.guards";
 
 function mapStudentMe(row: {
@@ -13,6 +17,7 @@ function mapStudentMe(row: {
   name: string;
   grade: number;
   medium: string;
+  subjectsJson: string;
   avatarInitials: string;
   nameLocked: boolean;
   createdAt: string;
@@ -23,6 +28,7 @@ function mapStudentMe(row: {
     name: row.name,
     grade: row.grade as StudentMeProfile["grade"],
     medium: row.medium as StudentMeProfile["medium"],
+    subjects: parseSubjectsJson(row.subjectsJson),
     avatarInitials: row.avatarInitials || initialsFromName(row.name),
     nameLocked: Boolean(row.nameLocked),
     createdAt: row.createdAt,
@@ -35,6 +41,7 @@ const studentMeSelect = {
   name: user.name,
   grade: studentProfile.grade,
   medium: studentProfile.medium,
+  subjectsJson: studentProfile.subjectsJson,
   avatarInitials: studentProfile.avatarInitials,
   nameLocked: studentProfile.nameLocked,
   createdAt: studentProfile.createdAt,
@@ -64,6 +71,7 @@ async function ensureStudentProfile(env: Bindings, userId: string) {
     userId,
     grade: 10,
     medium: "en",
+    subjectsJson: "[]",
     avatarInitials: initialsFromName(account.name),
     nameLocked: false,
     phone: null,
@@ -134,6 +142,11 @@ export async function updateStudentMe(
   }
   if (input.grade !== undefined) profilePatch.grade = input.grade;
   if (input.medium !== undefined) profilePatch.medium = input.medium;
+  if (input.subjects !== undefined) {
+    profilePatch.subjectsJson = JSON.stringify(
+      normalizeSubjects(input.subjects),
+    );
+  }
   if (input.avatarInitials !== undefined) {
     profilePatch.avatarInitials =
       input.avatarInitials.trim() || initialsFromName(nextName);

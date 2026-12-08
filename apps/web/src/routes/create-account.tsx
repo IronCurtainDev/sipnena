@@ -1,15 +1,13 @@
-import { CreateAccountRoleChooseScreen } from "@/features/create-account/role-choose-screen";
-import { CreateAccountScreen } from "@/features/create-account/screen";
-import { ParentCreateAccountScreen } from "@/features/create-account/parent-create-screen";
+import { RedirectToLoginPage } from "@/features/auth/redirect-to-login";
 
 export function CreateAccountPage() {
-  return <CreateAccountRoleChooseScreen />;
+  return <RedirectToLoginPage />;
 }
 
 export function CreateAccountStudentPage() {
-  return <CreateAccountScreen />;
+  return <RedirectToLoginPage />;
 }
 
 export function CreateAccountParentPage() {
-  return <ParentCreateAccountScreen />;
+  return <RedirectToLoginPage />;
 }

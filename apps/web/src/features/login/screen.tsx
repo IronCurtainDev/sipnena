@@ -29,10 +29,10 @@ export function NenaLokaLoginScreen({ role = "student" }: Props) {
         <LoginForm
           t={t}
           role={role}
-          onCreateAccountClick={() =>
-            void navigate({
-              to: role === "teacher" ? "/login" : "/create-account/student",
-            })
+          onOtherRoleClick={
+            role === "teacher"
+              ? () => void navigate({ to: "/login" })
+              : undefined
           }
         />
       </div>

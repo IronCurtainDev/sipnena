@@ -141,7 +141,7 @@ test("all primary routes recover cleanly from legacy & malformed localStorage st
 test.skip("onboarding continue chain and primary student navigation render without console errors", async ({
   page,
 }) => {
-  await page.goto("/create-account");
+  await page.goto("/login");
 });
 
 test("wide desktop portals fill available horizontal width without empty side gutters", async ({

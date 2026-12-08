@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
 import { NenaLokaOnboardingShell } from "@/components/layout/nenaloka-auth-shell";
 import { GoogleIcon } from "@/components/ui/google-icon";
 import { useAction } from "@/hooks/use-action";
@@ -95,16 +95,6 @@ export function ParentLoginScreen() {
             {feedback}
           </p>
         ) : null}
-
-        <p className="text-center text-sm text-[var(--nl-text-muted)]">
-          {t.createPrompt}{" "}
-          <Link
-            to="/create-account/parent"
-            className="font-bold text-[var(--nl-primary)] hover:underline"
-          >
-            {t.createLink}
-          </Link>
-        </p>
       </div>
     </NenaLokaOnboardingShell>
   );

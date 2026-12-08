@@ -23,6 +23,8 @@ interface Props {
   selectedSubjects: Record<string, boolean>;
   onToggleSubject: (id: string) => void;
   onProceed: () => void;
+  saving?: boolean;
+  errorMessage?: string | null;
 }
 
 export function PickSubjectsContent({
@@ -34,6 +36,8 @@ export function PickSubjectsContent({
   selectedSubjects,
   onToggleSubject,
   onProceed,
+  saving = false,
+  errorMessage = null,
 }: Props) {
   const [showHelp, setShowHelp] = useState(false);
   const isOL = grade >= 10;
@@ -175,15 +179,22 @@ export function PickSubjectsContent({
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={onProceed}
-          disabled={!hasAtLeastOne}
-          className="w-full sm:w-auto min-h-[46px] px-6 rounded-xl font-bold flex items-center justify-center gap-2 bg-[var(--nl-primary)] text-white hover:bg-[var(--nl-primary-hover)] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-xs"
-        >
-          <span>{t.continueBtn}</span>
-          <ArrowRight className="w-4 h-4" />
-        </button>
+        <div className="flex w-full flex-col items-stretch gap-2 sm:w-auto sm:items-end">
+          {errorMessage ? (
+            <p className="text-xs font-semibold text-amber-800" role="alert">
+              {errorMessage}
+            </p>
+          ) : null}
+          <button
+            type="button"
+            onClick={onProceed}
+            disabled={!hasAtLeastOne || saving}
+            className="w-full sm:w-auto min-h-[46px] px-6 rounded-xl font-bold flex items-center justify-center gap-2 bg-[var(--nl-primary)] text-white hover:bg-[var(--nl-primary-hover)] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-xs"
+          >
+            <span>{saving ? "Saving…" : t.continueBtn}</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
       </div>
     </div>
   );

@@ -14,22 +14,18 @@ import {
 } from "@/features/student/api-student-me";
 import { syncLocalStudentProfile } from "@/features/student/sync-local-student-profile";
 import { getTeacherMe } from "@/features/teacher/api-teacher-me";
-import { syncGoogleParentGuardianAccount } from "@/data/parent-guardian-google";
+import { getParentMe } from "@/features/parent/api-parent";
 import { queryClient } from "@/lib/api/query-client";
 import { authClient } from "@/lib/auth/client";
 import { safeRedirect, searchParam } from "@/lib/auth/redirect";
 import { hasRole } from "@/lib/auth/roles";
 import { brand } from "@/lib/brand";
 import { updatePrototypeState } from "@/lib/prototype-state";
-import type { GoogleAuthMode, GoogleAuthRole } from "./google-auth";
+import type { GoogleAuthRole } from "./google-auth";
 
 function parseRole(raw: string | undefined): GoogleAuthRole {
   if (raw === "teacher" || raw === "parent" || raw === "student") return raw;
   return "student";
-}
-
-function parseMode(raw: string | undefined): GoogleAuthMode {
-  return raw === "register" ? "register" : "login";
 }
 
 function parseGrade(raw: string | undefined): Grade | undefined {
@@ -46,7 +42,6 @@ export function GoogleCompleteScreen() {
 
     async function complete() {
       const role = parseRole(searchParam("role"));
-      const mode = parseMode(searchParam("mode"));
       const grade = parseGrade(searchParam("grade"));
       const next = safeRedirect(searchParam("next"), "");
 
@@ -104,7 +99,25 @@ export function GoogleCompleteScreen() {
       }
 
       if (role === "parent") {
-        syncGoogleParentGuardianAccount({ name: user.name, email: user.email });
+        if (!hasRole(user.role, "parent")) {
+          await authClient.signOut().catch(() => undefined);
+          if (!active) return;
+          window.location.replace(
+            `/login/parent?error=parent_not_registered&email=${encodeURIComponent(user.email)}`,
+          );
+          return;
+        }
+        try {
+          await getParentMe();
+        } catch {
+          await authClient.signOut().catch(() => undefined);
+          if (!active) return;
+          window.location.replace(
+            `/login/parent?error=parent_not_registered&email=${encodeURIComponent(user.email)}`,
+          );
+          return;
+        }
+        updatePrototypeState((prev) => ({ ...prev, role: "parent" }));
         const parentDest = next.startsWith("/parent") ? next : "/parent";
         window.location.replace(parentDest);
         return;
@@ -124,12 +137,14 @@ export function GoogleCompleteScreen() {
         role: "student",
         grade: profile.grade,
         medium: profile.medium,
+        subjects: profile.subjects,
       });
+      const needsSetup = profile.subjects.length === 0;
       const studentDest =
         next && next !== "/" && next !== "/account"
           ? next
-          : mode === "register"
-            ? "/select-medium"
+          : needsSetup
+            ? "/select-grade"
             : "/student";
       window.location.replace(studentDest);
     }

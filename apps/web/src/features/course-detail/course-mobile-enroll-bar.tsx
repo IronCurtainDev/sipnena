@@ -72,7 +72,7 @@ export function CourseMobileEnrollBar({
         </button>
       ) : !studentSignedIn ? (
         <Link
-          to={course.isPublic ? "/signup" : "/login"}
+          to="/login"
           className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-xl bg-[var(--nl-primary)] px-5 text-sm font-bold text-white"
         >
           {course.isPublic ? "Create Account" : "Student Sign In"}

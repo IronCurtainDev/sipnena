@@ -7,10 +7,16 @@ import {
   useUpdateStudentMeMutation,
 } from "@/features/student/use-student-me";
 import { authClient } from "@/lib/auth/client";
+import type { StudyMedium } from "@/lib/language-types";
 import { GradeDialog } from "./grade-dialog";
+import { MediumDialog } from "./medium-dialog";
 import { NameDialog } from "./name-dialog";
 import { ProfileView } from "./profile-view";
 import { PROFILE_STRINGS } from "./strings";
+import {
+  formatSubjectsSummary,
+  SubjectsDialog,
+} from "./subjects-dialog";
 
 export function NenaLokaProfileScreen() {
   const { data: session } = authClient.useSession();
@@ -18,6 +24,8 @@ export function NenaLokaProfileScreen() {
   const updateMe = useUpdateStudentMeMutation();
   const { signOut, pending: signingOut } = useSignOut("/login/student");
   const [isGradeOpen, setIsGradeOpen] = useState(false);
+  const [isMediumOpen, setIsMediumOpen] = useState(false);
+  const [isSubjectsOpen, setIsSubjectsOpen] = useState(false);
   const [isNameOpen, setIsNameOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const t = PROFILE_STRINGS;
@@ -33,6 +41,9 @@ export function NenaLokaProfileScreen() {
       ? String(me.grade)
       : "—";
   const nameLocked = Boolean(me?.nameLocked);
+  const subjectsSummary = isPending
+    ? "…"
+    : formatSubjectsSummary(me?.subjects ?? []);
 
   return (
     <NenaLokaPortalShell
@@ -47,12 +58,15 @@ export function NenaLokaProfileScreen() {
         avatarInitials={me?.avatarInitials ?? (isPending ? "…" : "ST")}
         currentGrade={gradeLabel}
         medium={me?.medium ?? (isPending ? "…" : "en")}
+        subjectsSummary={subjectsSummary}
         nameLocked={nameLocked}
         showPasswordSetting={false}
         onOpenNameDialog={
           nameLocked || isPending ? undefined : () => setIsNameOpen(true)
         }
         onOpenGradeDialog={() => setIsGradeOpen(true)}
+        onOpenMediumDialog={() => setIsMediumOpen(true)}
+        onOpenSubjectsDialog={() => setIsSubjectsOpen(true)}
         onLogout={() => {
           if (!signingOut) signOut();
         }}
@@ -88,6 +102,7 @@ export function NenaLokaProfileScreen() {
               syncLocalStudentProfile({
                 grade: profile.grade,
                 medium: profile.medium,
+                subjects: profile.subjects,
               });
               showToast(`Grade updated to Grade ${g}`);
             })
@@ -96,6 +111,53 @@ export function NenaLokaProfileScreen() {
             );
         }}
         strings={t}
+      />
+
+      <MediumDialog
+        isOpen={isMediumOpen}
+        onClose={() => setIsMediumOpen(false)}
+        currentMedium={(me?.medium ?? "en") as StudyMedium}
+        onSelectMedium={(medium) => {
+          void updateMe
+            .mutateAsync({ medium })
+            .then((profile) => {
+              syncLocalStudentProfile({
+                grade: profile.grade,
+                medium: profile.medium,
+                subjects: profile.subjects,
+              });
+              showToast("Study medium updated");
+            })
+            .catch((err: unknown) =>
+              showToast(err instanceof Error ? err.message : "Update failed"),
+            );
+        }}
+        strings={t}
+      />
+
+      <SubjectsDialog
+        isOpen={isSubjectsOpen}
+        onClose={() => setIsSubjectsOpen(false)}
+        grade={me?.grade ?? 10}
+        currentSubjects={me?.subjects ?? []}
+        saving={updateMe.isPending}
+        strings={t}
+        onSave={(subjects) => {
+          void updateMe
+            .mutateAsync({ subjects })
+            .then((profile) => {
+              syncLocalStudentProfile({
+                grade: profile.grade,
+                medium: profile.medium,
+                subjects: profile.subjects,
+              });
+              setIsSubjectsOpen(false);
+              showToast("Subjects updated");
+            })
+            .catch((err: unknown) =>
+              showToast(err instanceof Error ? err.message : "Update failed"),
+            );
+        }}
       />
     </NenaLokaPortalShell>
   );

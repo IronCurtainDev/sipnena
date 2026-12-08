@@ -10,13 +10,13 @@ import type { LoginStrings } from "./strings";
 interface Props {
   t: LoginStrings;
   role?: "student" | "teacher";
-  onCreateAccountClick: () => void;
+  onOtherRoleClick?: () => void;
 }
 
 export function LoginForm({
   t,
   role = "student",
-  onCreateAccountClick,
+  onOtherRoleClick,
 }: Props) {
   const action = useAction();
   const config = useAppConfig();
@@ -123,18 +123,20 @@ export function LoginForm({
         ) : null}
       </div>
 
-      <div className="mt-6 border-t border-slate-100 pt-4 text-center">
-        <p className="text-xs text-slate-600 sm:text-sm">
-          {t.noAccountPrompt}{" "}
-          <button
-            type="button"
-            onClick={onCreateAccountClick}
-            className="rounded px-1 py-0.5 font-semibold text-[var(--nl-primary)] hover:underline focus:outline-none"
-          >
-            {t.createAccountLink}
-          </button>
-        </p>
-      </div>
+      {role === "teacher" && onOtherRoleClick ? (
+        <div className="mt-6 border-t border-slate-100 pt-4 text-center">
+          <p className="text-xs text-slate-600 sm:text-sm">
+            {t.noAccountPrompt}{" "}
+            <button
+              type="button"
+              onClick={onOtherRoleClick}
+              className="rounded px-1 py-0.5 font-semibold text-[var(--nl-primary)] hover:underline focus:outline-none"
+            >
+              {t.createAccountLink}
+            </button>
+          </p>
+        </div>
+      ) : null}
     </section>
   );
 }

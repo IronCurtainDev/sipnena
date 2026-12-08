@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import {
+  BookOpen,
   ChevronRight,
   Globe,
   GraduationCap,
@@ -17,11 +18,14 @@ interface ProfileViewProps {
   avatarInitials: string;
   currentGrade: string;
   medium: string;
+  subjectsSummary: string;
   nameLocked?: boolean;
   /** Google social students have no password — hide the row. */
   showPasswordSetting?: boolean;
   onOpenNameDialog?: () => void;
   onOpenGradeDialog: () => void;
+  onOpenMediumDialog: () => void;
+  onOpenSubjectsDialog: () => void;
   onOpenPasswordDialog?: () => void;
   onLogout: () => void;
 }
@@ -39,10 +43,13 @@ export function ProfileView({
   avatarInitials,
   currentGrade,
   medium,
+  subjectsSummary,
   nameLocked = false,
   showPasswordSetting = true,
   onOpenNameDialog,
   onOpenGradeDialog,
+  onOpenMediumDialog,
+  onOpenSubjectsDialog,
   onOpenPasswordDialog,
   onLogout,
 }: ProfileViewProps) {
@@ -152,6 +159,7 @@ export function ProfileView({
           <button
             type="button"
             onClick={onOpenGradeDialog}
+            data-testid="profile-change-grade"
             className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-[var(--nl-surface-muted)]"
           >
             <div className="flex min-w-0 items-center gap-3">
@@ -164,6 +172,50 @@ export function ProfileView({
                 </p>
                 <p className="truncate text-xs text-[var(--nl-text-muted)]">
                   Grade {currentGrade}
+                </p>
+              </div>
+            </div>
+            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--nl-text-muted)]" />
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenMediumDialog}
+            data-testid="profile-change-medium"
+            className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-[var(--nl-surface-muted)]"
+          >
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--nl-surface-selected)] text-[var(--nl-primary)]">
+                <Globe className="h-5 w-5" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-sm font-bold text-[var(--nl-text-main)]">
+                  {strings.settingMediumTitle}
+                </p>
+                <p className="truncate text-xs text-[var(--nl-text-muted)]">
+                  {MEDIUM_LABEL[medium] ?? medium}
+                </p>
+              </div>
+            </div>
+            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--nl-text-muted)]" />
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenSubjectsDialog}
+            data-testid="profile-change-subjects"
+            className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-[var(--nl-surface-muted)]"
+          >
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--nl-surface-selected)] text-[var(--nl-primary)]">
+                <BookOpen className="h-5 w-5" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-sm font-bold text-[var(--nl-text-main)]">
+                  {strings.settingSubjectsTitle}
+                </p>
+                <p className="truncate text-xs text-[var(--nl-text-muted)]">
+                  {subjectsSummary}
                 </p>
               </div>
             </div>

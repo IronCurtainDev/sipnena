@@ -136,7 +136,7 @@ export function useCoursesCatalog(showToast: (msg: string) => void) {
     if (course.isPublic && !studentId) {
       setActiveCourseModal(null);
       void navigate({
-        to: "/signup",
+        to: "/login",
         search: { redirect: `/student/courses/${course.id}` },
       });
       return;

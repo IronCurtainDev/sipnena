@@ -35,6 +35,7 @@ export const studentProfile = sqliteTable(
       .references(() => user.id, { onDelete: "cascade" }),
     grade: integer("grade").notNull(),
     medium: text("medium").notNull(),
+    subjectsJson: text("subjects_json").notNull().default("[]"),
     avatarInitials: text("avatar_initials").notNull().default(""),
     nameLocked: integer("name_locked", { mode: "boolean" })
       .notNull()

@@ -169,6 +169,13 @@
       "when": 1796604000000,
       "tag": "0023_aiyoquiz_student_join_permission",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "6",
+      "when": 1796605000000,
+      "tag": "0024_student_subjects_json",
+      "breakpoints": true
     }
   ]
 }

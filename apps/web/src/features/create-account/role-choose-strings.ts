@@ -19,6 +19,7 @@ export interface RoleChooseStrings {
   teacherTitle: string;
   teacherSub: string;
   teacherLoginOnlyNote: string;
+  parentLoginOnlyNote: string;
   createAccountBtn: string;
   signInBtn: string;
   noAccountPrompt: string;
@@ -46,10 +47,11 @@ export const ROLE_CHOOSE_STRINGS: RoleChooseStrings = {
   studentSub: "Learn lessons, quizzes, and courses with your Google account.",
   parentTitle: "Parent / Guardian",
   parentSub:
-    "Register or sign in with Google. School links your children for you.",
+    "Sign in with the Google email registered by your school admin.",
   teacherTitle: "Teacher",
   teacherSub: "Manage courses, lessons, assignments, and live quizzes.",
   teacherLoginOnlyNote: "Registered in Admin • Same Google email",
+  parentLoginOnlyNote: "Registered in Admin • Same Google email",
   createAccountBtn: "Register with Google",
   signInBtn: "Sign in with Google",
   noAccountPrompt: "Don't have an account?",

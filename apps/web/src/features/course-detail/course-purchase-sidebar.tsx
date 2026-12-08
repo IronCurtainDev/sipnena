@@ -151,7 +151,7 @@ export function CoursePurchaseSidebar({
                       }.`}
                 </p>
                 <Link
-                  to={course.isPublic ? "/signup" : "/login"}
+                  to="/login"
                   className="inline-flex min-h-[40px] w-full items-center justify-center rounded-xl bg-[var(--nl-primary)] px-4 text-xs font-bold text-white"
                 >
                   {course.isPublic
