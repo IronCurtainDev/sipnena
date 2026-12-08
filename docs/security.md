@@ -53,6 +53,18 @@ passes application middleware; web clients intentionally understand both.
 Do not log request cookies, authorization headers, passwords, email links, or
 raw auth/upload bodies.
 
+## Google account linking
+
+Account linking stays enabled so an admin-pre-registered teacher can attach
+Google on first sign-in when the Google email matches the stored user email
+exactly. Roles (including `admin`) live on the user row, so every Google
+identity linked to that user shares those roles. Before elevating a user to
+`admin`, confirm linked providers in D1 (`account` rows for that `user_id`) and
+unlink extras you do not trust. Do not enable `allowDifferentEmails`. Do not
+list Google in `trustedProviders` (Google already returns verified emails).
+Do not set `disableImplicitLinking` unless teacher invite Google sign-in is
+redesigned.
+
 ## Super-admin recovery policy
 
 `admin` is the super-admin role. A delegated administrator cannot change a

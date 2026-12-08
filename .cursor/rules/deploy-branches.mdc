@@ -14,6 +14,8 @@ Before any deploy or promotion work, follow this mapping. Details: [docs/setup.m
 
 ## Rules
 
+- **Clean tree before any deploy.** Before `pnpm deploy:env`, Wrangler publish, or any other local/CI deploy path you trigger from this machine: run `git status`. There must be **no uncommitted or unstaged changes** (and no leftover untracked files that would affect the build). Commit, stash, or discard first. Never deploy from a dirty working tree — local deploy builds the working tree, so unpushed WIP would ship to the host.
+- Prefer push-to-`dev` (**Deploy test**) over laptop deploy for test.nenaloka.com when CI can publish.
 - Test on **test.nenaloka.com** first. Do not promote untested work to live.
 - Promote with fast-forward or PR: merge `dev` → `main`, then run **Deploy** on `main`.
 - Do not deploy production from a laptop as the normal path (`tools/deploy.mjs` refuses production outside CI).

@@ -182,9 +182,11 @@ export function createAuth(env: Bindings): Auth<AuthOptions> {
       },
     },
     account: {
+      // Keep enabled so admin-pre-registered teachers can attach Google on first
+      // same-email sign-in. Do not set trustedProviders (Google already verifies
+      // email) or allowDifferentEmails / disableImplicitLinking.
       accountLinking: {
         enabled: true,
-        trustedProviders: ["google"],
       },
     },
     socialProviders: settings.googleEnabled

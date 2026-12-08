@@ -185,4 +185,86 @@ describe("native Google ID-token exchange", () => {
     expect(signedIn.user.email).toBe(teacherEmail);
     expect(signedIn.user.role).toContain("teacher");
   });
+
+  it("does not attach a different-email Google identity to an existing user", async () => {
+    const { issue } = await googleTokens();
+    const first = await signInGoogle(
+      await issue({
+        sub: "google-primary-sub",
+        email: "primary.google@example.com",
+        name: "Primary Google",
+      }),
+    );
+    expect(first.status, await first.clone().text()).toBe(200);
+    const primary = (await first.json()) as { user: { id: string } };
+
+    const second = await signInGoogle(
+      await issue({
+        sub: "google-other-sub",
+        email: "other.google@example.com",
+        name: "Other Google",
+      }),
+    );
+    expect(second.status, await second.clone().text()).toBe(200);
+    const other = (await second.json()) as { user: { id: string } };
+    expect(other.user.id).not.toBe(primary.user.id);
+
+    const accounts = await bindings.DB.prepare(
+      "SELECT user_id, account_id FROM account WHERE provider_id = 'google' AND account_id IN (?, ?) ORDER BY account_id",
+    )
+      .bind("google-other-sub", "google-primary-sub")
+      .all<{ user_id: string; account_id: string }>();
+    expect(accounts.results).toEqual([
+      { user_id: other.user.id, account_id: "google-other-sub" },
+      { user_id: primary.user.id, account_id: "google-primary-sub" },
+    ]);
+  });
+
+  it("rejects linking a different-email Google account while signed in", async () => {
+    const { issue } = await googleTokens();
+    const first = await signInGoogle(
+      await issue({
+        sub: "google-session-sub",
+        email: "session.google@example.com",
+        name: "Session Google",
+      }),
+    );
+    expect(first.status, await first.clone().text()).toBe(200);
+    const token = first.headers.get("set-auth-token");
+    expect(token).toBeTruthy();
+    const sessionUser = (await first.json()) as { user: { id: string } };
+
+    const linkRes = await request(
+      "/api/auth/link-social",
+      {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          provider: "google",
+          idToken: {
+            token: await issue({
+              sub: "google-link-other-sub",
+              email: "link.other@example.com",
+              name: "Link Other",
+            }),
+            nonce: "native-sign-in-nonce",
+          },
+        }),
+      },
+      googleBindings,
+    );
+    expect(linkRes.status, await linkRes.clone().text()).toBeGreaterThanOrEqual(
+      400,
+    );
+
+    const linked = await bindings.DB.prepare(
+      "SELECT account_id FROM account WHERE user_id = ? AND provider_id = 'google'",
+    )
+      .bind(sessionUser.user.id)
+      .all<{ account_id: string }>();
+    expect(linked.results).toEqual([{ account_id: "google-session-sub" }]);
+  });
 });

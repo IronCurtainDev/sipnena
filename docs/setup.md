@@ -65,6 +65,15 @@ pnpm --filter @repo/api exec wrangler d1 execute DB --remote --command \
 
 Verify the update and sign in through the web app. Keep command output private. Do not remove the last administrator until another administrator has been verified. Admin operations remain authorization-protected and retain request IDs for support; never log credentials, cookies, bearer tokens, or email links.
 
+Before promoting, check linked sign-in methods — roles apply to the whole user, not one Google mailbox:
+
+```sh
+pnpm --filter @repo/api exec wrangler d1 execute DB --remote --command \
+  "SELECT provider_id, account_id FROM account WHERE user_id = 'CONFIRMED_USER_ID'"
+```
+
+If two Google identities share one user, unlink the extras in D1 (or after sign-in via Better Auth unlink) so only the intended mailbox can open that admin session. See [security](security.md#google-account-linking).
+
 ## Release and recovery checklist
 
 Before production deployment:
