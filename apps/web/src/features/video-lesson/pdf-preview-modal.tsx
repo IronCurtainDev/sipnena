@@ -12,6 +12,25 @@ export function canPreviewLessonFile(item: LessonFileItem) {
   );
 }
 
+function dataUrlToObjectUrl(dataUrl: string): string | null {
+  const comma = dataUrl.indexOf(",");
+  if (comma < 0) return null;
+  const header = dataUrl.slice(0, comma);
+  const payload = dataUrl.slice(comma + 1).replace(/\s/g, "");
+  const mimeMatch = /^data:([^;,]+)/i.exec(header);
+  const mime = mimeMatch?.[1] || "application/pdf";
+  try {
+    const binary = header.toLowerCase().includes(";base64")
+      ? atob(payload)
+      : decodeURIComponent(payload);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+    return URL.createObjectURL(new Blob([bytes], { type: mime }));
+  } catch {
+    return null;
+  }
+}
+
 export function PdfPreviewModal({
   item,
   onClose,
@@ -26,59 +45,29 @@ export function PdfPreviewModal({
   );
 
   useEffect(() => {
-    let revoked: string | null = null;
-    let cancelled = false;
-
-    async function prepare() {
-      if (!rawUrl) {
-        setStatus("failed");
-        setPreviewUrl(null);
-        return;
-      }
-      setStatus("loading");
+    if (!rawUrl) {
       setPreviewUrl(null);
-
-      if (!rawUrl.startsWith("data:")) {
-        if (!cancelled) {
-          setPreviewUrl(rawUrl);
-          setStatus("ready");
-        }
-        return;
-      }
-
-      try {
-        // Chrome blocks data: PDF iframes; CSP allows blob: frame-src.
-        const res = await fetch(rawUrl);
-        const blob = await res.blob();
-        const typed =
-          blob.type && blob.type !== "application/octet-stream"
-            ? blob
-            : new Blob([await blob.arrayBuffer()], {
-                type: rawUrl.startsWith("data:image/")
-                  ? "image/png"
-                  : "application/pdf",
-              });
-        const objectUrl = URL.createObjectURL(typed);
-        revoked = objectUrl;
-        if (cancelled) {
-          URL.revokeObjectURL(objectUrl);
-          return;
-        }
-        setPreviewUrl(objectUrl);
-        setStatus("ready");
-      } catch {
-        if (!cancelled) {
-          setPreviewUrl(null);
-          setStatus("failed");
-        }
-      }
+      setStatus("failed");
+      return;
     }
 
-    void prepare();
-    return () => {
-      cancelled = true;
-      if (revoked) URL.revokeObjectURL(revoked);
-    };
+    if (!rawUrl.startsWith("data:")) {
+      setPreviewUrl(rawUrl);
+      setStatus("ready");
+      return;
+    }
+
+    // Avoid fetch(data:) — CSP connect-src blocks it. Decode locally to blob:
+    // (frame-src allows blob: so Chrome can render the PDF iframe).
+    const objectUrl = dataUrlToObjectUrl(rawUrl);
+    if (!objectUrl) {
+      setPreviewUrl(null);
+      setStatus("failed");
+      return;
+    }
+    setPreviewUrl(objectUrl);
+    setStatus("ready");
+    return () => URL.revokeObjectURL(objectUrl);
   }, [rawUrl]);
 
   if (!rawUrl) return null;
