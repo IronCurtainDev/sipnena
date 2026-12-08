@@ -35,7 +35,18 @@ export const courseAccessRequestSchema = z
   .meta({ id: "CourseAccessRequest" });
 
 export const grantEnrollmentRequestSchema = z
-  .object({ studentUserId: z.string().min(1).max(128) })
+  .object({
+    studentUserId: z.string().trim().min(1).max(128).optional(),
+    email: z.email("Valid email is required").max(255).optional(),
+  })
+  .refine(
+    (value) => {
+      const hasId = Boolean(value.studentUserId);
+      const hasEmail = Boolean(value.email);
+      return hasId !== hasEmail;
+    },
+    { message: "Provide either studentUserId or email" },
+  )
   .meta({ id: "GrantCourseEnrollmentRequest" });
 
 export const createAccessRequestSchema = z

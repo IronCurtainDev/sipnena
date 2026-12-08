@@ -43,6 +43,13 @@ describe("student LMS loop API", () => {
     await bindings.DB.prepare("UPDATE user SET role = ? WHERE id = ?")
       .bind("student,user", student.id)
       .run();
+    await bindings.DB.prepare(
+      `INSERT INTO student_profile (
+        user_id, grade, medium, avatar_initials, status, created_at, updated_at
+      ) VALUES (?, 9, 'en', 'LS', 'active', ?, ?)`,
+    )
+      .bind(student.id, new Date().toISOString(), new Date().toISOString())
+      .run();
 
     const freeRes = await call(
       "/api/v1/teacher/courses",
@@ -225,11 +232,24 @@ describe("student LMS loop API", () => {
       hiddenBody.data.find((row) => row.id === assigned.id),
     ).toBeUndefined();
 
-    await call(
+    const missingStudent = await call(
       `/api/v1/teacher/courses/${assigned.id}/enrollments`,
       teacherUser.token,
       "POST",
-      { studentUserId: student.id },
+      { email: "missing.student@example.com" },
+    );
+    expect(missingStudent.status, await missingStudent.clone().text()).toBe(
+      404,
+    );
+
+    const grantedByEmail = await call(
+      `/api/v1/teacher/courses/${assigned.id}/enrollments`,
+      teacherUser.token,
+      "POST",
+      { email: student.email },
+    );
+    expect(grantedByEmail.status, await grantedByEmail.clone().text()).toBe(
+      201,
     );
 
     const assignedCatalog = await call(

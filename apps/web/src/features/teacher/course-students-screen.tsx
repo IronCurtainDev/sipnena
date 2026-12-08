@@ -10,6 +10,7 @@ import {
 } from "./api-courses-ops";
 import { getCourse, listOwnCourses } from "./api-courses";
 import { AccessRequestsPanel } from "./access-requests-panel";
+import { AssignStudentPanel } from "./assign-student-panel";
 import { CourseAnnounceForm } from "./course-announce-form";
 import { CourseEnrollmentDirectory } from "./course-enrollment-directory";
 import { CourseStudentsMissing } from "./course-students-missing";
@@ -119,6 +120,7 @@ export function CourseStudentsScreen() {
       </div>
 
       <div className="mt-4 space-y-4">
+        <AssignStudentPanel courseId={scopedCourse.id} onToast={showToast} />
         <CourseAnnounceForm courseId={scopedCourse.id} onToast={showToast} />
         <AccessRequestsPanel
           requests={accessQuery.data?.data ?? []}

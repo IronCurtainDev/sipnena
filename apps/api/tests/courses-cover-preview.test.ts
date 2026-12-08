@@ -58,6 +58,13 @@ describe("course cover preview", () => {
     await bindings.DB.prepare("UPDATE user SET role = ? WHERE id = ?")
       .bind("student,user", student.id)
       .run();
+    await bindings.DB.prepare(
+      `INSERT INTO student_profile (
+        user_id, grade, medium, avatar_initials, status, created_at, updated_at
+      ) VALUES (?, 10, 'en', 'CS', 'active', ?, ?)`,
+    )
+      .bind(student.id, new Date().toISOString(), new Date().toISOString())
+      .run();
 
     const created = await call(
       "/api/v1/teacher/courses",

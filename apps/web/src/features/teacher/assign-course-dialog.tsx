@@ -60,8 +60,8 @@ export function AssignCourseDialog({
         </div>
 
         <p className="text-sm text-[var(--nl-text-secondary)]">
-          Approve requests and grant or revoke access on the Students page for
-          this course. Keep management in one place.
+          On the Students page, assign learners by email, approve access
+          requests, and revoke seats for this course.
         </p>
 
         <div className="flex flex-wrap justify-end gap-2 pt-2">

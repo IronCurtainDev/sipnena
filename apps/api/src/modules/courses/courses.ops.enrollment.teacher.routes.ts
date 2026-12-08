@@ -88,7 +88,7 @@ export const teacherEnrollmentRoutes = createRouter()
             c.env,
             courseSessionUserId(c),
             c.req.valid("param").id,
-            c.req.valid("json").studentUserId,
+            c.req.valid("json"),
           ),
         },
         201,

@@ -4694,15 +4694,17 @@
       },
       "GrantCourseEnrollmentRequest": {
         "properties": {
+          "email": {
+            "format": "email",
+            "maxLength": 255,
+            "type": "string"
+          },
           "studentUserId": {
             "maxLength": 128,
             "minLength": 1,
             "type": "string"
           }
         },
-        "required": [
-          "studentUserId"
-        ],
         "type": "object"
       },
       "GuardianIssueReason": {

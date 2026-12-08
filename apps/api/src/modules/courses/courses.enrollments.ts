@@ -1,6 +1,11 @@
-import type { PaginationRequest } from "@repo/contracts";
+import type {
+  GrantCourseEnrollmentRequest,
+  PaginationRequest,
+} from "@repo/contracts";
 import { and, desc, eq, sql } from "drizzle-orm";
 import { createDb } from "../../db/client";
+import { studentProfile } from "../../db/schema/admin-ops";
+import { user } from "../../db/schema/auth.generated";
 import { course } from "../../db/schema/courses";
 import {
   courseAccessRequest,
@@ -9,6 +14,7 @@ import {
 import { decodeCursor, encodePageCursor } from "../../lib/cursor";
 import { AppError } from "../../lib/errors";
 import type { Bindings } from "../../types/bindings";
+import { normalizeEmail } from "../admin/admin.guards";
 import { ensureEnrollment, mapEnrollment } from "./courses.enrollment-db";
 import {
   nowIso,
@@ -109,14 +115,58 @@ export async function listEnrollmentsForStudent(
   };
 }
 
+async function resolveActiveStudentUserId(
+  env: Bindings,
+  input: GrantCourseEnrollmentRequest,
+): Promise<string> {
+  const db = createDb(env.DB);
+  if (input.email) {
+    const email = normalizeEmail(input.email);
+    const [row] = await db
+      .select({
+        userId: studentProfile.userId,
+        status: studentProfile.status,
+      })
+      .from(studentProfile)
+      .innerJoin(user, eq(studentProfile.userId, user.id))
+      .where(sql`lower(${user.email}) = ${email}`)
+      .limit(1);
+    if (!row) {
+      throw new AppError("STUDENT_NOT_FOUND", "Student not found", 404);
+    }
+    if (row.status === "disabled") {
+      throw new AppError("FORBIDDEN", "Student account is disabled", 403);
+    }
+    return row.userId;
+  }
+
+  const studentUserId = input.studentUserId!;
+  const [row] = await db
+    .select({
+      userId: studentProfile.userId,
+      status: studentProfile.status,
+    })
+    .from(studentProfile)
+    .where(eq(studentProfile.userId, studentUserId))
+    .limit(1);
+  if (!row) {
+    throw new AppError("STUDENT_NOT_FOUND", "Student not found", 404);
+  }
+  if (row.status === "disabled") {
+    throw new AppError("FORBIDDEN", "Student account is disabled", 403);
+  }
+  return row.userId;
+}
+
 export async function grantEnrollment(
   env: Bindings,
   ownerUserId: string,
   courseId: string,
-  studentUserId: string,
+  input: GrantCourseEnrollmentRequest,
 ) {
   await requireActiveTeacher(env, ownerUserId);
   await requireOwnedCourse(env, ownerUserId, courseId);
+  const studentUserId = await resolveActiveStudentUserId(env, input);
   const db = createDb(env.DB);
   const enrollment = await ensureEnrollment(db, {
     courseId,
