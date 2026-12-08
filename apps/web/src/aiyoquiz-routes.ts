@@ -11,7 +11,7 @@ type Guard = (ctx: { location: ParsedLocation }) => Promise<void>;
 export function createAiyoquizRoutes(
   rootRoute: AnyRootRoute,
   requireTeacherSession: Guard,
-  rejectAdminPortalAccess: () => Promise<void>,
+  requireStudentSession: Guard,
 ) {
   return [
     createRoute({
@@ -77,7 +77,7 @@ export function createAiyoquizRoutes(
     createRoute({
       getParentRoute: () => rootRoute,
       path: "/student/aiyoquiz/join",
-      beforeLoad: rejectAdminPortalAccess,
+      beforeLoad: requireStudentSession,
       validateSearch: (search: Record<string, unknown>): { code?: string } => ({
         code:
           typeof search.code === "string"
@@ -89,7 +89,7 @@ export function createAiyoquizRoutes(
     createRoute({
       getParentRoute: () => rootRoute,
       path: "/student/aiyoquiz/play/$joinCode",
-      beforeLoad: rejectAdminPortalAccess,
+      beforeLoad: requireStudentSession,
       component: Pages.AiyoQuizPlayPage,
     }),
     createRoute({

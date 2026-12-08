@@ -221,12 +221,20 @@ export async function getLobbyByCode(env: Bindings, joinCode: string) {
   return publicSession(row.session, row.quizTitle);
 }
 
-export async function joinGuest(
+export async function joinStudent(
   env: Bindings,
   joinCode: string,
-  displayName?: string,
+  profileName: string,
   avatar?: string,
 ) {
+  const displayName = profileName.replace(/\s+/g, " ").trim().slice(0, 24);
+  if (!displayName) {
+    throw new AppError(
+      "VALIDATION_ERROR",
+      "Set your name in Student profile before joining",
+      400,
+    );
+  }
   const row = await findSessionByJoinCode(env.DB, joinCode);
   if (row.session.status === "ended") {
     throw new AppError("AIYO_SESSION_ENDED", "This live quiz has ended", 409);
@@ -253,7 +261,11 @@ export async function joinGuest(
       throw new AppError("AIYO_SESSION_ENDED", "This live quiz has ended", 409);
     }
     if (issued.reason === "name") {
-      throw new AppError("VALIDATION_ERROR", "Enter a display name", 400);
+      throw new AppError(
+        "VALIDATION_ERROR",
+        "Set your name in Student profile before joining",
+        400,
+      );
     }
     throw new AppError("AIYO_SESSION_NOT_FOUND", "Session was not found", 404);
   }

@@ -215,7 +215,7 @@ const routeTree = rootRoute.addChildren([
   ...createAiyoquizRoutes(
     rootRoute,
     requireTeacherSession,
-    rejectAdminPortalAccess,
+    requireStudentSession,
   ),
   ...createLoginRoutes(rootRoute, Pages),
   lmsPublicPage("/login/parent", Pages.LoginParentPage),

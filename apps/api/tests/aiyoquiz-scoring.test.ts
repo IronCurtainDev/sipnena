@@ -3,6 +3,7 @@ import {
   applyMcqAnswer,
   applyWordAnswer,
 } from "../src/durable-objects/aiyo-quiz-room-answers";
+import { nextAiyoName } from "../src/durable-objects/aiyo-quiz-names";
 import {
   canonicalWord,
   emptyRoomState,
@@ -43,6 +44,12 @@ describe("AiyoQuiz scoring", () => {
     expect(issuedEntry({ displayName: "Sonal", avatar: "nope" })).toEqual({
       displayName: "Sonal",
     });
+  });
+
+  it("uniquifies a preferred profile name when it is already taken", () => {
+    const taken = new Set(["Nimal"]);
+    expect(nextAiyoName(taken, "Nimal")).toBe("Nimal 2");
+    expect(nextAiyoName(new Set(), "  Kasun Perera  ")).toBe("Kasun Perera");
   });
 
   it("groups word-cloud answers without changing the first spelling", () => {

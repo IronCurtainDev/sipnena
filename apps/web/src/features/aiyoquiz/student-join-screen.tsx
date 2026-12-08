@@ -7,11 +7,13 @@ import {
 } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Loader2 } from "lucide-react";
+import { useStudentMe } from "@/features/student/use-student-me";
 import { getAiyoJoinInfo, joinAiyoQuiz } from "./api";
 import { AiyoMark } from "./aiyo-mark";
 import { defaultAiyoAvatar, type AiyoAvatar } from "./avatars";
 import { AiyoJoinAvatarPicker } from "./join-avatar-picker";
 import { AiyoJoinHeroPanel } from "./join-hero-panel";
+import { AiyoJoinProfileName } from "./join-profile-name";
 import {
   AiyoJoinErrorAlert,
   AiyoJoinStatusBanner,
@@ -35,6 +37,7 @@ type InfoErrorState = { code: string; message: string } | null;
 export function StudentAiyoJoinScreen() {
   const { copy } = useAiyoCopy();
   const navigate = useNavigate();
+  const { data: me, isPending: mePending } = useStudentMe();
   const inputRef = useRef<HTMLInputElement | null>(null);
   const presetCode = codeFromLocation();
   const [code, setCode] = useState(presetCode);
@@ -170,6 +173,12 @@ export function StudentAiyoJoinScreen() {
                 infoError={error ? "" : activeInfoError}
                 loading={loadingInfo}
                 onRefresh={() => void fetchInfo(normalizedCode)}
+              />
+
+              <AiyoJoinProfileName
+                name={me?.name}
+                loading={mePending}
+                label={copy.nickname}
               />
 
               <AiyoJoinAvatarPicker

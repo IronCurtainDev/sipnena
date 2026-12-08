@@ -162,6 +162,13 @@
       "when": 1796603000000,
       "tag": "0022_student_name_locked",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "6",
+      "when": 1796604000000,
+      "tag": "0023_aiyoquiz_student_join_permission",
+      "breakpoints": true
     }
   ]
 }

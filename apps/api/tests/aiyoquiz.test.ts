@@ -6,7 +6,6 @@ import {
   aiyoQuizResponseSchema,
   aiyoLiveSessionResponseSchema,
 } from "@repo/contracts";
-import { AIYO_PLAYER_NAMES } from "../src/durable-objects/aiyo-quiz-names";
 import { bindings, mockEmail, origin, request, signUp } from "./helpers";
 
 function quizBody(title = "Grade 8 Science warm-up") {
@@ -145,7 +144,7 @@ describe("AiyoQuiz bank and live session", () => {
     expect(rows?.join_code).toBe(live.joinCode);
     expect(rows?.status).toBe("lobby");
 
-    const joined = await request("/api/v1/aiyoquiz/join", {
+    const anonymous = await request("/api/v1/aiyoquiz/join", {
       method: "POST",
       headers: { "content-type": "application/json", origin },
       body: JSON.stringify({
@@ -153,9 +152,25 @@ describe("AiyoQuiz bank and live session", () => {
         avatar: "🦊",
       }),
     });
+    expect(anonymous.status).toBe(401);
+
+    const student = await signUp(mockEmail());
+    const joined = await request("/api/v1/aiyoquiz/join", {
+      method: "POST",
+      headers: {
+        authorization: `Bearer ${student.token}`,
+        "content-type": "application/json",
+        origin,
+      },
+      body: JSON.stringify({
+        joinCode: live.joinCode,
+        avatar: "🦊",
+        displayName: "Ignored Client Name",
+      }),
+    });
     expect(joined.status, await joined.clone().text()).toBe(201);
     const guest = aiyoGuestJoinResponseSchema.parse(await joined.json()).data;
-    expect(AIYO_PLAYER_NAMES).toContain(guest.displayName);
+    expect(guest.displayName).toBe("Test User");
     expect(guest.playerKey.length).toBeGreaterThan(8);
 
     const joinInfo = await request(`/api/v1/aiyoquiz/join/${live.joinCode}`);

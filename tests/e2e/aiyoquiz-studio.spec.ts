@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { account } from "./helpers";
+import { studentAccount, teacherAccount } from "./helpers";
 
 test("AiyoQuiz Studio is English-only with easy options, management, and status updates", async ({
   browser,
@@ -12,26 +12,11 @@ test("AiyoQuiz Studio is English-only with easy options, management, and status 
     if (msg.type() === "error") consoleErrors.push(msg.text());
   });
 
-  await account(page);
+  await teacherAccount(page);
 
-  // Even when NenaLoka's global language is Sinhala, /aiyoquiz stays English-only.
+  // Product UI chrome is English-only; AiyoQuiz stays on the same lang.
   await page.goto("/signup");
-  await expect(page.locator("html")).toHaveAttribute("lang", "si");
-
-  await page.goto("/aiyoquiz/join");
-  await expect(page.getByTestId("aiyoquiz-join")).toBeVisible();
-  await expect(
-    page.getByRole("button", { name: "Join the game" }),
-  ).toBeVisible();
-  await page.getByTestId("aiyoquiz-join-input").fill("GGG");
-  await page.getByRole("button", { name: "Join the game" }).click();
-  await expect(page.getByTestId("aiyoquiz-join-error")).toContainText(
-    "Join code must be 6 characters",
-  );
-  await expect(page.getByTestId("aiyoquiz-join-error")).toContainText(
-    "3 of 6 characters",
-  );
-  await expect(page.getByText("Something went wrong")).toHaveCount(0);
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
 
   await page.goto("/aiyoquiz/studio");
   await expect(page.getByTestId("aiyoquiz-library")).toBeVisible();
@@ -113,14 +98,18 @@ test("AiyoQuiz Studio is English-only with easy options, management, and status 
     "0 students joined",
   );
 
-  // Guest student opens join link -> sees 0 students joined -> joins lobby.
+  // Signed-in student opens join link -> sees profile name -> joins lobby.
   const studentOneCtx = await browser.newContext();
   const studentOne = await studentOneCtx.newPage();
+  await studentAccount(studentOne, "Studio Student One");
   await studentOne.goto(`/aiyoquiz/join?code=${joinCode}`);
   await expect(studentOne.getByTestId("aiyoquiz-join-info")).toBeVisible();
   await expect(
     studentOne.getByTestId("aiyoquiz-join-student-count"),
   ).toHaveText("0 students joined");
+  await expect(studentOne.getByTestId("aiyoquiz-join-profile-name")).toContainText(
+    "Studio Student One",
+  );
   await studentOne.getByRole("button", { name: "Join the game" }).click();
   await expect(studentOne.getByTestId("aiyoquiz-play")).toBeVisible();
   await expect(
@@ -133,6 +122,9 @@ test("AiyoQuiz Studio is English-only with easy options, management, and status 
   await expect(
     page.getByTestId("aiyoquiz-lobby-roster").getByRole("listitem"),
   ).toHaveCount(1);
+  await expect(
+    page.getByTestId("aiyoquiz-lobby-roster").getByRole("listitem"),
+  ).toContainText("Studio Student One");
 
   // Host starts question and sees answered counter update live.
   await page.getByTestId("aiyoquiz-start").click();
@@ -154,9 +146,10 @@ test("AiyoQuiz Studio is English-only with easy options, management, and status 
   await expect(page.getByText("Presenting").first()).toBeVisible();
   await expect(page.getByText("1 student joined")).toBeVisible();
 
-  // Second guest student on join screen sees 1 student joined before joining.
+  // Second signed-in student on join screen sees 1 student joined before joining.
   const studentTwoCtx = await browser.newContext();
   const studentTwo = await studentTwoCtx.newPage();
+  await studentAccount(studentTwo, "Studio Student Two");
   await studentTwo.goto(`/aiyoquiz/join?code=${joinCode}`);
   await expect(
     studentTwo.getByTestId("aiyoquiz-join-student-count"),

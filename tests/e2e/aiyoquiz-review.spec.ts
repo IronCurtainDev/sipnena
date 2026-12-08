@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { account } from "./helpers";
+import { studentAccount, teacherAccount } from "./helpers";
 
 const headers = {
   origin: "http://127.0.0.1:4173",
@@ -46,7 +46,7 @@ test("Teacher can review past questions during a live quiz and return to live", 
   browser,
   page,
 }) => {
-  await account(page);
+  await teacherAccount(page);
   await createReadyQuiz(page);
   await page.goto("/aiyoquiz/studio");
   await page.locator('[data-testid^="aiyoquiz-host-"]').first().click();
@@ -57,7 +57,11 @@ test("Teacher can review past questions during a live quiz and return to live", 
 
   const studentCtx = await browser.newContext();
   const student = await studentCtx.newPage();
+  await studentAccount(student, "Review Student");
   await student.goto(`/aiyoquiz/join?code=${code}`);
+  await expect(student.getByTestId("aiyoquiz-join-profile-name")).toContainText(
+    "Review Student",
+  );
   await student.getByRole("button", { name: "Join the game" }).click();
   await expect(student.getByTestId("aiyoquiz-play")).toBeVisible();
   await page.getByTestId("aiyoquiz-start").click();

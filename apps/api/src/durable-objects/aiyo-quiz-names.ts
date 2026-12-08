@@ -36,16 +36,21 @@ export const AIYO_PLAYER_NAMES = [
   "Amber Lynx",
 ];
 
+function uniquifyAiyoName(base: string, taken: Set<string>) {
+  if (!taken.has(base)) return base;
+  for (let suffix = 2; suffix < 100; suffix += 1) {
+    const suffixPart = ` ${suffix}`;
+    const named = `${base.slice(0, Math.max(1, 24 - suffixPart.length))}${suffixPart}`;
+    if (!taken.has(named)) return named;
+  }
+  return `Player ${taken.size + 1}`.slice(0, 24);
+}
+
 export function nextAiyoName(taken: Set<string>, preferred?: string) {
   const requested = preferred?.trim() ?? "";
-  if (requested) return requested.slice(0, 24);
+  if (requested) return uniquifyAiyoName(requested.slice(0, 24), taken);
   const free = AIYO_PLAYER_NAMES.filter((name) => !taken.has(name));
   const pool = free.length ? free : AIYO_PLAYER_NAMES;
   const base = pool[Math.floor(Math.random() * pool.length)] ?? "Bright Panda";
-  if (!taken.has(base)) return base;
-  for (let suffix = 2; suffix < 100; suffix += 1) {
-    const named = `${base} ${suffix}`;
-    if (!taken.has(named)) return named;
-  }
-  return `Player ${taken.size + 1}`;
+  return uniquifyAiyoName(base, taken);
 }

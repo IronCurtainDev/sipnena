@@ -14,7 +14,7 @@ AiyoQuiz owns its own grade/subject model. Keep it separate from NenaLoka’s Gr
 
 Same Worker and same D1 binding as the rest of the MVP (`DB`), but only `aiyo_*` tables and `/api/v1/aiyoquiz/*`. Do not import course-types, syllabus-store, or pick-subjects into AiyoQuiz. Do not reuse `AIYO_GRADES` / `AIYO_SUBJECTS` for NenaLoka course or NIE syllabus UI.
 
-Teachers open **AiyoQuiz** from the teacher menu. It opens `/aiyoquiz/studio` in a new tab. The library and the editor share the white-and-magenta AiyoSlide shell. Each quiz has one join code, shown on its card, and that code does not change when the teacher presents again. Editing one quiz is a full-viewport shell: left thumbnails (**New slide** → Quiz: Pick Answer or Word cloud, plus a leaderboard thumb after each pick-answer slide), a white slide in the center, and a Content panel for the prompt, options, max/min points, faster-answers toggle, and time limit. **Present** saves the quiz as ready and opens the projector. If the title is empty it becomes “Untitled quiz”. If no question is complete, Present stays on the editor and says so. **Host live** from the library opens that same projector and the same join code. The join strip shows `/aiyoquiz/join?code=XXXXXX`, a QR code, and the AiyoSlide mark. Students open that link (the code field is hidden when `?code=` is present), pick an emoji avatar, and receive a generated name such as “Bright Panda”. They wait on “Get ready to play!”. They do not need a NenaLoka account. Language stays Sinhala, Tamil, or English from the saved preference.
+Teachers open **AiyoQuiz** from the teacher menu. It opens `/aiyoquiz/studio` in a new tab. The library and the editor share the white-and-magenta AiyoSlide shell. Each quiz has one join code, shown on its card, and that code does not change when the teacher presents again. Editing one quiz is a full-viewport shell: left thumbnails (**New slide** → Quiz: Pick Answer or Word cloud, plus a leaderboard thumb after each pick-answer slide), a white slide in the center, and a Content panel for the prompt, options, max/min points, faster-answers toggle, and time limit. **Present** saves the quiz as ready and opens the projector. If the title is empty it becomes “Untitled quiz”. If no question is complete, Present stays on the editor and says so. **Host live** from the library opens that same projector and the same join code. The join strip shows `/aiyoquiz/join?code=XXXXXX`, a QR code, and the AiyoSlide mark. Students open that link (redirects to `/student/aiyoquiz/join`), sign into the student portal if needed, pick an emoji avatar, and join with the name from their `/student/me` profile. They wait on “Get ready to play!”. Anonymous join is not allowed. Language stays Sinhala, Tamil, or English from the saved preference.
 
 The live show uses short classroom SFX (join, countdown ticks, reveal, correct/wrong, podium, and a kids-cheer burst on **Show Winner**) and phase animations. When a pick-answer question gives more points for speed, the projector first shows a ~5s question-only cue; phones show “Get ready…” and answers are blocked until that cue ends, then the countdown starts together on host and phones. Results are a column chart. The leaderboard is horizontal rank bars with the score, the last award (`+50`), and the player emoji. Confetti is disabled under `prefers-reduced-motion`. Hosts toggle **Sound on/off** on the projector (saved for the tab in `sessionStorage`). Phone plays answer and podium feedback only—no lobby loop. Sounds are CC0 sine-wave WAVs under `apps/web/public/aiyoquiz/`.
 
@@ -22,9 +22,9 @@ The live show uses short classroom SFX (join, countdown ticks, reveal, correct/w
 
 - **D1** tables: `aiyo_quiz`, `aiyo_question`, `aiyo_live_session`, `aiyo_live_result`, `aiyo_live_score`
 - **Durable Object** `AiyoQuizRoom` (one instance per join code) for lobby, questions, answers, word clouds, and the leaderboard over WebSockets
-- **Hono** `/api/v1/aiyoquiz/*` for CRUD, session start, guest join, and WebSocket upgrade
+- **Hono** `/api/v1/aiyoquiz/*` for CRUD, session start, authenticated student join, and WebSocket upgrade
 
-`aiyo_live_score` stores the final podium for guest players. `player_key` is not a user id. Older signed-in sessions remain in `aiyo_live_result`.
+`aiyo_live_score` stores the final podium for live players. Join requires a student/`user` session with `aiyoquiz:join`; the display name comes from Better Auth `user.name` (same as `/api/v1/student/me`). `player_key` is still an ephemeral seat id, not a user id. Older signed-in sessions remain in `aiyo_live_result`.
 
 ## Question kinds
 
@@ -48,7 +48,7 @@ pnpm dev
    - Host: `alokadevapriya7@gmail.com` (password `12345678`) or the local administrator configured by `ADMIN_EMAIL`
 3. Open `/teacher/aiyoquiz`. It enters the AiyoQuiz studio. The teacher nav item AiyoQuiz opens that studio in a new tab.
 4. Create a ready quiz with one multiple-choice item and one word cloud (manual editor or **Import from JSON**), then **Host live**.
-5. On the lobby, **Copy link** and open that URL (`/aiyoquiz/join?code=XXXXXX`) in a second window. Pick an emoji and join. The server assigns the name. Ending the quiz and presenting again keeps the same code. No student sign-in.
+5. On the lobby, **Copy link** and open that URL (`/aiyoquiz/join?code=XXXXXX`) in a second window (or signed-out browser). Sign in as a student, pick an emoji, and join. The lobby shows the student’s portal name. Ending the quiz and presenting again keeps the same code.
 
 ## JSON import shape
 

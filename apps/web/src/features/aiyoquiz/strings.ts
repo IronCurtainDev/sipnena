@@ -126,9 +126,10 @@ export const AIYO_COPY: { en: AiyoCopy } = {
     error: "Something went wrong. Try again.",
     results: "Results",
     hostHint:
-      "Share this link. Students open it and play. The code stays the same.",
-    studentJoinHint: "Pick an emoji. A name is chosen for you.",
-    nickname: "Your name is chosen for you",
+      "Share this link. Students sign in, open it, and play. The code stays the same.",
+    studentJoinHint:
+      "Pick an emoji. You join with the name from your student profile.",
+    nickname: "Your profile name",
     kindMcq: "Multiple choice",
     kindWord: "Word cloud",
     showBoard: "Leaderboard",

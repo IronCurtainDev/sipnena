@@ -27820,6 +27820,16 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "description": "Bearer access token returned by sign-in for native clients. Browser clients may use the session cookie instead.",
+            "in": "header",
+            "name": "Authorization",
+            "required": false,
+            "schema": {
+              "example": "Bearer <session-token>",
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -27842,7 +27852,7 @@
                 }
               }
             },
-            "description": "Guest player ticket for this join code"
+            "description": "Player ticket for this join code using the student profile name"
           },
           "400": {
             "content": {
@@ -27947,7 +27957,12 @@
         },
         "security": [
           {
-            "apiKeyAuth": []
+            "apiKeyAuth": [],
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": [],
+            "bearerAuth": []
           }
         ],
         "tags": [

@@ -2,7 +2,7 @@ import { Sparkles, Users } from "lucide-react";
 import { AiyoMark } from "./aiyo-mark";
 
 const STEPS = [
-  { step: "1", label: "Get the code from your teacher" },
+  { step: "1", label: "Sign in to your student portal" },
   { step: "2", label: "Pick an emoji avatar" },
   { step: "3", label: "Answer live with your class" },
 ];
@@ -40,8 +40,8 @@ export function AiyoJoinHeroPanel() {
           Join your class quiz in seconds.
         </h2>
         <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/85 lg:text-base">
-          Enter the 6-character code from your teacher&apos;s screen, pick an
-          emoji, and you are in the room.
+          Sign in, enter the 6-character code from your teacher&apos;s screen,
+          pick an emoji, and join with your portal name.
         </p>
       </div>
 
@@ -61,7 +61,7 @@ export function AiyoJoinHeroPanel() {
       <div className="relative mt-8 flex flex-wrap gap-2 text-[11px] font-bold lg:mt-10">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 ring-1 ring-white/20">
           <Users className="size-3.5" aria-hidden />
-          No account needed
+          Uses your portal name
         </span>
         <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 ring-1 ring-white/20">
           Works on any phone

@@ -13,24 +13,25 @@ import { clientIp, enforceRateLimit } from "../../lib/rate-limit";
 import {
   authMiddleware,
   mutationGuard,
+  requirePermission,
 } from "../../middleware/auth.middleware";
 import {
   createRouter,
   errorResponses,
+  privateSecurity,
   publicSecurity,
 } from "../../openapi/router";
 import type { AppEnv } from "../../types/context";
 import { getGuestJoinInfo } from "./aiyoquiz.live-status";
-import { joinGuest } from "./aiyoquiz.service";
+import { joinStudent } from "./aiyoquiz.service";
 
 export const aiyoRouteGuard = createMiddleware<AppEnv>(async (c, next) => {
   const path = c.req.path;
-  const guestJoin = c.req.method === "POST" && /\/aiyoquiz\/join$/.test(path);
   const guestJoinInfo =
     c.req.method === "GET" && /\/aiyoquiz\/join\/[^/]+$/.test(path);
   const guestPlay =
     /\/aiyoquiz\/live\//.test(path) && c.req.query("role") !== "host";
-  if (guestJoin || guestJoinInfo || guestPlay) return next();
+  if (guestJoinInfo || guestPlay) return next();
   return authMiddleware(c, async () => {
     await mutationGuard(c, next);
   });
@@ -59,7 +60,8 @@ const joinRoute = createRoute({
   path: "/join",
   operationId: "joinAiyoQuiz",
   tags: ["AiyoQuiz"],
-  security: publicSecurity,
+  security: privateSecurity,
+  middleware: [requirePermission("aiyoquiz:join")] as const,
   request: {
     body: {
       required: true,
@@ -70,7 +72,8 @@ const joinRoute = createRoute({
   },
   responses: {
     201: {
-      description: "Guest player ticket for this join code",
+      description:
+        "Player ticket for this join code using the student profile name",
       content: {
         "application/json": { schema: aiyoGuestJoinResponseSchema },
       },
@@ -111,12 +114,13 @@ export const aiyoquizJoinRoutes = router
       c.env,
     );
     const body = c.req.valid("json");
+    const user = c.get("session").user;
     return c.json(
       {
-        data: await joinGuest(
+        data: await joinStudent(
           c.env,
           body.joinCode,
-          body.displayName,
+          user.name,
           body.avatar,
         ),
       },
