@@ -104,6 +104,8 @@ export function useCourseBuilder(
 
   return {
     isLoading: courseQuery.isLoading,
+    refetchCourse: () =>
+      Promise.all([courseQuery.refetch(), quizzesQuery.refetch()]),
     store: { quizzes },
     course,
     units,

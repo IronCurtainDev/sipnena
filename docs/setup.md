@@ -100,6 +100,22 @@ Set `BETTER_AUTH_URL` to the matching origin, without `/api/auth`. Add any requi
 
 For real email, verify a sending domain in Resend, configure `EMAIL_FROM`, add `RESEND_API_KEY`, and set `EMAIL_MODE=resend`. Local preview intentionally prints sensitive links in the development terminal. Deployed hosts may keep `preview` until Resend is configured; switch to `resend` before relying on verification or password-reset email.
 
+## Teacher Studio: AI day pack import
+
+Weekly chapter workflow for teachers:
+
+1. Create **one chapter course** in Teacher Studio (`/teacher/courses`), for example “Grade 10 ICT — Chapter 1”.
+2. Click **Import day pack** (library or course builder). Attach DOCX files for that session: notes and/or handout (required), homework, marking scheme.
+3. The browser extracts text locally; the Worker calls **Workers AI** (`AI` binding) to draft a **Day N** unit with reading, assignment, and quiz lessons as **draft**.
+4. Review and edit in the course builder, then publish when ready. Repeat each week for Day 2, Day 3, …
+
+Configuration (already in `apps/api/wrangler.jsonc` for production, `dev-test`, sandbox, and develop):
+
+- `"ai": { "binding": "AI" }` — Workers AI (model pinned in `courses.ai-import-prompt.ts`)
+- `COURSE_AI_RATE_LIMITER` — stricter than file upload (5 requests / 60s per user+IP)
+
+Workers AI usage is billed on the Cloudflare account; keep the rate limiter and draft-only write path. This flow is separate from AiyoQuiz. Original `.docx` files are not stored in R2 in v1.
+
 ## Provision and deploy
 
 ### Environments

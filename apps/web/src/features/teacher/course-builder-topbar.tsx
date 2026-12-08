@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, CalendarClock, Eye, Users } from "lucide-react";
+import { ArrowLeft, CalendarClock, Eye, FileUp, Users } from "lucide-react";
 import type { PublishStatus } from "@/data/courses";
 import { BUILDER_EXTRA_COPY } from "./course-builder-strings";
 import type { TeacherCourseCopy } from "./course-strings";
@@ -21,6 +21,7 @@ interface CourseBuilderTopbarProps {
   onTitleChange: (title: string) => void;
   onStatusChange: (status: PublishStatus, releaseAt?: string) => void;
   onOpenAssign: () => void;
+  onOpenImportDayPack: () => void;
 }
 
 export function CourseBuilderTopbar({
@@ -34,6 +35,7 @@ export function CourseBuilderTopbar({
   onTitleChange,
   onStatusChange,
   onOpenAssign,
+  onOpenImportDayPack,
 }: CourseBuilderTopbarProps) {
   const extra = BUILDER_EXTRA_COPY;
   const saveLabel =
@@ -99,6 +101,16 @@ export function CourseBuilderTopbar({
               />
             </label>
           ) : null}
+
+          <button
+            type="button"
+            onClick={onOpenImportDayPack}
+            data-testid="builder-import-day-pack"
+            className="inline-flex min-h-12 items-center gap-1.5 rounded-xl border border-[var(--nl-border)] bg-[var(--nl-surface)] px-3.5 text-sm font-bold text-[var(--nl-primary)] hover:bg-[var(--nl-olive)]"
+          >
+            <FileUp className="h-4 w-4" />
+            <span>Import day pack</span>
+          </button>
 
           <button
             type="button"

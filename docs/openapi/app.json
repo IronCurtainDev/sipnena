@@ -4579,7 +4579,7 @@
           "error": {
             "properties": {
               "code": {
-                "description": "Stable machine-readable code. Known values: API_KEY_NOT_CONFIGURED, AUTH_NOT_CONFIGURED, CLIENT_IP_UNAVAILABLE, EMAIL_DELIVERY_FAILED, EMAIL_NOT_CONFIGURED, EMAIL_NOT_VERIFIED, EMPTY_UPLOAD, FILE_CONTENT_NOT_FOUND, FILE_CONTENT_INVALID, FILE_NOT_FOUND, FORBIDDEN, HTTP_ERROR, INTERNAL_SERVER_ERROR, INVALID_API_KEY, INVALID_CURSOR, INVALID_FILE_NAME, INVALID_ORIGIN, NOT_FOUND, PAYLOAD_TOO_LARGE, RATE_LIMITED, RATE_LIMIT_UNAVAILABLE, STORAGE_NOT_CONFIGURED, STORAGE_QUOTA_EXCEEDED, UNAUTHORIZED, UNSUPPORTED_FILE_TYPE, UPLOAD_TOO_LARGE, VALIDATION_ERROR, CONFIGURATION_INVALID, ROLE_NOT_FOUND, ROLE_NAME_TAKEN, ROLE_IN_USE, ROLE_PROTECTED, INVALID_IDEMPOTENCY_KEY, IDEMPOTENCY_CONFLICT, BOT_VERIFICATION_FAILED, ACCOUNT_CLEANUP_INCOMPLETE, AIYO_QUIZ_NOT_FOUND, AIYO_QUIZ_NOT_READY, AIYO_SESSION_NOT_FOUND, AIYO_SESSION_ENDED, AIYO_JOIN_CODE_TAKEN, AIYO_ROOM_FULL, TEACHER_NOT_FOUND, TEACHER_ALREADY_EXISTS, STUDENT_NOT_FOUND, STUDENT_ALREADY_EXISTS, NAME_LOCKED, EMAIL_ALREADY_IN_USE, PARENT_NOT_FOUND, PARENT_LINK_NOT_FOUND, PARENT_LINK_REQUEST_NOT_FOUND, PARENT_LINK_REQUEST_RESOLVED, GUARDIAN_REPORT_NOT_FOUND, GUARDIAN_REPORT_RESOLVED, COURSE_NOT_FOUND, COURSE_UNIT_NOT_FOUND, COURSE_LESSON_NOT_FOUND, COURSE_QUIZ_NOT_FOUND, COURSE_ENROLLMENT_NOT_FOUND, COURSE_ACCESS_REQUEST_NOT_FOUND, COURSE_ACCESS_REQUEST_RESOLVED, COURSE_CLASS_NOT_FOUND, COURSE_SUBMISSION_NOT_FOUND, COURSE_ANNOUNCEMENT_NOT_FOUND, COURSE_LIVE_SESSION_NOT_FOUND, COURSE_DOUBT_NOT_FOUND, TEACHER_PROFILE_NOT_FOUND, TEACHER_DISABLED. Treat unknown codes as a generic failure.",
+                "description": "Stable machine-readable code. Known values: API_KEY_NOT_CONFIGURED, AUTH_NOT_CONFIGURED, CLIENT_IP_UNAVAILABLE, EMAIL_DELIVERY_FAILED, EMAIL_NOT_CONFIGURED, EMAIL_NOT_VERIFIED, EMPTY_UPLOAD, FILE_CONTENT_NOT_FOUND, FILE_CONTENT_INVALID, FILE_NOT_FOUND, FORBIDDEN, HTTP_ERROR, INTERNAL_SERVER_ERROR, INVALID_API_KEY, INVALID_CURSOR, INVALID_FILE_NAME, INVALID_ORIGIN, NOT_FOUND, PAYLOAD_TOO_LARGE, RATE_LIMITED, RATE_LIMIT_UNAVAILABLE, STORAGE_NOT_CONFIGURED, STORAGE_QUOTA_EXCEEDED, UNAUTHORIZED, UNSUPPORTED_FILE_TYPE, UPLOAD_TOO_LARGE, VALIDATION_ERROR, CONFIGURATION_INVALID, ROLE_NOT_FOUND, ROLE_NAME_TAKEN, ROLE_IN_USE, ROLE_PROTECTED, INVALID_IDEMPOTENCY_KEY, IDEMPOTENCY_CONFLICT, BOT_VERIFICATION_FAILED, ACCOUNT_CLEANUP_INCOMPLETE, AIYO_QUIZ_NOT_FOUND, AIYO_QUIZ_NOT_READY, AIYO_SESSION_NOT_FOUND, AIYO_SESSION_ENDED, AIYO_JOIN_CODE_TAKEN, AIYO_ROOM_FULL, TEACHER_NOT_FOUND, TEACHER_ALREADY_EXISTS, STUDENT_NOT_FOUND, STUDENT_ALREADY_EXISTS, NAME_LOCKED, EMAIL_ALREADY_IN_USE, PARENT_NOT_FOUND, PARENT_LINK_NOT_FOUND, PARENT_LINK_REQUEST_NOT_FOUND, PARENT_LINK_REQUEST_RESOLVED, GUARDIAN_REPORT_NOT_FOUND, GUARDIAN_REPORT_RESOLVED, COURSE_NOT_FOUND, COURSE_UNIT_NOT_FOUND, COURSE_LESSON_NOT_FOUND, COURSE_QUIZ_NOT_FOUND, COURSE_ENROLLMENT_NOT_FOUND, COURSE_ACCESS_REQUEST_NOT_FOUND, COURSE_ACCESS_REQUEST_RESOLVED, COURSE_CLASS_NOT_FOUND, COURSE_SUBMISSION_NOT_FOUND, COURSE_ANNOUNCEMENT_NOT_FOUND, COURSE_LIVE_SESSION_NOT_FOUND, COURSE_DOUBT_NOT_FOUND, COURSE_AI_UNAVAILABLE, COURSE_AI_DRAFT_INVALID, TEACHER_PROFILE_NOT_FOUND, TEACHER_DISABLED. Treat unknown codes as a generic failure.",
                 "type": "string"
               },
               "issues": {
@@ -4761,6 +4761,98 @@
           "version",
           "deploymentId",
           "requestId"
+        ],
+        "type": "object"
+      },
+      "ImportDayPackDocument": {
+        "properties": {
+          "fileName": {
+            "maxLength": 260,
+            "minLength": 1,
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "notes",
+              "handout",
+              "homework",
+              "marking_scheme"
+            ],
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 15000,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "role",
+          "fileName",
+          "text"
+        ],
+        "type": "object"
+      },
+      "ImportDayPackRequest": {
+        "properties": {
+          "dayNumber": {
+            "maximum": 40,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "documents": {
+            "items": {
+              "$ref": "#/components/schemas/ImportDayPackDocument"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "dayNumber",
+          "documents"
+        ],
+        "type": "object"
+      },
+      "ImportDayPackResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ImportDayPackResult"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "type": "object"
+      },
+      "ImportDayPackResult": {
+        "properties": {
+          "lessonIds": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "type": "array"
+          },
+          "quizId": {
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "unitId": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "unitId",
+          "lessonIds",
+          "quizId"
         ],
         "type": "object"
       },
@@ -37528,6 +37620,197 @@
         "responses": {
           "204": {
             "description": "Enrollment revoked"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request could not be completed"
+          }
+        },
+        "security": [
+          {
+            "apiKeyAuth": [],
+            "cookieAuth": []
+          },
+          {
+            "apiKeyAuth": [],
+            "bearerAuth": []
+          }
+        ],
+        "tags": [
+          "Teacher"
+        ]
+      }
+    },
+    "/api/v1/teacher/courses/{id}/import-day-pack": {
+      "post": {
+        "operationId": "teacherImportDayPack",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Required gateway key for every /api request.",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "schema": {
+              "example": "<api-key>",
+              "type": "string"
+            }
+          },
+          {
+            "description": "JSON request body.",
+            "in": "header",
+            "name": "Content-Type",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Browser origin; native bearer clients may omit this header.",
+            "in": "header",
+            "name": "Origin",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Bearer access token returned by sign-in for native clients. Browser clients may use the session cookie instead.",
+            "in": "header",
+            "name": "Authorization",
+            "required": false,
+            "schema": {
+              "example": "Bearer <session-token>",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportDayPackRequest",
+                "properties": {}
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportDayPackResponse"
+                }
+              }
+            },
+            "description": "Draft day unit created from AI pack import"
           },
           "400": {
             "content": {

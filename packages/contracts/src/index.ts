@@ -10,6 +10,7 @@ export * from "./aiyoquiz/schemas";
 export * from "./common/errors";
 export * from "./common/pagination";
 export * from "./common/system";
+export * from "./courses/ai-import";
 export * from "./courses/learning";
 export * from "./courses/ops";
 export * from "./courses/requests";

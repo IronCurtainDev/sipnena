@@ -11,6 +11,7 @@ import { CourseBuilderTopbar } from "./course-builder-topbar";
 import { COURSE_CONTENT_COPY } from "./course-content-strings";
 import { CourseInfoPanel } from "./course-info-panel";
 import { TEACHER_COURSE_COPY } from "./course-strings";
+import { DayPackImportDialog } from "./day-pack-import-dialog";
 import { TEACHER_COPY } from "./strings";
 import { useCourseBuilder } from "./use-course-builder";
 
@@ -25,6 +26,7 @@ export function TeacherCourseBuilderScreen() {
   const builder = useCourseBuilder(courseId, copy, content, showToast);
   const [tab, setTab] = useState<BuilderTab>("curriculum");
   const [assignOpen, setAssignOpen] = useState(false);
+  const [importOpen, setImportOpen] = useState(false);
   const [editingQuizId, setEditingQuizId] = useState<string | null>(null);
   const [mobileEditorOpen, setMobileEditorOpen] = useState(false);
 
@@ -63,6 +65,7 @@ export function TeacherCourseBuilderScreen() {
           builder.patchCourse({ status, releaseAt })
         }
         onOpenAssign={() => setAssignOpen(true)}
+        onOpenImportDayPack={() => setImportOpen(true)}
       />
 
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--nl-border)]">
@@ -130,6 +133,18 @@ export function TeacherCourseBuilderScreen() {
           onAssigned={showToast}
         />
       ) : null}
+
+      <DayPackImportDialog
+        open={importOpen}
+        courses={[course]}
+        fixedCourseId={course.id}
+        onClose={() => setImportOpen(false)}
+        onImported={() => {
+          setImportOpen(false);
+          showToast("Day pack drafted — review before publishing.");
+          void builder.refetchCourse();
+        }}
+      />
     </NenaLokaPortalShell>
   );
 }

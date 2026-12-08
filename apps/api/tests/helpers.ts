@@ -23,6 +23,8 @@ export function request(
     AUTH_RATE_LIMITER: allow,
     EMAIL_RATE_LIMITER: allow,
     UPLOAD_RATE_LIMITER: allow,
+    AIYO_RATE_LIMITER: allow,
+    COURSE_AI_RATE_LIMITER: allow,
     ...overrides,
   });
 }

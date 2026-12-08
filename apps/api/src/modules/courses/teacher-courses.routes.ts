@@ -15,6 +15,7 @@ import {
   sessionRole,
 } from "../../middleware/auth.middleware";
 import { createRouter, errorResponses } from "../../openapi/router";
+import { coursesAiImportRoutes } from "./courses.ai-import.routes";
 import { coursesCurriculumRoutes } from "./courses.curriculum.routes";
 import { teacherCommsRoutes } from "./courses.learning.comms.teacher.routes";
 import { teacherProgressRoutes } from "./courses.learning.progress.teacher.routes";
@@ -228,4 +229,5 @@ export const teacherCoursesRoutes = createRouter()
   .route("/", coursesLearningQuizzesRoutes)
   .route("/", teacherProgressRoutes)
   .route("/", teacherCommsRoutes)
+  .route("/", coursesAiImportRoutes)
   .route("/", coursesCurriculumRoutes);

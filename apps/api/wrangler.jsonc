@@ -24,6 +24,7 @@
       "bucket_name": "nenaloka-files",
     },
   ],
+  "ai": { "binding": "AI" },
   "durable_objects": {
     "bindings": [{ "name": "AIYO_QUIZ_ROOM", "class_name": "AiyoQuizRoom" }],
   },
@@ -63,6 +64,14 @@
       "namespace_id": "1004",
       "simple": {
         "limit": 20,
+        "period": 60,
+      },
+    },
+    {
+      "name": "COURSE_AI_RATE_LIMITER",
+      "namespace_id": "1005",
+      "simple": {
+        "limit": 5,
         "period": 60,
       },
     },
@@ -140,7 +149,13 @@
           "namespace_id": "3004",
           "simple": { "limit": 20, "period": 60 },
         },
+        {
+          "name": "COURSE_AI_RATE_LIMITER",
+          "namespace_id": "3005",
+          "simple": { "limit": 5, "period": 60 },
+        },
       ],
+      "ai": { "binding": "AI" },
       "vars": {
         "ENVIRONMENT": "staging",
         // BETTER_AUTH_URL will be updated after first deploy reveals the workers.dev URL
@@ -194,7 +209,13 @@
           "namespace_id": "2004",
           "simple": { "limit": 20, "period": 60 },
         },
+        {
+          "name": "COURSE_AI_RATE_LIMITER",
+          "namespace_id": "2005",
+          "simple": { "limit": 5, "period": 60 },
+        },
       ],
+      "ai": { "binding": "AI" },
       "vars": {
         "ENVIRONMENT": "staging",
         "BETTER_AUTH_URL": "https://develop.example.com",
@@ -248,7 +269,13 @@
           "namespace_id": "4004",
           "simple": { "limit": 20, "period": 60 },
         },
+        {
+          "name": "COURSE_AI_RATE_LIMITER",
+          "namespace_id": "4005",
+          "simple": { "limit": 5, "period": 60 },
+        },
       ],
+      "ai": { "binding": "AI" },
       "vars": {
         "ENVIRONMENT": "staging",
         "BETTER_AUTH_URL": "https://test.nenaloka.com",
